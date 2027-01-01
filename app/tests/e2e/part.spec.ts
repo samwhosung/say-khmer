@@ -26,8 +26,13 @@ async function toTurn(page: Page, note: Dialogue, at: number, t = study.en.dialo
   const on = page.locator('footer').getByRole('button', { name: new RegExp(`^(${[t.start, t.skip, t.goOn, t.showMyLine].join('|')})`) })
   await expect(async () => {
     const there = (await bar(page, t.showMyLine).isVisible()) && (await through(page).getAttribute('aria-valuenow')) === String(said)
-    // By the name it has now: it may just turn into the one that shows his line, and a tap on that would go too far.
-    if (!there) await bar(page, ((await on.textContent({ timeout: 500 })) ?? '').replace(/Space$/, '')).click({ timeout: 500 })
+    // Looked at and tapped in one go. A click() waits while the button ignores taps (SETTLE_MS), and by then it may be the one that shows
+    // his line: that tap would go too far.
+    if (!there)
+      await on.evaluate((b: HTMLElement, [mine, n]) => {
+        const his = b.textContent!.startsWith(mine) && document.querySelector('[role="progressbar"]')!.getAttribute('aria-valuenow') === n
+        if (!his) b.click()
+      }, [t.showMyLine, String(said)], { timeout: 500 })
     await expect(through(page)).toHaveAttribute('aria-valuenow', String(said), { timeout: 100 })
     await expect(bar(page, t.showMyLine)).toBeVisible({ timeout: 300 })
   }).toPass({ timeout: 20_000 })
