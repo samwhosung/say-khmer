@@ -56,7 +56,8 @@ test('the start screen is gone for good once the app has drawn: a game still on 
 async function rowFits(page: Page, t: typeof play.en, count: number) {
   for (const width of [320, 360, 390, 430]) {
     await page.setViewportSize({ width, height: 844 })
-    const boxes = await Promise.all((await tiles(page, t).all()).map(async (x) => (await x.boundingBox())!))
+    // All at the same moment: the page may still be rising into place.
+    const boxes = await tiles(page, t).evaluateAll((all) => all.map((x) => x.getBoundingClientRect().toJSON() as DOMRect))
     expect(boxes).toHaveLength(count)
     for (const b of boxes) {
       expect(b.x, `at ${width}`).toBeGreaterThanOrEqual(0)
