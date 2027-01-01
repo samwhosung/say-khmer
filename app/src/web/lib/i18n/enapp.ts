@@ -8,43 +8,34 @@ type PerKind = Record<DrillSet, string>
 const en = {
   /** What every drill shares. */
   drill: {
-    progress: 'Drill progress',
+    /** Only in a browser test of the sets (packs.spec.ts). It goes with it. */
     end: 'End drill',
     answers: 'Answers',
     rightAnswer: '(right answer)',
     yourAnswer: '(your answer)',
     right: 'Right!',
     itWas: (answer: string) => `It was ${answer}`,
-    next: 'Next',
-    seeScore: 'See your score',
-    /** The score, for screen readers. */
-    score: (right: number, total: number) => `${right} out of ${total}`,
-    sharpEars: 'Sharp ears!',
-    again: 'Again',
   },
   numbers: {
     /** The choice between the drills, where a deck has more than prices. */
     pick: 'What to practice',
-    /** The two ways to practice them. */
+    /** Only in the browser test of phones held sideways (hands.spec.ts). It goes with it. */
     way: { label: 'How to practice', hear: 'Hear it', say: 'Say it' },
-    /** Over a number: "Say this" says it all in English, in Khmer it says what (a price isn't a phrase). */
-    sayHead: undefined as Record<DrillSet, { verb: string; back: string }> | undefined,
-    sayName: { prices: 'Say the price', times: 'Say the time', phones: 'Say the number' } as PerKind,
+    /**
+     * Over a number to say, in place of a card's own words: "Say this" says it all in English, in Khmer it says what (a price isn't a
+     * phrase). `ask`: both for a screen reader.
+     */
+    sayHead: undefined as Record<DrillSet, { verb: string; back: string; ask: string }> | undefined,
     /** Under an amount said in full: how else people say it. */
     alsoWorks: (ways: string[]) => `Also works: ${ways.map((w) => `“${w}”`).join(', ')}`,
     short: { prices: 'Prices', times: 'Times', phones: 'Phone numbers' } as PerKind,
-    name: { prices: 'Price drill', times: 'Time drill', phones: 'Phone number drill' } as PerKind,
     missing: 'The price drill comes with the latest phrases. Open the app once with a connection to get it.',
     flag: { prices: 'Flag this price', times: 'Flag this time', phones: 'Flag this number' } as PerKind,
     flagHint: 'e.g. the audio says something different',
     playAgain: { prices: 'Play the price again', times: 'Play the time again', phones: 'Play the number again' } as PerKind,
     question: { prices: 'What price did you hear?', times: 'What time did you hear?', phones: 'What number did you hear?' } as PerKind,
-    tap: { prices: 'Tap the price you heard', times: 'Tap the time you heard', phones: 'Tap the number you heard' } as PerKind,
     /** Under a price that was said without its last word ("muoy poan pram" for 1,500). */
     shortFor: (full: string) => `Short for “${full}”. People drop the last word.`,
-    all: { prices: 'Every one. You’re ready for the market.', times: 'Every one. You won’t be late.', phones: 'Every one. No wrong numbers.' } as PerKind,
-    half: { prices: 'Getting there. It gets easier with every round.', times: 'Getting there. It gets easier with every round.', phones: 'Getting there. It gets easier with every round.' } as PerKind,
-    few: 'Tricky, right? Try another round.',
   },
   sounds: {
     title: 'Sounds',
@@ -82,13 +73,7 @@ const en = {
       playAgain: 'Play the word again',
       compare: 'Tap each word to compare',
       question: 'Which word did you hear?',
-      tap: 'Tap the word you heard',
       hearIt: (label: string) => `${label}: hear it`,
-      every: 'Every one. Your ear has it.',
-      half: 'Getting there. These get easier the more you hear them.',
-      few: 'Hard for everyone at first. Try another round.',
-      bySound: 'By sound',
-      read: 'Read how to say it',
     },
   },
   sayIt: {
@@ -121,42 +106,30 @@ const en = {
 
 const km: typeof en = {
   drill: {
-    progress: 'ហាត់ដល់ណាហើយ',
     end: 'ឈប់ហាត់',
     answers: 'ចម្លើយ',
     rightAnswer: '(ចម្លើយត្រូវ)',
     yourAnswer: '(ចម្លើយរបស់អ្នក)',
     right: 'ត្រូវហើយ!',
     itWas: (answer) => `ចម្លើយគឺ ${answer}`,
-    next: 'បន្ទាប់',
-    seeScore: 'មើលពិន្ទុ',
-    score: (right, total) => `ត្រូវ ${right} ក្នុងចំណោម ${total}`,
-    sharpEars: 'ត្រចៀកពូកែណាស់!',
-    again: 'ម្តងទៀត',
   },
   numbers: {
     pick: 'ចង់ហាត់អី',
     way: { label: 'ចង់ហាត់បែបណា', hear: 'ស្តាប់', say: 'និយាយ' },
     sayHead: {
-      prices: { verb: 'និយាយតម្លៃនេះ', back: 'និយាយតម្លៃនេះជាភាសាអង់គ្លេស' },
-      times: { verb: 'និយាយម៉ោងនេះ', back: 'និយាយម៉ោងនេះជាភាសាអង់គ្លេស' },
-      phones: { verb: 'និយាយលេខនេះ', back: 'និយាយលេខនេះជាភាសាអង់គ្លេស' },
+      prices: { verb: 'និយាយតម្លៃនេះ', back: 'អ្នកនិយាយស្រដៀងទេ?', ask: 'និយាយតម្លៃនេះជាភាសាអង់គ្លេស' },
+      times: { verb: 'និយាយម៉ោងនេះ', back: 'អ្នកនិយាយស្រដៀងទេ?', ask: 'និយាយម៉ោងនេះជាភាសាអង់គ្លេស' },
+      phones: { verb: 'និយាយលេខនេះ', back: 'អ្នកនិយាយស្រដៀងទេ?', ask: 'និយាយលេខនេះជាភាសាអង់គ្លេស' },
     },
-    sayName: { prices: 'ហាត់និយាយតម្លៃ', times: 'ហាត់និយាយម៉ោង', phones: 'ហាត់និយាយលេខទូរស័ព្ទ' },
     alsoWorks: (ways) => `និយាយថា ${ways.map((w) => `“${w}”`).join(' ឬ ')} ក៏បាន`,
     short: { prices: 'តម្លៃ', times: 'ម៉ោង', phones: 'លេខទូរស័ព្ទ' },
-    name: { prices: 'ហាត់ស្តាប់តម្លៃ', times: 'ហាត់ស្តាប់ម៉ោង', phones: 'ហាត់ស្តាប់លេខទូរស័ព្ទ' },
     missing: 'ឃ្លាថ្មីៗមិនទាន់បានទាញយកទេ។ ភ្ជាប់អ៊ីនធឺណិត ហើយបើកកម្មវិធីម្តងទៀត។',
     flag: { prices: 'រាយការណ៍ថាតម្លៃនេះខុស', times: 'រាយការណ៍ថាម៉ោងនេះខុស', phones: 'រាយការណ៍ថាលេខនេះខុស' },
     flagHint: 'ឧ. សំឡេងនិយាយលេខផ្សេង',
     playAgain: { prices: 'ស្តាប់តម្លៃម្តងទៀត', times: 'ស្តាប់ម៉ោងម្តងទៀត', phones: 'ស្តាប់លេខម្តងទៀត' },
     question: { prices: 'ឮថាប៉ុន្មាន?', times: 'ឮថាម៉ោងប៉ុន្មាន?', phones: 'ឮថាលេខអី?' },
-    tap: { prices: 'ចុចលើតម្លៃដែលអ្នកឮ', times: 'ចុចលើម៉ោងដែលអ្នកឮ', phones: 'ចុចលើលេខដែលអ្នកឮ' },
     // Never shown: no price in English is cut short like that.
     shortFor: (full) => `និយាយកាត់ពី “${full}”។`,
-    all: { prices: 'ត្រូវទាំងអស់! លែងច្រឡំលុយហើយ។', times: 'ត្រូវទាំងអស់! លែងច្រឡំម៉ោងហើយ។', phones: 'ត្រូវទាំងអស់! លែងកត់លេខខុសហើយ។' },
-    half: { prices: 'ជិតបានហើយ។ ស្តាប់កាន់តែច្រើន កាន់តែស្រួល។', times: 'ជិតបានហើយ។ ស្តាប់កាន់តែច្រើន កាន់តែស្រួល។', phones: 'ជិតបានហើយ។ ស្តាប់កាន់តែច្រើន កាន់តែស្រួល។' },
-    few: 'ពិបាកបន្តិចមែនទេ? សាកមួយជុំទៀត។',
   },
   sounds: {
     title: 'សំឡេងពិបាក',
@@ -191,13 +164,7 @@ const km: typeof en = {
       playAgain: 'ស្តាប់ពាក្យម្តងទៀត',
       compare: 'ចុចលើពាក្យនីមួយៗ ដើម្បីប្រៀបធៀប',
       question: 'ឮពាក្យណា?',
-      tap: 'ចុចលើពាក្យដែលអ្នកឮ',
       hearIt: (label) => `${label}៖ ស្តាប់`,
-      every: 'ត្រូវទាំងអស់! លែងច្រឡំសំឡេងហើយ។',
-      half: 'ជិតបានហើយ។ ស្តាប់កាន់តែច្រើន កាន់តែស្រួល។',
-      few: 'ដំបូងៗខ្មែរយើងពិបាកស្តាប់ដូចគ្នា។ សាកមួយជុំទៀត។',
-      bySound: 'តាមសំឡេងនីមួយៗ',
-      read: 'មើលរបៀបនិយាយ',
     },
   },
   sayIt: {

@@ -2,9 +2,9 @@
 // the ear drill's rounds. Pure functions (no state, no events, no sync), except the per-device
 // best scores at the bottom; the screens are routes/Sounds.tsx and routes/SoundDrill.tsx.
 import { wordKeys, type Deck, type Note, type PairWord, type SoundGuide, type SoundPair } from '@shared/content'
-import { shuffle, type Rng } from './play/round'
+import { freshFirst, shuffle, type Rng } from './play/round'
 
-export const SOUND_ROUNDS = 16
+export const SOUND_ROUNDS = 10
 /** How many tricky sounds a word or phrase shows, at most. */
 export const MAX_NOTE_SOUNDS = 3
 
@@ -53,18 +53,20 @@ const balanced = <T>(x: T, y: T, n: number, rng: Rng): T[] =>
     rng,
   )
 
+type Asked = Pick<SoundRound, 'pair' | 'sound'>
+
 /**
  * The pairs for `n` rounds: from one sound, or (null) from every sound in turn so no one sound
  * crowds out the rest. Each sound's pairs come shuffled and repeat only once all were used;
- * the same pair never comes twice in a row (unless there is only one).
+ * the same pair never comes twice in a row (unless there is only one). What the last rounds had (`used`) comes last.
  */
-function pickPairs(sounds: SoundGuide[], n: number, rng: Rng): { pair: SoundPair; sound: SoundGuide }[] {
+function pickPairs(sounds: SoundGuide[], n: number, rng: Rng, used: readonly string[]): Asked[] {
   const groups = shuffle(
     sounds.filter((s) => s.pairs.length),
     rng,
   ).map((sound) => ({ sound, queue: [] as SoundPair[] }))
   if (!groups.length) return []
-  const out: { pair: SoundPair; sound: SoundGuide }[] = []
+  const out: Asked[] = []
   let order = groups
   for (let i = 0; i < n; i++) {
     if (i > 0 && i % groups.length === 0) {
@@ -75,7 +77,7 @@ function pickPairs(sounds: SoundGuide[], n: number, rng: Rng): { pair: SoundPair
     }
     const g = order[i % groups.length]
     const prev = out[out.length - 1]?.pair
-    if (!g.queue.length) g.queue = shuffle(g.sound.pairs, rng)
+    if (!g.queue.length) g.queue = freshFirst(g.sound.pairs, used, rng)
     if (g.queue[0] === prev) {
       // Refill early or swap with the next one, so it doesn't come straight back.
       if (g.queue.length === 1 && g.sound.pairs.length > 1) g.queue = shuffle(g.sound.pairs, rng)
@@ -90,10 +92,14 @@ function pickPairs(sounds: SoundGuide[], n: number, rng: Rng): { pair: SoundPair
  * The ear drill's rounds: hear one word of a minimal pair, pick it from the two. Both voices
  * and both words of a pair come up about equally often, mixed.
  */
-export function makeSoundRounds(deck: Deck, soundId: string | null, n = SOUND_ROUNDS, rng: Rng = Math.random): SoundRound[] {
+export function makeSoundRounds(deck: Deck, soundId: string | null, n = SOUND_ROUNDS, rng: Rng = Math.random, used: readonly string[] = []): SoundRound[] {
   const all = deck.sounds ?? []
   const sounds = soundId === null ? all : all.filter((s) => s.id === soundId)
-  const picked = pickPairs(sounds, n, rng)
+  return askPairs(pickPairs(sounds, n, rng, used), rng)
+}
+
+/** These pairs as questions: which word plays, in which voice, and where the two stand is new each time. */
+export function askPairs(picked: readonly Asked[], rng: Rng): SoundRound[] {
   const voices = balanced<Voice>('f', 'm', picked.length, rng)
   const targets = balanced<'a' | 'b'>('a', 'b', picked.length, rng)
   return picked.map(({ pair, sound }, i) => {
@@ -110,24 +116,8 @@ export const roundsAudio = (rounds: SoundRound[]): string[] => [
   ...new Set(rounds.flatMap((r) => [r.audio, ...r.options.map((o) => wordAudio(o, r.voice))])),
 ]
 
-export interface SoundScore {
-  sound: SoundGuide
-  right: number
-  total: number
-}
-
-/** Right answers per sound, in the order the sounds first came up. */
-export function scoreBySound(rounds: SoundRound[], answers: (number | null)[]): SoundScore[] {
-  const by = new Map<string, SoundScore>()
-  rounds.forEach((r, i) => {
-    if (answers[i] === null || answers[i] === undefined) return
-    const s = by.get(r.sound.id) ?? { sound: r.sound, right: 0, total: 0 }
-    s.total++
-    if (answers[i] === r.answer) s.right++
-    by.set(r.sound.id, s)
-  })
-  return [...by.values()]
-}
+/** Each pair in these once, as it came up last. */
+export const pairsOf = (rounds: readonly SoundRound[]): SoundRound[] => [...new Map(rounds.map((r) => [r.pair.id, r])).values()]
 
 // ---------------------------------------------------------------- best scores (this device)
 

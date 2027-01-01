@@ -33,8 +33,8 @@ async function clickPlays(page: Page, click: () => Promise<void>, file: string) 
 }
 
 /** The round on screen: its pair, the word that played and the voice (the screen marks them for tests). */
-async function current(page: Page, round: number, total = 16) {
-  await expect(page.getByText(`Ear drill · ${round} / ${total}`)).toBeVisible()
+async function current(page: Page, round: number, total = 10) {
+  await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuetext', `${round - 1} / ${total}`)
   const el = page.locator('[data-pair]')
   const pair = pairs.get((await el.getAttribute('data-pair'))!)!
   const side = (await el.getAttribute('data-target')) as 'a' | 'b'
@@ -91,7 +91,7 @@ test('Today → Sounds → a guide: steps, examples, hear the difference in both
   await expect(page).toHaveURL(`${ORIGIN}/drill/sounds/${guide.id}`)
 })
 
-test('Ear drill: hear a word, pick it, right and wrong, compare, sixteen rounds, the score', async ({ page }) => {
+test('Ear drill: hear a word, pick it, right and wrong, compare, ten questions, the missed pairs', async ({ page }) => {
   await spyPlays(page)
   await start(page)
   const guide = sounds.find((s) => s.pairs.length >= 2)!
@@ -103,41 +103,49 @@ test('Ear drill: hear a word, pick it, right and wrong, compare, sixteen rounds,
   expect(r.pair.id.startsWith(`snd-${guide.id}-`)).toBe(true)
   expect((await first).url()).toContain(r.audio)
   await expect(answers(page).getByRole('button')).toHaveCount(2)
-  await expect(page.getByRole('button', { name: /^(Next|See your score)$/ })).toBeHidden()
+  await expect(page.locator('footer').getByRole('button')).toHaveCount(0)
   await clickPlays(page, () => page.getByRole('button', { name: 'Play the word again' }).click(), r.audio)
 
   // Right, then both words play to compare.
   await answers(page).getByRole('button', { name: label(r.word), exact: true }).click()
-  await expect(page.getByRole('status')).toContainText('Right!')
-  // No guide link mid-drill (it would throw the session away); the score screen has them.
-  await expect(page.getByRole('status').getByRole('link')).toHaveCount(0)
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Right!')
+  // No guide link mid-drill: it would throw the round away.
+  await expect(page.getByRole('main').getByRole('link')).toHaveCount(0)
   await clickPlays(
     page,
     () => answers(page).getByRole('button', { name: new RegExp(`^${esc(r.other.r)}, `) }).click(),
     r.voice === 'm' ? r.other.audioM : r.other.audio,
   )
+  await page.waitForTimeout(400) // keys meant for the button before don't count
   await page.keyboard.press('Enter')
 
   // Wrong.
   r = await current(page, 2)
+  const missed = r
   await answers(page).getByRole('button', { name: label(r.other), exact: true }).click()
-  await expect(page.getByRole('status')).toContainText(`It was ${r.word.r} (${r.word.g})`)
-  await page.getByRole('button', { name: 'Next', exact: true }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(`It was ${r.word.r}. ${r.word.g}`)
+  await page.locator('footer').getByRole('button', { name: /^Next/ }).click()
 
-  // The rest from the keyboard: 1 answers, Enter goes on.
-  for (let i = 3; i <= 16; i++) {
-    await current(page, i)
-    await page.keyboard.press('1')
-    await expect(page.getByRole('status')).toBeVisible()
+  // The rest from the keyboard: a number answers, Enter goes on.
+  for (let i = 3; i <= 10; i++) {
+    r = await current(page, i)
+    const all = await answers(page).getByRole('button').evaluateAll((bs) => bs.map((b) => b.getAttribute('aria-label')))
+    await page.keyboard.press(String(all.indexOf(label(r.word)) + 1))
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Right!')
     await page.keyboard.press('Enter')
   }
-  await expect(page.getByRole('heading', { level: 1 })).toContainText(`Ear drill · ${guide.title}`)
-  await expect(page.getByText(/^\d+\/16$/)).toBeVisible()
-  await page.getByRole('button', { name: 'Back', exact: true }).click()
+  await expect(page.getByRole('heading', { name: '9 of 10' })).toBeVisible()
+  // The pair he missed: what it was, and above it what he took it for.
+  const list = page.getByRole('region', { name: 'Missed' }).getByRole('listitem')
+  await expect(list).toHaveText([`${missed.other.r}${missed.word.r}${missed.word.g}`])
+  await expect(page.getByRole('button', { name: 'Done' })).toBeInViewport({ ratio: 1 })
+  await page.getByRole('button', { name: 'Only this one again' }).click()
+  expect((await current(page, 1, 1)).pair.id).toBe(missed.pair.id)
+  await page.getByRole('button', { name: 'Close' }).click()
   await expect(page).toHaveURL(`${ORIGIN}/sounds/${guide.id}`)
   // The best score shows on the list.
   await page.goto('/sounds')
-  await expect(page.getByRole('link', { name: new RegExp(esc(guide.title)) }).first()).toContainText(/Best \d+\/16/)
+  await expect(page.getByRole('link', { name: new RegExp(esc(guide.title)) }).first()).toContainText('Best 9/10')
 })
 
 test('Back from the drill returns to the list, and the list’s back arrow goes to Today (not the drill)', async ({ page }) => {
@@ -146,7 +154,7 @@ test('Back from the drill returns to the list, and the list’s back arrow goes 
   await page.getByRole('link', { name: new RegExp(`^${play.en.strip.sounds}`) }).click()
   await page.getByRole('link', { name: /Ear drill: all sounds/ }).click()
   await expect(page).toHaveURL(/\/drill\/sounds$/)
-  await page.getByRole('button', { name: 'End drill' }).click()
+  await page.getByRole('button', { name: 'Close' }).click()
   await expect(page).toHaveURL(`${ORIGIN}/sounds`)
   await page.getByRole('button', { name: 'Back to Today' }).click()
   await expect(page).toHaveURL(`${ORIGIN}/`)

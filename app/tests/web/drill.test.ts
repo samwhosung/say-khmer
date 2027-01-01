@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { DRILL_RATE, type Deck, type DrillKind, type DrillPrice, type PriceKind } from '@shared/content'
-import { confusions, dealNumbers, DRILL_ROUNDS, drillNumbers, drillPool, formatPrice, fullForm, makeRounds, pickDistractors, readyDrill, realistic, sayNumbers, step, type PriceOption } from '@web/lib/drill'
+import { amountsOf, askAgain, confusions, dealDrill, DRILL_AMOUNTS, DRILL_ROUNDS, drillNumbers, drillPool, drillSets, formatPrice, fullForm, makeRounds, pickDistractors, readyDrill, realistic, sayNumbers, step, type DrillStep, type PriceOption } from '@web/lib/drill'
 import { seeded } from '@web/lib/play/round'
 
 const opt = (value: number, kind: PriceKind): PriceOption => ({ value, kind, display: formatPrice(value, kind) })
@@ -174,7 +174,7 @@ describe('beside the rounds', () => {
     const all = [...samples.map((s) => price(s.value, s.kind)), price(6 * DRILL_RATE, 'usd')]
     for (let seed = 1; seed <= 20; seed++) {
       const steps = makeRounds(all, seeded(seed)).map((r) => step(r.price))
-      expect(steps.slice(0, 3)).toEqual([0, 0, 0])
+      expect(steps.slice(0, 2)).toEqual([0, 0])
       expect(steps).toEqual([...steps].sort())
     }
     expect([price(450, 'time'), price(60, 'time')].map(step)).toEqual([1, 0])
@@ -194,14 +194,6 @@ describe('beside the rounds', () => {
     expect(says.size).toBeGreaterThanOrEqual(65)
   })
 
-  it.runIf(deck)('a round to say: ten different amounts, easy ones first, none that came up lately while there are others', () => {
-    const prices = drillNumbers(deck, 'prices')
-    const first = dealNumbers(deck, prices, [], seeded(1))
-    const next = dealNumbers(deck, prices, first.map((x) => x.id), seeded(1))
-    expect(new Set([...first, ...next].map((x) => x.price.display)).size).toBe(2 * DRILL_ROUNDS)
-    expect(first.slice(0, 3).map((x) => step(x.price))).toEqual([0, 0, 0])
-  })
-
   it.runIf(deck)('a price said without its last word gets it back; the others are whole', () => {
     const full = (display: string, end: RegExp) => deck.drill!.prices.filter((p) => p.display === display && end.test(p.km)).map((p) => fullForm(deck, p))
     expect(new Set(full('1,500 riel', /ប្រាំ(បង)?$/))).toEqual(new Set(['muoy poan pram roy', 'awh muoy poan pram roy']))
@@ -209,5 +201,103 @@ describe('beside the rounds', () => {
     // Only the last word is missing from what he hears, so only that comes back: no "muoy" that nobody said, and no "bong".
     expect(new Set(full('15,000 riel', /ប្រាំ(បង)?$/))).toEqual(new Set(['muoy meun pram poan', 'meun pram poan']))
     for (const whole of ['500 riel', '5,000 riel', '$5', '$1 + 2,000 riel']) expect(new Set(full(whole, /./))).toEqual(new Set([null]))
+  })
+})
+
+const read = (file: string): Deck | null => (existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null)
+const sets = [read('content/deck.json'), read('content/deck-woman.json'), read('content/deck-en.json')].flatMap((deck) =>
+  deck ? drillSets(deck).map((set) => ({ deck, set, name: `${deck.course ?? 'km'} ${set}`, prices: drillNumbers(deck, set) })) : [],
+)
+
+describe.each(sets)('a round of $name', ({ deck, prices }) => {
+  const rounds = Array.from({ length: 30 }, (_, seed) => dealDrill(deck, prices, [], seeded(seed + 1)))
+  const heardIn = (steps: DrillStep[]) => steps.filter((s) => s.as === 'hear')
+  const saidIn = (steps: DrillStep[]) => steps.filter((s) => s.as === 'say')
+
+  it('five different amounts to hear, then the same five to say, the one just heard never first', () => {
+    for (const steps of rounds) {
+      expect(steps.map((s) => s.as)).toEqual([...Array(DRILL_AMOUNTS).fill('hear'), ...Array(DRILL_AMOUNTS).fill('say')])
+      const [heard, said] = [heardIn(steps).map((s) => s.id), saidIn(steps).map((s) => s.id)]
+      expect(new Set(heard).size).toBe(DRILL_AMOUNTS)
+      expect([...said].sort()).toEqual([...heard].sort())
+      expect(said).not.toEqual(heard)
+      expect(said[0]).not.toBe(heard.at(-1))
+      for (const s of steps) expect(s.price.display).toBe(s.id)
+      for (const s of heardIn(steps)) expect(s.options[s.answer].display).toBe(s.id)
+    }
+  })
+
+  it('easy ones come first in both halves', () => {
+    for (const steps of rounds)
+      for (const half of [heardIn(steps), saidIn(steps)]) {
+        const how = half.map((s) => step(s.price))
+        expect(how).toEqual([...how].sort())
+        expect(how[0]).toBe(0)
+      }
+  })
+
+  it('what’s said is said in full', () => {
+    for (const steps of rounds) for (const s of saidIn(steps)) expect(fullForm(deck, s.price), s.price.id).toBeNull()
+  })
+
+  it('two rounds in a row share no amount, however many he plays; the same seed deals the same round', () => {
+    let used: string[] = []
+    let before: string[] = []
+    for (let seed = 1; seed <= 40; seed++) {
+      const steps = dealDrill(deck, prices, used, seeded(seed))
+      expect(steps).toEqual(dealDrill(deck, prices, used, seeded(seed)))
+      const ids = amountsOf(steps).map((s) => s.id)
+      expect(ids.filter((id) => before.includes(id))).toEqual([])
+      // As it's remembered: in the order it was asked, each once, sixty at most.
+      for (const { id } of steps) used = [...used.filter((x) => x !== id), id].slice(-60)
+      before = ids
+    }
+  })
+
+  it('every amount comes up', () => {
+    let used: string[] = []
+    const all = new Set(sayNumbers(deck, prices).map((x) => x.id))
+    const enough = (2 * all.size) / DRILL_AMOUNTS
+    for (let seed = 1; seed <= enough; seed++)
+      for (const { id } of dealDrill(deck, prices, used, seeded(seed))) {
+        used = [...used.filter((x) => x !== id), id].slice(-60)
+        all.delete(id)
+      }
+    expect([...all]).toEqual([])
+  })
+
+  it('each amount has the words of its number, with what each of them says', () => {
+    for (const p of prices) {
+      expect(p.words?.length, p.id).toBeGreaterThan(1)
+      for (const w of p.words!) expect(w.g, `${p.id} ${w.r}`).toBeTruthy()
+      // In the order they're said, and nothing left out.
+      expect(p.words!.flatMap((w) => w.r.split(/[ -]/)), p.id).toEqual(p.r.replace(/,/g, '').split(/[ -]/))
+    }
+  })
+})
+
+describe.runIf(sets[0])('a round', () => {
+  const { deck, prices } = sets[0]
+  it('hears the short way people say it, too', () => {
+    const heard = Array.from({ length: 40 }, (_, seed) => dealDrill(deck, prices, [], seeded(seed + 1))).flat().filter((s) => s.as === 'hear')
+    expect(heard.some((s) => fullForm(deck, s.price))).toBe(true)
+  })
+
+  it('with no more amounts than two rounds need, the second still has the other five', () => {
+    const ten = sayNumbers(deck, prices).slice(0, 10).map((x) => x.price)
+    const first = amountsOf(dealDrill(deck, ten, [], seeded(1))).map((s) => s.id)
+    expect(amountsOf(dealDrill(deck, ten, first, seeded(2))).map((s) => s.id).filter((id) => first.includes(id))).toEqual([])
+  })
+
+  it('only the missed ones again: asked the way they were missed, and each amount stands once in the list', () => {
+    const steps = dealDrill(deck, prices, [], seeded(3))
+    const [a, b] = steps
+    const missed = [a, b, steps.find((s) => s.as === 'say' && s.id === a.id)!]
+    expect(amountsOf(missed).map((s) => [s.id, s.as])).toEqual([[a.id, 'say'], [b.id, 'hear']])
+    const again = askAgain(missed, seeded(4))
+    expect(again.map((s) => s.as)).toEqual(['hear', 'hear', 'say'])
+    expect(again.map((s) => s.id).sort()).toEqual(missed.map((s) => s.id).sort())
+    expect(askAgain([a], seeded(1)).map((s) => s.id)).toEqual([a.id])
+    expect(askAgain([missed[2]], seeded(1)).map((s) => s.as)).toEqual(['say'])
   })
 })

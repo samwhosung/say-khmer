@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test'
 import type { ArtFile, Deck, DrillKind, Lexeme, Note, WordChip } from '../../src/shared/content'
 import cards from '../../src/web/lib/i18n/cards'
+import common from '../../src/web/lib/i18n/common'
 import enapp from '../../src/web/lib/i18n/enapp'
 import intro from '../../src/web/lib/i18n/intro'
 import phrases from '../../src/web/lib/i18n/phrases'
@@ -112,37 +113,47 @@ test('english: the number drill has prices, times and phone numbers, in Khmer', 
   }
   const asked = by.get((await page.locator('[data-price]').getAttribute('data-price'))!)!
   await answers.getByRole('button', { name: asked.wrong![0], exact: true }).click()
-  await expect(page.getByRole('status')).toContainText(km.drill.itWas(asked.display))
-  await expect(page.getByText(asked.r, { exact: true })).toHaveAttribute('lang', 'en')
-  // The switch stays while the first question does: the answers mustn't move under the finger that tapped one.
-  await expect(page.getByRole('radio', { name: km.numbers.short.times, exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(km.drill.itWas(asked.display))
+  await expect(page.getByRole('main').getByRole('button', { name: asked.r, exact: true }).locator('[lang=en]')).toHaveText(asked.r)
   await fits(page)
-  // From the score to another drill.
-  for (let i = 1; i < 10; i++) {
-    await page.keyboard.press('Enter')
-    await page.keyboard.press('1')
-  }
-  await page.keyboard.press('Enter')
-  await expect(page.getByRole('button', { name: km.drill.again })).toBeVisible()
-  await fits(page)
-  await page.getByRole('radio', { name: km.numbers.short.prices, exact: true }).click()
-  await expect(page.getByText(km.numbers.question.prices).last()).toBeVisible()
 
-  // The other way round: he sees it and says it. The same choice stands there.
-  await page.getByRole('radio', { name: km.numbers.way.say, exact: true }).click()
-  for (const set of ['times', 'phones', 'prices'] as const) {
-    await page.getByRole('radio', { name: km.numbers.short[set], exact: true }).click()
-    await expect(page).toHaveURL(`${EN}/drill/${set}/say`)
-    const round = page.getByRole('region', { name: km.numbers.sayName[set] })
-    const said = by.get((await round.locator('[data-price]').getAttribute('data-price'))!)!
-    await expect(round.getByText(said.display, { exact: true })).toBeVisible()
+  // Then the same five to say, in Khmer: what kind of number it is.
+  const next = page.locator('footer').getByRole('button')
+  await next.click()
+  for (let n = 2; n <= 5; n++) {
+    await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', String(n - 1))
+    await answers.getByRole('button').first().click()
+    await next.click()
+  }
+  for (let n = 6; n <= 10; n++) {
+    await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', String(n - 1))
+    await expect(page.locator('[data-task=say]')).toContainText(km.numbers.sayHead!.times.verb)
+    const said = by.get((await page.locator('[data-price]').getAttribute('data-price'))!)!
+    await expect(page.getByRole('main').getByText(said.display, { exact: true })).toBeVisible()
+    if (n === 6) await fits(page)
+    await page.getByRole('button', { name: cards.km.show.say }).click()
+    await expect(page.getByRole('main').getByRole('button', { name: said.r, exact: true })).toBeVisible()
+    if (n === 6) await fits(page)
+    await page.getByRole('button', { name: km.study.rating[3] }).click()
+  }
+  // From the end to another set, which is then the one it opens with.
+  await expect(page.getByRole('button', { name: common.km.done })).toBeInViewport({ ratio: 1 })
+  await fits(page)
+  await page.getByRole('radio', { name: km.numbers.short.phones, exact: true }).click()
+  await expect(page.getByText(km.numbers.question.phones).last()).toBeVisible()
+  await page.goto(`${EN}/drill/numbers`)
+  await expect(page).toHaveURL(`${EN}/drill/phones`)
+})
+
+test('english: in the built deck every kind of number says which word is which', async ({ page }) => {
+  await open(page, deckEn)
+  for (const set of ['prices', 'times', 'phones']) {
+    await page.goto(`${EN}/drill/${set}`)
+    const id = await page.locator('[data-price]').getAttribute('data-price')
+    const price = deckEn.drill!.prices.find((p) => p.id === id)!
+    await page.getByRole('group', { name: km.drill.answers }).getByRole('button').first().click()
+    await expect(page.getByRole('main').getByRole('group', { name: km.phrases.search.words }).getByRole('button')).toHaveText(price.words!.map((w) => `${w.r}${w.g}`))
     await fits(page)
-    await round.getByRole('button', { name: cards.km.show.say }).click()
-    await expect(round.locator('[data-price] [lang=en]').last()).toHaveText(said.r)
-    await fits(page)
-    await round.getByRole('button', { name: km.play.round.hadIt }).click()
-    // Only on the first one: go back to it for the next choice.
-    await page.goto(`${EN}/drill/${set}/say`)
   }
 })
 
@@ -182,19 +193,20 @@ test('english: the sets are there with their content', async ({ page }) => {
   await expect(page.getByRole('link', { name: km.play.packs.warmUp }).or(page.getByRole('button', { name: km.play.packs.warmUp }))).toBeVisible()
   await fits(page)
 
-  // The warm-up: a line said to him is one he understood, his own is one he could say.
+  // The warm-up asks with the cards of study: what's said to him he understands or answers, what's his he says.
   await page.getByRole('button', { name: km.play.packs.warmUp }).click()
   const footer = page.locator('footer')
   const asked = new Set<string>()
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < 10; i++) {
     await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', String(i))
-    const task = (await page.locator('[data-task]').getAttribute('data-task'))!
-    asked.add(task)
+    asked.add((await page.locator('[data-task]').getAttribute('data-task'))!)
     await footer.getByRole('button').click()
-    await expect(footer.getByRole('button', { name: new RegExp(`^${km.play.round[task === 'listen' ? 'notYetMeaning' : 'notYet']}`) })).toBeVisible()
-    await footer.getByRole('button', { name: new RegExp(`^${km.play.round[task === 'listen' ? 'hadMeaning' : 'hadIt']}`) }).click()
+    await expect(footer.getByRole('button')).toHaveCount(2)
+    await footer.getByRole('button').last().click()
   }
-  expect([...asked].sort()).toEqual(['listen', 'say'])
+  await expect(page.getByRole('button', { name: common.km.done })).toBeVisible()
+  expect(asked.has('say')).toBe(true)
+  expect(asked.size).toBeGreaterThan(1)
 })
 
 test('english: without the content in the deck, no tile, no Say it link, and old links lead somewhere', async ({ page }) => {

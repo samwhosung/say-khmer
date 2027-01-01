@@ -65,7 +65,8 @@ const router = createBrowserRouter(withErrorScreen([
   { path: '/welcome', element: <Navigate to="/" replace /> },
   { path: '/study', element: <Study /> },
   { path: '/drill/:kind', element: <Drill /> },
-  { path: '/drill/:kind/say', element: <Drill say /> },
+  // Saying them was a drill of its own until January 2027. Now it's the second half of a round.
+  { path: '/drill/:kind/say', element: <Navigate to=".." relative="path" replace /> },
   // Sounds, the pronunciation coach: each route goes home where it's off (SOUNDS_ON).
   { path: '/drill/sounds', element: later(<SoundDrill />) },
   { path: '/drill/sounds/:id', element: later(<SoundDrill />) },

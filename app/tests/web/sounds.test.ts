@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import type { Deck } from '@shared/content'
 import { seeded } from '@web/lib/play/round'
-import { guidesFor, makeSoundRounds, roundsAudio, scoreBySound, SOUND_ROUNDS, soundsOfNote, soundsOfWord, wordAudio } from '@web/lib/sounds'
+import { askPairs, guidesFor, makeSoundRounds, pairsOf, roundsAudio, SOUND_ROUNDS, soundsOfNote, soundsOfWord, wordAudio } from '@web/lib/sounds'
 import { deck } from './fixtures/deck'
 
 const ids = (gs: { id: string }[]) => gs.map((g) => g.id)
@@ -71,6 +71,11 @@ describe('makeSoundRounds', () => {
     for (let i = 1; i < rounds.length; i++) expect(rounds[i].pair.id).not.toBe(rounds[i - 1].pair.id)
   })
 
+  it('brings the pairs of the last rounds last', () => {
+    const all = deck.sounds!.find((s) => s.id === 'puff-or-no-puff')!.pairs.map((p) => p.id)
+    for (let seed = 1; seed <= 20; seed++) expect(makeSoundRounds(deck, 'puff-or-no-puff', 1, seeded(seed), all.slice(1))[0].pair.id).toBe(all[0])
+  })
+
   it('repeats a lone pair rather than coming up short', () => {
     const rounds = makeSoundRounds(deck, 'gliding-vowels', 4, seeded(1))
     expect(rounds.map((r) => r.pair.id)).toEqual(Array(4).fill('snd-gliding-vowels-1'))
@@ -99,13 +104,15 @@ describe('makeSoundRounds', () => {
   })
 })
 
-describe('scoreBySound', () => {
-  it('counts right answers per sound, skipping rounds not answered', () => {
-    const rounds = makeSoundRounds(deck, null, 6, seeded(2))
-    const answers = rounds.map((r, i) => (i === 5 ? null : i % 2 ? 1 - r.answer : r.answer))
-    const scores = scoreBySound(rounds, answers)
-    expect(scores.reduce((n, s) => n + s.total, 0)).toBe(5)
-    expect(scores.reduce((n, s) => n + s.right, 0)).toBe(3)
+describe('the missed ones', () => {
+  it('each pair stands once, as it was missed last, and is asked again', () => {
+    const rounds = makeSoundRounds(deck, 'puff-or-no-puff', 10, seeded(2))
+    const pairs = pairsOf(rounds)
+    expect(pairs.map((r) => r.pair.id).sort()).toEqual([...new Set(rounds.map((r) => r.pair.id))].sort())
+    for (const p of pairs) expect(p).toBe(rounds.filter((r) => r.pair.id === p.pair.id).at(-1))
+    const again = askPairs(pairs, seeded(3))
+    expect(again.map((r) => r.pair.id)).toEqual(pairs.map((r) => r.pair.id))
+    for (const r of again) expect(r.audio).toBe(wordAudio(r.options[r.answer], r.voice))
   })
 })
 
@@ -121,6 +128,7 @@ describe.skipIf(!built?.sounds?.length)('the built deck', () => {
       if (s.pairs.length) expect(makeSoundRounds(d, s.id, SOUND_ROUNDS, seeded(1))).toHaveLength(SOUND_ROUNDS)
     }
     expect(makeSoundRounds(d, null, SOUND_ROUNDS, seeded(1))).toHaveLength(SOUND_ROUNDS)
+    expect(SOUND_ROUNDS).toBe(10)
   })
 
   it('every note gets at most three known sounds', () => {

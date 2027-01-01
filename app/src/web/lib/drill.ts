@@ -1,11 +1,14 @@
-// The number drill: hear a price (in Say English also a clock time or a phone number) and pick it
-// from four, or see one and say it. Pure functions (no state, no events, no sync); the screens are
-// routes/Drill.tsx and components/play/SayNumbers.tsx. What works out wrong answers here is about money: a time or a phone number brings its own (DrillPrice.wrong).
+// The number drill: five prices (in Say English also clock times or phone numbers) to hear, each picked from four, and then the same
+// five to say. Pure functions, but for the last choice of set, which stays on this device; the screen is routes/Drill.tsx. What works
+// out wrong answers here is about money: a time or a phone number brings its own (DrillPrice.wrong).
 import { courseOf, DRILL_RATE, ownVoice, type Deck, type DrillPrice, type DrillKind } from '@shared/content'
 import { priceWords, rielWords, sayAmount } from './amounts'
 import { freshFirst, shuffle, type Rng } from './play/round'
 
-export const DRILL_ROUNDS = 10
+/** How many amounts a round has... */
+export const DRILL_AMOUNTS = 5
+/** ...each to hear and then to say. */
+export const DRILL_ROUNDS = 2 * DRILL_AMOUNTS
 
 /** What a round is about; /drill/<set>. Say Khmer's deck has prices only. */
 export const DRILL_SETS = ['prices', 'times', 'phones'] as const
@@ -17,7 +20,25 @@ export const drillNumbers = (deck: Deck, set: DrillSet): DrillPrice[] => deck.dr
 /** The sets this deck has. */
 export const drillSets = (deck: Deck): DrillSet[] => DRILL_SETS.filter((set) => deck.drill?.prices.some((p) => drillSet(p) === set))
 
-/** Enough different amounts for a round. */
+const SET_KEY = 'kd-numbers'
+/** The set somebody chose last, for the tile on Today, which doesn't say which (/drill/numbers). */
+export function lastSet(): DrillSet {
+  try {
+    const kept = localStorage.getItem(SET_KEY)
+    return DRILL_SETS.find((set) => set === kept) ?? DRILL_SETS[0]
+  } catch {
+    return DRILL_SETS[0] // storage off
+  }
+}
+export function rememberSet(set: DrillSet): void {
+  try {
+    localStorage.setItem(SET_KEY, set)
+  } catch {
+    // Storage off: next time it's prices again.
+  }
+}
+
+/** Enough different amounts for two rounds in a row that share none. */
 const enough = (prices: readonly DrillPrice[]) => new Set(prices.map((p) => p.value)).size >= DRILL_ROUNDS
 
 /** "Dol-laa" and "riel": he says them himself, nobody has to teach him. */
@@ -48,7 +69,7 @@ export function step({ kind, value, display }: DrillPrice): 0 | 1 | 2 {
 }
 
 /** How many easy ones a round begins with, at least. */
-const EASY = 3
+const EASY = 2
 /** The first `n` of these, a few easy ones always among them, and those first. Not smallest to biggest: that would be a hint. */
 function easyFirst(prices: DrillPrice[], n: number): DrillPrice[] {
   const easy = prices.filter((p) => step(p) === 0).slice(0, EASY)
@@ -65,6 +86,7 @@ export function fullForm(deck: Deck, p: DrillPrice): string | null {
 
 /** One amount to say: how it's shown to him, and what else would be right. */
 export interface SayNumber {
+  /** The amount itself, however it's said: what a round remembers of it. */
   id: string
   price: DrillPrice
   also: string[]
@@ -86,15 +108,55 @@ export function sayNumbers(deck: Deck, prices: readonly DrillPrice[]): SayNumber
     const [price] = ways.filter((p) => !fullForm(deck, p)).sort((a, b) => rank(a) - rank(b))
     if (!price) return []
     const also = new Set([...ways.map((p) => p.r), ...(price.also ?? [])].filter((r) => bare(r) !== bare(price.r)))
-    return [{ id: price.id, price, also: [...also].slice(0, 2) }]
+    return [{ id: price.display, price, also: [...also].slice(0, 2) }]
   })
 }
 
-/** A round of saying them: what hasn't come up lately, easy ones first. */
-export function dealNumbers(deck: Deck, prices: readonly DrillPrice[], used: readonly string[], rng: Rng, n = DRILL_ROUNDS): SayNumber[] {
-  const by = new Map(sayNumbers(deck, prices).map((x) => [x.price, x]))
-  return easyFirst(freshFirst([...by.keys()], used, rng), n).map((p) => by.get(p)!)
+/** The amounts of a round: what hasn't come up lately, and nothing of the last round while there's something else. Easy ones first. */
+function dealNumbers(deck: Deck, prices: readonly DrillPrice[], used: readonly string[], rng: Rng, n = DRILL_AMOUNTS): SayNumber[] {
+  const values = new Set<number>()
+  // $1.50 is 6,000 riel: in one round the two would be each other's wrong answers.
+  const all = freshFirst(sayNumbers(deck, prices), used, rng).filter(({ price: { value } }) => !values.has(value) && values.add(value))
+  const last = used.filter((id) => all.some((x) => x.id === id)).slice(-n)
+  const others = all.filter((x) => !last.includes(x.id))
+  const from = others.length < n ? all : others
+  const by = new Map(from.map((x) => [x.price, x]))
+  return easyFirst([...by.keys()], n).map((p) => by.get(p)!)
 }
+
+/** One question of a round: an amount to hear, or to say. */
+export type DrillStep = ({ as: 'hear'; id: string } & DrillRound) | ({ as: 'say' } & SayNumber)
+
+/** First they're all heard, then all said, in another order: the one just heard is never the first to say. */
+function hearThenSay(heard: DrillPrice[], said: SayNumber[], rng: Rng): DrillStep[] {
+  const rounds = makeRounds(heard, rng, heard.length)
+  const order = rounds.map((r) => r.price.display)
+  const again = (all: SayNumber[]) => all[0]?.id === order.at(-1) || all.every((x, i) => x.id === order[i])
+  const shuffled = () => shuffle(said, rng).sort((a, b) => step(a.price) - step(b.price))
+  let say = shuffled()
+  for (let tries = 0; tries < 20 && again(say); tries++) say = shuffled()
+  // Only one easy one, and it was the last: then it waits.
+  if (say[0]?.id === order.at(-1)) say = [...say.slice(1), say[0]]
+  return [...rounds.map((r) => ({ as: 'hear' as const, id: r.price.display, ...r })), ...say.map((x) => ({ as: 'say' as const, ...x }))]
+}
+
+/** A round. What's heard is any way people say the amount, the short one too; what's said is the full one. */
+export function dealDrill(deck: Deck, prices: readonly DrillPrice[], used: readonly string[], rng: Rng): DrillStep[] {
+  const said = dealNumbers(deck, prices, used, rng)
+  const ways = said.map((x) => shuffle(prices.filter((p) => p.display === x.id), rng)[0])
+  return hearThenSay(ways, said, rng)
+}
+
+/** Only what was missed, asked the way it was missed, the four answers in new places. */
+export const askAgain = (missed: readonly DrillStep[], rng: Rng): DrillStep[] =>
+  hearThenSay(
+    missed.flatMap((x) => (x.as === 'hear' ? [x.price] : [])),
+    missed.flatMap((x) => (x.as === 'say' ? [x] : [])),
+    rng,
+  )
+
+/** The amounts in these, each once. One missed both ways stands there in full, as it's said. */
+export const amountsOf = (steps: readonly DrillStep[]): DrillStep[] => [...new Map(steps.map((x) => [x.id, x])).values()]
 
 /** An answer button: an amount (in riel, dollars at DRILL_RATE) and how it's written. */
 export interface PriceOption {
@@ -229,7 +291,7 @@ export function pickDistractors(p: PriceOption, rng: Rng = Math.random, n = 3): 
   return out
 }
 
-/** `n` rounds from different amounts, easy ones first, each with the price and three distractors in a random order. */
+/** `n` amounts to hear, all different, easy ones first, each with itself and three wrong ones in a random order. */
 export function makeRounds(prices: DrillPrice[], rng: Rng = Math.random, n = DRILL_ROUNDS): DrillRound[] {
   const seen = new Set<number>()
   const picked = shuffle(prices, rng).filter((p) => !seen.has(p.value) && seen.add(p.value))
