@@ -44,6 +44,7 @@ import { isTyping } from '../components/ui/keys'
 import { TAP_44 } from '../components/ui/PlayButton'
 import { useLeave } from '../components/ui/useLeave'
 import { useScrollToTop } from '../components/ui/useScrollToTop'
+import { WordInAddress } from '../components/word/WordHost'
 import { WordSheet } from '../components/word/WordSheet'
 
 /**
@@ -210,102 +211,104 @@ export default function Phrase() {
   const enter = arrival?.id === note.id ? arrival.dir : 0
 
   return (
-    <div className="animate-rise">
-      <div className={cn('-mx-2 flex items-center pb-2 pt-3', !settled && 'pointer-events-none')}>
-        <IconButton label={c.back} onClick={back}>
-          <ArrowLeft size={22} />
-        </IconButton>
-        <div className="flex min-w-0 flex-1 justify-center">
-          {order.at >= 0 && <BrowseBar at={order.at} total={order.ids.length} counted={order.listed} onPrev={() => go(-1)} onNext={() => go(1)} />}
+    // A word in its notes opens the same sheet as one of its own.
+    <WordInAddress open={openWord}>
+      <div className="animate-rise">
+        <div className={cn('-mx-2 flex items-center pb-2 pt-3', !settled && 'pointer-events-none')}>
+          <IconButton label={c.back} onClick={back}>
+            <ArrowLeft size={22} />
+          </IconButton>
+          <div className="flex min-w-0 flex-1 justify-center">
+            {order.at >= 0 && <BrowseBar at={order.at} total={order.ids.length} counted={order.listed} onPrev={() => go(-1)} onNext={() => go(1)} />}
+          </div>
+          <SaveButton note={note} />
+          <IconButton label={t.flag(isDialogue(note))} onClick={() => setFlagging(true)}>
+            <Flag size={20} />
+          </IconButton>
         </div>
-        <SaveButton note={note} />
-        <IconButton label={t.flag(isDialogue(note))} onClick={() => setFlagging(true)}>
-          <Flag size={20} />
-        </IconButton>
-      </div>
 
-      {/* The swipe area: as wide as the screen (a slide never shows a scrollbar), vertical scrolling stays native. */}
-      <div ref={setArea} className="-mx-4 touch-pan-y touch-pinch-zoom overflow-x-clip px-4">
-        <div ref={slide} key={note.id} className={enter === 1 ? 'animate-slide-next' : enter === -1 ? 'animate-slide-prev' : undefined}>
-          <h1 className="sr-only">
-            <SaidBack note={note} kind={side} />
-          </h1>
-          <div className="flex flex-col items-center gap-5 pt-2">
-            {isDialogue(note) ? (
-              <>
-                <DialogueBack note={note} onWord={openWord} link className="w-full" />
-                {hasPart(note) && (
-                  <Button variant="secondary" size="lg" block onClick={() => navigate(`/play/part/${note.id}`)}>
-                    {play.play}
-                  </Button>
-                )}
-              </>
-            ) : (
-              // The Khmer is always here: it's what you show someone when the sounds don't land.
-              <NoteBack
-                note={note}
-                side={side}
-                // What only others say is in ink, as on its card (decisions/0024).
-                theirs={note.dir === 'L'}
-                about={(question, text) => (
-                  // Back leads here again, and from here to the list.
-                  <Link to={`/phrases/${question.id}`} state={location.state} className={BOX_ROW}>
-                    <BoxRowText>{text}</BoxRowText>
-                  </Link>
-                )}
-                build={note.dir.includes('S')}
-                buildStrong={Object.values(status).some((s) => isTricky(s, settings))}
-                onWord={openWord}
-                onShowKhmer={() => openBig('1')}
-                // Say English has no "Show someone", where Say Khmer has its Copy: the English goes into a chat from here.
-                others={course === 'en' && <CopyButton text={note.r} size="sm" className={TAP_44} />}
-                copyReply={course === 'en'}
-                voices={
-                  bothVoices && (
-                    <VoiceSwitch
-                      value={side === 'say' ? sayVoice : other}
-                      onChange={(v) => {
-                        setOtherFor(v === other ? note.id : null)
-                        void playAudio(noteAudio(note, v === other ? 'listen' : 'say').audio)
-                      }}
-                    />
-                  )
-                }
-                className="w-full"
-              />
+        {/* The swipe area: as wide as the screen (a slide never shows a scrollbar), vertical scrolling stays native. */}
+        <div ref={setArea} className="-mx-4 touch-pan-y touch-pinch-zoom overflow-x-clip px-4">
+          <div ref={slide} key={note.id} className={enter === 1 ? 'animate-slide-next' : enter === -1 ? 'animate-slide-prev' : undefined}>
+            <h1 className="sr-only">
+              <SaidBack note={note} kind={side} />
+            </h1>
+            <div className="flex flex-col items-center gap-5 pt-2">
+              {isDialogue(note) ? (
+                <>
+                  <DialogueBack note={note} onWord={openWord} link className="w-full" />
+                  {hasPart(note) && (
+                    <Button variant="secondary" size="lg" block onClick={() => navigate(`/play/part/${note.id}`)}>
+                      {play.play}
+                    </Button>
+                  )}
+                </>
+              ) : (
+                // The Khmer is always here: it's what you show someone when the sounds don't land.
+                <NoteBack
+                  note={note}
+                  side={side}
+                  // What only others say is in ink, as on its card (decisions/0024).
+                  theirs={note.dir === 'L'}
+                  about={(question, text) => (
+                    // Back leads here again, and from here to the list.
+                    <Link to={`/phrases/${question.id}`} state={location.state} className={BOX_ROW}>
+                      <BoxRowText>{text}</BoxRowText>
+                    </Link>
+                  )}
+                  build={note.dir.includes('S')}
+                  buildStrong={Object.values(status).some((s) => isTricky(s, settings))}
+                  onShowKhmer={() => openBig('1')}
+                  // Say English has no "Show someone", where Say Khmer has its Copy: the English goes into a chat from here.
+                  others={course === 'en' && <CopyButton text={note.r} size="sm" className={TAP_44} />}
+                  copyReply={course === 'en'}
+                  voices={
+                    bothVoices && (
+                      <VoiceSwitch
+                        value={side === 'say' ? sayVoice : other}
+                        onChange={(v) => {
+                          setOtherFor(v === other ? note.id : null)
+                          void playAudio(noteAudio(note, v === other ? 'listen' : 'say').audio)
+                        }}
+                      />
+                    )
+                  }
+                  className="w-full"
+                />
+              )}
+            </div>
+
+            {MATTERS.includes(note.theme) && <p className="mt-4 px-4 text-center text-[14px] leading-snug text-muted text-balance">{aiWrote}</p>}
+
+            {flagged && (
+              <p className="mt-4 flex items-center justify-center gap-1.5 px-4 text-[14px] text-muted">
+                <Flag size={14} aria-hidden /> {youFlagged}
+              </p>
             )}
+
+            <StrangerLine />
+
+            {SOUNDS_ON && !isDialogue(note) && <SayItSection deck={deck} note={note} />}
+
+            {/* Not for a stranger with a friend's link: he has none yet. */}
+            {!firstRunDue() && (
+              <>
+                <h2 className="mb-2 mt-8 px-1 text-[15px] font-semibold">{t.yourProgress}</h2>
+                <NoteProgress talk={isDialogue(note)} status={status} onLearnNext={learnNext} onShowAgain={showAgain} />
+              </>
+            )}
+            <div className="mt-5 flex justify-center">
+              <SharePhrase note={note} />
+            </div>
+            <AskFriend note={note} />
           </div>
-
-          {MATTERS.includes(note.theme) && <p className="mt-4 px-4 text-center text-[14px] leading-snug text-muted text-balance">{aiWrote}</p>}
-
-          {flagged && (
-            <p className="mt-4 flex items-center justify-center gap-1.5 px-4 text-[14px] text-muted">
-              <Flag size={14} aria-hidden /> {youFlagged}
-            </p>
-          )}
-
-          <StrangerLine />
-
-          {SOUNDS_ON && !isDialogue(note) && <SayItSection deck={deck} note={note} />}
-
-          {/* Not for a stranger with a friend's link: he has none yet. */}
-          {!firstRunDue() && (
-            <>
-              <h2 className="mb-2 mt-8 px-1 text-[15px] font-semibold">{t.yourProgress}</h2>
-              <NoteProgress talk={isDialogue(note)} status={status} onLearnNext={learnNext} onShowAgain={showAgain} />
-            </>
-          )}
-          <div className="mt-5 flex justify-center">
-            <SharePhrase note={note} />
-          </div>
-          <AskFriend note={note} />
         </div>
-      </div>
 
-      <WordSheet km={word} onClose={closeWord} />
-      <FlagSheet noteId={flagging ? note.id : null} onClose={closeFlag} />
-      {big !== null && <ShowThem note={note} onClose={closeBig} />}
-    </div>
+        <WordSheet km={word} onClose={closeWord} />
+        <FlagSheet noteId={flagging ? note.id : null} onClose={closeFlag} />
+        {big !== null && <ShowThem note={note} onClose={closeBig} />}
+      </div>
+    </WordInAddress>
   )
 }
 

@@ -158,8 +158,11 @@ test('Khmer in replies and notes plays on tap', async ({ page }) => {
   await reply
 
   const snippet = page.waitForRequest((r) => r.url().endsWith(`/content/audio/${bit.audio}`))
-  await page.getByRole('button', { name: `Hear “${bit.r}”` }).last().click()
+  // Its words are known, so it's called what it says, and opens them or its one word's sheet.
+  await page.getByRole('button', { name: bit.r, exact: true }).last().click()
   await snippet
+  const words = page.getByRole('group').filter({ hasText: deck.lexicon[bit.words!.at(-1)!.km].r })
+  await expect(words.last().getByRole('button')).toHaveCount(bit.words!.length)
 
   // "Show someone": the Khmer big, to hand the phone to someone.
   await page.getByRole('button', { name: /^Show someone/ }).click()
@@ -167,6 +170,22 @@ test('Khmer in replies and notes plays on tap', async ({ page }) => {
   await expect(big.getByText(note.km, { exact: true })).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(big).toBeHidden()
+})
+
+test('a single word in a note opens its sheet, and Back closes it', async ({ page }) => {
+  type Bit = { km: string; r: string; audio?: string }
+  const word = (n: (typeof deck.notes)[number]) => n.note?.find((s): s is Bit => 'km' in s && !!s.audio && !!deck.lexicon[s.km] && !n.words.some((w) => w.r === s.r))
+  const note = shownNotes.find((n) => !n.lines && word(n))!
+  const bit = word(note)!
+  await page.goto(`/phrases/${note.id}`)
+  const heard = page.waitForRequest((r) => r.url().endsWith(`/content/audio/${bit.audio}`))
+  await page.getByRole('button', { name: bit.r, exact: true }).last().click()
+  await heard
+  const sheet = page.getByRole('dialog', { name: `Word: ${deck.lexicon[bit.km].r}` })
+  await expect(sheet.getByText(bit.km, { exact: true })).toBeVisible()
+  await page.goBack()
+  await expect(sheet).toBeHidden()
+  await expect(page).toHaveURL(`/phrases/${note.id}`)
 })
 
 // ---------------------------------------------------------------- swiping through phrases
@@ -561,20 +580,22 @@ test('the word sheet: a few phrases first, then all of them, each with its sound
   const count = (km: string) => deck.notes.filter((n) => !n.lines && (n.words.length ? n.words.some((w) => w.km === km) : n.km === km)).length
   const note = deck.notes.find((n) => n.words.some((w) => count(w.km) > 40))!
   const word = note.words.find((w) => count(w.km) > 40)!
+  // The phrase whose page this is isn't in the list.
+  const others = count(word.km) - 1
   await page.goto(`/phrases/${note.id}`)
   await page.getByRole('button', { name: new RegExp(`^${escapeRe(word.r)}\\s`) }).first().click()
   const sheet = page.getByRole('dialog', { name: /^Word:/ })
   const items = sheet.getByRole('listitem').filter({ has: page.locator('a[href^="/phrases/"]') })
   await expect(items).toHaveCount(8)
   await expect(items.first().getByRole('button', { name: /^Play/ })).toBeVisible()
-  await sheet.getByRole('button', { name: `Show all ${count(word.km)}` }).click()
-  await expect(items).toHaveCount(count(word.km))
+  await sheet.getByRole('button', { name: `Show all ${others}` }).click()
+  await expect(items).toHaveCount(others)
   // Back from a phrase far down: that phrase is in view, not the top of the list again.
   const far = items.nth(30)
   await far.getByRole('link').click()
   await expect(sheet).toBeHidden()
   await page.goBack()
-  await expect(items).toHaveCount(count(word.km))
+  await expect(items).toHaveCount(others)
   await expect(far).toBeInViewport()
   // Closing it is one step, not two.
   await sheet.getByRole('button', { name: 'Close' }).click()
