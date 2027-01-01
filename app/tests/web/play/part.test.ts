@@ -17,7 +17,7 @@ vi.mock('react', async (original) => ({ ...(await original<typeof import('react'
 
 afterEach(() => deckStore.set({ deck: null, error: null }))
 
-const met = (ids: string[]): Met => ({ seen: new Set(ids), known: new Set(ids), notes: new Set(ids), words: new Set(), hidden: new Set() })
+const met = (ids: string[]): Met => ({ seen: new Set(ids), notes: new Set(ids), words: new Set(), hidden: new Set() })
 const talk = (id: string, who = ['them', 'you', 'them', 'you', 'them']): Dialogue =>
   ({ ...dialogue, id, practice: { turn: 11 }, lines: who.map((w) => ({ ...dialogue.lines![0], who: w, ...(w === 'you' && { you: true }) })) }) as Dialogue
 

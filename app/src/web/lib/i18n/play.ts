@@ -3,7 +3,7 @@
 // for work and study more than for going out. See GLOSSARY.md.
 //
 // Words a game shares with the study screen come from there: what a card asks and its big button (cards), "Not yet" and "Got it"
-// (study.rating, study.ratingOwn), "Undo" (study.topBar), "You could say", "Can’t load the sound" (study.faces), the your-turn card
+// (study.rating, study.ratingOwn), "Undo" (study.topBar), "You could say", "Can’t load the sound" (study.faces), a conversation with a part for him
 // (study.dialogue), "Copy" and "Learn 6 of these next" (phrases), "Close" and "Done" (common). The numbers and Sounds have their own
 // words in enapp.ts.
 const en = {

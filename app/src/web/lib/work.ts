@@ -11,7 +11,7 @@ export interface Work {
   /** Heard before, said for the first time. */
   say: number
   review: number
-  /** Practice cards (reply, scene, your turn: decisions/0009): a situation, not a phrase. */
+  /** Practice cards: a question answered, not a phrase. On screen they count as reviews (components/WorkLine.tsx). */
   practice: number
 }
 
@@ -51,7 +51,7 @@ export const workDone = (states: States, since: number): Work =>
     (s) => s.introducedAt === null || s.introducedAt >= since,
   )
 
-/** Phrases and situations together: "Learn 5 more", "Do all 104". */
+/** Phrases and answers together: "Learn 5 more", "Do all 104". */
 export const total = (w: Work): number => w.new + w.say + w.review + w.practice
 
 /** Different phrases among these cards: "2 phrases come back in a few minutes". */

@@ -2,21 +2,19 @@ import type { WordChip } from '@shared/content'
 import { cn } from '../lib/cn'
 import { useFace } from '../lib/course'
 import { useT } from '../lib/i18n'
-import { rememberWord, useWord } from './word/tap'
+import { useWord } from './word/tap'
 
 /** What opens in a gray box would be gray on gray there. */
 export const ON_GRAY = 'in-[.bg-surface-2]:[--kd-surface-2:var(--kd-surface)]'
 
 /**
  * The word-by-word breakdown of a phrase. Tap a chip to open the word, in the voice of `spk`; `from` is the phrase's note. One word
- * alone is no breakdown, unless `single` asks for it. `start`: from the left, under a line of a conversation. `onWord`: for a screen
- * that opens the word itself.
+ * alone is no breakdown, unless `single` asks for it. `start`: from the left, under a line of a conversation.
  */
 export function WordChips({
   words,
   spk,
   from,
-  onWord,
   single,
   start,
   className,
@@ -24,7 +22,6 @@ export function WordChips({
   words: WordChip[]
   spk?: 'f' | 'm'
   from?: string
-  onWord?: (km: string) => void
   single?: boolean
   start?: boolean
   className?: string
@@ -42,10 +39,7 @@ export function WordChips({
           type="button"
           onClick={(e) => {
             e.stopPropagation()
-            const word = { km: w.km, g: w.g, spk, from }
-            if (!onWord) return openWord(word)
-            rememberWord(word)
-            onWord(w.km)
+            openWord({ km: w.km, g: w.g, spk, from })
           }}
           // Khmer letters have feet (ខ្ញុំ), on some phones longer ones than here.
           className={cn('flex min-w-12 max-w-full flex-col items-center rounded-xl bg-surface-2 px-2.5 pt-1.5 leading-tight transition-colors hover:bg-line', targetLang ? 'pb-2' : 'pb-1.5')}

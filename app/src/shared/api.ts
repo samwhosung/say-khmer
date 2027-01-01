@@ -46,7 +46,7 @@ export interface Settings {
   /** Starting level per course ('km' = Khmer). 0 / missing = from the beginning (Deck.levels), 9 = only the say side (SAY_LEVEL). */
   levels: Record<string, number>
   /**
-   * New practice cards a day (reply, scene, turn: decisions/0009), on top of new phrases. 0 = off.
+   * New questions to answer a day (reply cards: decisions/0009 and 0026), on top of new phrases. 0 = off.
    * Optional: settings saved by an older app lack it (the default fills in).
    */
   practicePerDay?: number
@@ -206,7 +206,7 @@ export interface DailyReport {
   /** Per card: answers and "Not yet"s that day. At most MAX_REPORT_CARDS entries. */
   cards: { id: string; answers: number; fails: number }[]
   /**
-   * Practice cards (reply, scene, turn: decisions/0009), counted apart from reviews' new and
+   * Practice cards (replies; from before January 2027 also scenes and turns), counted apart from reviews' new and
    * repeats above: answers, Got its, and first answers. Absent when there were none; an older
    * server strips it.
    */

@@ -31,8 +31,6 @@ export function Round({
   big,
   onTap,
   answers,
-  answersLabel,
-  covered,
   flag,
   task,
   tone,
@@ -59,10 +57,6 @@ export function Round({
   onTap?: () => void
   /** The two answers instead (useTwoAnswers); 1 and 2. */
   answers?: readonly [Answer, Answer] | null
-  /** What they answer, for screen readers. Default: the question of the head. */
-  answersLabel?: string
-  /** A sheet of the game's own is open over it: the keys are the sheet's. */
-  covered?: boolean
   /** What the flag is about, once its answer shows: before, its sheet would give it away. `label`: what it's called where it isn't a card. */
   flag?: { id: string; kind?: CardKind; label?: string } | null
   /** What's asked, where it's something a study card asks too: the same head as there (decisions/0024). `answered`: on its answer side. */
@@ -92,7 +86,7 @@ export function Round({
   useLayoutEffect(() => {
     if (main.current) main.current.scrollTop = 0
   }, [step, answered])
-  useBarKeys(big, answers, covered || wordOpen || !!flagging, { undo: onUndo, play: onPlay })
+  useBarKeys(big, answers, wordOpen || !!flagging, { undo: onUndo, play: onPlay })
   // The second tap of a double tap that brought this one up doesn't open it.
   const settled = useSettled(String(step))
   return (
@@ -116,7 +110,7 @@ export function Round({
           </div>
           <MoreBelow low={top} />
         </main>
-        <ActionBar step={step} big={big} answers={answers} answersLabel={answersLabel ?? words?.back ?? (task ? tasks[task].back : t.howDidItGo)} />
+        <ActionBar step={step} big={big} answers={answers} answersLabel={words?.back ?? (task ? tasks[task].back : t.howDidItGo)} />
       </div>
       <FlagSheet noteId={flagging?.id ?? null} cardKind={flagging?.kind} onClose={closeFlag} />
     </WordHost>

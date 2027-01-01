@@ -36,7 +36,6 @@ const en = {
   rating: { 1: 'Not yet', 2: 'Hard', 3: 'Got it', 4: 'Easy' },
   /** Where the answer was his own: the question is whether it works, not whether he remembered. */
   ratingOwn: { 1: 'Not yet', 3: 'Got it' },
-  bar: { didYouGetIt: 'Did you get it?' },
   /** A phrase he has never seen: its answer side comes first, with nothing to rate. */
   firstLook: { next: 'Next' },
   toast: {
@@ -98,7 +97,7 @@ const en = {
     playAll: 'Play the conversation',
     transcript: 'Transcript',
     openPhrase: 'Open this phrase',
-    // The your-turn card.
+    // A conversation with a part for him (TurnFront).
     showMyLine: 'Show my line',
     skip: 'Skip to my turn',
     skipToEnd: 'Skip to the end',
@@ -137,7 +136,6 @@ const km: typeof en = {
   },
   rating: { 1: 'មិនទាន់ចាំ', 2: 'ពិបាក', 3: 'ចាំបាន', 4: 'ងាយស្រួល' },
   ratingOwn: { 1: 'មិនទាន់បាន', 3: 'និយាយបាន' },
-  bar: { didYouGetIt: 'ចាំបានទេ?' },
   firstLook: { next: 'បន្ទាប់' },
   toast: {
     buried: 'បានរំលងសំណួរមុនសម្រាប់ថ្ងៃនេះ',

@@ -11,9 +11,10 @@ export interface Met {
   notes: ReadonlySet<string>
   /** The ones he hid, met or not: they don't come up anywhere in a game. */
   hidden: ReadonlySet<string>
-  /** Seen, or left out by the starting level he picked: he says he knows them. What Mix it up builds on. */
-  known: ReadonlySet<string>
-  /** The words of everything he knows, as lexicon keys. Hiding a phrase doesn't unlearn its words. */
+  /**
+   * The words, as lexicon keys, of everything he has seen and of what the starting level he picked leaves out: he says he knows
+   * that. Hiding a phrase doesn't unlearn its words.
+   */
   words: ReadonlySet<string>
   /** The topics he picked (settings.topics), if he was asked. */
   topics?: readonly string[]
@@ -36,7 +37,6 @@ export function metFrom({ deck, states, settings }: Pick<StudyData, 'deck' | 'st
     seen: new Set(seen.map((n) => n.id)),
     notes: new Set(seen.filter((n) => !hidden.has(n.id)).map((n) => n.id)),
     hidden,
-    known: new Set(known.map((n) => n.id)),
     words: new Set(known.flatMap(wordsOf)),
     topics: settings.topics,
   }

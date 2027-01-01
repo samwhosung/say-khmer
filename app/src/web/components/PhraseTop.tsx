@@ -1,4 +1,4 @@
-// How a phrase looks wherever it's shown whole (decisions/0024): its drawing on top, the phrase, its sound, and then every word of it.
+// How a phrase looks wherever it's shown whole (decisions/0024 and 0026): its drawing on top, the phrase, its sound, and then every word of it.
 // A card's answer side, a first look, its page, the first run, the warm-up of a set and the games all draw it with this, so it's the
 // same everywhere.
 import { useId, useLayoutEffect, useRef, type ReactNode, type RefObject } from 'react'
@@ -114,7 +114,6 @@ function useInSight(art: () => HTMLElement | SVGSVGElement | null, words: RefObj
 export function PhraseTop({
   drawing,
   r,
-  accent,
   phrase,
   meaning,
   script,
@@ -134,8 +133,6 @@ export function PhraseTop({
   /** The note whose drawing goes with it. */
   drawing?: string
   r: string
-  /** Only these of its words are in orange: [the first, how many]. */
-  accent?: [number, number]
   /** The phrase, drawn in a way of its own (a phone number in its groups). */
   phrase?: ReactNode
   meaning: string
@@ -183,7 +180,7 @@ export function PhraseTop({
   const plays = piece?.audio ?? audio
   const waits = closed && !!chips?.length
   const { open, tap } = useOpens(waits ? id : null, () => void (plays && playAudio(plays)))
-  const big = phrase || <Roman r={r} lang={targetLang} dotted={waits} accent={piece ? [of(r) - of(piece.r), of(piece.r)] : accent} pale={!!piece} {...PHRASE_SIZE} />
+  const big = phrase || <Roman r={r} lang={targetLang} dotted={waits} accent={piece ? [of(r) - of(piece.r), of(piece.r)] : undefined} pale={!!piece} {...PHRASE_SIZE} />
   return (
     <div className="flex w-full flex-col items-center gap-4 text-center tiny:gap-2.5">
       {/* Its place is kept while the drawings load, as high as the drawing will be, or the first phrase would jump. */}

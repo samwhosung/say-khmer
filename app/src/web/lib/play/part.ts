@@ -3,7 +3,7 @@ import { isDialogue, type Deck, type Dialogue, type Note } from '@shared/content
 import type { TurnStep } from '../studySession'
 import type { Met } from './met'
 
-/** Whether a conversation has a role for him: it has a your-turn card (the deck leaves a few out on purpose). */
+/** Whether a conversation has a role for him: the deck marks those with `practice.turn`, and leaves a few out on purpose. */
 export const hasPart = (n: Note): n is Dialogue => isDialogue(n) && n.practice?.turn !== undefined && n.lines.some((l) => l.you)
 
 export const conversations = (deck: Deck, met: Met): Dialogue[] => deck.notes.filter(hasPart).filter((n) => met.notes.has(n.id))

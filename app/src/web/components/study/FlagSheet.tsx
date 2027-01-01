@@ -8,7 +8,6 @@ import { drillSet } from '../../lib/drill'
 import { shownOf, shownText } from '../../lib/flagged'
 import { sendFlag } from '../../lib/flags'
 import { useT } from '../../lib/i18n'
-import { findSentence } from '../../lib/play/mix'
 import { findPair } from '../../lib/sounds'
 import { thisPhoneAndApp } from '../../lib/phone'
 import { AskFriend } from '../help/AskFriend'
@@ -30,18 +29,16 @@ const field = 'w-full rounded-2xl bg-surface-2 px-4 py-3 text-[16px] placeholder
 
 /**
  * Flag a card: what's wrong and how it should be said. Works offline (queued).
- * `noteId` can also be a drill clip's id (which spoken price or time sounded off) or that of a made-up sentence (Mix it up), or of a pair of words in the ear drill.
+ * `noteId` can also be a drill clip's id (which spoken price or time sounded off), or that of a pair of words in the ear drill.
  */
 export function FlagSheet({ noteId, cardKind, onClose }: { noteId: string | null; cardKind?: CardKind; onClose: () => void }) {
   const { deck } = useDeck()
   const note = deck && noteId ? getNote(deck, noteId) : undefined
   const drill = note ? undefined : deck?.drill?.prices.find((p) => p.id === noteId)
-  const made = deck && noteId && !note ? findSentence(deck, noteId)?.sentence : undefined
   const pair = !!deck && !!noteId && !!findPair(deck, noteId)
   const { targetLang } = useFace()
   const t = useT('study').flag
   const { numbers } = useT('enapp')
-  const { flagSentence } = useT('rest')
   const { reuse } = useT('open')
   const shown = deck && noteId ? shownOf(deck, noteId, cardKind) : undefined
   const [kind, setKind] = useState<FlagKind>('wrong')
@@ -90,7 +87,7 @@ export function FlagSheet({ noteId, cardKind, onClose }: { noteId: string | null
   }
 
   return (
-    <Sheet open={noteId !== null} onClose={onClose} title={drill ? numbers.flag[drillSet(drill)] : made ? flagSentence : t.titleCard}>
+    <Sheet open={noteId !== null} onClose={onClose} title={drill ? numbers.flag[drillSet(drill)] : t.titleCard}>
       {state === 'sent' ? (
         <div className="flex flex-col items-center gap-3 py-8 text-center animate-rise" role="status">
           <div className="flex size-14 items-center justify-center rounded-full bg-good-soft text-good">

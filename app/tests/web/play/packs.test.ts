@@ -9,7 +9,7 @@ import { freshest } from '@web/lib/play/part'
 import { seeded } from '@web/lib/play/round'
 import { deck as fixture, dialogue } from '../fixtures/deck'
 
-const met = (ids: string[]): Met => ({ seen: new Set(ids), known: new Set(ids), notes: new Set(ids), words: new Set(), hidden: new Set() })
+const met = (ids: string[]): Met => ({ seen: new Set(ids), notes: new Set(ids), words: new Set(), hidden: new Set() })
 const phrase = (id: string, more: Partial<Note> = {}): Note => ({ ...fixture.notes[1], id, ...more })
 const conversation = (id: string, role = true): Dialogue =>
   ({ ...dialogue, id, lines: dialogue.lines!.map((l) => ({ ...l, you: l.who === 'you' })), ...(role && { practice: { turn: 11 } }) }) as Dialogue

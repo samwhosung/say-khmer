@@ -59,7 +59,7 @@ async function playThrough(page: Page, t = study.en.dialogue) {
 /** What a round of the set is for somebody who has met these. With ten phrases at most there is nothing left to chance. */
 const dealt = (ids: string[], shown: string[] = [], asked: string[] = []): WarmUpStep[] => {
   const seen = new Set(ids)
-  const met: Met = { seen, known: seen, notes: seen, hidden: new Set(), words: new Set() }
+  const met: Met = { seen, notes: seen, hidden: new Set(), words: new Set() }
   return dealWarmUp(deck, pack, met, { asked: asked.map((id) => `${pack.id}:${id}`), shown }, seeded(1))
 }
 /** Ten phrases of the set and its conversation, all met. */

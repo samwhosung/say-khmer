@@ -43,15 +43,14 @@ describe('what he has met', () => {
     const m = met(deck, [event('coffee:listen', 'prioritize'), event('softer:listen')], { ...DEFAULT_SETTINGS, levels: { km: 1 } })
     expect([...m.seen]).toEqual(['softer'])
     expect([...m.notes]).toEqual(['softer'])
-    // But he says he knows it, and its words.
-    expect([...m.known].sort()).toEqual(['hello', 'massage-good', 'so-comfy', 'softer', 'thanks', 'water'])
+    // But he says he knows it, and so its words.
     expect(m.words.has('អរគុណ')).toBe(true)
   })
 
   it('what his level left out of a topic he didn’t pick is not his', () => {
-    const deck = withLevels({ ...fixture, notes: fixture.notes.map((n) => (n.id === 'so-comfy' ? { ...n, topic: 'massage' } : n)) }, 5, 7)
-    const known = (topics: string[]) => met(deck, [], { ...DEFAULT_SETTINGS, levels: { km: 2 }, topics }).known.has('so-comfy')
-    expect([known([]), known(['massage'])]).toEqual([false, true])
+    const deck = withLevels({ ...fixture, notes: fixture.notes.map((n) => (n.id === 'so-comfy' ? { ...n, topic: 'massage', words: [{ km: 'only here', r: '', g: '' }] } : n)) }, 5, 7)
+    const knows = (topics: string[]) => met(deck, [], { ...DEFAULT_SETTINGS, levels: { km: 2 }, topics }).words.has('only here')
+    expect([knows([]), knows(['massage'])]).toEqual([false, true])
   })
 
   it('a phrase with a hidden card never comes up, but he still knows its words', () => {

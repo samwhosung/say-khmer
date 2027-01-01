@@ -46,7 +46,7 @@ describe('missedToday: "Missed today"', () => {
     const asked = notes.find((n) => n.id === 'massage-good')!
     const [answer] = missed(events.slice(0, 1), at(9, 12), deck)
     expect(answer.to).toEqual({ r: asked.r, audio: asked.audio })
-    // Comebacks can have the same answer twice in a round: missed for two lines, it's listed under both.
+    // The same answer missed for two lines is listed under both.
     expect(phraseKey(answer)).not.toBe(phraseKey({ ...answer, to: { r: 'sabay te?', audio: 'x.mp3' } }))
   })
 })

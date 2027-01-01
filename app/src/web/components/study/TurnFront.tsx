@@ -341,7 +341,7 @@ export function TurnFront({
             />
           </div>
         )}
-        {/* What he wants to get across, free; how it begins is the hint. When the words are his own it's told like a scene. When
+        {/* What he wants to get across, free; how it begins is the hint. When the words are his own it's told as a situation. When
             they're given they stand in his bubble, in quotation marks like on a say card: in the middle of the card they read
             like the translation of what they just said. */}
         {yours &&

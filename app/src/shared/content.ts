@@ -6,7 +6,8 @@ export type Band = 1 | 2 | 3 | 4 | 5
  * listen and say: a note's own two cards (from `dir`). The practice kinds (decisions/0009) are
  * extra cards on existing notes whose cue is the real situation: `reply` (hear it said to you,
  * answer), `scene` (a situation in words, say what fits), `turn` (a dialogue that stops at each
- * of your lines). A note lists them in `practice`.
+ * of your lines). A note lists them in `practice`. Daily study asks only replies (isDaily); the other two stay for what
+ * people answered before January 2027, and `turn` says which dialogues have a part for him.
  */
 export type CardKind = 'listen' | 'say' | PracticeKind
 export type PracticeKind = 'reply' | 'scene' | 'turn'
@@ -40,13 +41,13 @@ export interface DialogueLine {
   en: string
   audio: string
   audioSlow: string
-  /** His own line (who "you"; "អ្នក" in Say English): the your-turn card stops here. */
+  /** His own line (who "you"; "អ្នក" in Say English): in his part the talk stops here. */
   you?: boolean
   /** Every word with its meaning here, one-word lines too (missing on older decks). */
   words?: WordChip[]
   /** A hint for his line when the line before doesn't prompt it (English). */
   cue?: string
-  /** His line is word for word this phrase: the your-turn card waits for it and hides its meaning. */
+  /** His line is word for word this phrase. */
   noteId?: string
 }
 
@@ -61,7 +62,7 @@ export interface Reply {
   words?: WordChip[]
   /** The phrase note this reply is, word for word (its say card teaches it). */
   noteId?: string
-  /** Whose it can only be. 'them': the other person's (he asks, they answer), so no reply card. 'you': his ("My name is John"), so a scene's answer side leaves it out. */
+  /** Whose it can only be. 'them': the other person's (he asks, they answer), so no reply card. 'you': his ("My name is John"), so a scene's answer side left it out. */
   by?: 'them' | 'you'
   /** Its Answer them card isn't asked (no clear answer, or the same one as too many others). The card keeps its id and its history. */
   rest?: true
@@ -113,14 +114,14 @@ export interface Note {
    * note-position scale. Missing on older decks and on notes without any.
    */
   practice?: Partial<Record<PracticeKind, number>>
-  /** The scene card's front: a situation in plain words that calls for this phrase. */
+  /** A situation in plain words that calls for this phrase: the front of its scene card, which only older versions of the app ask. */
   scene?: string
   /** Other phrases (note ids) that also work in the scene. */
   also?: string[]
   /**
    * The line each front of the card shows above its prompt (decisions/0010), computed by the
    * build: `hear` on listen-type fronts (who says it to him), `say` on the Say front, and
-   * `answers`, the note whose question this phrase answers (its meaning shows in a bubble).
+   * `answers`, the note whose question this phrase answers (its meaning stands above what to say).
    * Always present on new decks (`{}`: no line on any front); missing on older ones, which show
    * `ctx` everywhere. `bare`: `ctx` says nothing beside the meaning ("💬 anyone", "🔢 number"), so `situationOf` has none.
    */
@@ -166,7 +167,7 @@ export interface Pack {
   topic?: string
 }
 
-/** One sentence of "Mix it up": a frame he knows with words he knows. */
+/** One sentence of "Mix it up", a game only older versions of the app have: a frame he knows with words he knows. */
 export interface PatternSentence {
   /** `mx-<pattern>-<hash>`; not a note, never scheduled. */
   id: string
@@ -197,7 +198,7 @@ export interface Pattern {
 /**
  * The drawings (content/art.json, built by deck/art/build.mjs; Say English's art-en.json by deck/build_en.py): what goes inside
  * <svg viewBox="0 0 120 120">, by note id. `clear` lists the ones that say their phrase without
- * words: the Pictures game uses only those.
+ * words: a theme's tile shows one of those.
  */
 export interface ArtFile {
   version: string
@@ -219,7 +220,7 @@ export interface Cue {
 }
 
 /**
- * The cue above a card's prompt (decisions/0010). A scene card has none (the scene is the
+ * The cue above a card's prompt (decisions/0010). A scene card had none (the scene is the
  * situation); a Say card only where it decides the Khmer; the listen-type sides (listen, reply,
  * a dialogue, your turn) who is talking. A deck without `lead` shows its `ctx` on every side.
  */
@@ -434,7 +435,7 @@ export interface Deck {
   levels?: { level: number; pos: number; topicPos?: number }[]
   /** Sets of phrases for one occasion, to learn in one go. Missing from older decks. */
   packs?: Pack[]
-  /** Sentence frames for the "Mix it up" drill. */
+  /** Sentence frames: older versions of the app make the game "Mix it up" from them, and a flag may still name one of their sentences. */
   patterns?: Pattern[]
   /** What to say or show when it matters, most urgent first (emergency.yaml). Missing from the English course and older decks. */
   emergency?: { label: string; notes: string[] }[]

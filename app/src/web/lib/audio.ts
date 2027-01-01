@@ -279,7 +279,7 @@ export function prefetch(files: string[]): void {
   })()
 }
 
-/** Every clip that something mentions, wherever it does (a phrase, the whole deck): a list of the deck's parts forgot Mix it up. */
+/** Every clip that something mentions, wherever it does (a phrase, the whole deck): a list of the deck's parts would forget one. */
 export function clipsIn(x: unknown): string[] {
   const files = new Set<string>()
   const look = (x: unknown) => {

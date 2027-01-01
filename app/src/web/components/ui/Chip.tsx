@@ -1,14 +1,5 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import type { ButtonHTMLAttributes } from 'react'
 import { cn } from '../../lib/cn'
-
-/** Static pill, e.g. the card's context line. */
-export function Chip({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <span className={cn('inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-3 py-1 text-[13px] text-muted', className)}>
-      {children}
-    </span>
-  )
-}
 
 /** Selectable pill, e.g. theme filters. 36 px tall, 44 to the finger (a scrolling row needs 4 px of padding for it). */
 export function ToggleChip({

@@ -14,9 +14,8 @@ export const ART_ON_TOP = '-mb-1 size-28 short:size-24 tiny:size-16 low:size-12 
  * must not shift.
  *
  * Where it may appear (decisions/0011): next to an answer, in lists, and on the Say front beside
- * the English. Never on a listen, reply, scene, your-turn or conversation front, nor before the
- * answer in the level check: it shows the meaning. Only in the game Pictures are they the question,
- * all four without a word.
+ * the English. Never on a listen, reply or conversation front, his part in one included, nor before the
+ * answer in the level check: it shows the meaning.
  */
 export const Art = memo(function Art({ noteId, className, ref }: { noteId: string; className?: string; ref?: Ref<SVGSVGElement> }) {
   const { svg } = useArt(noteId)

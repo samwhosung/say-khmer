@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { test as base, expect, type Browser, type BrowserContext, type Locator, type Page } from '@playwright/test'
 import type { Rating, StudyEvent, SyncResponse } from '../../src/shared/api'
-import { cueFor, deckCards, isDialogue, levelSkips, SAY_LEVEL, situationOf, type ArtFile, type Deck, type Note } from '../../src/shared/content'
+import { cueFor, deckCards, isDialogue, levelSkips, SAY_LEVEL, situationOf, type Deck, type Note } from '../../src/shared/content'
 import { withoutAdult } from '../../src/web/lib/adult'
 import { planDeck } from '../../src/web/lib/plan'
 
@@ -223,13 +223,6 @@ export const firstCards = (n: number, d: Deck = deck): string[] =>
 
 /** One to five, then a thousand: with those words Today offers the number drill in Say Khmer. */
 export const firstNumbers = ['n1', 'n2', 'n3', 'n4', 'n5', 'price-1000'].map((id) => `${id}:listen`)
-
-/** Three of four phrases have a drawing that is clear without words, whatever the built content says: Pictures needs ten. Before the page opens. */
-export async function clearDrawings(page: Page) {
-  const art = JSON.parse(readFileSync(new URL('../../content/art.json', import.meta.url), 'utf8')) as ArtFile
-  const clear = deck.notes.filter((n, i) => i % 4 && art.svg[n.id]).map((n) => n.id)
-  await page.route('**/content/art.json', (r) => r.fulfill({ json: { ...art, version: 'e2e-clear', clear } }))
-}
 
 /** Puts answers in this device's log, as if given `daysAgo`, and reloads. */
 export async function seedAnswers(page: Page, cards: string[], daysAgo = 1, rating: Rating = 3) {

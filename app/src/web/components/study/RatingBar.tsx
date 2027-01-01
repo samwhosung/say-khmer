@@ -29,7 +29,7 @@ export function RatingBar({
   show: string
   onReveal: () => void
   onRate: (r: Rating) => void
-  /** A card with steps (the your-turn dialogue, a first look) replaces it with its next step. */
+  /** A first look, which asks nothing, has its own step there. */
   action?: Action | null
   /** The honest answer, marked (and Space's): Not yet after a hint. */
   suggest?: Rating
@@ -47,7 +47,7 @@ export function RatingBar({
       step={cardKey}
       big={ready ? (action ?? { label: show, run: onReveal }) : null}
       answers={ready && revealed ? [answer(1, 'again'), answer(3, 'good')] : null}
-      answersLabel={question ?? t.bar.didYouGetIt}
+      answersLabel={question}
     >
       {children}
     </ActionBar>
