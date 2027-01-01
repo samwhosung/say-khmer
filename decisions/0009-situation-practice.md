@@ -1,7 +1,7 @@
 # 0009 — Situation practice: reply, scene and your-turn cards
 
 date: 2026-11-27
-status: accepted
+status: accepted, in parts replaced by 0026
 
 After some weeks of daily use the right words still don't come in real situations. The Say card's only cue is a written English sentence, so the learner has trained "English sentence → Khmer". In life the cue is a scene, or something a Khmer person just said. Memory retrieves best from the cue it practised (encoding specificity, transfer-appropriate processing), so we add practice whose cue is the real one. Nothing existing changes: listen and say cards, their ids and their history stay as they are.
 

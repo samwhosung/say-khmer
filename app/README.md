@@ -39,12 +39,14 @@ drawings           drawings, sounds   files, keeps  works out what comes next, a
 | a phrase, its spelling, a drawing | [deck/README.md](../deck/README.md), not in this folder |
 | a text on a screen | `src/web/lib/i18n/`, English and Khmer side by side; Khmer words for our terms in `GLOSSARY.md` there |
 | Today | `src/web/routes/Today.tsx`, `src/web/components/today/` |
-| a card, its front or its back | `src/web/components/study/CardFaces.tsx`, `PracticeFaces.tsx` there, `src/web/components/NoteBack.tsx` |
+| a card, its front or its back | `src/web/components/study/CardFaces.tsx`, `PracticeFaces.tsx` there, `src/web/components/NoteBack.tsx` and `PhraseTop.tsx` |
+| what a tap on a phrase or a word does | `src/web/components/Phrase.tsx`, `src/web/components/word/` |
+| which questions somebody is asked to answer | `src/web/lib/practice.ts`; which ones are asked at all: `reply_card` in the phrases |
 | when a card comes back, how many a day | `src/web/lib/scheduler.ts`, `minutes.ts`, `day.ts` |
 | which card comes next in a session | `src/web/lib/studySession.ts` |
 | the order of the phrases for someone's topics | `src/web/lib/plan.ts` (the deck's own order: `deck/builder/order.py`) |
 | the phrasebook and its search | `src/web/components/phrases/`, `src/web/lib/search.ts` |
-| a game | `src/web/lib/play/`, `src/web/routes/play/` |
+| a game | `src/web/lib/play/`, `src/web/components/play/`, `src/web/routes/play/`; the number drill: `src/web/lib/drill.ts`, `src/web/routes/Drill.tsx` |
 | colors, sizes, dark mode | `src/web/styles/app.css` |
 | what the server answers | `src/server/routes/`, its types in `src/shared/api.ts`, its tables in `src/server/db.ts` |
 | accounts and backup codes | `src/web/lib/auth.ts`, `src/server/routes/auth.ts` |

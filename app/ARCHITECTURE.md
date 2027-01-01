@@ -68,7 +68,8 @@ app/
       App.tsx            routes + shell
       styles/app.css     design tokens + Tailwind
       components/ui/     primitives (Button, Chip, IconButton, PlayButton, Sheet…)
-      components/        shared domain components (NoteBack, RomanText…)
+      components/        shared domain components (PhraseTop and NoteBack: a phrase shown whole; Phrase: one that opens)
+      components/word/   what a tap on a phrase and on a word does, and the word's sheet
       lib/               data and rules, no screens
         contentFile.ts   a file the server builds: this device's copy, and the server's only once its ETag changed
         content.ts       the deck (contentFile), indexes
@@ -79,7 +80,8 @@ app/
         events.ts        the append-only event log (reviews etc.)
         scheduler.ts     FSRS replay → card states; queue building; summaries for Today and Stats
         day.ts           study days, activity, the streak rule, catch-up days
-        practice.ts      which new practice cards come today · pace.ts: the time estimate
+        practice.ts      which new answer cards come today · pace.ts: the time estimate
+        otherWays.ts     other phrases that are right too · aside.ts: what to say, without what's only about it
         minutes.ts       minutes a day → how many new phrases · lift.ts: "Do all" on a catch-up day, and back
         openers.ts       Today's greeting
         sync.ts          push/pull with the server
@@ -88,13 +90,13 @@ app/
         logout.ts        a logout made up for later · ownData.ts: forget this phone
         studySession.ts  the running session: which card comes next (pure), and his place in it
         audio.ts         audio playback + prefetch + offline cache helpers
-        nextSounds.ts    which sounds to save ahead: the next 3 cards, about 30 after a session, the basics
+        nextSounds.ts    which sounds to save ahead: this card and the next 3, about 30 after a session, the basics
         soundSets.ts     the downloads in Settings: his phrases and two weeks, his topics, everything
         trouble.ts       everything that goes wrong on a phone passes here; problems.ts reports it
         emergency.ts     the numbers to call, and the sounds of the emergency phrases
-        drill.ts         number drill: its sets (prices, times, phones), rounds, realistic distractors, price formatting
-        play/            the practice games' logic, pure: round.ts (seeded chance, "not lately"),
-                         met.ts (what he has met), data.ts (what's ready), one file per game
+        drill.ts         the number drill: its sets (prices, times, phones), rounds, realistic distractors, price formatting
+        play/            the practice games' logic, pure: round.ts (seeded chance, "not lately"), met.ts (what he has met),
+                         data.ts (what's ready), packs.ts (Heading out), part.ts (Your part) · mix.ts: only for old flags
         settings.ts      settings store (synced)
         report.ts        the anonymous day report · marks.ts: firsts · problems.ts: what broke
         phone.ts         "iPhone, Safari 18, installed": sent with problems, feedback and flags
@@ -117,50 +119,47 @@ produces up to two **cards**:
 
 - `listen` (dir has L): the front plays the audio under its listen line (who
   says it to him), and the learner works out the meaning.
-- `say` (dir has S): the front shows the drawing and the English (with a line
-  and a bubble only where they decide the Khmer), and the learner says it in
-  Khmer.
+- `say` (dir has S): the front shows the drawing and the English (with a line,
+  and the question it answers, only where they decide the Khmer), and the
+  learner says it in Khmer.
 
-**Cues** (decisions/0010): `note.lead` = `{ hear?, say?, answers?, bare? }`, computed
+**Cues** (decisions/0010 and 0026): `note.lead` = `{ hear?, say?, answers?, bare?, reply? }`, computed
 by the build. `cueFor(note, kind, getNote)` (shared/content.ts) picks the line
-for a card side: `hear` on listen, reply, dialogue and your-turn fronts, `say`
-plus the `answers` note's meaning (a speech bubble) on Say fronts, nothing on
-scene fronts. A deck without `lead` (older) shows `ctx` on every side but
-scenes. `CardCue` renders it as the first line of the question, right above
-the prompt, and smaller above the answer of a Say or reply card. A phrase of his own has
-none where he is to listen or answer. Where a phrase is shown whole (a first look, a listen
-card's answer, its page) there's no cue on top: `situationOf(note)` (its `ctx`, unless that
-says nothing beside the meaning: `lead.bare`) is in the box under it: as "When you hear it" where
-somebody says it to him (`isHeard`), as "Situation" where it's his own line. Where the box names the question
-the phrase answers ("They say"; not after a listen card), the situation is that question's `hear` line. The reply in
-the box is his ("You could say") after something said to him, and theirs ("They answer") after something he says.
+for a card side: `hear` on listen and conversation fronts, `reply ?? hear` on answer cards, `say`
+plus the `answers` note's meaning on Say fronts. That question is plain text ("They say: Where are you from?"): in a
+bubble it looked like a card that wants an answer. A deck without `lead` (older) shows `ctx` on every side.
+`CardCue` renders it as the first line of the question, right above
+the prompt, and smaller above the answer. A phrase of the learner's own has
+none where they are to listen or answer. Where a phrase is shown whole (a first look, its page) there's no cue on
+top: `situationOf(note)` (its `ctx`, unless that says nothing beside the meaning: `lead.bare`) is in the box under it:
+as "When you hear it" where somebody says it to the learner (`isHeard`), as "Situation" where it's their own line. Where
+the box names the question the phrase answers ("They say"; not after a listen card), the situation is that question's
+`hear` line. The reply in the box is the learner's ("You could say") after something said to them, and the other
+person's ("They answer") after something they say.
 
 **Practice cards** (decisions/0009) are extra cards on existing notes whose cue
 is the real situation, not the English. A note lists the ones it has in
 `practice: { reply?, scene?, turn? }`, each with its new-card order (on the
-note-position scale, computed by the build); old clients ignore the field.
-- `reply` (a note he hears, with a `reply` of his): the note plays, said to
-  him; he answers out loud. The back is his reply (`reply.audio`/`audioSlow`,
-  `reply.words`), then what they said. `reply.noteId` links a reply that is
+note-position scale, computed by the build). **Daily study asks only the replies, and not those that rest**
+(`isDaily` in shared/content.ts, decisions/0026). The rest stays in the deck for older versions of the app, for
+everyone's history and for flags.
+- `reply`, "Answer them" (a note the learner hears, with a `reply` of theirs): the note plays, said to
+  them, and they answer out loud. Any answer that works counts; the back is one to compare with
+  (`reply.audio`/`audioSlow`, `reply.words`). `reply.noteId` links a reply that is
   word for word a phrase; `reply.by: 'them'` marks a reply that is the other
-  person's (no reply card).
-- `scene` (a note he says, with a `scene`): a moment in plain words; he says
-  what fits. The back is the say card's, plus `also` (other phrases that work).
-- `turn` (a dialogue with a line of his, `line.you`): the dialogue plays and
-  stops at each of his lines; he says it, taps, hears it, and it goes on. One
-  rating at the end. `line.noteId` links a line that is a phrase. What he wants
-  to say (`line.cue`, or the line's meaning) is free; the Khmer is the hint.
-
-Any answer that works counts; the back is the standard to compare to. The
-English (or what they said) is a hint, and after a hint "Not yet" is marked as
-the honest answer (and is Space's).
+  person's (no reply card). `reply.rest`: the card isn't asked (`reply_card: false` in the YAML). `reply.also`: other right answers,
+  picked by hand. `reply.rank`: its place in `answers.txt`, the best ones to start with.
+- `scene` (a moment in plain words, say what fits) isn't asked any more.
+- `turn` isn't either, but it says which conversations have a part for the learner (`line.you`; what they want to say
+  is `line.cue` or the line's meaning): the game Your part plays those. So it may never go from a deck.
 
 **Dialogues** (`deck/khmer/conversations/*.yaml`) are notes too: theme `talk`
 ("🎧 Conversations"), `dir: 'L'`, with `lines: [{ who, spk, km, r, en, audio,
 audioSlow }]`. The rest of the Note still makes sense to code that only knows
 phrases (`en` = title, `km`/`r` = the lines joined with " · ", `audio` = line
 1's, `words: []`), so the scheduler, flags and progress treat a dialogue as an
-ordinary listen card. Use `isDialogue(note)` to branch in the UI.
+ordinary listen card. Use `isDialogue(note)` to branch in the UI. `gist` (Say Khmer so far) says in one sentence what happened:
+the big line of the answer side, over the lines.
 
 **Drawings** (decisions/0011) live beside the deck, not in it: `content/art.json`
 (Say English's is `art-en.json`, see `artFile`; most of those are Say Khmer's, borrowed by
@@ -173,80 +172,90 @@ they're asked for again every 30 seconds. What a woman sees differently is in `a
 screen, and until both files are here she gets no drawing rather than his. `<Art
 noteId className>` renders one inline (decorative, `data-art`), or nothing if
 the phrase has none. A drawing shows the meaning, so it is never on a front
-that asks for it (listen, reply, scene, turn, dialogue), in the level check
+that asks for it (listen, reply, a conversation, the learner's part in one), in the level check
 before the answer, in the drills or in the flag sheet; `tests/web/art.test.ts`
-holds that. On a Say front it stands above the English, never instead of it.
+holds that. On a Say front it stands above the English, never instead of it. `clear` lists the drawings that say their
+phrase without words: a theme's tile in the phrasebook takes one of those.
 
 **Small extras on a note**: `adult` (bedroom talk, strong swearing), `same`
 (other phrases that answer the same English equally well), `chunks` (growing
 pieces of a long phrase, for "Build it up"). `deck.packs` are hand-picked sets
 for one occasion; one with a `topic` is for whoever picked that. `deck.emergency` is the
-emergency phrases under their headings. All optional: older decks lack them.
+emergency phrases under their headings. `deck.patterns` are the made-up sentences of a game that only older versions
+of the app have; here they only give a flag about one of them (`mx-…`) its words (`lib/play/mix.ts`). All optional: older decks lack them.
 
-**The practice games** (the strip on Today, `components/today/PlayStrip.tsx`) are optional
-and free: Heading out (`/packs`, from `deck.packs`), Mix it up (`deck.patterns`),
-Comebacks (`note.reply`), Pictures (`art.clear`), Your part (dialogues with a
-your-turn card), beside the number drill and Sounds. They write no review events
-and change no schedule; the one exception is "Learn these next" in Heading out.
-- They use only phrases he has answered at least once and hasn't hidden (a warm-up may also show him new ones, below), and only
+**The practice games** (the strip on Today, `components/today/PlayStrip.tsx`; decisions/0015 and 0026) are optional
+and free: Heading out (`/packs`, from `deck.packs`), Your part (`/play/part`, conversations with
+`practice.turn`), the number drill (`/drill/…`) and Sounds. They write no review events
+and change no schedule; the one exception is "Learn these next" in Heading out. Comebacks, Pictures and Mix it up are gone,
+and their addresses lead to Today.
+- They use only phrases the learner has answered at least once and hasn't hidden (a warm-up also shows new ones, below), and only
   words from those (`lib/play/met.ts`), out of `useDeck()`, so the 18+ switch
-  holds. A game is offered once it has enough for a full round (`isReady`
-  in `lib/play/data.ts`; the number drill with ten amounts he has met the words of, in Say English from the start: `readyDrill` in `lib/drill.ts`), and the strip once his first lesson is done (cards that come back in a few minutes don't hold it up).
+  holds. A game is offered once it has enough for a round (`isReady`
+  in `lib/play/data.ts`; the number drill with ten amounts whose words they have met, in Say English from the start: `readyDrill` in `lib/drill.ts`), and the strip once the first lesson is done (cards that come back in a few minutes don't hold it up).
   What a deck has no content for is never offered, in either app: no gate asks for the course.
-- Every screen opens through `PlayGate`: it waits for the deck, sends a game that
+- The strip has as many equal columns as the app has games, and nothing to scroll. The tiles stand in the order in which
+  the games open, so a new one comes at the end and the others stay where they are.
+- Heading out and the list of Your part open through `PlayGate`: it waits for the deck, sends a game that
   isn't ready home, and hands over the data as it was at that moment, since the live
   data is new every minute and must not deal the round again. Rounds are dealt from
-  a seed (`lib/play/round.ts`), and each game remembers its last 60 ids in
-  localStorage (`kd-play-<game>`), so the next round brings others first.
-- `components/play/Round.tsx` is the shell (progress, close, a study card's head where a game asks
-  what a card asks (`task`), the thumb bar shared
-  with the study screen: `components/ui/ActionBar.tsx`, with its tap guard and keys)
-  and `RoundEnd.tsx` the end. The games are in `routes/play/`, in the main bundle: no file of their own that could fail to arrive.
-- Heading out's Warm up (`/packs/:id/warm-up`) goes through a set in its own order, with
-  the study screen's fronts: `saidToHim()` (`lib/play/packs.ts`) decides whether he hears a
-  line or says it (a pack's `hear` names the ones he says elsewhere but is told here), and
-  `showsReply()` keeps an answer back when he's about to be asked for it. The conversation
-  that ends it isn't scored. Where he has met fewer than ten of a set
-  (`WARM_UP`), its next phrases are shown to him, to hear and repeat: the first half, which ends without a score, with "Now say them". The second
-  asks for all of it. Which ones he has been shown stays on this phone (`remember('shown', …)`), so the next warm-up asks them; nothing of it is an answer.
-  On the set's page the rows mark only what is said to him there ("you hear"), with an answer of his under it ("You could say"), and the sets about prices and phone calls link to
+  a seed (`lib/play/round.ts`), and each game remembers on this phone what came up lately
+  (`kd-play-<game>`: 60 ids, 200 conversations, 600 phrases that sets have asked), so the next round brings others first.
+- **A round looks like study** (`components/play/Round.tsx`): the same top row without ⋯, the same head (`task`), the
+  daily cards' own faces and answer sides, the same "Not yet" and "Got it" (`useTwoAnswers`), tap guard and keys.
+  Words open their sheet and nothing leads away. The flag works once the answer shows. `useRounds.ts` carries what goes
+  through a round: `useRounds` deals, `useProgress` counts, remembers an item once it's shown, and takes the last answer
+  back, also from the end (not where a tap was right or wrong by itself).
+- **The end** (`RoundEnd.tsx`): the score, everything that was missed, each to hear and to open, and two buttons that stay in
+  sight on every phone: Done, and "Only these 3 again", or "Another round" where nothing was missed.
+- The games are in `routes/play/`, `routes/Packs.tsx`, `Pack.tsx` and `Drill.tsx`, in the main bundle: no file of their own that could fail
+  to arrive. (Sounds has files of its own.) Starting a round fetches all it can play, slow clips and single words too
+  (`components/play/packClips.ts`).
+- **Heading out's Warm up** (`/packs/:id/warm-up`) is dealt by `dealWarmUp` (`lib/play/packs.ts`, pure, tested with every
+  set): at most ten phrases (`WARM_UP`), five of them new (`NEW_MAX`), in the set's own order, the way the evening goes. What this
+  set hasn't asked lately comes first, so whoever closes it in the middle goes on with the others next time. A new phrase
+  is shown as a first look and asked at least three cards later (`ASKED_AFTER`); only the very last card of a round may come sooner.
+  `saidToHim()` decides whose line it is here (a pack's `hear` names the ones the learner says elsewhere but is told here, `say` the other
+  way round): their own is a Say card; what is said to them is an answer card if they have met it, its answer card doesn't rest and
+  the answer isn't still to come in this round, else a listen card. The set's conversation comes last, without a score: with
+  a part for the learner if they have met it. Which new ones were shown stays on this phone (`remember('shown', …)`); nothing of it is an answer.
+  On the set's page the rows mark only what is said to the learner there ("you hear"), with an answer of theirs under it, and the sets about prices and phone calls link to
   the number drill (`PACK_DRILL`).
   The set with `send` has no warm-up; it shows one line at a time to copy
   (`components/play/SendOne.tsx`). The lists keep their place through the phrasebook's
   `useListPlace`, each under a view name of its own.
-- A pair of words of the ear drill can be flagged once it is answered (its id, `snd-…`), and so can a made-up sentence of Mix it up: an ordinary flag with the
-  sentence's id (`mx-<frame>-<hash>`), which `deploy/flags.sh` and /admin look up in `deck.patterns`.
+- **Your part** (`routes/play/Part.tsx`): the list has "Not played yet" and "Played" (`partList`), the one longest ago first.
+  The talk itself is `ConversationFront` and `TurnFront`, the same one that ends a warm-up. Its title and line stand on top
+  from the first moment and it grows down from there. Their lines play and stop at each of the learner's; the big button walks the steps
+  (Start, Skip to my turn, Show my line, Go on), and nothing moves on by itself once a line is shown. The other person's words stay hidden until they're
+  answered ("Show what they said" opens them sooner), then every line is a `Phrase`. A line with a `cue` is told as a situation (solid
+  orange, "Your turn"), one without is given word for word (pale, the head of a Say card, in quotation marks in the learner's bubble).
+  "First word" is the hint. The bar counts the learner's lines, and Undo goes back to their last one. Nothing is asked at the end
+  (`ConversationEnd`): the whole talk, Done and Again. Any conversation with a part can be opened from its own page, met or not.
+- A pair of words of the ear drill can be flagged once it is answered (its id, `snd-…`), and so can an amount (`pr-…`): ordinary flags, which
+  `deploy/flags.sh` and /admin look up.
 - The way out is in the same corner on every screen, so a screen with a Back arrow takes no
   taps for its first moment (`BackScreen`, `useSettled`), and `useLeave` goes back once.
-- Conversations with him in his role (Your part, and the one that ends a warm-up) are the
-  your-turn card itself (`components/play/ConversationFront.tsx`).
-- Comebacks, Pictures and Mix it up deal ten items (`dealComebacks`, `dealPictures`,
-  `dealMix`: pure, seeded, unit-tested) and run through `useRounds.ts`, which counts an
-  item as used once it's shown. In Comebacks the five seconds start when the voice has
-  finished, so a clip that is blocked or won't load leaves him all the time he wants, and
-  leaving the app stops them until he plays the line again. In Pictures the wrong drawings
-  are clear ones too, and never one that would also be right, that he hid, or that shares
-  over 70% of its shapes with another of the four.
 
-**The price drill** isn't notes or cards. `deck.json` has
+**The number drill** isn't notes or cards. `deck.json` has
 `drill: { prices: DrillPrice[] }` (optional, since an old offline deck lacks
 it): about 180 spoken prices generated by `deck/build.py`, each with `id`,
 `value` (riel, with dollars at `DRILL_RATE` = 4,000), `kind` (`riel` | `usd`
 | `mixed`), `display` ("$3 + 2,000 riel"), `km`, `r`, `spk`/`ctx` (vendor or
-driver) and `audio`/`audioSlow`. `lib/drill.ts` picks the rounds and the
-distractors (pure, unit-tested). In Say English the same list also has clock
+driver), `audio`/`audioSlow` and `words`, each word with what it says. In Say English the same list also has clock
 times (`kind: 'time'`) and phone numbers (`'phone'`), and every entry brings its
-three wrong answers (`wrong`: "$50" for "$15"). `drillSets()` says which of
-prices, times and phones a deck has; with more than one, `/drill/:kind` lets him
-switch on the first question and at the end. In Say Khmer a round has only amounts
-he has met the words of (`drillPool`, from the words of `lib/play/met.ts`; everything
-when that's fewer than ten), and in both apps it begins with small whole ones.
+three wrong answers (`wrong`: "$50" for "$15").
 
-`/drill/:kind/say` is the other way round (`components/play/SayNumbers.tsx`): he sees
-the amount, says it, then hears it, in the shell of the games. `sayNumbers` takes each
-amount once from the same list, in full and in his own voice, with the short ways as
-"Also works" (in Say English also the ones without a clip, `also`); it reads the ways from the ids (`-bong`, `-total`, `-riel`, `-short`,
-`-past`, `-oh`), so keep those when the build's rules change.
+A round (`dealDrill` in `lib/drill.ts`, pure, tested; the screen is `routes/Drill.tsx` in `Round`) is **five amounts to hear, then the same five to
+say**, in another order, never the one just heard first. Heard: four amounts to tap (`Choices`, which stay at the lower edge of the
+screen; keys 1 to 4), right or wrong by itself. Said: a Say card, "Not yet" or "Got it". After either, `PhraseTop` shows the number word by word.
+What is heard may be the short way people say it ("Short for …"), what is said is the full one in the learner's own voice, with the
+short ways as "Also works" (`sayNumbers`; it reads the ways from the ids: `-bong`, `-total`, `-riel`, `-short`,
+`-past`, `-oh`, so keep those when the build's rules change). Easy ones come first, and an amount of the last round doesn't come back in
+the next one. In Say Khmer a round has only amounts whose words the learner has met (`drillPool`; everything when that's fewer than ten).
+The end counts amounts, each once. `drillSets()` says which of prices, times and phones a deck has; with more than one,
+`NumberSwitches` stands over the first question and at the end, and `/drill/numbers` opens the last choice. `/drill/:kind/say`, once a drill of its
+own, leads to the round.
 
 **Sounds**, the pronunciation coach, isn't notes or cards either. The deck
 has `sounds?: SoundGuide[]` (missing from older decks), written by
@@ -261,8 +270,9 @@ Say Khmer's last is always `rhythm` (stress, no pairs). A guide has
 (`snd-<guide>-<n>`, permanent), an optional `note`, and two
 `PairWord`s `{ km, r, g, audio, audioM }`. Its `r` is the button's spelling,
 which differs from the lexicon's where both words share a romanization
-("thaa" for ថា). Every word a guide uses is in `lexicon`. Every exported
-`Lexeme` now has `audioM`, the male voice (Piseth) at normal speed, and, when
+("thaa" for ថា). Every word a guide uses is in `lexicon`. The ear drill (`routes/SoundDrill.tsx`) plays one word of a pair
+and asks which it was: ten questions in `Round`, with the missed pairs at the end. Every exported
+`Lexeme` has `audioM`, the male voice (Piseth) at normal speed, and, when
 the word has any, `sounds`: up to 3 guide ids, most important first.
 
 **Two apps, one build** (decisions/0007): the address decides the course.
@@ -419,23 +429,23 @@ interface StudyEvent {           // src/shared/api.ts
   never puts off saying what he can already hear. Never on the day he first heard it: it would be an echo, and
   the day would grow while he works. `pickNew` looks ahead over the whole day, so how many are new and how
   many are said for the first time is known in the morning.
-- **One way of counting: phrases** (`lib/work.ts`). `workLeft(queue)` is what Today promises ("3 new phrases · 4 to
-  say for the first time · 11 to review · 2 situations to practice"), `workDone(states, since)` what the end of
+- **One way of counting: phrases** (`lib/work.ts`). `workLeft(queue)` is what Today promises ("3 new phrases · 17 to
+  review"), `workDone(states, since)` what the end of
   the session reports, from the whole study day's answers, in the same words (`i18n/counts.ts`). A phrase counts
-  once, however many of its cards came: new if none of them had been answered, else said for the first time, else a
-  review; practice cards are situations. No screen shows a number of cards or answers. `tests/web/counts.test.ts`
+  once, however many of its cards came. `Work` keeps four numbers (new: none of its cards had been answered, said for the first time, review,
+  answer cards); on screen everything met before is a review (`components/WorkLine.tsx`). No screen shows a number of cards or answers. `tests/web/counts.test.ts`
   plays ten days in both courses and compares them every day.
 - **How well he knows a phrase** (`lib/knowledge.ts`): started (everything he has met), and among those known well
   and tricky. `countKnown` counts them for Today, the filters in Phrases, the themes and Stats, so a word has one number.
 - **New people**: `settleMinutes()` writes `NEW_PERSON` (10 minutes, 5 cards if he
-  turns them off, 2 practice cards) for whoever has no answer and never changed his
+  turns them off, 2 answer cards) for whoever has no answer and never changed his
   number, beside `settleAdult()`; `newPerDay` and `minutesPerDay` never overwrite each other.
 - **Catch-up days** (`day.ts` `catchUpGoal`; for people with a number). His usual day is the median
   number of different cards over his last 14 days with any answers, before
   today (cards, not answers: a new phrase takes several). When the reviews
   due today (done ones, and ones buried or suspended today, included) are
   more than 60 and more than 1.5 usual days, there are no new phrase or
-  practice cards and the goal is max(60, 1.25 × usual) reviews, never above
+  answer cards and the goal is max(60, 1.25 × usual) reviews, never above
   `maxReviewsPerDay`. That takes about as long as a usual day. They come in the order worth saving: the
   cards that lose the most recall by waiting one more day first (young ones,
   sliding fast), long-known ones later, and last the ones he has probably
@@ -452,7 +462,7 @@ interface StudyEvent {           // src/shared/api.ts
 - **Starting level** (`settings.levels[course]`, default 0; `lib/level.ts`):
   `computeStates` marks `skipped` on every new card of a note the level leaves
   out ("Starting levels" above), unless a card of that note is started or prioritized.
-  A situation he missed the last time starts its phrase too (`startedNotes`): he doesn't know it after all. And
+  An answer card he missed the last time starts its phrase too (`startedNotes`): he doesn't know it after all. And
   of such a phrase he says already, a listen card he never got is left out as well.
   Skipped cards leave the new queue and the forecast; nothing is written, so
   changing the level only changes which untouched cards are offered, and
@@ -490,9 +500,9 @@ interface StudyEvent {           // src/shared/api.ts
 - **The session** (`lib/studySession.ts`) sits on top of the queue; `buildQueue`
   knows nothing about it, and none of it is logged:
   - **First look:** a phrase with no history on either card shows its answer side
-    first ("New", Next, nothing to rate). Its question comes about 3 cards later,
+    first ("New phrase", Next, nothing to rate). Its question comes about 3 cards later,
     sooner when nothing else is left, and there are never more than 3 looks in a
-    row. Practice cards and conversations have none. Remembered in memory for the day.
+    row. Answer cards and conversations have none. Remembered in memory for the day.
     "I know this one" in its ⋯ menu is an Easy (rating 4); the first Got it on that phrase's Say card is then logged as
     one too (`ratingOf`), so it's asked once and not again a few minutes later.
   - **No instant repeats:** a learning card that isn't due yet comes back only after
@@ -511,35 +521,33 @@ interface StudyEvent {           // src/shared/api.ts
   - **The bar** (`bar` in the session): answers and first looks done, of those and what's still to come
     (`answersLeft` in `pace.ts`: a new phrase is 2). It never goes back (after a Not yet it waits; Undo takes back
     its step) and is full only when nothing is left. Today shows it too while a session is open.
-- **Practice cards** (decisions/0009) are scheduled like any card, with these
+- **Answer cards** (`reply`, "Answer them"; decisions/0009 and 0026) are scheduled like any card, with these
   differences:
+  - The other practice cards, scenes and turns, and answers that rest (`reply.rest`) are never asked and never due: `isDaily` in
+    `content.ts`, asked first thing in `buildQueue`. Their history stays and counts in Stats. One answered today on an older
+    version still counts as work done today: toward the goal of a catch-up day, the daily maximum and the new answer cards.
   - Their own new-card limit, `settings.practicePerDay` (default 5, 2 for new people, 0 = off),
-    on top of `newPerDay`; at most `MAX_NEW_TURNS` (2) new dialogues a day.
-    "Learn more" (extra mode) brings none; `?mode=practice` ("Practise N more
-    situations" on the done screens) brings a batch of 5.
-  - None until he has studied on 3 earlier days (`PRACTICE_AFTER_DAYS`).
-  - Which ones (`practice.ts`): a conversation when one is due (about one in
-    seven), then phrases he missed lately or finds tricky, then deck order
-    counted from where his level starts, and last phrases known well for over a
-    month. At most 2 a day from one theme. The same all day.
-  - A new one waits until the cards it builds on (`practicePrereqs`: reply →
-    the note's listen card and its reply phrase; scene → the say card; turn →
-    the dialogue and its linked phrases) are in review and were introduced
+    on top of `newPerDay`. "Learn more" (extra mode) brings none.
+  - None until the learner has studied on 3 earlier days (`PRACTICE_AFTER_DAYS`).
+  - Which ones (`practice.ts`): first what they lined up, then phrases they missed lately or find tricky, then the rest, and last
+    phrases known well for over a month. Among those alike, the hand-picked ones first (`reply.rank`), then deck order
+    counted from where the level starts. At most 2 a day from one theme. The same all day.
+  - **No echo:** an answer doesn't come back while it's among the last 10 new ones, unless that was more than 21 days ago, and no two
+    new ones of a day begin alike, up to the first pause ("Sure, …"). Answers are compared by their letters, not by phrase. What the
+    learner lined up is free of this, and so are reviews. Where nothing else is ready, the place stays empty.
+  - A new one waits until the cards it builds on (`practicePrereqs`: the note's listen card and the answer's own phrase)
+    are in review and were introduced
     `PRACTICE_SETTLE_DAYS` (3) study days ago. A note the starting level leaves
-    out counts as known. A phrase he marked "I know this one" rests, as its menu
-    says: its new ones wait until that card has come back once, unless he hid it.
-  - A new one of a topic he didn't pick never comes by itself, not even for a phrase
-    he knows or his level counts as known (`isForHim`, decisions/0017). One he has
+    out counts as known. A phrase marked "I know this one" rests, as its menu
+    says: its answer card waits until that card has come back once, unless it was hidden.
+  - A new one of a topic the learner didn't pick never comes by itself, not even for a phrase
+    they know or their level counts as known (`isForHim`, decisions/0017). One they have
     started keeps coming back.
-  - Never on the same day as a sibling: a new or due practice card waits while
-    its note (or its reply's phrase, a dialogue's linked phrases) has a card in
-    today's queue or answered today.
+  - Never on the same day as a sibling: a new or due answer card waits while
+    its note or its answer's phrase has a card in today's queue or was answered today.
   - No same-day steps (FSRS without learning steps): Got it on a new one comes
     back in 2 days, Not yet tomorrow.
-  - Only replies are asked, and not those that rest (`reply.rest`, `isDaily` in `content.ts`). The others keep their
-    history and are never due. One answered today on an older version still counts as work done today: toward the goal
-    of a catch-up day, the daily maximum and the new answer cards.
-  - Not counted as phrases: they are "situations", on Today, at the end and in Stats. The level's
+  - In Stats they are "situations answered". The level's
     "started" rule ignores them, so answering one never un-skips a note.
 
 ## Auth (optional: backup and other phones; decisions/0018)
@@ -708,7 +716,7 @@ each device sends one `DailyReport` per **finished** study day
 
 - **What's in it:** answers, new cards, minutes, repeat answers and how many
   passed, plus per-card answers and "Not yet"s (the 400 most-answered cards).
-  Practice cards' answers, passes and first answers come apart (`practice`),
+  Answer cards' answers, passes and first answers come apart (`practice`),
   so new cards and repeats keep meaning phrases.
   Also course, level, app build, installed-or-not, has-an-account-or-not, and the
   pace in five groups (`PACES`).
@@ -895,18 +903,18 @@ Say Khmer's address.
 | Route | Screen |
 |---|---|
 | `/welcome` | Old link: redirects to `/` (there's no sign-in screen) |
-| `/` | **Today**: a real opener that fits the hour, from phrases he has met and doesn't have to answer today (tap to hear, "Show one answer" for the reply; a plain "Hello" until then; `lib/openers.ts` has both apps'), the big Start button (for the first three study days, under it: "How many minutes a day do you have?" for whoever has minutes, not inside another app's browser, and a line with the starting level and Change; and at most one tip, see below) with the minutes big (from his own pace), under them what's in it, in phrases (zeros left out). Left in the middle, it says "About 5 minutes left" with the session's bar, and Continue. Then the row of games, drills and Sounds this deck has content for, and the week card: streak, phrases started and known well, a mini chart of minutes (in his first days or after a break: his phrases, and the best run from 3 days; no card while there is nothing to show). Once today's cards are done, one quiet "Learn 5 more" (extra mode), not while reviews are left over |
-| `/study` | **Study session** (the heart, see below). `?mode=extra` for a batch of new cards beyond today's (the scheduler's listen/say-only modes have no UI). Somebody new goes to Today first, where the first run is, whichever door he came through |
+| `/` | **Today**: a real opener that fits the hour, from phrases he has met and doesn't have to answer today (a `Phrase`, and "Show one answer" for the reply, another; a plain "Hello" until then; `lib/openers.ts` has both apps'), the big Start button (for the first three study days, under it: "How many minutes a day do you have?" for whoever has minutes, not inside another app's browser, and a line with the starting level and Change; and at most one tip, see below) with the minutes big (from his own pace), under them what's in it, in phrases (zeros left out). Left in the middle, it says "About 5 minutes left" with the session's bar, and Continue. Then the row of games this deck has content for, and the week card: streak, phrases started and known well, a mini chart of minutes (in his first days or after a break: his phrases, and the best run from 3 days; no card while there is nothing to show). Once today's cards are done, one quiet "Learn 5 more" (extra mode), not while reviews are left over |
+| `/study` | **Study session** (the heart, see below). `?mode=extra` for a batch of new cards beyond today's (any other mode opens an ordinary session; the scheduler's listen/say-only modes have no UI). Somebody new goes to Today first, where the first run is, whichever door he came through |
 | `/phrases` | **Phrasebook**, usable live in a conversation: search on top. First page: Saved, Recent (last 10 opened, this device only), a row that leads to the sets (`SetsRow`) and a tile per theme (`THEME_ART` drawing, "8 of 42 started"), his topics' first, then everyone's; themes of topics he didn't pick are behind "More topics", with their names under it (`lib/topics.ts`; the sets of Heading out too, by `pack.topic`), never in search. `?theme=food` lists a theme under sticky headings (`note.group` in `theme.groups` order; by shape until the deck has groups), `?show=started\|known\|tricky\|new\|saved` filters it or the whole deck (`lib/knowledge.ts`, the dots on the rows). On screen a theme is a "topic" too. The numbers theme opens with a link to the number drill, Say Khmer's emergencies with the numbers to call (`EmergencyNumbers`; above a search for "police" or "ambulance" too; when they were checked is in `lib/emergency.ts`). `/emergency`, a page of its own until December 2026, leads there. The address is the state, so Back works; `phrasebookMemory` keeps the scroll per view. Rows say whose line it is ("you say" / "you hear"), play the learner's own voice for anything they say, and hold to open a small menu (Show someone, Save, Learn it next). "Learn 10 of these next" on a theme and on Saved writes `prioritize` events; "Up next: 10 phrases" is read back from the log (`linedUp`) until he has started them, with Start now (today's session if it has one of them, or an extra one when today is done), Undo, and the next ten once five or fewer are left; their rows say "next". Under it, how many phrases of this list the starting level leaves out, with "Learn 10 of those". The search (`lib/search.ts`, on the phone, a few ms per key) covers every theme, the chosen one first: exact matches (English with short forms written out, romanization, Khmer, then word meanings), then "Sounds like" (`lib/soundAlike.ts`) and "Close matches" (most of the words, romanized ones too; last, what only a note mentions). In what order: what a phrase says itself, as whole words, before what only its `find:` words or meanings have; the less else it says the better; a phrase before a conversation; then what he learns early (his topics are in that order). One of the emergency phrases that matches well goes first; after "I …" or "can't …" what he says goes before what he only hears; a number in front ("one coffee") doesn't choose the phrase. A match begins where a word does, never across the end of one ("sex" isn't in "yes, expensive"); what a rude guest asks for (`RUDE`) finds Say English's refusals or nothing, never a guess. A set (its title or its `find:` words) and a theme or heading called what he typed are a row each on top, two at most, that open it; of a topic he didn't pick, below the phrases, and a phrase of such a topic shows its card's line ("to two students in the back") (`lib/places.ts`; a heading is `?theme=…&group=…`, Back returns to the search). An everyday English word no phrase has (`lib/ordinary.ts`) isn't guessed at by ear: it says it isn't there, and shows what the other words find as close matches. A Khmer word that is only a letter away from one it has is asked about ("Did you mean"). One's own age, in figures or words, is the phrase for one's age. Say English finds a Khmer sentence by its words when no phrase has it as it stands. A customer's message there with a greeting, a town or a figure in it ("hi, do you ship to Kampot?", "size 38") finds, as close matches, what the rest of it is about (`otherWays`). `tests/web/searchExam.ts` holds some 700 real searches with what must be among the first three, or first (95 % have to be right): change the ranking with that open. A pasted Khmer message is cut into words (`lib/khmerText.ts`) with phrases like it and possible answers; a number or price is said in Khmer (`lib/amounts.ts`, the price drill's rules; `lib/joinClips.ts` joins the words' clips). "I need this phrase" sends the query to the feedback list, only on that tap. Say English has it without sound-alikes, messages and prices; Khmer there is matched in one spelling (`oneSpelling`), with `find`'s Khmer words and the words of that meaning, and close matches need more in common. A tap on the box makes room (no title, chips or tab bar) until Cancel |
-| `/phrases/:noteId` | Phrase detail: full card back, a Him / Her voice switch where both exist (the learner's own is the default), **Show someone** (`?big=1`, on the list `?big=<noteId>`, so Back closes it; full screen, always black on white, script as large as fits, copy), a star (Saved), word chips (tap → word sheet, `?word=…` in the address so Back returns to it: audio, the 8 shortest phrases he has met, then all), in Say English Copy for the English line, "Send to a friend" (a clean link and the phrase in words), in Say Khmer "Ask a Khmer friend" (`/help?p=`, also in the flag sheet; not for adult phrases), for someone without answers one line on what this app is (also where his deck doesn't have the phrase, or hides it), learning status ("Left out" before the starting level; none while the first run is still due), "Learn it next" on a note nobody has started (a `prioritize` event), "Show it again" on one with a hidden card (`unsuspend`), flag. **Swipe** left/right (or ‹ 23 / 191 › in the top bar, the number only within a list, or ←/→) for the next/previous phrase: through the phrasebook list he came from (search, theme, filter or Saved / Recent; `phrasebookMemory.list`, link state `fromList`), otherwise every note in study order. Swipes `navigate(…, { replace: true })`, so Back returns to the list, which scrolls the last phrase into view (`history.scrollRestoration` is manual; screens place the scroll). Arriving by swipe autoplays (a dialogue plays through) if autoplay is on; neighbours' audio is prefetched |
-| `/level-check` | **Quick check** of the starting level, full screen with ✕: 12 phrases autoplay (replay, 🐢 slow), Show the meaning (Space), then Didn't know / Knew it (keys 1 / 2). The end shows the score and, if the level doesn't fit, offers the one below or above |
+| `/phrases/:noteId` | Phrase detail: full card back, a Him / Her voice switch where both exist (the learner's own is the default), **Show someone** (`?big=1`, on the list `?big=<noteId>`, so Back closes it; full screen, always black on white, script as large as fits, copy), a star (Saved), word chips (tap → word sheet, `?word=…` in the address so Back returns to it: audio, the 8 shortest phrases he has met, then all), in Say English Copy for the English line, "Send to a friend" (a clean link and the phrase in words), in Say Khmer "Ask a Khmer friend" (`/help?p=`, also in the flag sheet; not for adult phrases), for someone without answers one line on what this app is (also where his deck doesn't have the phrase, or hides it), learning status ("Left out" before the starting level; none while the first run is still due; a card that isn't asked any more only where it's hidden, for "Show it again"), "Learn it next" on a note nobody has started (a `prioritize` event), "Show it again" on one with a hidden card (`unsuspend`), flag. **Swipe** left/right (or ‹ 23 / 191 › in the top bar, the number only within a list, or ←/→) for the next/previous phrase: through the phrasebook list he came from (search, theme, filter or Saved / Recent; `phrasebookMemory.list`, link state `fromList`), otherwise every note in study order. Swipes `navigate(…, { replace: true })`, so Back returns to the list, which scrolls the last phrase into view (`history.scrollRestoration` is manual; screens place the scroll). Arriving by swipe autoplays (a dialogue plays through) if autoplay is on; neighbours' audio is prefetched |
+| `/level-check` | **Quick check** of the starting level, full screen with ✕: 12 phrases autoplay (replay, 🐢 slow), Show the meaning (Space), after which the phrase opens its words, then Didn't know / Knew it (keys 1 / 2). The end shows the score and, if the level doesn't fit, offers the one below or above |
 | `/packs`, `/play/…`, `/sounds`, `/drill/sounds`, `/record/:token` | Heading out and the games, the pronunciation coach, record mode: described above, under "Content model" and "Record mode" |
-| `/drill/prices` (`/times`, `/phones` where the deck has them) | **Price drill**, full screen like Study with ✕: 10 rounds, each autoplays a price (replay, 🐢 slow) with 4 answers (keys 1–4); green/red feedback, then the romanization + Khmer and Next (Space/Enter). Score at the end, Again / Done. `/drill/prices/say`: "Say it", the same ten the other way round, in `Round`. No events, scheduling or sync; the game's audio is prefetched at the start, and the drill audio is in the offline download |
+| `/drill/prices` (`/times`, `/phones` where the deck has them; `/numbers`: the last choice) | **The number drill**: described above, under "Content model" |
 | `/stats` | Time, streak, his phrases (started, known well, tricky: links to those filters) and themes he has begun; from three days on the calendar and the last 30 days (phrases or minutes); share remembered from 20 reviews on. Nothing that would read 0 |
 | `/admin` | **Admin** (admins only, lazy chunk): see "Admin" above |
 | `/about`, `/privacy` | Who is behind the app, and what it keeps (linked at the bottom of Settings) |
 | `/help` | **Check phrases** for anybody who speaks Khmer (Say Khmer's address only, outside the shell): see "Checking phrases" |
-| `/settings` | **Questions or feedback** first (`/settings#feedback` opens it), then study settings (baat or jaa, what he needs Khmer for in a sheet, starting level in a sheet, minutes a day or with those off a number of new cards, practice cards a day, autoplay, spelling on listen cards, Khmer script, the 18+ switch; max reviews, retention and day start keep their defaults and aren't shown), appearance, guide, sounds without signal (`/settings#offline`: three downloads), putting it on the Home Screen (phones), **Privacy** (share anonymous stats), Tell a friend, `/help` (Say Khmer: send it to somebody; Say English: open it), and at the bottom **Back up your progress** (make an account / sign in; with one: status, sign out, backup code, passkeys) and **Your data** (delete) |
+| `/settings` | **Questions or feedback** first (`/settings#feedback` opens it), then study settings (baat or jaa, what he needs Khmer for in a sheet, starting level in a sheet, minutes a day or with those off a number of new cards, at most how many new questions to answer a day, autoplay, spelling on listen cards, Khmer script, the 18+ switch; max reviews, retention and day start keep their defaults and aren't shown), appearance, guide, sounds without signal (`/settings#offline`: three downloads), putting it on the Home Screen (phones), **Privacy** (share anonymous stats), Tell a friend, `/help` (Say Khmer: send it to somebody; Say English: open it), and at the bottom **Back up your progress** (make an account / sign in; with one: status, sign out, backup code, passkeys) and **Your data** (delete) |
 
 Navigation: bottom tab bar on phones (Today · Phrases · Stats · Settings),
 centered column with top bar on desktop. Study is full-screen with no tab
@@ -930,7 +938,7 @@ first screen says what this is and that it's free. Then: baat or jaa
 (`settings.learner`, Say Khmer only; one tap says the word and goes on), the level
 (with the quick check for the levels that leave phrases out), what he needs it for
 (`settings.topics`, only if the deck has topics), and his first phrase as a real
-listen card and a real say card. The questions that need no phrases come first, so they
+listen card and a real say card (its words wait for a tap: `closed` in `PhraseTop`). The questions that need no phrases come first, so they
 don't wait for `deck.json`; what comes after them does (`WaitStep`, which also says when
 it takes long). The first and the level step let someone with an account sign in.
 Both answers are ordinary events. Skip counts as "no topics" (`[]`): `undefined`
@@ -947,70 +955,77 @@ rows (`spellings.ts`) say what `deck/khmer/sounds.yaml` and the web pages' and t
 
 - **Top:** ✕ to exit (progress is saved after every card), Undo, a progress bar without a number (the
   new/learning/due split is only in `data-*` attributes, for tests), flag and ⋯.
-- **Head** (`TaskHead`, decisions/0024): the top bar and under it a sign, a verb and one line
+- **Head** (`TaskHead`, decisions/0024 and 0026): the top bar and under it a sign, a verb and one line
   form one colored field that says the task. Gray: understand them; pale orange: say exactly
   this; solid orange: your own words. On the answer side it's one row with the question.
-  `taskOf` picks the task (on a your-turn card it follows the step), the words are in
+  `taskOf` picks the task (in a conversation with a part for the learner it follows the step), the words are in
   `i18n/cards.ts`, and everything on the field takes its colors from `.task-head` in app.css.
-- **Under it** one thing is big, what others say is ink, what he says is orange
+- **Under it** one thing is big, what others say is ink, what the learner says is orange
   (`components/Bubble.tsx`), and what's longer than the screen fades out above the buttons
-  (`MoreBelow`). The big button is quiet and says what comes ("Show the meaning").
-- **First look:** the answer side with "New phrase" as its head ("Seen once" when he closed the app before
-  its question: `lookedBefore`, a list in localStorage). First in its ⋯ menu "I know this one": an ordinary answer,
+  (`MoreBelow`). The big button is quiet and says what comes ("Show the meaning"). On a front only that button and the empty space
+  show the answer: a tap on a bubble, a help or the spelling is for what's in it.
+- **A phrase opens** (`components/Phrase.tsx`, `word/tap.ts`; decisions/0026). Wherever one stands with its meaning, a tap plays it and opens its words, its
+  script and its slow sound under it; a second tap closes it silently, and one is open at a time. The sign is a dotted line under each
+  word. A tap on a word opens its sheet, which plays it and says first what it means here ("Here: …"), then what else it can mean.
+  `WordHost` holds the sheet: in study and in a round (`leaves={false}`) it has five phrases and nothing that leads away, and the
+  screen's keys wait. Pages that keep the word in their address (`?word=`) use `WordInAddress`. Before the answer is out, a word's sheet lists no
+  phrases (`useAlone`): one of them is often the answer. Rows that lead to a phrase's page (lists, search, sets) stay links. A bit in a
+  note that is one word opens its sheet, a longer one its words; what an older deck or the lexicon has no words for only plays.
+- **First look:** the answer side with "New phrase" as its head and everything about the phrase in its box. First in its ⋯ menu "I know this one": an ordinary answer,
   Easy (4), that takes no place of the day's new ones (20 a day at most, `KNEW_MOST`). Not beside Next, which stands
   where the big button and "Not yet" always are.
   A phrase only others say (`dir: L`) has the gray field, "Someone says this to you" and an ink play button.
-- **Listen front:** its listen line ("💆 massage lady, at the end"), then a large
-  circular play button that autoplays and pulses while playing. Below it a
-  "Show spelling" ghost button, which the romanization takes the place of, and the
-  🐢 slow pill. Nothing moves when a spelling of one line comes.
-- **No sound:** a clip that fails, or doesn't start within 2.5 s, is said under
-  the button ("Can’t load the sound", Try again; offline also a link to the
-  download in Settings, with the name of the row that has this sound). `useAudioTrouble` in `lib/audio.ts`, `SoundTrouble`.
-  A late clip still plays and the line goes away.
-- **Tricky phrases** (`isTricky`) carry a "Tricky one" chip on their front.
-- **Dialogue front** (a listen card with `lines`): its scene line, the big play
+- **Listen front** (`HeardFront`): its listen line ("💆 massage lady, at the end"), then a large
+  circular play button that autoplays and pulses while playing, in the same place on every one of these cards. Below it
+  "Show spelling", which the romanization takes the place of, and the
+  🐢 slow pill. Nothing moves when a spelling of one line comes, and a tap on it plays the phrase.
+- **No sound:** a clip that fails, or doesn't start within 2.5 s, is said right under
+  its play button ("Can’t load the sound", Try again; offline also a link to the
+  download in Settings, with the name of the row that has this sound), on every side and for every phrase on it. `useAudioTrouble` in `lib/audio.ts`, `SoundTrouble`.
+  What couldn't be heard can then be read, and that doesn't count as a help. A late clip still plays and the line goes away.
+- **Conversation front** (a listen card with `lines`): the same front without "Show spelling". The big play
   button plays the whole conversation (each line's clip in turn, ~450 ms
   apart; `playSequence` in `lib/audio.ts`), a row of dots marks the line
   playing (no text), and 🐢 slow plays the slow clips in
   turn. Any other sound, `stopAudio()`, the next card, leaving the screen, or the
   phone pausing it (a call, the lock screen) ends a sequence. The
-  back (`DialogueBack`, also the phrase page) has the title, play all, and the
-  transcript, a chat: one bubble per line (his on the right) with the speaker, romanization, English, Khmer
-  script (if shown) and that line's play button. A tap on a line opens it in
-  place, one at a time: bigger, slow, and its words with their meaning
-  (`line.words`); a word opens the word sheet, or just plays in the games.
+  back (`DialogueBack`, also the phrase page) has the line, a small drawing, the title, what happened (`gist`, then the big line), play all, and the
+  transcript, a chat: one bubble per line (the learner's on the right), each a `Phrase`. While the whole conversation plays,
+  opening a line is silent.
 - **Say front:** the drawing (if it has one), the English big, in quotation
-  marks; above them, only where it decides the Khmer, a line (who he's
-  talking to) and, on an answer, what was said to him in a bubble. A tricky
-  phrase also offers "First word" (free: it doesn't suggest Not yet).
-- **Practice fronts** have one sentence more the first time on a device (`FirstTime`). Wherever the words are his own, his
-  line stands on the right as an empty bubble, "You" and three dots (`YourLine`), and the answer side fills it. Reply
-  (`AnswerThem`, also in Comebacks): the note plays in their bubble on the left (every other review in the second voice, when
-  there is one), with 🐢 slow and "Show what they said". Scene (`Moment`): the scene as running text, "Give me an idea" (the
-  phrase's English) beside his bubble. Your turn (`TurnFront`): the talk so far as small bubbles (theirs without
-  words until he has answered them; what's behind him is gray), then what he wants to say, with "First word" as the hint, and the last bubble plays theirs again; the big button walks the steps (Start, Skip to my turn, Show my
-  line, Go on), nothing moves on by itself once his line is shown, and a tap on the card does nothing; when the last line ends the
-  transcript appears, and the head asks whether he could have kept it going.
-  A line with a `cue` is told like a scene, one without is given word for word, in quotation marks
-  in his bubble. The current step is scrolled into view, and a line of theirs that won't load is shown as text.
+  marks; above them, only where it decides the Khmer, a line (who they're
+  talking to) and, on an answer, what was said to them as plain text ("They say: …"). What is only about the phrase leaves the quotation
+  marks and stands under them, small: brackets at the end ("men say it") and the other half of "Hi / hello" (`lib/aside.ts`). A tricky
+  phrase (`isTricky`) also offers "First word" (free: it doesn't suggest Not yet). Held sideways, or where the sentence wouldn't be in sight, the drawing gives way.
+- **Answer front** (`ReplyFront`): the note plays in the other person's bubble on the left, always in the voice it has on its listen card,
+  with 🐢 slow and one help, "Show what they said", which opens into a `Phrase`. On the right the learner's own line is still
+  empty, "You" and three dots (`YourLine`). Only after the first help the dots become "Give me an idea": the answer's meaning in the learner's language.
+  Either one marks Not yet. The first answer card on a phone has one sentence more (`FirstTime`), and so has the first conversation in Your part.
 - **Reveal:** tap anywhere on the card, press Space, or tap the "Show"
-  button. The back slides up. Audio plays on the back: the phrase, or on a
-  reply card his reply (a your-turn card has just played). With automatic
+  button. The back slides up. Audio plays on the back: the phrase, or on an
+  answer card the answer. With automatic
   sound off nothing does, nor his own line in a conversation.
-- **Back** (`NoteBack`): drawing, romanization big (accent colour) with the Khmer
-  script small under it, English (it comes first on a first look and a listen card), play and
-  slow, word chips (tap → word sheet), and a box: when you hear or say it, reply, note (inline
-  Khmer rendered as tappable romanization). Actions: ⚑ flag, ⋯ (on a first look "I know this one";
-  bury, suspend, save, open in Phrases). Under the sound: "Also right" (`same`,
-  say cards) or "Also works" (`also`, scenes; on a reply card the other notes whose `lead.answers` is this one). A phrase with `chunks` has
-  "Build it up" under play: its pieces from the end, one tap each. The phrase stays where it is, with
-  the piece he's at in orange and the rest pale, and the play button plays that piece;
-  highlighted after a miss and on a tricky phrase, never opened by itself.
+- **The answer side has one order on every card** (`NoteBack`, `ReplyBack`, both with `PhraseTop`): who and where, small · what they said, as a
+  `Phrase` in its bubble (only Answer them) · drawing · phrase, Khmer
+  script and meaning (the meaning first on a first look and a listen card) · play and
+  slow · its words, always open · "Build it up" (not on a listen card) · one box. The box has, each with its label: the situation (only on a first look and the phrase's page), "Also
+  works", the question it answers, the reply, and the note (inline Khmer rendered as tappable romanization). Every phrase in it opens.
+  On Answer them all of the answer stands in the learner's own bubble, its words too, "Also works" stands right under that, and the one note is the answer's own if it has one, otherwise the one about what
+  they said (`aboutTheirs`).
+  - "Also works" (`lib/otherWays.ts`), at most two: after a Say card the phrases with the same English (`same`), after an answer the
+    hand-picked ones (`reply.also`) and then the other notes whose `lead.answers` is this one.
+  - **In sight:** the phrase, its sound and the first row of its words. The drawing gets lower for them and leaves below 56 px
+    (`useInSight` in `PhraseTop`); if that isn't enough for the phrase and its sound, the page starts a little lower.
+  - Actions: ⚑ flag, ⋯ (on a first look "I know this one";
+    bury, suspend, save, open in Phrases).
+  - A phrase with `chunks` has
+    "Build it up" under its words: its pieces from the end, one tap each. The phrase stays where it is, with
+    the piece he's at in orange and the rest pale, and the play button plays that piece;
+    highlighted after a miss and on a tricky phrase, never opened by itself.
 - **Romanization shown big** (`Roman`) breaks only between words, never at a
   hyphen, and goes one size down rather than onto a third line.
 - **Rating bar:** bottom thumb zone. Not yet / Got it. Keys 1 and 2,
-  Space = Got it. Undo the last thing with `u` or the arrow in the top bar (at the
+  Space = Got it. Undo the last thing with `u` or the arrow in the top bar (a help that was opened stays remembered; at the
   end of a session top right), a hidden or skipped card also in the message about it.
 - **End:** what he did, in the words Today promised it in, and the time; up to 3
   phrases he missed today to hear once more (2 on a short phone), and
@@ -1018,8 +1033,7 @@ rows (`spellings.ts`) say what `deck/khmer/sounds.yaml` and the web pages' and t
   that he got right today or knows well, then ones from everyone's list that he knows well, and never the one
   that came first the last time while there's another (`lib/offered.ts`, this device only).
   The rest is derived from the log (`endPicks.ts`). Where there's a recorder (`SOUNDS_ON`), "Say
-  it to your phone" under it opens the phrase's page there (`#say`). Then a big "Done", and quiet offers of more practice or
-  more new phrases.
+  it to your phone" under it opens the phrase's page there (`#say`). Then a big "Done", and a quiet "Learn 5 more".
 
 **In the middle of something** (study, a game, a drill, the quick check: `isBusy` in `App.tsx`)
 "New version available" waits until he's back on a screen with tabs, and while something couldn't be saved.
@@ -1062,7 +1076,7 @@ screens are in `components/trust/`, their texts in `lib/i18n/trust.ts`.
   again when he comes back with room (`retrySettings`). A first run of which nothing was kept is asked again next time. As the app opens, `checkRoomAtStart`
   (lib/events.ts) looks whether the phone still takes nothing, and whether answers went with the app last time
   (a mark in localStorage, which has room of its own): Today says both, until a save works.
-- **A sound that won't load:** `SoundTrouble` on a card's front and under the play button of a phrase page (offline with the way to the download, but not in the first run); anywhere else `Notices`
+- **A sound that won't load:** `SoundTrouble` right under its play button on a card, in a round, in the quick check, the first run and on a phrase page (offline with the way to the download, but not in the first run); anywhere else `Notices`
   says it once, until he leaves that screen, and again only after a sound has played. On a phrase page (its answer), in the phrasebook and in a set it adds
   the way out: let them read it.
 
@@ -1071,10 +1085,11 @@ don't come with it, so nothing promises that they do. Today, once it has been up
 saves what today's cards play by themselves (`lib/nextSounds.ts`; again when he picks more minutes), each finished session the
 sounds of about the next 30 cards, and once someone has an answer the basics are saved too: the emergency phrases,
 the first 40 phrases of the course, and the first phrases of each of his topics, in his own voice (`basicSounds`; on Today, after a session, and 15
-seconds after any start). Opening a set for one occasion saves its sounds (`packSounds`), and so does Today for the one it offers. Only the normal speed, and with limits in clips that keep tomorrow's and the basics to
-about 3 MB; none of it with the browser's data saver on or on a full phone. Settings offers three downloads,
-smallest first (`lib/soundSets.ts`): what he has met and the new phrases of two weeks, with what Today's games play with
-them (the numbers, Mix it up's sentences and their words, the sets of the next three days; about 18 MB for a newcomer, and what he has met
+seconds after any start). Today saves the sounds of the set it offers (`packSounds`). Only the normal speed, and with limits in clips that keep tomorrow's and the basics to
+about 3 MB; none of it with the browser's data saver on or on a full phone. Opening a set saves its slow sounds as well (`setSounds`, about 1.4 MB), and the card on screen
+and the next three save everything they can play, their words too (`cardSounds`, `cardWords`). Settings offers three downloads,
+smallest first (`lib/soundSets.ts`): what he has met and the new phrases of two weeks, with what Today's games play
+(the numbers, Sounds, the sets of the next three days; about 18 MB for a newcomer, and what he has met
 comes on top), his topics with their sets, and everything (about 300 MB: every text in the deck that ends in `.mp3`). More than 30 MB
 is asked once. Each is only a list of clips, so what is saved counts for all three. A download runs in
 `lib/audio.ts` (`audioDownload`), so it goes on while he is elsewhere in the app and can be stopped.

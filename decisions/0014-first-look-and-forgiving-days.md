@@ -1,7 +1,7 @@
 # 0014 — Meet a phrase before it's asked, and forgive a missed day
 
 date: 2026-12-22
-status: accepted
+status: accepted, in parts replaced by 0026
 
 The December audit found two places where the app worked against the learner.
 

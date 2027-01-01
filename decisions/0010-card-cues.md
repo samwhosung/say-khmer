@@ -1,7 +1,7 @@
 # 0010 — Card cues: each side of a card shows the line it needs
 
 date: 2026-11-27
-status: accepted
+status: accepted, in parts replaced by 0026
 
 On a Say card reading "Just a tiny bit", the context was easy to miss. Two things were wrong.
 

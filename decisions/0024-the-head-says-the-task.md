@@ -1,7 +1,7 @@
 # 0024 — The head of a card says what to do
 
 date: 2026-12-24
-status: accepted
+status: accepted, in parts replaced by 0026
 
 Somebody who studies every day couldn't see at first glance which card was what, and kept translating the card instead of answering it. `listen` and `reply` looked almost the same, so did `say` and `scene`, and the task stood in small gray print under the material. Now every card has one colored field at the top, always in the same place, with a sign, a verb and one line, and it has three tones, by whose words count: **gray**, understand them; **pale orange**, say exactly this; **solid orange**, your own words, so don't translate. Rejected: a chat with an empty orange bubble for what he is to say, a bean in the corner that shows the task, and two halves with a full or empty bubble (all fine cards, but shrunk to 18 pixels their `listen` and `reply` were only 1.1 to 3.4 times as far apart as two cards of one kind, against 5.9 for the field and 1.4 before); cards of one kind in short runs (mixing helps memory, and the head makes the change plain); and a screen that explains the kinds.
 

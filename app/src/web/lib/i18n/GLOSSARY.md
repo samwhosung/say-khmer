@@ -39,12 +39,11 @@ Outside React (lib code, thrown errors), use `tr('area')`. An English function w
 | Phrases (tab), phrase | ឃ្លា |
 | Stats (tab) | ស្ថិតិ |
 | Settings (tab) | ការកំណត់ |
-| card | never កាត on screen (a loanword nobody uses for this): a phrase is ឃ្លា, what's asked is សំណួរ. No count of cards or answers either: everything is counted in ឃ្លា (counts.ts), practice cards in ស្ថានការណ៍ |
+| card | never កាត on screen (a loanword nobody uses for this): a phrase is ឃ្លា, what's asked is សំណួរ. No count of cards or answers either: everything is counted in ឃ្លា (counts.ts); only Stats and the limit in Settings count answer cards, in ស្ថានការណ៍ |
 | new (cards) | ថ្មី |
 | to review, reviews | ឃ្លាត្រូវរំលឹក, ការរំលឹក (never without its noun: រំលឹក alone reads as "remind") |
 | started; known well; tricky (how well he knows a phrase, the same on every screen) | បានចាប់ផ្តើម; ចាំច្បាស់; ពិបាកចាំ |
-| say for the first time | និយាយលើកដំបូង |
-| situation (a practice card) | ស្ថានការណ៍ |
+| situation (who says a phrase, and where; also “When you hear it”) | ស្ថានការណ៍ |
 | listen; understanding it | ស្តាប់; ស្តាប់យល់ |
 | say; saying it | និយាយ; និយាយបាន |
 | Got it (pass) | ចាំបាន |
@@ -83,17 +82,18 @@ Outside React (lib code, thrown errors), use `tr('area')`. An English function w
 | install (the app) | ដំឡើង |
 | guest, customer, passenger | ភ្ញៀវ |
 | foreigner | ជនបរទេស |
-| practice (reply, scene, your turn: decisions/0009) | ហាត់ឆ្លើយ, by kind ឆ្លើយតប, ស្ថានការណ៍, ដល់វេនអ្នក; how well he does the last: និយាយក្នុងសន្ទនាបាន |
-| reply (card); answer back | ឆ្លើយតប; ឆ្លើយគេវិញ |
-| scene, situation | ស្ថានការណ៍ |
-| your turn | ដល់វេនអ្នក |
+| Answer them (the card); answering questions (Settings, Stats); how well it goes (a phrase’s page) | ឆ្លើយគេវិញ; ហាត់ឆ្លើយ; ឆ្លើយតបបាន |
+| You could say (over the learner’s answer, everywhere) | អាចនិយាយថា |
+| Also works (another right answer) | និយាយបែបនេះក៏បាន |
+| Give me an idea (the second help on an answer card) | សុំគំនិតមួយ |
+| your turn; compare (your line, with what you said) | ដល់វេនអ្នក; ប្រៀបធៀប |
 | hint | ជំនួយ |
 | tricky (a phrase he keeps missing) | ឃ្លាពិបាកចាំ |
 | known well | ចាំច្បាស់ |
 | continue (today's session) | រៀនបន្ត |
 | catching up (after days off) | រំលឹកឲ្យទាន់ |
 | day off (allowed in a streak) | សម្រាក 1 ថ្ងៃ |
-| They say (the bubble over an answer, decisions/0010) | គេថា |
+| They say: … (the question over a phrase to say, decisions/0026) | គេថា៖ … |
 | optional | មិនចាំបាច់ (not ស្រេចចិត្ត); after a question មិនសរសេរក៏បាន |
 | Answers (a phrase page: the question it answers) | ឆ្លើយនឹង |
 | build it up (a long phrase, piece by piece) | ហាត់ម្តងបន្តិចៗ |
@@ -101,9 +101,8 @@ Outside React (lib code, thrown errors), use `tr('area')`. An English function w
 | theme; topic (what he needs English for, decisions/0017) | ប្រធានបទ (one word for both: on screen they're the same thing) |
 | you say; you hear (whose line it is) | សម្រាប់និយាយ; សម្រាប់ស្តាប់ (អ្នកនិយាយ alone reads as "speaker") |
 | round (of a practice game); another round | ជុំ; លេងមួយជុំទៀត |
-| Not yet; I had it (after a try in a practice game) | មិនទាន់បាន; និយាយបាន |
-| Comebacks (answer at once) | ឆ្លើយភ្លាម |
-| Your part (in a conversation) | ហាត់សន្ទនា (never តួរបស់អ្នក: a game character) |
+| Not yet; Got it, where the words were the learner’s own (an answer card, in study and in a game) | មិនទាន់បាន; និយាយបាន |
+| Your part (in a conversation); not played yet; played | ហាត់សន្ទនា (never តួរបស់អ្នក: a game character); មិនទាន់ហាត់; ហាត់រួចហើយ |
 | Heading out (sets for one occasion); warm up | ត្រៀមខ្លួន; ហាត់ត្រៀម |
 | Numbers (the drill: hear them, say them); price, time, phone number | លេខ; តម្លៃ, ម៉ោង, លេខទូរស័ព្ទ |
 | Sounds; ear drill | សំឡេងពិបាក (សំឡេង alone is the volume); ហាត់ស្តាប់សំឡេង |
@@ -111,6 +110,7 @@ Outside React (lib code, thrown errors), use `tr('area')`. An English function w
 | microphone | មីក្រូហ្វូន (as Android and Chrome spell it) |
 | browser | Chrome ឬ Safari where it fits: few people know កម្មវិធីរុករក |
 | They answer (the other person's reply) | គេឆ្លើយថា |
-| They say (over the question a phrase answers) | គេនិយាយថា |
+| They say (over the question a phrase answers, in its box) | គេនិយាយថា |
+| Here: …; Also: … (a word’s sheet: what it means in this phrase, and what else) | នៅទីនេះ៖ …; ន័យផ្សេងទៀត៖ … |
 | minutes a day (how much he has; decisions/0019) | រយៈពេលរៀនក្នុងមួយថ្ងៃ (នាទី) |
 | off (a choice in a row of numbers) | មិនកំណត់ (បិទ reads as "close") |

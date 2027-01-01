@@ -1,7 +1,7 @@
 # 0015 — Practice games: free, on phrases he has met
 
 date: 2026-12-23
-status: accepted
+status: accepted, in parts replaced by 0026
 
 The daily session is the part that teaches. What was missing is a reason to come back to phrases he knows: before going out, for five minutes in a tuk-tuk, or because it's fun.
 
