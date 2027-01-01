@@ -2334,7 +2334,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ប៉ុន្មាន: how many, ទៀត: more, បាន: get, បង: (bong)}
+  gloss: {ប៉ុន្មាន: how many, ទៀត: more, បាន: get, បង: (to you)}
   scene: You paid for everyone's hotel rooms on the trip yourself, and now you're handing in the papers.
   chunks: "ប៉ុន្មាន ថ្ងៃ ទៀត | បាន លុយ វិញ បង?"
   find: "reimbursement, refund, expenses, when will i be paid back"

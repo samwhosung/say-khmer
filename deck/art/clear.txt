@@ -1,5 +1,5 @@
 # Drawings that say their phrase without any words: a tester who saw only the picture guessed it.
-# Only these are used in the Pictures game, where a drawing has no caption. Take an id out when you redraw it.
+# The tiles of the themes use these. Take an id out when you redraw it.
 a-car-hit-me
 a-cold
 a-few-days-ago

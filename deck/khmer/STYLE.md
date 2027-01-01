@@ -542,8 +542,8 @@ never-list) and `art/THINGS.md` lists the objects. For a new or reworded card:
 2. Draw it, look at it (`node art/sheet.mjs out.png <id>`, then `--thumbs`),
    and fix every LINT line.
 3. Show the picture alone to someone fresh. If they don't land on this phrase,
-   change it. If they say it outright, add the id to `art/clear.txt` (only
-   those are used in the Pictures game).
+   change it. If they say it outright, add the id to `art/clear.txt` (the
+   tiles of the themes use those).
 4. `node art/build.mjs` writes `../app/content/art.json`; the
    phrases without a drawing are listed in `out/undrawn.txt`.
 
@@ -582,6 +582,9 @@ The order of the groups is the order on screen; inside a group the app keeps
 study order.
 
 ## Sentence patterns ("Mix it up")
+
+The app has no game for these sentences any more (decisions/0026), so don't write
+new ones. They stay in the deck for older apps, with the rules they were written by.
 
 `patterns.yaml` turns phrases he knows by heart into sentences of his own: a
 frame with one slot and 10-18 fillers made of words other phrases taught him.

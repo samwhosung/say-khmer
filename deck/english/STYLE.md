@@ -255,6 +255,9 @@ type when this set is what they need: the search shows it as a row above the phr
 
 ## Sentence patterns
 
+The app has no game for these any more (decisions/0026): don't write new ones. They stay in the deck for older apps, with the rules
+they were written by.
+
 `english/patterns.yaml`, "Mix it up": a frame and at least 8 whole sentences made with it.
 
 ```yaml
@@ -297,7 +300,7 @@ else in a number ("oh" is a zero).
 - `art: <id>` borrows Say Khmer's drawing. Look at it first (`node art/sheet.mjs out.png <id>`): the orange bean is the
   learner, so in a job scene the roles are often the wrong way round. Words (food, days, numbers, places) nearly always work.
 - Own drawings go in `english/art/<name>.mjs`, written like `art/cards/*.mjs` with the rules of `art/KIT.md`. The ones that
-  say their phrase without words go in `english/art/clear.txt`, one id per line (for the Pictures game).
+  say their phrase without words go in `english/art/clear.txt`, one id per line (for the tiles of the themes).
 - The build writes them to `app/content/art-en.json`. It needs Say Khmer's `art.json` and `deck.json` in `app/content`.
 
 ## Checking your work

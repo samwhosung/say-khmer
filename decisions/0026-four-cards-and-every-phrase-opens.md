@@ -20,7 +20,7 @@ Now there is less, and it is the same everywhere. This replaces parts of 0009 (s
 Daily study asks **Listen** (a phrase or a conversation), **Say this** and **Answer them**, and shows a **New phrase** before it's asked.
 
 - **Scenes and conversation turns aren't asked any more.** A scene asked for a phrase that its Say card asks for already; a turn took as long as half a dozen cards, and the game Your part does the same better. One rule takes them out, `isDaily`, before anything is counted, so nothing stays due for ever. They stay in the deck: ids are forever (0003), older apps still use them, and what people answered counts in their Stats.
-- **Weak answers rest** (`reply_card: false`). Say Khmer asks 665 of its 922 questions (610 of 848 in the woman's deck), Say English 1,149 of 1,517. A question stays if it calls for an answer, most people would answer the same kind of thing, the line says who is talking and the one fact nobody could know, and it isn't the fifth for everyone with the same answer. 93 of Say English's rest only until a Khmer speaker has read a better line.
+- **Weak answers rest** (`reply_card: false`). Say Khmer asks 665 of its 922 questions (610 of 848 in the woman's deck), Say English 1,149 of 1,517. A question stays if it calls for an answer, most people would answer the same kind of thing, the line says who is talking and the one fact nobody could know (40 questions of Say English that anybody could ask, like "What's your name?", have no line), and it isn't the fifth for everyone with the same answer. 93 of Say English's rest only until a Khmer speaker has read a better line.
 - **No echo.** An answer doesn't come back while it's among the last ten new ones, unless that was more than 21 days ago, and no two new ones of a day begin alike. Six simulated learners: with 7 days in place of 21 the rule did almost nothing, and with 21 nobody got fewer new cards.
 - **Today counts two things:** new phrases, and what there is to review. Saying a phrase for the first time and answering one are reviews too: whoever plans a morning only wants to know what is new.
 
@@ -42,7 +42,7 @@ Who and where · what they said (only Answer them) · the drawing · the phrase,
 
 ## Tap anything
 
-A phrase that stands with its meaning has a dotted line under each word and opens where it stands: on cards, in notes, in games, in the greeting, the quick check, the search and the first run. The word's sheet says first what the word means *here*, then what else it can mean.
+A phrase that stands with its meaning has a dotted line under each word and opens where it stands: on cards, in notes, in games, in the greeting, the quick check, the search and the first run. The word's sheet says first what the word means *here*, then what else it can mean. One thing only plays: a bit of English inside a note of Say English with a word the lexicon doesn't have (253 of 2,677).
 
 In study and in a round nothing leads away: the sheet shows five phrases and no links. On a front, before the answer is out, it shows none, because the answer was often one of them. Rows that lead to a phrase's page stay links.
 

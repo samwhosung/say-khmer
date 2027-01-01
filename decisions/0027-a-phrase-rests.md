@@ -17,11 +17,14 @@ Now:
 - **The session opens with ten cards of the phrases had longest ago,** also when catching up. Then comes what was missed the last time, so whoever stops early gets to it, then the others.
 - **Saying a phrase for the first time isn't held back:** a new person says their first phrases the next day. Of those it's time to say, the ones that don't rest go first.
 
-No due date changes, and nothing new is stored: the log gives the same dates as before, and an older version on another phone goes on as it did. What rests isn't counted as waiting, so there are fewer catch-up days.
+No due date changes, and nothing new is stored: the log gives the same dates as before, and an older version goes on with its own rules. What rests isn't counted as waiting, so there are fewer catch-up days.
 
 ## What it costs
 
 - The easy repeats are gone, so a little more is missed: in simulated study one to four reviews in a hundred. As many phrases are remembered after three months.
+- Whoever keeps studying on a second phone with an older version does lose a little: that phone still brings yesterday's phrases, and this one then lets them rest again. In simulated study it was 11 phrases of 515 after three months with every other day on the old phone, and 6 with one day in five. Updated within a month, there was no difference to be seen.
+- The first day after a break can be longer than before. What rests doesn't count, so a pile often stays under the line for a catch-up day, which is one and a half times the minutes. The days after it are shorter.
+- After a rollback, or on a phone that hasn't updated, a day that was finished shows reviews again. Nothing is lost.
 - New people meet their first answer cards some days later: those wait for a phrase that has rested as well.
 
 ## Rejected
