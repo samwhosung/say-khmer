@@ -162,6 +162,23 @@ test('Ear drill: hear a word, pick it, right and wrong, compare, ten questions, 
   await expect(page.getByRole('link', { name: new RegExp(esc(guide.title)) }).first()).toContainText('Best 9/10')
 })
 
+test('only the missed ones again is no best score, also when that is all ten', async ({ page }) => {
+  await start(page)
+  await page.goto('/drill/sounds')
+  const round = async (right: boolean) => {
+    for (let i = 1; i <= 10; i++) {
+      const { word, other } = await current(page, i)
+      await answers(page).getByRole('button', { name: label(right ? word : other), exact: true }).click()
+      await page.locator('footer').getByRole('button', { name: /^Next/ }).click()
+    }
+    await expect(page.getByRole('heading', { name: `${right ? 10 : 0} of 10` })).toBeVisible()
+  }
+  await round(false)
+  await page.getByRole('button', { name: play.en.round.onlyThese(10) }).click()
+  await round(true)
+  expect(await page.evaluate(() => localStorage.getItem('kd-sound-best') ?? '')).not.toContain('10,"total"')
+})
+
 test('Back from the drill returns to the list, and the list’s back arrow goes to Today (not the drill)', async ({ page }) => {
   await start(page)
   await seedAnswers(page, ['hello:listen']) // the strip on Today waits until the first day is done

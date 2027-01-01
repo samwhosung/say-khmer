@@ -50,7 +50,7 @@ const en = {
     listen: 'Listen',
     say: 'Say it out loud',
     tapNext: 'Tap Next',
-    comesBack: 'A few cards later, you’re asked about it, and once more later that day. Then it comes back a day or two later, then less and less. That’s how it sticks.',
+    comesBack: 'A few cards later, you’re asked about it, and once more later that day. Then it comes back a few days later, then less and less. That’s how it sticks.',
   },
   /** Panel 3, the Khmer course only: the romanization sound guide (its rows live in IntroSheet). */
   spelling: {
@@ -101,7 +101,7 @@ const km: typeof en = {
     listen: 'ស្តាប់',
     say: 'និយាយតាមឲ្យឮៗ',
     tapNext: 'ចុច “បន្ទាប់”',
-    comesBack: 'បន្តិចទៀត យើងនឹងសួរអ្នកពីឃ្លានេះ ហើយសួរម្តងទៀតនៅថ្ងៃដដែល។ មួយពីរថ្ងៃក្រោយសួរទៀត រួចយូរៗម្តង។ ធ្វើបែបនេះទើបចាំបានយូរ។',
+    comesBack: 'បន្តិចទៀត យើងនឹងសួរអ្នកពីឃ្លានេះ ហើយសួរម្តងទៀតនៅថ្ងៃដដែល។ ពីរបីថ្ងៃក្រោយសួរទៀត រួចយូរៗម្តង។ ធ្វើបែបនេះទើបចាំបានយូរ។',
   },
   // Never shown: the English course has no romanization panel.
   spelling: {

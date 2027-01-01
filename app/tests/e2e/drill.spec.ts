@@ -219,6 +219,25 @@ test('whether he was right is in sight on small phones and with big text, howeve
     }
 })
 
+test('the first question can be played again with very big text, where the choice of numbers takes two rows', async ({ page }) => {
+  await start(page)
+  // 360 and 320 px wide at 150 %. On the narrowest, riel and phone numbers take two lines each, and half of the play button is still behind them.
+  for (const [width, height] of [[240, 493], [240, 430], [213, 378]])
+    for (const drill of width > 213 ? ['prices', 'times', 'phones'] : ['times']) {
+      await page.setViewportSize({ width, height })
+      await page.goto(`${ORIGIN.replace('//', '//en.')}/drill/${drill}`)
+      const buttons = page.locator('[data-price]').getByRole('button')
+      await expect(page.locator('[data-answers]').getByRole('button')).toHaveCount(4)
+      // The play button and the slow one: nothing lies over their middle.
+      for (const i of [0, 1])
+        expect(await buttons.nth(i).evaluate((b) => { const r = b.getBoundingClientRect(); return b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)) }), `${drill} at ${width}x${height}, button ${i + 1}`).toBe(true)
+      // The choice is still there, further down.
+      const choice = page.getByRole('radio').last()
+      await choice.scrollIntoViewIfNeeded()
+      await expect(choice).toBeVisible()
+    }
+})
+
 test('the words of every number play without a signal too', async ({ page }) => {
   await start(page)
   await page.goto('/drill/prices')

@@ -152,7 +152,8 @@ function Play({ deck, kind, kinds, steps, onAgain, onOnly }: Choice & { steps: D
   }
   const play = (slow: boolean) => void playAudio(slow ? price.audioSlow : price.audio)
   // On the first question only: who wants something else says so before he starts. Once it's answered it makes room for the words.
-  const choice = at === 0 && !answered && <NumberSwitches kind={kind} kinds={kinds} className="mb-5 short:mb-3 low:landscape:mb-0" />
+  // With big phone text it takes two rows, and would push the play button behind the four answers: then it comes after it.
+  const choice = at === 0 && !answered && <NumberSwitches kind={kind} kinds={kinds} className="mb-5 short:mb-3 low:landscape:mb-0 max-[260px]:order-last max-[260px]:my-3" />
 
   if (hear) {
     const ok = picked === step.answer

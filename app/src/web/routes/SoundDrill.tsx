@@ -41,8 +41,8 @@ function SoundDrillRoute() {
 }
 
 function Rounds({ deck, soundId }: { deck: Deck; soundId: string | null }) {
-  const { items, n, again, only } = useRounds('sounds', (used, rng) => makeSoundRounds(deck, soundId, SOUND_ROUNDS, rng, used))
-  return <Play key={n} soundId={soundId} rounds={items} onAgain={again} onOnly={(missed) => only(askPairs(missed, seeded(newSeed())))} />
+  const { items, n, whole, again, only } = useRounds('sounds', (used, rng) => makeSoundRounds(deck, soundId, SOUND_ROUNDS, rng, used))
+  return <Play key={n} soundId={soundId} rounds={items} whole={whole} onAgain={again} onOnly={(missed) => only(askPairs(missed, seeded(newSeed())))} />
 }
 
 /** A missed pair: the word that played, and above it, heard first, the one it was taken for. */
@@ -52,7 +52,7 @@ function missedPair({ options, answer, voice, audio }: SoundRound, course: Cours
   return { ...(course === 'en' ? { km: word.g, en: word.r } : { km: word.km, en: word.g }), r: word.r, audio, spk: voice, whose: 'theirs', to: { r: other.r, audio: wordAudio(other, voice), as: his } }
 }
 
-function Play({ soundId, rounds, onAgain, onOnly }: { soundId: string | null; rounds: SoundRound[]; onAgain: () => void; onOnly: (missed: SoundRound[]) => void }) {
+function Play({ soundId, rounds, whole, onAgain, onOnly }: { soundId: string | null; rounds: SoundRound[]; whole: boolean; onAgain: () => void; onOnly: (missed: SoundRound[]) => void }) {
   const t = useT('play').round
   const { tasks } = useT('cards')
   const { drill, sounds } = useT('enapp')
@@ -69,7 +69,7 @@ function Play({ soundId, rounds, onAgain, onOnly }: { soundId: string | null; ro
     // Only when the question changes.
   }, [round])
   // Only the missed ones again is no score to beat.
-  const over = !round && rounds.length === SOUND_ROUNDS
+  const over = !round && whole
   useEffect(() => void (over && saveBest(soundId ?? ALL_SOUNDS, right, asked)), [over])
   const up = soundId ? `/sounds/${soundId}` : '/sounds'
   const leave = useLeave(up)

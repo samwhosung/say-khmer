@@ -19,12 +19,15 @@ import { useLeave } from '../ui/useLeave'
 
 type Deal<T> = (used: readonly string[], rng: Rng) => T[]
 
-/** A round's items, another one from `again`, and one of just some of them from `only`. `n` counts the rounds: the key of what plays it. */
-export function useRounds<T>(game: Kept, deal: Deal<T>): { items: T[]; n: number; again: () => void; only: (items: T[]) => void } {
+/**
+ * A round's items, another one from `again`, and one of just some of them from `only` (then `whole` is false). `n` counts the rounds:
+ * the key of what plays it.
+ */
+export function useRounds<T>(game: Kept, deal: Deal<T>): { items: T[]; n: number; whole: boolean; again: () => void; only: (items: T[]) => void } {
   const dealt = () => deal(lately(game), seeded(newSeed()))
-  const [round, setRound] = useState(() => ({ items: dealt(), n: 0 }))
-  const next = (items: T[]) => setRound({ items, n: round.n + 1 })
-  return { ...round, again: () => next(dealt()), only: next }
+  const [round, setRound] = useState(() => ({ items: dealt(), n: 0, whole: true }))
+  const next = (items: T[], whole: boolean) => setRound({ items, n: round.n + 1, whole })
+  return { ...round, again: () => next(dealt(), true), only: (items) => next(items, false) }
 }
 
 /** An item that is through. `right`: null where nothing could go wrong. `undo`: whether Undo brings it back. */
