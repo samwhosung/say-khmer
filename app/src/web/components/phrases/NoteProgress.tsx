@@ -2,6 +2,8 @@ import type { Settings } from '@shared/api'
 import { isDaily, type CardKind } from '@shared/content'
 import { getNote, useDeck } from '../../lib/content'
 import type { Knowledge } from '../../lib/knowledge'
+import { dayStart } from '../../lib/day'
+import { comesBack } from '../../lib/rest'
 import { isKnownWell, isTricky, type CardState } from '../../lib/scheduler'
 import { useSettings } from '../../lib/settings'
 import { cn } from '../../lib/cn'
@@ -20,7 +22,10 @@ const tones: Record<Tone, { pill: string; dot: string }> = {
   again: { pill: 'bg-again-soft text-fg', dot: 'bg-again' },
 }
 
-function describe(s: CardState, settings: Settings, now: number, t: Strings<'phrases'>['progress']): { label: string; detail?: string; tone: Tone; knowledge?: Knowledge } {
+/** When a review comes, in whole study days, so it never names a day on which the phrase still rests. `had`: when any card of it was answered. */
+const nextReview = (s: CardState, had: readonly number[], settings: Settings, now: number) => fromNow(dayStart(comesBack(s, had, settings), settings), dayStart(now, settings))
+
+function describe(s: CardState, had: readonly number[], settings: Settings, now: number, t: Strings<'phrases'>['progress']): { label: string; detail?: string; tone: Tone; knowledge?: Knowledge } {
   if (s.suspended) return { label: t.hidden, detail: t.hiddenDetail, tone: 'muted' }
   if (s.buriedUntil && s.buriedUntil > now) return { label: t.skippedToday, detail: t.backTomorrow, tone: 'muted' }
   switch (s.phase) {
@@ -33,7 +38,7 @@ function describe(s: CardState, settings: Settings, now: number, t: Strings<'phr
       const knowledge = isTricky(s, settings) ? 'tricky' : isKnownWell(s, settings) ? 'known' : 'learning'
       return {
         label: { tricky: t.stillTricky, known: t.knownWell, learning: t.started }[knowledge],
-        detail: s.due ? t.nextReview(fromNow(s.due, now)) : undefined,
+        detail: s.due ? t.nextReview(s.phase === 'review' ? nextReview(s, had, settings, now) : fromNow(s.due, now)) : undefined,
         tone: knowledge === 'tricky' ? 'again' : 'good',
         knowledge,
       }
@@ -63,11 +68,12 @@ export function NoteProgress({ status, talk, onLearnNext, onShowAgain }: { talk?
     { emoji: '🎙️', title: t.yourTurn, state: status.turn },
   ].filter((r): r is typeof r & { state: CardState } => !!r.state && (r.state.suspended || isDaily(deck ? getNote(deck, r.state.card.noteId) : undefined, r.state.card.kind)))
   if (rows.length === 0) return null
+  const had = Object.values(status).flatMap((s) => s.history.flatMap((h) => (h.at <= now ? h.at : [])))
 
   return (
     <Card className="divide-y divide-line">
       {rows.map((r) => {
-        const d = describe(r.state, settings, now, t)
+        const d = describe(r.state, had, settings, now, t)
         return (
           <div key={r.title} className="flex items-center gap-3 px-4 py-3.5">
             <span aria-hidden className="text-[20px]">

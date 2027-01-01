@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import type { Page } from '@playwright/test'
-import { deck, escapeRe, expect, noteByEnglish, noteById, phrasesIn, serverEvents, shownNotes, start, test, turnOnSync } from './helpers'
+import { deck, escapeRe, expect, noteByEnglish, noteById, phrasesIn, seedAnswers, serverEvents, shownNotes, start, test, turnOnSync } from './helpers'
 
 const rows = (page: Page) => page.getByRole('main').getByRole('listitem')
 const search = (page: Page) => page.getByRole('searchbox', { name: 'Search phrases' })
@@ -670,4 +670,18 @@ test('a word whose spelling another one shares says so, with both sounds', async
   const sheet = page.getByRole('dialog', { name: 'Word: taa' })
   await expect(sheet.getByText(`Also written taa: “${that.g}”, a different sound`)).toBeVisible()
   await expect(sheet.getByRole('button', { name: `Play taa, “${that.g}”` })).toBeVisible()
+})
+
+test('“Next review” on a phrase never names a day on which it still rests', async ({ page }) => {
+  // Saying it is due by now, but it was heard yesterday: today and tomorrow it rests. What was missed yesterday comes when it’s due.
+  const id = 'how-are-you'
+  for (const days of [20, 18]) await seedAnswers(page, [`${id}:say`, `${id}:listen`], days)
+  await seedAnswers(page, [`${id}:listen`], 1)
+  await page.goto(`/phrases/${id}`)
+  const row = page.getByText('Saying it', { exact: true }).locator('..')
+  await expect(row).toContainText('Next review: in 2 days')
+  await seedAnswers(page, [`${id}:say`], 1, 1)
+  await seedAnswers(page, [`${id}:say`], 0.9)
+  await page.reload()
+  await expect(row).toContainText(/Next review: (now|in 1 day)$/)
 })
