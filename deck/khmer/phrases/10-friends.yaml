@@ -24,6 +24,7 @@
   dir: LS
   band: 2
   reply: តោះ ទៅ | Let's go!
+  reply_ctx: 👥 friends, about to head out
   gloss: {អត់: "or not?"}
   scene: There's a concert by the river tonight, and you'd like your friend to come along.
   also: [lets-go]
@@ -61,7 +62,7 @@
 
 - id: dont-believe
   km: អត់ ជឿ ទេ
-  en: I don't believe you / it
+  en: I don't believe you (or it)
   ctx: 😏 teasing
   dir: LS
   band: 2
@@ -215,7 +216,8 @@
   dir: LS
   band: 2
   lv: m
-  reply: តោះ ទៅ | Let's go!
+  reply: យប់ នេះ ខ្ញុំ អត់ ផឹក ទេ | I'm not drinking tonight
+  reply_also: [lets-go]
   scene: It's Friday evening, work's done, and the beer garden down the road just opened.
   find: "grab a beer, go for a pint, lets get drunk, bar, pub, club"
   topic: night
@@ -531,6 +533,7 @@
   dir: LS
   band: 4
   reply: ណា ក៏ បាន | Anywhere is fine
+  reply_card: false
   gloss: {ល្អ: (is) good, ណា: where}
 
 - id: my-treat
@@ -626,6 +629,7 @@
   band: 2
   since: 2026-12
   reply: តោះ ទៅ | Let's go!
+  reply_card: false
   scene: The band has packed up and the waiter is stacking chairs around your table, but nobody wants the night to end.
   also: [where-should-we-go]
   chunks: តោះ ទៅ | កន្លែង ផ្សេង!
@@ -824,6 +828,7 @@
   since: 2026-12
   note: "{ចឹង} at the start means \"so, in that case\"."
   reply: ណា ក៏ បាន | Anywhere is fine
+  reply_card: false
   gloss: {ចឹង: so, យើង: we, ណា: where}
   scene: The restaurant you'd all picked is closed, and everyone's standing around on the sidewalk.
   also: [where-should-we-go, lets-go-somewhere-else]
@@ -900,6 +905,7 @@
   after: crazy
   note: "{ឯង} is \"you\" between close friends the same age. Don't use it with anyone older."
   reply: និយាយ លេង ទេ | Just kidding
+  reply_card: false
 
 - id: won-lottery-do-what-first
   km: បើ ត្រូវ ឆ្នោត, បង ធ្វើ អី មុន គេ?
@@ -924,6 +930,7 @@
   after: who-won-the-fight
   cue: 👥 to a friend
   reply: អត់ ដឹង ទេ | I don't know
+  reply_card: false
   gloss: {បង: you (bong), ថា: think, អ្នក: who, ណា: (which)}
   scene: The two boxers are climbing into the ring, and your friend has bet on every fight this month.
   chunks: បង ថា | អ្នក ណា ឈ្នះ?
@@ -939,6 +946,7 @@
   after: is-seven-oclock-ok-q
   gloss: {ម៉ោង: "o'clock", ជួប: meet, ណា: "OK?"}
   reply: បាន | OK, sure
+  reply_card: false
   scene: You both get off work at six, and dinner is an hour later. It's all settled, and you're about to hang up.
   chunks: "ម៉ោង ប្រាំពីរ | ជួប គ្នា ណា"
   find: "7 pm, meet at seven, then see you"
@@ -1119,6 +1127,7 @@
   after: eaten-yet
   note: "{ស៊ី} is the rough \"eat\", for close buddies and animals. Your version is {ញ៉ាំ}."
   reply: ញ៉ាំ ហើយ | I've already eaten
+  reply_card: false
   gloss: {បាយ: (rice), នៅ: "yet?"}
 
 - id: joke-went-too-far
@@ -1155,6 +1164,7 @@
   spk: f
   gloss: {ប៉ុន្មាន: what (number)}
   reply: ជិត ដល់ ហើយ | I'm almost there
+  reply_card: false
   scene: The repairman says he'll stop by today, but not when.
   find: "when are you coming, when will you be here, eta"
 
@@ -1215,6 +1225,7 @@
   note: A sunset ride along the river is the classic evening out in Kampot.
   gloss: {លេង: for fun, មាត់: edge}
   reply: តោះ ទៅ | Let's go!
+  reply_card: false
   scene: The sun is going down, the air is finally cool, and your friend just got a new moto.
   chunks: "តោះ ទៅ ជិះ លេង | មាត់ ទន្លេ"
   find: "riverside, go for a drive"
@@ -1326,6 +1337,7 @@
   topic: everyone
   gloss: {គិត: think, អី: what, ហ្នឹង: right now}
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_card: false
   scene: You're sitting by the river with a friend who hasn't said a word for five minutes, just staring at the water.
   find: "whats on your mind, why so quiet"
 
@@ -1392,6 +1404,7 @@
   band: 3
   topic: everyone
   reply: តោះ ទៅ | Let's go!
+  reply_card: false
   scene: Dinner is over, it's only nine, and your friends aren't ready for bed. You feel like singing.
   chunks: "តោះ ទៅ | ខារ៉ាអូខេ"
   find: "ktv"
@@ -1622,6 +1635,7 @@
   lv: m
   note: Khmer boxing is on TV every weekend. Watching it with the neighbors counts as conversation.
   reply: ចូលចិត្ត ណាស់ | I like it a lot
+  reply_card: false
   gloss: {មើល: watch, ទេ: "?"}
   scene: The café TV shows two men in gloves and shorts, and the older man at the next table keeps glancing up at it.
   find: "kickboxing, muay thai, kun khmer"
@@ -1731,6 +1745,7 @@
   since: 2026-12
   after: lets-go
   reply: តោះ ទៅ | Let's go!
+  reply_card: false
   gloss: {ជាមួយ: with}
   scene: You're leaving for the night market, and the couple who just moved in next door say they've never been.
   also: [wanna-go-q]
@@ -1775,6 +1790,7 @@
   since: 2026-12
   after: what-day-are-you-free-q
   reply: បាន | OK, sure
+  reply_card: false
   gloss: {ចុះ: "and…?", អាទិត្យ: Sunday, វិញ: (instead)}
   scene: Your friend can't do Saturday, but you'd still like to have lunch with him that weekend.
   chunks: "ចុះ | ថ្ងៃ អាទិត្យ វិញ?"
@@ -2001,6 +2017,7 @@
   since: 2026-12
   note: "To a teacher, put {សុំ} in front: it's more polite."
   reply: បាន | OK, sure
+  reply_card: false
   gloss: {ដូរ: change, បាន: can, ទេ: "?"}
   scene: You and a friend have dinner plans for Thursday, and you've just found out you'll be out of town that night.
   find: "reschedule, postpone, move it, another day"
@@ -2212,6 +2229,7 @@
   lv: m
   gloss: {ហ្អេ: "right?"}
   reply: បាទ រាល់ ថ្ងៃ | Yes, every day
+  reply_card: false
   scene: You keep passing the same man, about your age, on the riverside path at sunrise, and today he stops to chat.
   woman: same
 
@@ -2224,6 +2242,7 @@
   since: 2026-12
   gloss: {លេង: play, អី: any, ទេ: "?"}
   reply: លេង បាល់ទះ | I play volleyball
+  reply_also: [walking-for-exercise]
   scene: Your new colleague rushes off at five every day in shorts and sneakers.
   chunks: លេង កីឡា | អី ទេ?
   find: "athletic, hobbies"
@@ -2315,6 +2334,7 @@
   gloss: {ខ្វះ: short (missing), មនុស្ស: person, ម្នាក់: one, ទៀត: more}
   note: You've just been picked. How well you play doesn't come into it.
   reply: តោះ ទៅ | Let's go!
+  reply_card: false
   find: "need one more player, one more person"
 
 - id: give-me-the-ball
@@ -2340,6 +2360,7 @@
   gloss: {ប៉ុន្មាន: how many, ហើយ: (by now)}
   note: Literally "how many against how many?"
   reply: ពីរ ទល់ មួយ | Two to one
+  reply_card: false
   scene: You reach the coffee shop late, and everyone is already shouting at the soccer on the TV.
   chunks: ប៉ុន្មាន | ទល់ ប៉ុន្មាន ហើយ?
   find: "who's winning, who is winning, points"
@@ -2472,6 +2493,7 @@
   gloss: {លេង: play, ទេ: "?"}
   note: "{អុក} is one short syllable, not \"okay\". It's Khmer chess: the board looks familiar, but the queen is one of the weakest pieces."
   reply: ចេះ បន្តិចបន្តួច | Just a tiny bit
+  reply_card: false
   scene: There's an old wooden board with all its pieces on the café shelf, and you and your friend have an hour to fill.
   find: "ouk, board game"
   woman: same
@@ -2620,6 +2642,7 @@
   after: no-money
   note: "{អត់ សូវ} is \"not very much\", so it's softer than {អត់ មាន លុយ ទេ}."
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_card: false
   gloss: {នេះ: this, សូវ: (not) much, ទេ: (not)}
   scene: A colleague asks why you bring rice from home every day now. You bought a new laptop on the first.
   also: [no-money, out-of-money]
@@ -2716,6 +2739,7 @@
   note: "{ជាង ហ្នឹង} is \"than that\": later than the time you agreed on. Without it, people understand you too."
   gloss: {គ្នា: (each other), យឺត: late, ជាង: than, ហ្នឹង: that, បាន: can, ទេ: "?"}
   reply: បាន | OK, sure
+  reply_card: false
   scene: You call the friend you're having coffee with at three. The man fixing your sink has only just started.
   also: [ill-be-a-bit-late]
   chunks: "ជួប គ្នា | យឺត ជាង ហ្នឹង បន្តិច | បាន ទេ?"
@@ -2732,6 +2756,7 @@
   after: can-we-change-the-day-q
   gloss: {ទៅ: to, ម៉ោង: "o'clock", វិញ: instead, បាន: can, ទេ: "?"}
   reply: បាន | OK, sure
+  reply_card: false
   chunks: "ដូរ ទៅ | ម៉ោង ប្រាំ វិញ | បាន ទេ?"
   find: "move the time, reschedule, different time, 5 pm"
 
@@ -3067,6 +3092,7 @@
   gloss: {ទេ: "?"}
   note: Everyone keeps it in the air with their feet, ideally from behind the back. {វាយ សី}, hitting it, is badminton.
   reply: តោះ ទៅ | Let's go!
+  reply_card: false
   scene: You've just bought that feathered thing people keep in the air with their feet, and a friend has come by.
   find: "sey, jianzi, foot badminton, hacky sack"
 
@@ -3106,6 +3132,7 @@
   since: 2026-12
   gloss: {ចេះ: (know how to), លេង: play, ទេ: "?"}
   reply: ចេះ បន្តិចបន្តួច | Just a tiny bit
+  reply_card: false
   scene: At a friend's house, something with six strings is gathering dust in the corner.
   chunks: ចេះ លេង | ហ្គីតា ទេ?
   find: "instrument, music, play the guitar"
@@ -3325,6 +3352,7 @@
   since: 2026-12
   after: and-then
   reply: រួច ខ្ញុំ ក៏ ទៅ ផ្ទះ វិញ | After that, I went home
+  reply_card: false
   gloss: {ចុះ: "and…?", ហ្នឹង: that, បង: you (bong), ម៉េច: what (how)}
   chunks: "ចុះ ពេល ហ្នឹង | បង ធ្វើ ម៉េច?"
   find: "how did you react, what next"

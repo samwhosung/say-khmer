@@ -130,6 +130,7 @@
   since: 2026-12
   gloss: {ធ្វើ: do, បាន: can, ទេ: "?"}
   reply: បាន | OK, sure
+  reply_card: false
   find: "are you able to, is it possible"
 
 - id: work-do-it-like-this
@@ -205,6 +206,7 @@
   gloss: {បង: you, នៅ: be in, ផ្នែក: department, ណា: which}
   scene: Someone in the elevator has the same staff badge as you, but you've never seen them on your floor.
   reply: ខ្ញុំ នៅ ផ្នែក អប់រំ | I'm in the education department
+  reply_card: false
   find: "which team, section, unit"
   note: The English name of yours is fine.
 
@@ -296,6 +298,7 @@
   note: Before work it also means "I'm not coming in". People may leave that part to you.
   gloss: {កូន: child, ខ្ញុំ: my, ឈឺ: sick}
   reply: ឆាប់ ជា ណា | Get well soon
+  reply_card: false
   find: "my kid is ill, my son, my daughter, day off, at the clinic"
 
 - id: work-correct-my-english-q
@@ -308,6 +311,7 @@
   spk: f
   gloss: {កែ: correct, ឲ្យ: for, ខ្ញុំ: me, ផង: please}
   reply: បាន | OK, sure
+  reply_card: false
   find: "check my english, proofread, fix my email"
 
 - id: work-let-me-ask-first
@@ -406,6 +410,7 @@
   note: "For a simple mix-up, the wrong file or the wrong day, {ច្រឡំ ហើយ} is enough."
   gloss: {ខុស: (am) wrong}
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_card: false
   scene: A colleague shows you the report you sent to all the donors. It's the old version.
   also: [sorry, mixed-up]
   find: "my fault, i was wrong, apologize"
@@ -510,6 +515,7 @@
   gloss: {នេះ: this, សុំ: ask to, ចេញ: go out, មុន: before (the others), បាន: can, ទេ: "?"}
   note: "{ចេញ មុន} is \"go out before\": before the others, before the end."
   reply: បាន | OK, sure
+  reply_card: false
   scene: Your landlady is coming at four to look at the leak, but you're supposed to be at work until five.
   chunks: "ថ្ងៃ នេះ | សុំ ចេញ មុន | បាន ទេ?"
   find: "go home early, get off early, finish early"
@@ -901,6 +907,7 @@
   gloss: {ពួក: (group), ខ្ញុំ: us, ណា: "OK?"}
   note: "{ពួក ខ្ញុំ} is \"us\" without you in it: the ones who stay."
   reply: ខ្ញុំ អត់ ភ្លេច ទេ | I won't forget
+  reply_card: false
 
 - id: customers-here-shout
   topic: business
@@ -1042,6 +1049,7 @@
   gloss: {បាវ: sacks}
   note: "{បាវ} is a big sack. The small plastic bag is {ថង់}."
   reply: យក មួយ | I'll take one
+  reply_card: false
   find: "sacks, rice, charcoal, ice"
 
 - id: almost-out-of-ice
@@ -1640,6 +1648,7 @@
   note: "To someone older, start with {បង}: {បង ទំនេរ បន្តិច ទេ}?"
   gloss: {ទំនេរ: free, ទេ: "?"}
   reply: ចាំ បន្តិច | Wait a moment
+  reply_card: false
   scene: The colleague next to you has just put down her phone, and you're stuck on a letter in Khmer.
   also: [can-you-help-me]
   woman: same
@@ -1713,6 +1722,7 @@
   since: 2026-12
   gloss: {ត្រូវ: have to, សំណើ: proposal, ពេល: time, ណា: which}
   reply: ថ្ងៃ សុក្រ | Friday
+  reply_card: false
   scene: The application for the library money is only half written, and nobody has told you the deadline. You turn to a colleague.
   chunks: "ត្រូវ ផ្ញើ | សំណើ គម្រោង | ពេល ណា?"
   find: "submit, deadline, grant, application, funding"
@@ -1770,6 +1780,7 @@
   note: "{គ្រុប} is the English word \"group\". Half the office's news is in there, mostly as voice messages."
   gloss: {ក្នុង: in, នៅ: "yet?"}
   reply: នៅ ទេ | Not yet
+  reply_card: false
   scene: The colleague beside you hangs up after an hour on the phone. The boss has written to the whole office.
   chunks: "ឃើញ សារ | ក្នុង គ្រុប | ហើយ នៅ?"
   woman: same
@@ -1784,6 +1795,7 @@
   since: 2026-12
   gloss: {គាត់: him / her, ហើយ: already, នៅ: "yet?"}
   reply: នៅ ទេ | Not yet
+  reply_card: false
   scene: Sokha is getting ready for the old plan. Your colleague promised this morning to let him know about the new one.
   chunks: "ប្រាប់ គាត់ | ហើយ នៅ?"
   find: "does he know, did you tell her, inform"
@@ -2010,6 +2022,7 @@
   after: work-i-havent-finished-it-yet
   gloss: {សុំ: ask for, ទៀត: more, បាន: can, ទេ: "?"}
   reply: បាន | OK, sure
+  reply_card: false
   scene: The report is due tonight, and what you've written so far isn't good enough.
   also: [work-i-havent-finished-it-yet]
   chunks: "សុំ មួយ ថ្ងៃ ទៀត | បាន ទេ?"
@@ -2176,6 +2189,7 @@
   since: 2026-12
   gloss: {កូន: child, ធូរ: better, នៅ: "yet?"}
   reply: ធូរ ហើយ | He's better now
+  reply_card: false
   scene: A colleague is back at her desk after two days at home with her sick little boy.
   woman: same
   find: "kid, son, daughter, recovered, fever, hows your family"
@@ -2310,6 +2324,7 @@
   since: 2026-12
   gloss: {បង: you (bong), ត្រង់: at, នេះ: here}
   reply: សុំ ទោស, ខ្ញុំ ខុស | Sorry, my mistake
+  reply_card: false
   find: "signature, form, expense report, missing"
 
 - id: work-how-many-days-until-money-back-q
@@ -2549,6 +2564,7 @@
   since: 2026-12
   gloss: {ម៉ូតូ: moto, ខ្ញុំ: my, ខូច: break down, តាម: along, ផ្លូវ: the way}
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_card: false
   scene: You're forty minutes late for work, with grease on your hands. Your boss looks at the clock and then at you.
   chunks: "ម៉ូតូ ខ្ញុំ | ខូច តាម ផ្លូវ"
   find: "motorbike, late for work, excuse, flat tire, engine"
@@ -2563,6 +2579,7 @@
   gloss: {រៀន: learn, ឆាប់: quickly, ចេះ: know how, ណាស់: so}
   note: You'll hear it about your Khmer, too.
   reply: អរគុណ | Thank you
+  reply_card: false
   scene: Your new barista has just served thirty coffees by himself, on his third day.
   also: [work-great-job, great]
   chunks: "រៀន ឆាប់ ចេះ | ណាស់!"

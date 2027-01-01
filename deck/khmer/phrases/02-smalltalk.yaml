@@ -46,6 +46,7 @@
   band: 1
   spk: f
   reply: នៅ ទេ | Not yet
+  reply_also: [married-already, already-have-a-partner]
   gloss: {នៅ: "or not yet?"}
   scene: Your tuk-tuk driver is telling you all about his life, and you wonder whether he has a wife at home.
   note: "{ហើយ នៅ?} is 'already, or not yet?', so the easy no is {នៅ ទេ} (not yet). If you are married, say {រៀបការ ហើយ}."
@@ -59,6 +60,7 @@
   band: 2
   spk: f
   reply: មាន ហើយ | Yes, I have one
+  reply_also: [no-gf-yet]
   gloss: {នៅ: "or not yet?"}
   note: "{ហើយ នៅ?} and plain {នៅ?} both mean 'yet?'. Either one counts."
   chunks: "មាន សង្សារ | ហើយ នៅ?"
@@ -74,6 +76,7 @@
   band: 2
   spk: f
   reply: យូរ ហើយ | Yes, a long time
+  reply_also: [i-just-got-here]
   gloss: {នៅ: "or not yet?"}
   find: "how long here"
 
@@ -85,6 +88,7 @@
   band: 2
   spk: f
   reply: នៅ កំពត | In Kampot
+  reply_card: false
   gloss: {ណា: where}
 
 - id: live-in-kampot
@@ -116,6 +120,7 @@
   band: 2
   spk: f
   reply: ខ្ញុំ ធ្វើ ការ អនឡាញ | I work online
+  reply_also: [im-a-teacher, work-for-a-company]
   note: "{ការ} is 'work'. Leave it out and {ធ្វើ អី ហ្នឹង?} just asks what you're doing."
   find: "job, whats your job, occupation, profession"
 
@@ -162,7 +167,6 @@
   scene: A vendor squints at you and asks which country you come from.
   chunks: "ខ្ញុំ មក ពី | អាមេរិក"
   find: "usa, us, american, where im from, im from france, french, im from germany, im from australia, im from england, im from canada, my country"
-  cue: 🌍 or say your own country
 
 - id: whats-your-name
   km: ឈ្មោះ អី?
@@ -200,7 +204,6 @@
   chunks: "ខ្ញុំ អាយុ | សែសិប ឆ្នាំ"
   find: "im 40 years old, im 25, im 29, im 30, im 35, im 45, im 50, im 55, im 60, im 63, im 65, im 70, years old, my age"
   woman: same
-  cue: 🙂 or say your own age
 
 - id: she-is-twenty-five
   km: អូន អាយុ ម្ភៃប្រាំ ឆ្នាំ
@@ -258,7 +261,7 @@
   reply: នៅ កំពត | In Kampot
   gloss: {នៅ: live / at, ណា: where}
   scene: Your new friend invites you over for dinner on Saturday, but you have no idea which part of town he's in.
-  note: "Word for word 'at where?'. Face to face it asks where you live; on the phone it asks where you are."
+  note: "Word for word 'at where?'. Face to face it asks where you live; on the phone it asks where you are. To answer, say {នៅ} and your own town."
   same: [where-staying]
 
 - id: like-it-a-lot
@@ -292,6 +295,7 @@
   band: 2
   spk: f
   reply: អត់ ទាន់ មាន កូន ទេ | No kids yet
+  reply_also: [i-have-two-kids]
   gloss: {នៅ: "yet?"}
   note: "Built like {ញ៉ាំ បាយ នៅ?}, with the {នៅ?} (yet?) at the end. The easy no is {នៅ ទេ}."
   scene: "The barber says he got married three years ago, and you ask what every auntie here would ask next."
@@ -341,7 +345,8 @@
   dir: L
   band: 2
   spk: f
-  reply: ខ្ញុំ នៅ កំពត | I live in Kampot
+  reply: មក ដើរ លេង | I'm just here on vacation
+  reply_also: [work-online]
 
 - id: just-travelling
   km: មក ដើរ លេង
@@ -420,6 +425,7 @@
   ctx: 🙂 a couple, telling their story
   dir: L
   band: 4
+  note: Swap in how you two met.
   after: how-meet-q
   gloss: {ស្គាល់: get to know, តាម: through}
   find: tinder, dating app, online dating
@@ -587,6 +593,7 @@
   band: 3
   spk: f
   reply: ត្រជាក់ ណាស់, មាន ព្រិល | Very cold, there's snow
+  reply_card: false
   gloss: {បង: your (bong), ទេ: "?"}
 
 - id: find-you-a-gf
@@ -598,6 +605,7 @@
   spk: f
   note: Half joke, half real offer. There's usually a cousin in mind.
   reply: មាន សង្សារ ខ្មែរ | I have a Khmer [girlfriend|boyfriend]
+  reply_also: [im-single]
   gloss: {អត់: "or not?", រក: find, ឲ្យ: for you, បាន: get}
   topic: partner
 
@@ -661,6 +669,7 @@
   band: 3
   spk: f
   reply: មាន សង្សារ ខ្មែរ | I have a Khmer girlfriend
+  reply_card: false
   gloss: {ទេ: "?"}
   topic: partner
   woman: skip
@@ -715,6 +724,7 @@
   spk: f
   note: "Careful: {យក ប្រពន្ធ គេ} means stealing someone's wife."
   reply: ចាំ មើល សិន | We'll see
+  reply_card: false
   gloss: {យក: take (marry), ទេ: "?"}
   topic: partner
   woman: skip
@@ -757,6 +767,7 @@
   band: 4
   spk: f
   reply: ខ្ញុំ ធ្វើ ការ អនឡាញ | I work online
+  reply_card: false
 
 - id: religion-q
   km: កាន់ សាសនា អី?
@@ -1328,6 +1339,7 @@
   spk: f
   note: Usually asked by an auntie with a niece in mind.
   reply: មាន សង្សារ ខ្មែរ | I have a Khmer girlfriend
+  reply_also: [im-single, already-have-a-partner]
   gloss: {នៅ: still, ទេ: "?"}
   topic: partner
   woman: skip
@@ -1460,6 +1472,7 @@
   band: 2
   since: 2026-12
   reply: ម្សិលមិញ ខ្ញុំ ទៅ កែប | I went to Kep yesterday
+  reply_also: [cooked-at-home, out-drinking-last-night]
   gloss: {ធ្វើ: do, អី: what, ខ្លះ: (things)}
   scene: It's Wednesday, and a friend sits down next to you at the café with a freshly sunburned nose.
   chunks: ម្សិលមិញ | ធ្វើ អី ខ្លះ?
@@ -1522,6 +1535,7 @@
   band: 3
   spk: f
   reply: ងងុយ ដេក ហើយ | I'm sleepy
+  reply_card: false
   gloss: {ទេ: "?", បង: you (bong)}
   topic: everyone
 
@@ -1620,6 +1634,7 @@
   band: 4
   topic: everyone
   reply: ធម្មតា | So-so
+  reply_card: false
   gloss: {នេះ: this, ទេ: "?"}
   scene: Your roommate just got home from the first shift at a new job.
   chunks: "ថ្ងៃ នេះ | សប្បាយ ទេ?"
@@ -1672,6 +1687,7 @@
   spk: f
   gloss: {បង: your (bong), អី: what}
   reply: "ខ្ញុំ ឈ្មោះ [ចន|សារ៉ា] | My name is [John|Sarah]"
+  reply_card: false
   topic: everyone
   note: Younger people often say {បង} for 'you', whoever you are.
 
@@ -1756,6 +1772,7 @@
   after: married-yet
   gloss: {ហើយ: already, នៅ: "or not yet?"}
   reply: នៅ ទេ | Not yet
+  reply_card: false
   note: "{គ្រួសារ} is family, but in this question it means a husband or a wife, not your parents."
   find: "single, spouse"
   woman: same
@@ -1770,6 +1787,7 @@
   spk: m
   gloss: {បង: you (bong), ស្រុក: country, ខ្មែរ: Khmer, ធ្វើ: do, អី: what}
   reply: មក ដើរ លេង | I'm just here on vacation
+  reply_also: [because-i-like-it-here, work-for-an-ngo]
   note: "Curiosity, not a complaint. If it's for work, say {មក ធ្វើ ការ}."
   find: "why are you here, what are you doing here, reason"
 
@@ -1810,6 +1828,7 @@
   spk: f
   gloss: {នៅ: "or not yet?"}
   reply: នៅ ទេ | Not yet
+  reply_card: false
   find: "married, spouse, single"
 
 - id: how-many-months-here-q
@@ -1848,6 +1867,7 @@
   spk: m
   gloss: {បង: you, អី: what}
   reply: ខ្ញុំ មក ពី អាមេរិក | I'm from America
+  reply_card: false
   note: "{មក ពី ប្រទេស ណា?} in other words. The same answer works."
   find: "which country, citizenship, where are you from"
 
@@ -1988,7 +2008,7 @@
   after: how-many-siblings-q
   answers: how-many-siblings-q
   gloss: {បង: older sibling, ប្រុស: male, ម្នាក់: one (person)}
-  note: "An older sister is {បង ស្រី}. A younger brother is {ប្អូន ប្រុស}."
+  note: "Swap in yours. An older sister is {បង ស្រី}, a younger brother is {ប្អូន ប្រុស}."
   chunks: "ខ្ញុំ មាន | បង ប្រុស ម្នាក់"
   find: "siblings, sister"
 
@@ -2038,6 +2058,7 @@
   spk: f
   gloss: {នៅ: live, ហ្អេ: "?"}
   reply: ខ្ញុំ នៅ ម្នាក់ឯង | I live alone
+  reply_also: [my-spouse-is-at-home]
   note: "If you'd rather not say, {នៅ ជាមួយ មិត្តភក្តិ} (with a friend) is a fine answer."
   find: "by yourself, on your own, who do you live with"
 
@@ -2174,6 +2195,7 @@
   after: what-work
   reply: "ខ្ញុំ ធ្វើ ការ អនឡាញ | I work online"
   reply_by: you
+  reply_card: false
   gloss: {ធ្វើ: "do", ឲ្យ: "for", ណា: "which"}
   scene: "Your new neighbor leaves every morning in the same gray polo shirt with a logo on it, and you can't read the logo."
   chunks: "ធ្វើ ការ | ឲ្យ ក្រុមហ៊ុន ណា?"
@@ -2485,6 +2507,7 @@
   spk: f
   gloss: {បង: your (bong), នៅ: are at}
   reply: កូន ខ្ញុំ នៅ ស្រុក | My kids are back home
+  reply_also: [my-kids-are-grown-up, i-dont-have-kids]
   find: "children"
   woman: same
 
@@ -2537,6 +2560,7 @@
   after: how-many-kids-q
   gloss: {ប៉ុន្មាន: how many, ហើយ: (by now)}
   reply: ខ្ញុំ មាន ចៅ ពីរ នាក់ | I have two grandkids
+  reply_card: false
   note: "Asked of anyone with a few gray hairs. To someone older than you, start with {យាយ} or {តា}."
   scene: The old lady next door is proudly showing you one baby photo after another.
   chunks: "មាន ចៅ | ប៉ុន្មាន ហើយ?"
@@ -2634,6 +2658,7 @@
   spk: m
   gloss: {នៅ: stay, ស្រុក: country, ខ្មែរ: Khmer, រហូត: forever, ហ្អេ: "?"}
   reply: ចង់ នៅ នេះ យូរ | I want to stay here a long time
+  reply_card: false
   find: "live here forever, permanently, settle down"
 
 - id: house-rented-or-bought-q
@@ -2661,6 +2686,7 @@
   after: what-work
   gloss: {ពី: (from), មុន: before, អី: what}
   reply: ពី មុន ខ្ញុំ ធ្វើ គ្រូ បង្រៀន | I used to be a teacher
+  reply_card: false
   note: "To someone older than you, start with {ពូ} or {អ៊ំ}."
   scene: Your neighbor is at home all day now, and you wonder how he spent his younger years.
   chunks: "ពី មុន | ធ្វើ ការ អី?"
@@ -2762,6 +2788,7 @@
   gloss: {ម៉េច: how come, ឃើញ: see}
   note: It means you were missed.
   reply: ម្សិលមិញ ខ្ញុំ ទៅ កែប | I went to Kep yesterday
+  reply_card: false
   find: "where were you, missed you, why didnt you come"
 
 - id: twice-a-week
@@ -2831,6 +2858,7 @@
   spk: f
   note: "{លីវ} works for women and men. If you'd rather end the subject, say {មាន សង្សារ ហើយ}, true or not."
   reply: ខ្ញុំ នៅ លីវ | I'm still single
+  reply_card: false
   gloss: {នៅ: still, ទេ: "?"}
   find: "unmarried, not married, available"
 
@@ -3456,6 +3484,7 @@
   after: what-work
   gloss: {បង: you (bong), ការងារ: job, ហ្នឹង: that, ទេ: "?"}
   reply: ចូលចិត្ត ណាស់ | I like it a lot
+  reply_card: false
   scene: The receptionist has just told you what she does all day. You'd like to know how she feels about it.
   chunks: "បង ចូលចិត្ត | ការងារ ហ្នឹង ទេ?"
   find: "enjoy your work, happy at work, like working there"
@@ -3523,6 +3552,7 @@
   gloss: {ចុះ: and, អ្នក: who, ណា: (which), មើល: look, ថែ: after, បង: your}
   note: Children here usually look after their parents, so expect this one.
   reply: បង ស្រី ខ្ញុំ មើល ថែ គាត់ | My older sister looks after her
+  reply_card: false
   find: "take care of your mother, elderly parents"
   woman: same
 
@@ -3750,6 +3780,7 @@
   band: 3
   since: 2026-12
   reply: កាល នៅ តូច, ខ្ញុំ នៅ ស្រុក ស្រែ | When I was little, I lived in the countryside
+  reply_card: false
   gloss: {កាល: when, នៅ: [(was), live], តូច: little, បង: you (bong), ណា: where}
   scene: Your friend climbs a coconut tree in ten seconds, in office shoes. Nobody learns that in the city.
   chunks: "កាល នៅ តូច, | បង នៅ ណា?"
@@ -3839,6 +3870,7 @@
   band: 4
   since: 2026-12
   reply: "អត់ មាន ទេ | We don't have any"
+  reply_card: false
   gloss: {ស្រុក: "country", បង: "your", មាន: "there are", ទេ: "?"}
   find: "natural disaster, shaking"
 

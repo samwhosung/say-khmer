@@ -1581,6 +1581,7 @@
   since: 2026-12
   gloss: {ប៉ុន្មាន: how many}
   reply: មួយ រយ ម្ភៃប្រាំ | A hundred and twenty-five
+  reply_card: false
   find: "engine size, how big is the engine, motorbike"
   woman: same
 
@@ -1620,6 +1621,7 @@
   gloss: {ទុក: leave, នៅ: at, នេះ: here, ទៅ: (go ahead), មើល: watch, ឲ្យ: for (you)}
   note: Buy a drink from her when you come back.
   reply: អរគុណ | Thank you
+  reply_card: false
   find: "parking, is it safe to park, look after my motorbike"
   woman: same
 
@@ -1715,6 +1717,7 @@
   since: 2026-12
   gloss: {នៅ: still, សល់: left, តែ: only, ទេ: (only that)}
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_card: false
   find: "no ac, no air con, fully booked"
 
 - id: leaving-today-or-staying-longer-q
@@ -2057,6 +2060,7 @@
   gloss: {យក: take (it), តាម: along, ផ្លូវ: the way, ណា: "OK?"}
   note: You can say no once. The bananas are coming with you anyway.
   reply: អរគុណ ច្រើន | Thank you very much
+  reply_card: false
   find: "snack, food for the road, bananas"
 
 - id: how-much-is-a-ticket-q

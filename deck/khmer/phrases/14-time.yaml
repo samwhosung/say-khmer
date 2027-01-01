@@ -56,6 +56,7 @@
   dir: LS
   band: 2
   reply: ម៉ោង ប្រាំពីរ | Seven o'clock
+  reply_ctx: ⏰ a friend, when you suggest dinner
   gloss: {ប៉ុន្មាន: how many}
   scene: Your friend says the party is tomorrow night but doesn't say when it starts.
   also: [time-when, what-time-start-q]
@@ -69,6 +70,7 @@
   band: 2
   gloss: {ពេល: time, ណា: which}
   reply: ស្អែក | Tomorrow
+  reply_ctx: ⏰ a friend, when you promise to visit
   scene: A new friend says you should come over for dinner sometime soon.
   note: "{ពេល} is time and {ណា} is which: 'which time?' For the hour on the clock, ask {ម៉ោង ប៉ុន្មាន?}"
 
@@ -80,6 +82,7 @@
   band: 2
   gloss: {ប៉ុន្មាន: how many, ហើយ: now}
   reply: ម៉ោង ប្រាំពីរ កន្លះ | Seven thirty
+  reply_ctx: ⏰ a friend whose phone died
   scene: Your phone is dead, and you're not sure if the bank has closed yet.
   note: "{ហើយ} makes it 'by now'. Without it, {ម៉ោង ប៉ុន្មាន?} asks what time something happens."
 
@@ -196,6 +199,7 @@
   band: 2
   gloss: {ចេញ: leave}
   reply: ត្រូវ ចេញ ម៉ោង ប្រាំពីរ | We have to leave at seven
+  reply_ctx: ⏰ a friend, the night before a trip
   scene: You're riding to Phnom Penh with your neighbors in the morning, and nobody has said when you set off.
   also: [what-time]
   find: "when do we set off"
@@ -278,6 +282,7 @@
   dir: LS
   band: 2
   reply: បាន ពីរ ឆ្នាំ ហើយ | It's been two years now
+  reply_card: false
   find: "how much longer"
 
 - id: time-so-long
@@ -499,6 +504,7 @@
   dir: LS
   band: 3
   reply: ថ្ងៃ សៅរ៍ | Saturday
+  reply_ctx: ⏰ a friend, on the weekend
 
 - id: monday
   km: ថ្ងៃ ចន្ទ
@@ -607,6 +613,7 @@
   dir: LS
   band: 3
   reply: ថ្ងៃ ទី ដប់ ប្រាំបី | The 18th
+  reply_ctx: 💬 a colleague, filling in a form
   gloss: {ទី: number}
   chunks: "ថ្ងៃ នេះ | ថ្ងៃ ទី ប៉ុន្មាន?"
 
@@ -818,6 +825,7 @@
   spk: f
   gloss: {ល្ងាច: evening, មុខ: in front of, ទេ: "?"}
   reply: តោះ ទៅ | Let's go!
+  reply_card: false
   note: The big lawn in front of the Royal Palace fills up in the evening with families, snacks and pigeons.
   find: "royal palace, riverside, phnom penh"
 

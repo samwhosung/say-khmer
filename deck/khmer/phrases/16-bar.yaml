@@ -60,7 +60,7 @@
   band: 2
   spk: f
   gloss: {ទេ: "?", លេង: play}
-  reply: ភ្នាល់ មួយ កែវ? | Do you want to bet a drink?
+  reply: តោះ លេង | Let's play
   scene: The table with the cues is free, and your friend is tired of sitting around.
 
 - id: you-lose-drink
@@ -81,6 +81,7 @@
   spk: f
   gloss: {នៅ: at, ស្រុក: home country, ទេ: "?"}
   reply: អត់ ទេ | No
+  reply_card: false
 
 - id: two-hearts
   km: បង ចិត្ត ពីរ!
@@ -140,6 +141,7 @@
   spk: f
   gloss: {បង: you (bong)}
   reply: កុំ កុហក | Don't lie!
+  reply_also: [miss-you-too]
   woman: {ctx: "🍸 a new friend, as you leave"}
 
 - id: let-me-pour
@@ -170,6 +172,7 @@
   band: 4
   spk: f
   reply: លើក ក្រោយ ណា | Next time, OK?
+  reply_card: false
   gloss: {ឲ្យ: for, អូន: me (oun), ណា: "ok?"}
   adult: true
   woman: skip
@@ -191,6 +194,7 @@
   spk: f
   gloss: {អូន: I (oun), ឲ្យ: let, បង: you (bong)}
   reply: កុំ កុហក | Don't lie!
+  reply_card: false
 
 - id: call-me
   km: ខល មក អូន ណា
@@ -255,6 +259,7 @@
   note: Sometimes it's a line, and sometimes her mom really is sick.
   gloss: {អូន: my (oun), ទៅ: (to go to)}
   reply: អត់ មាន លុយ ទេ | I have no money
+  reply_card: false
   adult: true
   woman: skip
 
@@ -331,6 +336,7 @@
   spk: f
   note: "{ញ៉ែ} is the everyday word for flirting with someone or hitting on them."
   reply: អត់ ទេ, តែ អូន ម្នាក់ | No, only you
+  reply_card: false
   gloss: {បង: you (bong), ញ៉ែ: hit on, ស្រី: girls, ណាស់: so}
   find: "chatting up girls"
   woman: skip
@@ -344,6 +350,7 @@
   since: 2026-12
   spk: f
   reply: បង ចូលចិត្ត អូន | I like you
+  reply_card: false
   gloss: {បង: you (bong), មក: came, ញ៉ែ: hit on, អូន: me (oun), មែន: "right?"}
   find: "chatting me up"
   woman: skip
@@ -395,7 +402,7 @@
   since: 2026-12
   spk: m
   note: From a friend it's a question. From a drunk stranger it's a warning, so look away and stay friendly.
-  reply: អត់ អី ទេ | That's OK / it's nothing
+  reply: អត់ អី ទេ | Nothing
   gloss: {អី: what}
   find: "stop staring at me, why are you staring"
 

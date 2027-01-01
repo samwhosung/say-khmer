@@ -346,6 +346,7 @@
   topic: kids
   gloss: {ដុស: brush, ធ្មេញ: teeth, នៅ: "yet?"}
   reply: ដុស ហើយ | I've already brushed them
+  reply_card: false
   scene: The little one is already under the covers with a picture book, and there's chocolate all over that smile.
 
 - id: how-old-is-your-child-q
@@ -964,6 +965,7 @@
   since: 2026-12
   gloss: {សុំ: ask to, ឈប់: take off, បាន: can, ទេ: "?"}
   reply: បាន | OK, sure
+  reply_card: false
   find: "day off, leave, time off"
   woman: same
 
@@ -1104,6 +1106,7 @@
   gloss: {ចាំ: let, បី: hold (a baby), ឲ្យ: for (you), បង: you, បាយ: (a meal), ទៅ: go ahead}
   note: "A kind and very common offer. Eat fast: the baby may be touring the kitchen."
   reply: អរគុណ | Thank you
+  reply_card: false
   find: "carry the baby, take the baby"
 
 - id: can-your-child-speak-khmer-q
@@ -1613,6 +1616,7 @@
   since: 2026-12
   gloss: {ចេះ: know how to, នៅ: "yet?"}
   reply: នៅ ទេ | Not yet
+  reply_card: false
   scene: Your friend's baby is on his belly on the mat, kicking like a swimmer.
   find: "crawling, on all fours, milestones"
 
@@ -1728,6 +1732,7 @@
   since: 2026-12
   gloss: {នេះ: this, បាន: can, ទេ: (not), ត្រូវ: have to, យក: pick up, កូន: child, ខ្ញុំ: my}
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_card: false
   find: "cannot stay, school run, overtime"
 
 - id: if-you-take-him-anywhere-tell-me
@@ -1885,6 +1890,7 @@
   lv: m
   gloss: {ចេះ: know how to, និយាយ: talk, នៅ: "yet?"}
   reply: ចេះ បន្តិចបន្តួច | Just a tiny bit
+  reply_card: false
   scene: Another parent's toddler is pointing at your ice cream and making a lot of noise.
   find: "talking, first words, speak"
 
@@ -2101,7 +2107,7 @@
   band: 2
   since: 2026-12
   gloss: {អា: (the) one, នេះ: this, ឲ្យ: for, ខ្ញុំ: me}
-  reply: បាន | OK, sure
+  reply: លើក ក្រោយ ណា | Next time, OK?
   find: "i want this, candy, toy"
 
 - id: kid-give-it-back-to-me
@@ -2148,6 +2154,7 @@
   spk: m
   gloss: {ខ្ញុំ: I, សុំ: (may I), លេង: play, ផ្ទះ: (at the) house, មិត្តភក្តិ: "friend's", បាន: can, ទេ: "?"}
   reply: បាន | OK, sure
+  reply_card: false
   find: "go over, visit a friend, playdate"
 
 - id: can-your-child-come-over-to-play-q
@@ -2160,6 +2167,7 @@
   since: 2026-12
   gloss: {ឲ្យ: let, កូន: child, បង: your (bong), លេង: play, ផ្ទះ: house, ខ្ញុំ: my, បាន: can, ទេ: "?"}
   reply: បាន | OK, sure
+  reply_card: false
   scene: The two girls don't want to let go of each other's hands at the gate. You turn to the other girl's father.
   chunks: "ឲ្យ កូន បង | មក លេង ផ្ទះ ខ្ញុំ | បាន ទេ?"
   find: "our house, playdate, visit, invite a friend"
@@ -2423,6 +2431,7 @@
   since: 2026-12
   gloss: {នេះ: this, សុំ: (may I), "[ប៉ា|ម៉ាក់]": "you ([dad|mom])", បាន: can, ទេ: "?"}
   reply: បាន | OK, sure
+  reply_card: false
   note: "The reason may be {យល់សប្តិ អាក្រក់}, a bad dream."
   find: "nightmare, scared, your bed"
 

@@ -8,6 +8,7 @@
   band: 2
   spk: f
   reply: ដើរ លេង | Just wandering around
+  reply_card: false
   gloss: {ទៀត: again, ណា: where}
   note: "Literally 'go where again already?'. The {ទៀត ហើយ} is the teasing part."
   scene: Your friend is loading a bag onto his moto. He only got back from Koh Rong last night.
@@ -50,6 +51,7 @@
   dir: LS
   band: 3
   reply: អរគុណ | Thank you
+  reply_card: false
   gloss: {ណា: "ok?"}
   chunks: "បើ ត្រូវការ អី, | ប្រាប់ ខ្ញុំ ណា"
 
@@ -61,6 +63,7 @@
   band: 3
   spk: f
   reply: អរគុណ | Thank you
+  reply_card: false
   gloss: {ទេ: "?"}
   find: "leftovers, cooked too much"
 
@@ -198,6 +201,7 @@
   spk: f
   gloss: {យឺត: slow, ដូច: like}
   reply: ចាំ បន្តិច | Wait a moment
+  reply_card: false
   find: "tortoise, teasing"
 
 - id: i-go-to-church-on-sundays
@@ -492,6 +496,7 @@
   since: 2026-12
   note: "For things. For money you'd say {ស្អែក ខ្ញុំ សង វិញ}."
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_card: false
   gloss: {យក: bring, មក: (here), ឲ្យ: give}
   scene: It's pouring, and the café owner lends you her own umbrella for the walk home.
   chunks: "ស្អែក ខ្ញុំ | យក មក ឲ្យ វិញ"
@@ -908,6 +913,7 @@
   gloss: {ស្អាត: look nice, ស៊ី: eat (casual), ការ: wedding, ហ្អេ: "?"}
   note: Ironed clothes on a normal day are enough to get this question.
   reply: ទៅ ស៊ី ការ | I'm going to a wedding
+  reply_card: false
   scene: Your neighbor comes out of her gate all in silk, hair done, with an envelope in her hand.
   chunks: "យី! ថ្ងៃ នេះ | ស្អាត ម្ល៉េះ! | ទៅ ស៊ី ការ ហ្អេ?"
   find: "dressed up, pretty, handsome, party"

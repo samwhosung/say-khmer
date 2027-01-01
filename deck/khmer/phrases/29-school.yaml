@@ -406,6 +406,7 @@
   band: 2
   since: 2026-12
   reply: អរគុណ | Thank you
+  reply_card: false
   note: Children say it to every teacher. Enjoy it, then check who did the homework.
   gloss: {"[សង្ហា|ស្អាត]": "[handsome|pretty]", នេះ: this, ណាស់: so}
   find: "compliment"
@@ -624,6 +625,7 @@
   dir: S
   band: 1
   since: 2026-12
+  note: Swap in your own subject.
   scene: The tuk-tuk driver wants to know what you do for a living here.
   chunks: "ខ្ញុំ បង្រៀន | អង់គ្លេស"
   find: "im an english teacher, my job"
@@ -710,6 +712,7 @@
   dir: S
   band: 2
   since: 2026-12
+  note: "Swap in your own school: its name goes right after {សាលា}."
   after: which-school-teach-q
   answers: which-school-teach-q
   gloss: {នៅ: "at"}
@@ -1000,6 +1003,7 @@
   since: 2026-12
   spk: m
   reply: ទៅ បង្រៀន | I'm going to teach
+  reply_card: false
   gloss: {ទៅ: going, ហ្អេ: "?"}
   note: They know the answer. This is "good morning".
 
@@ -1049,6 +1053,7 @@
   since: 2026-12
   spk: m
   reply: ឲ្យ មើល ផង | Let me see!
+  reply_card: false
   gloss: {ឲ្យ: for, ខ្ញុំ: me, ផង: please}
   find: "snack, packet, bottle, unwrap"
 
@@ -1136,6 +1141,7 @@
   since: 2026-12
   spk: m
   reply: ឲ្យ មើល ផង | Let me see!
+  reply_card: false
   gloss: {ខ្ញុំ: my, បាក់: broken}
   find: "sharpen, sharpener"
 
@@ -1218,6 +1224,7 @@
   band: 3
   since: 2026-12
   reply: បាន | OK, sure
+  reply_card: false
   gloss: {ម្តង: once, ទៀត: more}
   find: "one more time, another story"
 
@@ -1320,6 +1327,7 @@
   band: 2
   since: 2026-12
   reply: ចាំ បន្តិច | Wait a moment
+  reply_card: false
   gloss: {ទាន់: yet, បាន: gotten, ទេ: (not)}
   find: "me too, what about me, stickers, none left"
 
@@ -1332,6 +1340,7 @@
   since: 2026-12
   spk: m
   reply: បាន | OK, sure
+  reply_card: false
   gloss: {លេង: play, បាន: can, ហើយ: already, នៅ: "yet?"}
   find: "recess, go outside, may i"
 
@@ -1549,6 +1558,7 @@
   band: 3
   since: 2026-12
   reply: ចាំ បន្តិច | Wait a moment
+  reply_card: false
   note: "It's a request: somebody has to come and wash the child. {ជុះ} is fine from a child, but crude about yourself."
   gloss: {ជុះ: poop, រួច: done, ហើយ: (now)}
   find: "wipe me, toilet, wash me"
@@ -1798,6 +1808,7 @@
   since: 2026-12
   spk: m
   reply: បាន | OK, sure
+  reply_card: false
   gloss: {ជា: in, បាន: can, ទេ: "?"}
   find: "translate it, say it in khmer"
 
@@ -1810,6 +1821,7 @@
   since: 2026-12
   after: class-write-it-down
   reply: អត់ ចាំបាច់ ទេ | No need, don't bother
+  reply_card: false
   gloss: {ត្រូវ: have to, ទេ: "?"}
   find: "copy it, take notes"
 
@@ -1884,6 +1896,7 @@
   band: 2
   since: 2026-12
   reply: បាន | OK, sure
+  reply_card: false
   gloss: {ដូរ: change, ម៉ោង: the time, បាន: can, ទេ: "?"}
   scene: You call your private student on Tuesday night. The school wants you in a meeting on Wednesday, right when he comes.
   chunks: ស្អែក ខ្ញុំ រវល់, | ដូរ ម៉ោង | បាន ទេ?
@@ -1910,6 +1923,7 @@
   since: 2026-12
   spk: m
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_card: false
   gloss: {ថៅកែ: (my) boss, ឲ្យ: let, ចេញ: leave, មុន: early (before), ទេ: (not)}
   find: "sorry im late, had to work"
 
@@ -2148,6 +2162,7 @@
   since: 2026-12
   spk: m
   reply: អត់ ទេ | No
+  reply_card: false
   gloss: {ពី: (from), មុន: before, "[លោកគ្រូ|អ្នកគ្រូ]": you (teacher), រៀន: study, ពូកែ: well, ទេ: "?"}
   find: "good at school"
 
@@ -2241,6 +2256,7 @@
   band: 2
   since: 2026-12
   reply: អត់ ទេ | No
+  reply_card: false
   note: "Teachers count their work in {ម៉ោង}, hours."
   gloss: {មាន: have, ម៉ោង: hour (of), បង្រៀន: teaching, ទេ: "?"}
   scene: You want to get a coffee with a colleague. She's sitting next to a tall pile of notebooks, looking at the clock.
@@ -2313,6 +2329,7 @@
   since: 2026-12
   spk: m
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_card: false
   note: "{បន្តិច} is a little. How little depends on the traffic."
   gloss: {នេះ: this, យក: pick up, កូន: (my) child, យឺត: late, បន្តិច: a little}
   find: "stuck in traffic, running late"
@@ -2352,6 +2369,7 @@
   band: 3
   since: 2026-12
   reply: បាន | OK, sure
+  reply_card: false
   gloss: {នេះ: this, ជួយ: (help), គាត់: him / her, បាន: can, ទេ: "?"}
   woman: same
   find: "cover a class, covering, substitute, fill in, her place"
@@ -2707,6 +2725,7 @@
   since: 2026-12
   spk: m
   reply: ចង់ | I want to
+  reply_card: false
   gloss: {នៅ: at, នេះ: here, ទៀត: more, ទេ: "?"}
   woman: same
   find: "contract, renew, stay on, extend"
@@ -2829,6 +2848,7 @@
   since: 2026-12
   spk: f
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_card: false
   gloss: {ដែល: for, បង្រៀន: teaching, កូន: child, ខ្ញុំ: my}
   find: "thanks, goodbye, grateful, end of the year"
 

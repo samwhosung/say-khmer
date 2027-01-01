@@ -72,6 +72,7 @@
   note: To foreigners they'll mostly just shout "tuk-tuk?" in English.
   gloss: {ទេ: "?", បង: you (bong)}
   reply: អត់ ទេ អរគុណ | No, thanks
+  reply_card: false
   find: "moto taxi"
 
 - id: go-old-market
@@ -772,6 +773,7 @@
   spk: m
   gloss: {ថែម: add, ចាំ: wait}
   reply: ប៉ុន្មាន? | How much?
+  reply_card: false
 
 - id: upstairs
   km: ខាង លើ
@@ -1322,6 +1324,7 @@
   spk: m
   gloss: {មាន: have, ត្រូវ: must (get)}
   reply: ពិន័យ ប៉ុន្មាន? | How much is the fine?
+  reply_card: false
   find: "mirror, moto mirror, stopped"
 
 - id: how-much-fine-q
@@ -1435,6 +1438,7 @@
   spk: m
   gloss: {ត្រង់: right at, នេះ: here, ហ្អេ: "?", បង: (to you)}
   reply: ត្រង់ នេះ | Right here
+  reply_card: false
   find: "this place, stop here"
 
 - id: tuk-tuk-q
@@ -1835,6 +1839,7 @@
   spk: m
   note: It usually means your name, your thumb and some red ink. Ask what the paper is first.
   reply: ចាំ ខ្ញុំ គិត សិន | Wait, let me think
+  reply_card: false
   gloss: {ធ្វើ: be, ឲ្យ: for, ខ្ញុំ: me, បាន: can, ទេ: "?"}
   find: "sign, thumbprint, marriage papers, land papers, legal"
 

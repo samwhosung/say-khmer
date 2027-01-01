@@ -1048,6 +1048,7 @@
   gloss: {ឈឺ: hurt, ខ្លាំង: a lot (strong), ទេ: "?"}
   note: "About pain. {ឈឺ ធ្ងន់ ទេ?} asks if someone is seriously ill."
   reply: ឈឺ បន្តិច | It hurts a little
+  reply_card: false
   scene: A friend tripped on the curb and is holding her ankle with her teeth clenched.
   also: [bone-broken-q]
   find: "pain, painful, how bad is it"
@@ -1463,6 +1464,7 @@
   gloss: {ទេ: "?"}
   note: "The polite word, and the one you hear at a clinic. Aunties looking at your belly are more likely to say {ពពោះ}."
   reply: អត់ ទេ | No
+  reply_card: false
   find: "pregnancy, expecting"
 
 - id: when-was-your-last-period-q
@@ -1777,6 +1779,7 @@
   spk: m
   gloss: {លេប: take (swallow), ថ្នាំ: medicine, អី: what, ខ្លះ: (some)}
   reply: ថ្នាំ លើស ឈាម | Blood pressure medicine
+  reply_card: false
   find: "medication, current medication, pills, prescriptions"
 
 - id: allergic-to-any-medicine-q
@@ -2125,6 +2128,7 @@
   gloss: {សាក: try, ថ្នាំ: medicine, ខ្មែរ: Khmer, ហើយ: already, នៅ: "or not yet?"}
   note: "{ថ្នាំ ខ្មែរ} is the traditional kind: roots, bark and leaves, often boiled into something very brown."
   reply: អត់ ទាន់ ទេ | Not yet
+  reply_card: false
   find: "traditional medicine, herbal, herbs, natural remedy"
 
 - id: hope-your-mom-gets-better-soon
@@ -2182,6 +2186,7 @@
   woman: same
   gloss: {នេះ: this, គាត់: she, អី: anything, បាន: was able, ខ្លះ: (some), ទេ: "?"}
   reply: បាន បន្តិច | Yes, a little
+  reply_card: false
   note: "Families say {ញ៉ាំ} about their own grandma too. {ពិសា} is the more polite word for someone old."
   scene: Your friend is leaving, and you're taking over at his sick grandmother's bed. There's a covered bowl next to it.
   chunks: "ថ្ងៃ នេះ គាត់ ញ៉ាំ អី | បាន ខ្លះ ទេ?"

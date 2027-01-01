@@ -223,7 +223,7 @@
   dir: L
   band: 2
   spk: f
-  reply: អត់ អី ទេ | That's OK / it's nothing
+  reply: អត់ អី ទេ | I'm fine
   gloss: {បង: you (bong), អី: anything (wrong), ទេ: "?"}
   find: "are you alright, are you hurt"
 
@@ -351,6 +351,7 @@
   gloss: {ចាក់: inject, ថ្នាំ: medicine, ឆ្កួត: mad, នៅ: "yet?"}
   note: "Literally \"the mad dog shot\". A scratch counts, too."
   reply: នៅ ទេ | Not yet
+  reply_card: false
   find: "vaccine, vaccination, vaccinated, jab"
 
 - id: call-an-ambulance
@@ -758,6 +759,7 @@
   spk: m
   gloss: {កាបូប: bag, ណា: "OK?"}
   reply: អរគុណ | Thank you
+  reply_card: false
   find: "watch your bag, purse, snatching, pickpocket"
 
 - id: dont-touch-me
@@ -1129,6 +1131,7 @@
   spk: m
   gloss: {ខ្ញុំ: me}
   reply: អត់ ទេ | No
+  reply_card: false
   note: "Drunk or not, it's serious: someone feels they've lost face. Don't laugh."
   find: "disrespect, insulted, offended"
 

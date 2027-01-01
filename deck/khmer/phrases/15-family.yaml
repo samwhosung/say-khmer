@@ -700,6 +700,7 @@
   since: 2026-12
   spk: f
   reply: អរគុណ | Thank you
+  reply_card: false
   gloss: {ទេ: "?", មក: [come, come on], ជិត: near}
 
 - id: dont-go-to-any-trouble
@@ -793,6 +794,7 @@
   since: 2026-12
   note: "To someone younger, end with {ប្អូន}. For an older person use the polite {ជូន}, as in {ខ្ញុំ ទិញ ជូន មីង}, and give it with both hands."
   reply: អរគុណ | Thank you
+  reply_card: false
   gloss: {នេះ: this (is), ឲ្យ: for, បង: you (bong)}
   cue: 🎁 to a colleague, a bit older
   scene: You stop at a colleague's desk and hold out a bag of dried mango from the coast.
@@ -849,6 +851,7 @@
   since: 2026-12
   note: "For friends and colleagues. To someone older, ask {ឲ្យ ខ្ញុំ មែន ទេ?}"
   reply: បាទ | Yes
+  reply_card: false
   gloss: {ឲ្យ: for, ហ្អេ: "right?"}
   scene: Your colleague is back from her hometown. She sets a bag of mangoes on your desk without a word.
   find: "gift, present"
@@ -863,6 +866,7 @@
   band: 2
   since: 2026-12
   reply: អរគុណ | Thank you
+  reply_card: false
   gloss: {ទុក: leave (it), ឲ្យ: for, ធ្វើ: to do}
   scene: Your roommate got home exhausted and has just picked up the broom. The mess is yours.
   also: [offer-let-me-help, you-rest-ill-do-it]
@@ -878,6 +882,7 @@
   since: 2026-12
   note: "From the French \"cadeau\". To someone older, change {ឲ្យ} to the polite {ជូន}."
   reply: អរគុណ | Thank you
+  reply_card: false
   gloss: {ឲ្យ: for (you)}
   scene: Your colleague turns thirty today, and there's something wrapped in your bag.
   chunks: "ខ្ញុំ មាន | កាដូ ឲ្យ"
@@ -893,6 +898,7 @@
   since: 2026-12
   note: "{គាត់} is he, she or they, and shows respect."
   reply: បាន | OK, sure
+  reply_card: false
   gloss: {ទៅ: to take over, ជូន: give (to elders), គាត់: them}
   scene: You and a friend are on your way to lunch at a colleague's, empty-handed. You pass a stall full of mangoes.
   chunks: "តោះ ទិញ ផ្លែឈើ | ទៅ ជូន គាត់"
@@ -955,6 +961,7 @@
   note: "Asked about a man and a woman, it can also mean \"Are you a couple?\" To ask about one person: {គាត់ ត្រូវ ជា អី នឹង បង?}"
   reply: គាត់ ជា បងប្អូន ជីដូនមួយ ខ្ញុំ | He's my cousin
   reply_by: you
+  reply_also: [were-a-couple, just-friends]
   gloss: {ត្រូវ: (are) related, ជា: as, អី: what, នឹង: with}
   scene: At a wedding, two women at your table have the same laugh, the same nose and the same way of peeling shrimp.
   chunks: "ត្រូវ ជា អី | នឹង គ្នា?"
@@ -1005,7 +1012,6 @@
   scene: An old neighbor stops you at the gate and asks who your parents are.
   chunks: "ម៉ាក់ ខ្ញុំ | ឈ្មោះ សុខា"
   find: "mother, called"
-  cue: 🙂 or say her real name
   woman: same
 
 - id: roots-khmer-or-foreigner-q
@@ -1018,6 +1024,7 @@
   topic: roots
   spk: m
   reply: "ប៉ា ម៉ាក់ ខ្ញុំ ជា ខ្មែរ | My parents are Khmer"
+  reply_also: [roots-dad-khmer-mom-french]
   gloss: {បង: you, ជា: be, បរទេស: foreigner}
   find: "cambodian, barang"
 
@@ -1049,7 +1056,6 @@
   scene: You grew up in Lyon. The noodle seller asks why you talk like a foreigner.
   chunks: "ខ្ញុំ កើត | នៅ បារាំង"
   find: "birthplace, grew up"
-  cue: 🌍 or say your own country
 
 - id: roots-which-province-parents-q
   km: "ប៉ា ម៉ាក់ អ្នក ខេត្ត ណា?"
@@ -1371,6 +1377,7 @@
   spk: m
   after: how-many-siblings-q
   reply: "ខ្ញុំ កូន ច្បង | I'm the oldest child"
+  reply_also: [im-the-youngest-child]
   gloss: {ក្មួយ: "you ([nephew|niece])", ទី: number, ប៉ុន្មាន: "which (number)"}
   find: "birth order, siblings, oldest, youngest"
 
@@ -1410,6 +1417,7 @@
   spk: m
   note: The first {នៅ} means live, the one at the end asks "yet?"
   reply: "យូរ ហើយ | Yes, a long time"
+  reply_card: false
   gloss: {នៅ: [live, "yet?"], បារាំង: France, ទៅ: go}
   find: "emigrate, abroad"
 
@@ -1613,6 +1621,7 @@
   topic: roots
   spk: f
   reply: "កុំ ប្រៀបធៀប ខ្ញុំ ជាមួយ គេ អី! | Don't compare me with others!"
+  reply_card: false
   gloss: {បង: older sibling, ស្រី: female, ច្បាស់: clearly, ក្មួយ: ["your ([nephew|niece])", you]}
   find: "compare, better"
   woman: same
@@ -2191,6 +2200,7 @@
   spk: f
   note: Hosts say it over eleven dishes. Don't agree.
   reply: អរគុណ | Thank you
+  reply_card: false
   gloss: {អី: any, ទេ: (not), ឲ្យ: until, ណា: "OK?"}
   find: "modest, help yourself, dig in"
 

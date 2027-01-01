@@ -509,6 +509,7 @@
   since: 2026-12
   spk: m
   reply: សុំ ទោស | Sorry / excuse me
+  reply_card: false
   gloss: {ចូល: go in, បាន: can, ទេ: (not)}
   find: "no entry, closed, not allowed"
 
@@ -611,6 +612,7 @@
   spk: m
   note: Any amount is fine. So is a smile and a polite no.
   reply: បាទ | Yes
+  reply_card: false
   gloss: {ចូល: chip in, បុណ្យ: ceremony, ទេ: "?", បង: you (bong)}
   find: "donation, charity, give money"
 
@@ -663,6 +665,7 @@
   spk: f
   note: Half a joke. A bag of local snacks for everyone makes you a hero.
   reply: បាន | OK, sure
+  reply_card: false
   gloss: {អី: something, មក: (back here), ផ្ញើ: as a gift, ខ្ញុំ: me, ផង: please, ណា: "OK?"}
   find: "souvenir, gift, present"
 
@@ -676,6 +679,7 @@
   spk: f
   note: The family keeps a list of who gave what, so they can give the same back one day.
   reply: បាទ | Yes
+  reply_card: false
   gloss: {លើ: "on", ផង: please}
 
 - id: where-give-wedding-money-q
@@ -700,6 +704,7 @@
   since: 2026-12
   spk: m
   reply: អរគុណ | Thank you
+  reply_card: false
   gloss: {នេះ: this, នៅ: still, មាន: has, ទំនេរ: free}
   find: "seat, sit here, empty seat, space"
 
@@ -830,6 +835,7 @@
   spk: m
   note: "{ស្រុក} is the home village. Expect a mat, a lot of food and forty relatives."
   reply: បាន | OK, sure
+  reply_card: false
   gloss: {ចូល: enter, លេង: for fun, ស្រុក: hometown, ខ្ញុំ: my, ណា: "OK?"}
   find: "invite, invitation, visit my family"
 
@@ -892,7 +898,7 @@
   since: 2026-12
   spk: m
   note: They mean it. Ask {បុណ្យ អី?} so you know what to wear, and bring an envelope.
-  reply: បាន | OK, sure
+  reply: បើ ទំនេរ ខ្ញុំ ទៅ | If I'm free, I'll come
   gloss: {ផ្ទះ: house, ខ្ញុំ: my, មាន: has, បុណ្យ: ceremony, ណា: "OK?"}
   find: "invite, invitation, party"
 
@@ -1036,6 +1042,7 @@
   spk: f
   note: A {ធៀប} comes by hand, and you take it with both of yours.
   reply: អរគុណ | Thank you
+  reply_card: false
   gloss: {យក: bring, មក: (over here), ជូន: for you (politely)}
   find: "invite, wedding card"
 
@@ -1160,6 +1167,7 @@
   spk: m
   note: "{ឡើង ផ្ទះ} is \"going up into the house\": the old wooden ones stand on stilts."
   reply: បាន | OK, sure
+  reply_card: false
   gloss: {អាទិត្យ: Sunday, ឡើង: go up into, ផ្ទះ: house, បាយ: (a meal), ណា: "OK?"}
   find: "invite, new house, moving in, party"
 
@@ -1283,6 +1291,7 @@
   after: come-to-my-wedding
   note: "{អ្នក កំដរ} keep the bride or groom company, and they're usually young and not married yet. It starts before sunrise, and the clothes are not your choice."
   reply: ច្បាស់ ហើយ! | Of course!
+  reply_card: false
   gloss: {ធ្វើ: be, ឲ្យ: for, ខ្ញុំ: me, បាន: can, ទេ: "?"}
   find: "best man, groomsman, bridesmaid, maid of honor"
 
@@ -1416,6 +1425,7 @@
   spk: f
   note: You eat at a Khmer funeral. Sitting down with a bowl is a way of being there for them.
   reply: អរគុណ | Thank you
+  reply_card: false
   gloss: {មក: [come, (come on)]}
   find: "food, eat"
 
@@ -1470,6 +1480,7 @@
   spk: f
   note: Many families, above all Chinese-Khmer ones, celebrate the first month. Bring a small envelope.
   reply: បាន | OK, sure
+  reply_card: false
   gloss: {ខ្ញុំ: my, បាន: reach, បាយ: (a meal), ណា: "OK?"}
   find: "first month, one month party, baby, invite, invitation"
 
@@ -1526,6 +1537,7 @@
   after: pchum-ben
   note: "The full number is seven: the ancestors are said to go from pagoda to pagoda, looking for the food their family brought."
   reply: បី ហើយ | Three already
+  reply_card: false
   gloss: {បាន: (managed), ប៉ុន្មាន: how many, ហើយ: so far}
   scene: Your neighbor climbs off her moto with an empty rice pot, for the fourth morning in a row. It's Pchum Ben.
   chunks: "ទៅ បាន | ប៉ុន្មាន វត្ត ហើយ?"
@@ -1542,6 +1554,7 @@
   spk: f
   note: "Khmer New Year is the easiest comparison: people go home, eat a lot and see the whole family."
   reply: ដូច ចូល ឆ្នាំ ខ្មែរ ដែរ | It's like Khmer New Year
+  reply_card: false
   gloss: {នៅ: in, ស្រុក: country, បង: your (bong), គេ: people, អី: what, ដែរ: (softener)}
   find: "xmas, holidays, tradition, santa"
 

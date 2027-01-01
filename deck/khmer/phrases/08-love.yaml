@@ -176,6 +176,7 @@
   spk: f
   note: Literally "sweet mouth". Half compliment, half accusation.
   reply: បង អត់ កុហក ទេ | I'm not lying
+  reply_card: false
   woman:
     flip: true
     ctx: 😏 to him, being charming
@@ -465,6 +466,7 @@
   also: [i-was-wrong, forgive-me]
   cue: ❤️ to her
   find: "apologize"
+  reply_card: false
   woman:
     flip: true
     reply: អត់ អី ទេ | That's OK / it's nothing
@@ -550,6 +552,7 @@
   band: 2
   note: From [her|him], "nothing" is never nothing.
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_card: false
   gloss: {រឿង: about, អី: what}
   scene: Your [girlfriend|boyfriend] slams the door, throws [her|his] bag on the bed, and won't say why.
   also: [mad-at-me-q, what-did-i-do-wrong, what-happened]
@@ -580,6 +583,7 @@
   scene: Your girlfriend is getting on the night bus to Phnom Penh, and you won't relax until she's safe.
   chunks: "ដល់ ហើយ | ប្រាប់ បង ផង"
   find: "text me when you get home, get home safe"
+  reply_card: false
   woman:
     flip: true
     ctx: ❤️ him, as you head off
@@ -595,6 +599,7 @@
   spk: f
   note: She means it. Forget once and you'll hear about it.
   reply: ដល់ ហើយ | I've arrived
+  reply_card: false
   gloss: {ហើយ: (once), អូន: me (oun), ផង: please}
   woman:
     flip: true
@@ -635,6 +640,7 @@
   cue: ❤️ to her
   chunks: "សុំ ទោស, | បង រវល់"
   find: "sorry for the late reply, just saw your message"
+  reply_card: false
   woman:
     flip: true
     reply: អត់ អី ទេ | That's OK / it's nothing
@@ -699,6 +705,7 @@
   gloss: {ស្អាត: beautiful}
   scene: Your girlfriend laughs at your bad Khmer, and her whole face lights up.
   also: [cute-laugh]
+  reply_card: false
   woman:
     flip: true
     reply: មាត់ ផ្អែម | Smooth talker
@@ -838,9 +845,10 @@
   after: liar
   gloss: {បង: I (bong), ទេ: (not)}
   find: "im telling the truth, honest"
+  reply_card: false
   woman:
     flip: true
-    reply: អត់ ជឿ ទេ | I don't believe you / it
+    reply: អត់ ជឿ ទេ | I don't believe you
 
 - id: drinking-again
   km: ផឹក ស្រា ទៀត ហើយ!
@@ -899,6 +907,7 @@
   after: am-i-fat
   gloss: {ល្អ: nice, ទេ: (not)}
   find: "youre perfect, not fat"
+  reply_card: false
   woman:
     flip: true
     reply: បង កុហក! | You liar!
@@ -991,6 +1000,7 @@
   note: She means herself. When she sulks, "I" changes from {អូន} to {គេ}.
   gloss: {គេ: I (sulky), ហើយ: now}
   reply: កុំ ខឹង បង ណា | Don't be mad at me, OK?
+  reply_card: false
   woman:
     flip: true
     note: You mean yourself. When you sulk, "I" changes from {អូន} to {គេ}.
@@ -1030,6 +1040,7 @@
   spk: f
   note: Means a bank-app transfer, usually ABA.
   reply: ផ្ញើ ហើយ | I've sent it
+  reply_card: false
   gloss: {មក: to, អូន: me (oun), ផង: please}
   woman:
     flip: true
@@ -1324,6 +1335,7 @@
   spk: f
   gloss: {ម៉េច: why, យប់: late}
   reply: បង សុំ ទោស | I'm sorry
+  reply_card: false
 
 - id: so-good-to-me
   km: បង ល្អ ណាស់
@@ -1397,6 +1409,8 @@
   band: 3
   spk: f
   reply: ចង់ បាន កូន ពីរ | I want two kids
+  reply_also: [dont-want-kids-yet]
+  reply_ctx: 💍 [her|him], talking about the future
   gloss: {បាន: have, ទេ: "?"}
   find: "want children, lets start a family, have a baby"
 
@@ -1475,6 +1489,7 @@
   after: let-me-care-for-you
   gloss: {ដែល: for, អូន: me (oun)}
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_card: false
 
 - id: how-is-your-mom
   km: ម៉ាក់ អូន សុខសប្បាយ ទេ?
@@ -1628,6 +1643,7 @@
   woman: {flip: true, chunks: "បង និយាយ ចឹង | ជាមួយ ស្រី គ្រប់គ្នា"}
   spk: f
   reply: អត់ ទេ, តែ អូន ម្នាក់ | No, only you
+  reply_card: false
   gloss: {បង: you (bong), ចឹង: that}
 
 - id: massage-me-tired
@@ -1654,6 +1670,7 @@
   woman: {flip: true, scene: "You're out for dinner together, and your boyfriend's eyes keep drifting to the next table."}
   spk: f
   reply: បង មើល តែ អូន ម្នាក់ | I only look at you
+  reply_card: false
 
 - id: let-me-massage
   km: មក, បង ច្របាច់ ឲ្យ
@@ -1807,6 +1824,7 @@
   spk: f
   gloss: {បង: you (bong), មែន: right, ទេ: "?", មក: (and back)}
   reply: បង អត់ បាន ធ្វើ អី ទេ! | I didn't do anything!
+  reply_card: false
 
 - id: lucky-to-have-you
   km: បង សំណាង ណាស់ ដែល មាន អូន
@@ -1852,6 +1870,7 @@
   spk: f
   gloss: {ណា: which, រូប: photo, បង: your (bong)}
   reply: មិត្ត ធម្មតា ទេ | Just a friend
+  reply_card: false
 
 - id: eyes-beautiful
   km: ភ្នែក អូន ស្អាត ណាស់
@@ -1918,6 +1937,7 @@
   spk: f
   gloss: {បង: you (bong), ប្រែប្រួល: changed}
   reply: ចិត្ត បង នៅ ដដែល | My heart hasn't changed
+  reply_card: false
 
 - id: lets-not-fight
   km: កុំ ឈ្លោះ គ្នា ណា
@@ -2205,6 +2225,7 @@
   spk: f
   gloss: {បង: you (bong), ឆ្កួត: crazy for, ស្រី: girls, មែន: right, ទេ: "?"}
   reply: អត់ ទេ, តែ អូន ម្នាក់ | No, only you
+  reply_card: false
   find: "playboy, such a womanizer, player"
   woman:
     flip: true
@@ -2417,6 +2438,7 @@
   gloss: {ក្រែង: "didn't … ?", បង: you (bong), ថា: say, អូន: me (oun)}
   note: "{ក្រែង} throws your own words back at you."
   reply: បង ស្រលាញ់ អូន | I love you
+  reply_card: false
   woman:
     flip: true
     ctx: 😏 to him, when he won't help
@@ -2498,6 +2520,7 @@
   note: "{ស្មាន ថា} is for something you believed and got wrong."
   reply: អត់ ទេ, អូន ឃ្លាន | No, I'm hungry
   reply_by: them
+  reply_card: false
   scene: She tells you she only needed noodles. You'd been apologizing for the whole silent ride home.
   chunks: "បង ស្មាន ថា | អូន ខឹង"
   woman: flip
@@ -2561,6 +2584,7 @@
   scene: She's showing you a new phone she'd love. You've just paid the rent and a big moto repair.
   chunks: "ខែ នេះ | បង អត់ សូវ មាន លុយ ទេ"
   find: "cant afford it, short on cash, money is tight"
+  reply_card: false
   woman:
     flip: true
     reply: អត់ អី ទេ | That's OK / it's nothing
@@ -2789,6 +2813,7 @@
   gloss: {វា: her (rude), ចោល: (away), ទៅ: go on}
   note: "{វា} for a person is rude. Here, that's the point."
   reply: បាទ, ប្លុក ហើយ | Yes, I've blocked her
+  reply_card: false
   woman:
     flip: true
     ctx: 😤 to him, reading his messages
@@ -2879,6 +2904,7 @@
   since: 2026-12
   spk: f
   reply: អត់ ទេ, មាន តែ ប្រុសៗ ទេ | No, only guys
+  reply_card: false
   gloss: {មាន: is there, ស្រី: girl, ជាមួយ: with (you), ទេ: "?"}
   woman:
     flip: true
@@ -2909,6 +2935,7 @@
   since: 2026-12
   spk: f
   reply: លេង ឲ្យ សប្បាយ ណា | Have fun, OK?
+  reply_card: false
   gloss: {អូន: I (oun), លេង: for fun, មិត្តភក្តិ: friends}
   woman:
     flip: true
@@ -2954,6 +2981,7 @@
   spk: f
   note: "{វា} is fine for things, kids and close friends. For a woman she's jealous of it's rude on purpose, so don't copy it."
   reply: បង មើល តែ អូន ម្នាក់ | I only look at you
+  reply_card: false
   gloss: {វា: she (rude), ញ៉ែ: hit on, បង: you (bong), មែន: right, ទេ: "?"}
   woman:
     flip: true
@@ -2987,6 +3015,7 @@
   spk: f
   note: Until she does, no holding hands near the house.
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_card: false
   gloss: {អូន: my (oun), ទាន់: yet, ដឹង: know, រឿង: story, យើង: our, ទេ: (not)}
   woman:
     flip: true
@@ -3087,6 +3116,7 @@
   also: [so-beautiful, how-come-so-pretty]
   chunks: "អូន ពាក់ រ៉ូប នេះ | ស្អាត ណាស់"
   find: "nice dress, suits you, nice outfit"
+  reply_card: false
   woman:
     flip: true
     reply: អរគុណ | Thank you
@@ -3128,6 +3158,7 @@
   gloss: {អូន: [I (oun), me (oun)], គិត: think, ចឹង: like that, ទេ: (not), ណា: "OK?"}
   note: Not a fight. She sees it another way and wants to tell you why.
   reply: ប្រាប់ មក មើល | Go on, tell me
+  reply_card: false
   find: "disagree, i don't agree, different opinion, hear me out"
   woman:
     flip: true
@@ -3240,6 +3271,7 @@
   spk: f
   note: "{យល់} is understanding words, {យល់ចិត្ត} is understanding feelings. She doesn't mean your Khmer."
   reply: បង ខុស ហើយ | I was wrong
+  reply_card: false
   gloss: {បង: you (bong), អូន: me (oun), ទេ: (not)}
   woman:
     flip: true
@@ -3337,6 +3369,7 @@
   also: [ride-carefully]
   chunks: "បង បារម្ភ | ពី អូន"
   find: "care about you"
+  reply_card: false
   woman:
     flip: true
     reply: អត់ អី ទេ | That's OK / it's nothing
@@ -3477,6 +3510,7 @@
   spk: m
   note: Just teasing, among friends. A strict teacher is {កាច} too.
   reply: បាទ ខ្លាច ណាស់! | Yes, very scared!
+  reply_card: false
   gloss: {សង្សារ: girlfriend, បង: your (bong), ណាស់: so}
   find: "strict"
 
@@ -3513,7 +3547,7 @@
   dir: L
   band: 3
   spk: m
-  reply: អត់ ជឿ ទេ | I don't believe you / it
+  reply: អត់ ជឿ ទេ | I don't believe you
   gloss: {ហ្នឹង: that, លួច: sneakily, បង: you (bong)}
   topic: partner
   woman: skip
@@ -3661,6 +3695,7 @@
   band: 3
   spk: f
   reply: ចាំ មើល សិន | We'll see
+  reply_card: false
   gloss: {ណា: which}
 
 - id: boyfriend-mom-intro
@@ -3773,6 +3808,7 @@
   since: 2026-12
   reply: គាត់ ជា បងប្អូន ជីដូនមួយ អូន | He's my cousin
   reply_by: them
+  reply_card: false
   gloss: {គាត់: he, ត្រូវ: is related, ជា: as, អី: what, នឹង: to, អូន: you (oun)}
   scene: There are twenty people at her family lunch, and you've lost track of who the man pouring the drinks is.
   chunks: "គាត់ ត្រូវ ជា អី | នឹង អូន?"
@@ -3807,6 +3843,7 @@
   spk: f
   note: "{សម} is 'suits, matches', the same word you hear when a shirt looks good on you."
   reply: អរគុណ | Thank you
+  reply_card: false
   gloss: {សម: suit, ណាស់: so}
   find: "couple"
 
@@ -4010,6 +4047,7 @@
   after: married-yet
   reply: បាន ពីរ ឆ្នាំ ហើយ | It's been two years now
   reply_by: you
+  reply_also: [not-married-yet]
   gloss: {បាន: (for), ប៉ុន្មាន: how many, ឆ្នាំ: years, ហើយ: now}
   scene: The couple at your table still hold hands, and their eldest daughter looks about thirty.
   chunks: "រៀបការ បាន | ប៉ុន្មាន ឆ្នាំ ហើយ?"

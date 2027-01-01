@@ -322,6 +322,7 @@
   gloss: {ដែរ: too, ទេ: "?"}
   note: Make sure he puts a new blade in the razor first.
   reply: បាទ | Yes
+  reply_card: false
   find: "beard, mustache, razor"
   woman: skip
 
@@ -425,6 +426,7 @@
   gloss: {គាត់: he, បាយ: a meal, ទៀត: more, ហើយ: (soon)}
   note: "{បន្តិច ទៀត} is \"in a little while\". How long that is depends on the lunch."
   reply: អត់ អី ទេ, ខ្ញុំ ចាំ | That's OK, I'll wait
+  reply_card: false
   find: "lunch break, closed, not here, barber"
 
 - id: does-it-fit-q
@@ -453,6 +455,7 @@
   spk: f
   gloss: {បង: you (bong), ស្វាយ: purple, សម: suits}
   reply: អរគុណ | Thank you
+  reply_card: false
   note: "{ស្វាយ} is also mango."
   find: "violet, suits you, colour"
 
@@ -614,6 +617,7 @@
   spk: f
   gloss: {បង: you (bong), ស្អាត: beautiful}
   reply: អរគុណ | Thank you
+  reply_card: false
   find: "pretty, compliment, gorgeous"
   only: woman
 
@@ -683,6 +687,7 @@
   spk: f
   gloss: {បង: your (bong), ធម្មជាតិ: natural, ហ្អេ: "right?"}
   reply: បាទ | Yes
+  reply_card: false
   find: "real hair, dyed, blond, red hair, colour"
 
 - id: make-it-smaller-here

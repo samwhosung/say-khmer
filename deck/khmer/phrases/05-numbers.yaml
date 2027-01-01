@@ -431,6 +431,7 @@
   note: Word for word, payday is when you "open" your month's money.
   gloss: {ចាំ: wait till, បើក: get paid, ខែ: monthly}
   reply: អត់ បាច់ សង ទេ | No need to pay me back
+  reply_card: false
 
 - id: take-it-for-now
   km: យក ទៅ ប្រើ សិន
@@ -496,6 +497,7 @@
   dir: LS
   band: 4
   reply: រៀល | Riel (Cambodian money)
+  reply_ctx: 💵 a cashier, about your change
   find: "usd, which currency, do you take dollars"
 
 - id: only-big-note
@@ -739,5 +741,6 @@
   since: 2026-12
   spk: f
   reply: "បាន | OK, sure"
+  reply_card: false
   gloss: {អាប់: "(for) change", បាន: "OK", ទេ: "?"}
   find: "sweets instead of change"

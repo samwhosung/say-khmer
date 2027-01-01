@@ -126,6 +126,7 @@
   spk: m
   lv: m
   reply: ផឹក អត់ កើត ទេ | I can't drink (much)
+  reply_card: false
 
 - id: drinking-snacks
   km: ម្ហូប ក្លែម
@@ -184,6 +185,7 @@
   spk: m
   gloss: {ដាច់: "till it's gone"}
   reply: ជល់ មួយ! | Cheers!
+  reply_card: false
 
 - id: what-kind-of-man
   km: ប្រុស អី ផឹក អត់ កើត?
@@ -196,6 +198,7 @@
   note: Smile and say {ផឹក បន្តិច បាន ហើយ}.
   gloss: {អី: what kind, កើត: manage}
   reply: ផឹក បន្តិច បាន ហើយ | Just a little to drink for me
+  reply_card: false
 
 - id: drink-dont-be-shy
   km: ផឹក ទៅ, កុំ អៀន!
@@ -226,6 +229,7 @@
   lv: m
   gloss: {មុខ: face}
   reply: អត់ ទាន់ ស្រវឹង ទេ | I'm not drunk yet
+  reply_card: false
 
 - id: scared-of-wife
   km: ខ្លាច ប្រពន្ធ មែន?
@@ -238,6 +242,7 @@
   lv: m
   gloss: {មែន: "right?"}
   reply: បាទ ខ្លាច ណាស់! | Yes, very scared!
+  reply_card: false
   scene: Your married friend stands up to leave at nine, glancing at his phone.
   find: "whipped, under the thumb"
 
@@ -331,6 +336,7 @@
   since: 2026-12
   lv: m
   reply: សុំ ទោស មក យឺត | Sorry I'm late
+  reply_card: false
   gloss: {មក: come, យឺត: late, ពិន័យ: penalty, កែវ: glasses}
   scene: Your friend finally walks in, an hour after everyone else. The table has rules about this.
   also: [why-so-late-friends]
@@ -460,6 +466,7 @@
   lv: m
   note: Binding until about nine the next morning.
   reply: ជល់ មួយ! | Cheers!
+  reply_card: false
   gloss: {នេះ: this, ទៅ: "on", យើង: we, ជា: are, បងប្អូន: "[brothers|siblings]", គ្នា: (to each other)}
   chunks: ពី ថ្ងៃ នេះ ទៅ | យើង ជា | បងប្អូន គ្នា!
 
@@ -511,6 +518,7 @@
   spk: m
   note: Agree, and you're part of the story.
   reply: អត់ បាន ទេ | That's not possible
+  reply_card: false
   gloss: {ប្រពន្ធ: (my) wife, ខល: call, មក: (to you), ថា: say, នៅ: am, បង: you (bong), ណា: "OK?"}
   topic: night
   woman: skip

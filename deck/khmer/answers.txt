@@ -1,0 +1,44 @@
+# The questions to start answering with, one id per line: phrases for everyone that people really say here, and nearly each asks
+# for something else. They come first, in this order, as soon as somebody knows the phrase and its answer. One that rests
+# (reply_card: false) can't stand here. STYLE.md, "Which ones are asked".
+
+eaten-yet                        # Have you eaten yet?
+where-going                      # Where are you going?
+tuk-tuk-q                        # Tuk-tuk?
+how-much-sugar                   # How much sugar?
+want-chili-in-it-q               # Do you want chili in it?
+take-away-or-here                # To go or for here?
+meal-come-eat                    # Come and eat!
+had-enough-q                     # Are you full yet?
+want-some-q                      # Do you want some?
+host-just-a-little-is-fine       # A little is no problem!
+can-you-cook-khmer-food-q        # Can you cook Khmer food?
+closing-soon                     # We're closing soon
+closed-already                   # We're closed
+what-to-eat                      # What would you like to eat?
+khmer-so-good                    # You're so good at Khmer!
+speak-khmer-q                    # Can you speak Khmer?
+im-not-ready-yet                 # I'm not ready yet
+bro-where-are-you                # Where are you, bro?
+why-so-late-friends              # Why are you so late?
+or-do-you-not-want-to-go-q       # Or do you not want to go?
+have-video-of-you-singing        # I have a video of you singing!
+bro-lend-me                      # Bro, can you lend me ten thousand?
+sick-with-what-q                 # What are you sick with?
+where-hurts-q                    # Where does it hurt?
+when-did-it-start-hurting-q      # When did it start hurting?
+grandpa-passed-away              # My grandpa passed away
+its-not-ready-yet                # It's not ready yet
+ready-tomorrow                   # You can pick it up tomorrow
+how-want-it-cut-q                # How do you want it cut?
+is-this-short-enough-q           # Is this short enough?
+cost-price                       # That's what I paid for it!
+take-two-discount                # Take two and I'll lower the price a bit
+how-much-will-you-pay            # How much will you pay?
+what-buying                      # What do you want to buy?
+your-package-is-here             # Your package is here
+why-no-pickup                    # Why didn't you pick up?
+photograph-where-its-broken      # Take a photo of where it's broken and send it to me
+cant-park-here                   # You can't park here
+fixed-in-an-hour                 # I can fix it, come back in an hour
+how-much-do-you-spend-a-month-q  # How much do you spend a month?

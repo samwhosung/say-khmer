@@ -16,6 +16,7 @@
   dir: LS
   band: 1
   reply: សុខសប្បាយ | Good!
+  reply_ctx: 👋 a neighbor, passing by
   gloss: {ទេ: "?"}
   scene: You run into a colleague at the market. You haven't seen each other for a couple of weeks.
   also: [hows-it-going, where-disappear]
@@ -118,6 +119,7 @@
   answers: false   # a phrase for everywhere: no one question on its front (decisions/0010)
   band: 1
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_ctx: 💬 someone you just helped
   scene: The woman at the coffee cart hands you your iced coffee and your change.
   find: "appreciate it, cheers mate, or kun"
 
@@ -162,6 +164,7 @@
   answers: false   # a phrase for everywhere: no one question on its front (decisions/0010)
   band: 1
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_ctx: 💬 someone who bumps into you
   scene: You step back in the crowded market and land on someone's foot.
   find: "my bad, apologize, pardon"
 
@@ -746,6 +749,7 @@
   dir: LS
   band: 2
   reply: នៅ ចាំ | I still remember
+  reply_card: false
   gloss: {នៅ: still, ចាំ: remember, ទេ: "?"}
 
 - id: forgot-word
@@ -788,6 +792,7 @@
   band: 1
   since: 2026-12
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_card: false
   scene: Your moto dies, and a stranger pushes you all the way to the garage.
   also: [thanks, thanks-for-help]
 
@@ -824,6 +829,7 @@
   band: 2
   gloss: {លក់: asleep, ស្រួល: well, ណា: "ok?"}
   reply: យល់សប្តិ ល្អ ណា | Sweet dreams
+  reply_ctx: 🌙 a friend, off to bed
   scene: It's midnight. Your roommate yawns, says she's exhausted, and turns out the light.
   also: [sweet-dreams, good-night]
   note: "{ទៅ ដេក} is only going to bed. {ដេក លក់} is really being asleep, and {ស្រួល} is 'comfortably'."
@@ -939,6 +945,7 @@
   after: eaten-yet
   gloss: {នៅ: "yet?"}
   reply: ញ៉ាំ ហើយ | I've already eaten
+  reply_card: false
   note: "The same greeting with the other everyday word for eat: {ហូប} instead of {ញ៉ាំ}. You'll hear it a lot from older people and in the countryside."
   find: "did you eat, had lunch, had dinner"
 
@@ -966,6 +973,7 @@
   same: [where-you-been]
   gloss: {ទៅ: go, ណា: where, មក: (and back)}
   reply: ដើរ លេង | Just wandering around
+  reply_card: false
   note: "A greeting, not an investigation. To someone older, add {ពូ} or {មីង} at the end."
   scene: Your roommate walks back in after two hours with wet hair and a big smile.
   also: [where-you-been]
@@ -981,6 +989,7 @@
   spk: m
   gloss: {ធ្វើ: do, ហ្អេ: "?"}
   reply: បាទ | Yes
+  reply_card: false
   note: "They can see the answer. It means good morning, so {[បាទ|ចាស]} is enough."
   scene: It's seven in the morning, and your neighbor, in a bank uniform, is wheeling out the moto.
   also: [where-going]
@@ -1050,6 +1059,7 @@
   spk: f
   gloss: {ញ៉ាំ: have}
   reply: អរគុណ | Thank you
+  reply_card: false
   note: "In casual Khmer you can {ញ៉ាំ} a drink too. To an older guest, say {ពិសា} instead."
   scene: A friend has crossed town in the midday heat and drops into your chair.
   find: "drink, thirsty, glass of water"
@@ -1101,6 +1111,7 @@
   spk: m
   gloss: {ចុះ: write down, បង: (to you)}
   reply: បាន | OK, sure
+  reply_card: false
   find: "sign in, register, visitor, signature"
 
 - id: the-third-floor
@@ -1127,6 +1138,7 @@
   spk: f
   gloss: {នេះ: this, ម្តង: once, ទៀត: more, ណា: "OK?", បង: (to you)}
   reply: បាន | OK, sure
+  reply_card: false
   note: Many offices close for a long lunch, often until two.
   find: "closed, office hours, later today"
 
@@ -1353,6 +1365,7 @@
   note: Khmer people call each other brother, aunt or grandpa by age, so this is a real question, not small talk.
   reply: ខ្ញុំ ឈ្មោះ [ចន|សារ៉ា] | My name is [John|Sarah]
   reply_by: you
+  reply_card: false
   gloss: {ឲ្យ: (have), ខ្ញុំ: me, ហៅ: call, ថា: (as), ម៉េច: what}
   scene: Your new neighbor could be older than you or younger, and you don't want to guess wrong out loud.
   chunks: "ចង់ ឲ្យ ខ្ញុំ | ហៅ ថា ម៉េច?"
@@ -1435,6 +1448,7 @@
   since: 2026-12
   note: "{ទៅ ដល់} is getting there. For the ride home, say {ដល់ ផ្ទះ ប្រាប់ ខ្ញុំ ផង ណា}."
   reply: បាន | OK, sure
+  reply_card: false
   gloss: {ទៅ: go, ដល់: arrive, ហើយ: (once), ខ្ញុំ: me, ផង: please}
   cue: 👋 to a friend, before a trip
   scene: Your friend is riding to the coast tonight, three hours in the dark, and is putting the helmet on.
@@ -1464,6 +1478,7 @@
   since: 2026-12
   note: "Literally \"such a good heart\". Put {បង}, {មីង} or {ពូ} in front to say who you mean."
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_card: false
   gloss: {ចិត្ត: heart}
   scene: The owner of the noodle stall is at your door, all the way from across town, with the phone you left there.
   also: [thanks-a-lot]
@@ -1493,6 +1508,7 @@
   gloss: {កំហុស: fault, ខ្ញុំ: my}
   note: "Its opposite is {ខ្ញុំ អត់ ខុស ទេ}: \"It's not my fault.\""
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_card: false
   scene: The waiter is being scolded for the wrong order, but you're the one who pointed at the wrong picture on the menu.
   also: [sorry]
   find: "my mistake, my bad, i was wrong, i messed up, blame me"
@@ -1510,6 +1526,7 @@
   gloss: {អត់: let go, ទោស: fault, ឲ្យ: for, ខ្ញុំ: me, ផង: please}
   note: "Save it for something serious. For a bumped elbow, {សុំ ទោស} is plenty."
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_card: false
   scene: You're at your best friend's door. You missed the wedding, and a quick "sorry" isn't going to cover it.
   chunks: "អត់ ទោស | ឲ្យ ខ្ញុំ ផង"
   find: "forgiveness, apologize, a second chance"
@@ -1619,6 +1636,7 @@
   dir: LS
   band: 2
   reply: សប្បាយ ណាស់! | So much fun!
+  reply_ctx: 💬 a friend, after your trip
   gloss: {ដែរ: (soft)}
   scene: Your friend just got back from his first trip to Siem Reap.
   find: how did it go, how was your trip
@@ -1634,6 +1652,7 @@
   note: Said quietly, it's kind. Said loudly to a stranger, it can start a fight.
   gloss: {មាន: is there, អី: any, ទេ: "?"}
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_card: false
   scene: The guard at your building looks at your moto, then at you, then at your moto again, and says nothing.
   also: [what-happened]
   chunks: "មាន បញ្ហា | អី ទេ?"

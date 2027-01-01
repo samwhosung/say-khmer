@@ -830,6 +830,7 @@
   lv: m
   note: "[About a woman, it means she's pregnant.|About a woman, it usually means she's pregnant, so they may really be asking.]"
   reply: ញ៉ាំ ច្រើន ពេក | I eat too much
+  reply_card: false
   scene: Your friend's shirt buttons won't close anymore, and he blames the washing machine.
   find: "a beer belly"
   woman: same
@@ -841,6 +842,7 @@
   dir: LS
   band: 3
   reply: ព្រោះ ដេក យប់ ជ្រៅ | Because I went to bed late
+  reply_ctx: 🙂 a colleague, early in the morning
   gloss: {ទៅ: (seems)}
 
 - id: hairy-arms
@@ -914,6 +916,7 @@
   dir: LS
   band: 2
   reply: សប្បាយ ណាស់! | So much fun!
+  reply_ctx: 🎉 a friend, at a party
   gloss: {ទេ: "?"}
   note: "{សុខសប្បាយ ទេ?} asks how you are; cut the first beat and you're asking about fun."
 
@@ -936,7 +939,7 @@
   dir: L
   band: 2
   gloss: {កើត: happen, ហ្នឹង: right now}
-  reply: អត់ អី ទេ | That's OK / it's nothing
+  reply: អត់ អី ទេ | Nothing
   find: "whats going on"
 
 - id: feeling-down
@@ -1023,6 +1026,7 @@
   dir: LS
   band: 5
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_card: false
   find: "did i upset you, hurt your feelings"
 
 - id: dont-be-offended
@@ -1729,6 +1733,7 @@
   dir: LS
   band: 2
   reply: ហត់ ណាស់ | I'm so tired
+  reply_ctx: 🙂 a friend, after a long day
   gloss: {ទេ: "?"}
   note: "To an older person, put {យាយ}, {មីង} or {ពូ} first. {ហត់} starts with a clear h: without it, {អត់ ទេ} is 'no'."
   scene: You're halfway up a long flight of steps to a hilltop temple, and your friend has stopped to hold the railing.
@@ -1902,6 +1907,7 @@
   band: 2
   note: Also how you ask if a chair, a bed or new shoes are comfortable.
   reply: ស្រួល ណាស់ | It feels so good
+  reply_card: false
   gloss: {ទេ: "?"}
   scene: The power is out. You're fanning your friend's grandmother, and she leans back with her eyes closed and a big smile.
   find: "is it comfortable, are you comfortable, comfy"
@@ -1946,6 +1952,7 @@
   note: Surprised that you were so quick, so it's often a compliment.
   gloss: {ហ្អេ: "huh?"}
   reply: រួច ហើយ | Done, finished
+  reply_card: false
   adult: false
   topic: everyone
 
@@ -1999,6 +2006,7 @@
   since: 2026-12
   gloss: {ខឹង: be mad at, ខ្ញុំ: me, ណា: "OK?"}
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_card: false
   scene: A friend asks for the umbrella you borrowed. You left it on a bus.
   also: [sorry]
   find: "dont be angry, upset with me"

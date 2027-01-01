@@ -266,6 +266,7 @@
   spk: f
   gloss: {គេ: people}
   reply: សុំ ទោស | Sorry / excuse me
+  reply_card: false
   find: "not in public"
   woman:
     flip: true
@@ -461,6 +462,7 @@
   note: "If it's the underwear that's missing: {ខោក្នុង}."
   reply: នៅ ក្រោម គ្រែ | Under the bed
   reply_by: them
+  reply_card: false
   gloss: {បង: my (bong), នៅ: at, ណា: where}
   scene: Someone knocks on the bedroom door, and all you can find is your shirt.
   find: "trousers"
@@ -489,6 +491,7 @@
   note: "{ប៉ុណ្ណឹង បាន ហើយ} is what you tell a vendor when that's all you want."
   reply: មក ឱប បង | Come give me a hug
   reply_by: you
+  reply_ctx: 🔥 [her|him], worn out
   gloss: {នេះ: this, បាន: OK, ហើយ: "(that's it)"}
   scene: You're both worn out after a long day, but you still want [her|him] close.
   also: [lets-cuddle]
@@ -518,6 +521,7 @@
   since: 2026-12
   note: "Over food it just means \"Do you want some?\" Said with that look, keep it for your [girlfriend|boyfriend]: to anyone else it's crude."
   reply: ចង់ | I want to
+  reply_ctx: 🔥 [her|him], eyebrow raised
   gloss: {អត់: "or not?"}
   scene: The lights are low, [she|he]'s very close, and you raise an eyebrow.
   find: "want to have sex, lets make love"
@@ -599,6 +603,7 @@
   since: 2026-12
   note: Outside the bedroom it means "What do you like about it?"
   reply: ថើប ត្រង់ នេះ | Kiss me here
+  reply_ctx: 🔥 [her|him], in bed
   gloss: {ត្រង់: at (exactly), ណា: where}
 
 - id: about-to-come-bed
@@ -666,6 +671,7 @@
   note: Understand this one the first time. It means stop, and be nice about it.
   gloss: {អូន: I (oun), ទាន់: yet, ត្រៀមខ្លួន: get ready, ទេ: (not)}
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_card: false
   woman:
     flip: true
     ctx: 🔥 to him, as he moves closer

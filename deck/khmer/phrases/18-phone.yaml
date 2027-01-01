@@ -110,6 +110,7 @@
   dir: LS
   band: 3
   reply: នៅ ទេ | Not yet
+  reply_card: false
   gloss: {ទេ: "?", ខ្ញុំ: my}
   find: "did you get my text"
 
@@ -151,6 +152,7 @@
   spk: f
   note: Telegram shows the two check marks. There's no hiding.
   reply: សុំ ទោស | Sorry / excuse me
+  reply_card: false
   gloss: {មើល: read, ម៉េច: how come}
   find: "ignoring me"
 
@@ -171,6 +173,7 @@
   band: 4
   spk: f
   reply: បាន | OK, sure
+  reply_card: false
   gloss: {ចោល: (get rid of), ហ្នឹង: that}
 
 - id: wrong-number
@@ -413,6 +416,7 @@
   since: 2026-12
   gloss: {ដល់: reach, ណា: where}
   reply: ជិត ដល់ ហើយ | I'm almost there
+  reply_card: false
   scene: You're alone at the restaurant with two menus. Your friend left home half an hour ago, so you call her.
   also: [almost-there-q]
   find: "eta, where are you now"
@@ -636,6 +640,7 @@
   topic: everyone
   note: "It's an order: fine from a close friend or when something's wrong, rude to anyone older."
   reply: ជិត ដល់ ហើយ | I'm almost there
+  reply_card: false
   scene: The neighbor who catches snakes picks up the phone. There's one in your kitchen.
   also: [come-quickly]
 
@@ -724,6 +729,7 @@
   since: 2026-12
   after: are-you-busy-q
   reply: បាន | OK, sure
+  reply_card: false
   gloss: {ទៅ: (to you), បាន: can, ទេ: "?"}
   scene: Your friend can't find your house, and you've been typing directions for ten minutes.
   chunks: "ខ្ញុំ តេ ទៅ | បាន ទេ?"
@@ -737,6 +743,7 @@
   band: 2
   since: 2026-12
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_card: false
   gloss: {ទេ: (not)}
   scene: You're calling your landlady back after three missed calls. You were in the shower.
   chunks: "សុំ ទោស | ខ្ញុំ អត់ ឮ | ទូរស័ព្ទ ទេ"
@@ -751,6 +758,7 @@
   band: 2
   since: 2026-12
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_card: false
   gloss: {យឺត: late}
   scene: You've only just opened a friend's message from Monday, and it's Wednesday.
   chunks: "សុំ ទោស | ឆ្លើយ យឺត"
@@ -790,6 +798,7 @@
   since: 2026-12
   note: "Literally \"the wrong hand\". It covers anything your fingers did without asking you."
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_card: false
   gloss: {ច្រឡំ: by mistake, ដៃ: hand}
   scene: Your neighbor calls back at eleven at night. Your thumb slipped while you were scrolling through your contacts.
   also: [mixed-up]
@@ -806,6 +815,7 @@
   spk: m
   gloss: {ចេញ: go out, មក: (here), យក: get, ផង: please, បង: you (bong)}
   reply: ចាំ បន្តិច ខ្ញុំ ចេញ ទៅ ហើយ | Wait a moment, I'm coming out
+  reply_card: false
   find: "package, parcel, delivery, food order"
 
 - id: call-when-you-get-here
@@ -830,6 +840,7 @@
   spk: f
   gloss: {សុំ: may I, ថត: take a photo of, បាន: OK, ទេ: "?", បង: you (bong)}
   reply: បាន | OK, sure
+  reply_card: false
   find: "id, sim card, picture"
 
 - id: here-to-pick-up-package
@@ -898,6 +909,7 @@
   after: did-you-call-me-q
   note: "Without {អម្បាញ់មិញ} it sounds like you're still busy."
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_card: false
   cue: 📞 calling someone back
   scene: You're calling your landlady back. When she rang, you had both hands in the dishwater.
   chunks: "សុំ ទោស, | អម្បាញ់មិញ | ខ្ញុំ រវល់"
@@ -912,6 +924,7 @@
   band: 2
   since: 2026-12
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_card: false
   gloss: {ដេក: sleep, លក់: asleep, បាត់: gone}
   cue: 📱 to a friend, the next morning
   scene: You wake up at six to three messages from your friend. They're from ten last night, and you never answered.
@@ -1045,6 +1058,7 @@
   spk: m
   gloss: {ផ្ទះ: house, មួយ: one, ណា: which, បង: (to you)}
   reply: ចាំ បន្តិច ខ្ញុំ ចេញ ទៅ ហើយ | Wait a moment, I'm coming out
+  reply_card: false
   find: "delivery, gate, address, house number"
 
 - id: tell-the-driver-the-way

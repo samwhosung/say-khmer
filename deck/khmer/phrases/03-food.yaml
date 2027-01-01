@@ -428,7 +428,7 @@
 
 - id: egg
   km: ពងមាន់
-  en: (Chicken) egg
+  en: Egg (from a chicken)
   ctx: 🍚 food word
   dir: LS
   band: 2
@@ -1312,6 +1312,7 @@
   spk: f
   gloss: {មើល: and see}
   reply: ឆ្ងាញ់ ណាស់! | Delicious!
+  reply_card: false
   scene: Your friend has never had durian. You hold out a piece.
   also: [want-some-q]
   find: "try it, have a bite"
@@ -1325,6 +1326,7 @@
   band: 3
   spk: f
   reply: អត់ ដែល ទេ | Never (not once)
+  reply_ctx: 🍚 your host, offering a dish
   gloss: {ទេ: "?"}
 
 - id: ever-eaten-balut-q
@@ -1346,6 +1348,7 @@
   band: 3
   gloss: {នៅ: "yet?"}
   reply: ឃ្លាន ហើយ | I'm hungry
+  reply_ctx: 🍚 a friend, around noon
 
 - id: eat-so-little
   km: ញ៉ាំ តិច ម្ល៉េះ!
@@ -1356,6 +1359,7 @@
   spk: f
   note: Said to everyone who isn't on their third plate.
   reply: ឆ្អែត ហើយ | I'm full
+  reply_card: false
 
 - id: sit-youre-guest
   km: អត់ អី ទេ, អង្គុយ ទៅ
@@ -1403,6 +1407,7 @@
   dir: LS
   band: 3
   reply: ឆ្អិន ហើយ | It's done
+  reply_ctx: 🍢 a friend, while you watch the grill
   gloss: {នៅ: "yet?"}
   find: "raw, undercooked, is it done"
 
@@ -1444,7 +1449,7 @@
 
 - id: green-mango
   km: ស្វាយ ខ្ចី
-  en: Green (unripe) mango
+  en: Green mango (unripe)
   ctx: 🕒 afternoon snack
   dir: LS
   band: 3
@@ -1730,6 +1735,7 @@
   spk: f
   gloss: {ឲ្យ: until, អស់: all gone, ទៅ: go on}
   reply: ញ៉ាំ លែង ចូល ហើយ | I can't eat any more
+  reply_card: false
 
 - id: please-eat-elders
   km: អញ្ជើញ ពិសា
@@ -2103,6 +2109,7 @@
   dir: LS
   band: 2
   reply: អី ក៏ បាន | Anything is fine
+  reply_card: false
   gloss: {អី: what}
   scene: You and a friend are starving, standing in the middle of a night market with fifty stalls.
 
@@ -2466,6 +2473,7 @@
   since: 2026-12
   note: Hold out the money as you say it, or it can sound like you're asking for a treat.
   reply: បាន | OK, sure
+  reply_card: false
   gloss: {ឲ្យ: for, ផង: too}
   scene: Your colleague is walking to the corner for an iced coffee, and you could use a cup yourself.
   also: [me-too-count-me-in]
@@ -2494,6 +2502,7 @@
   band: 3
   since: 2026-12
   reply: បាន | OK, sure
+  reply_card: false
   gloss: {ទុក: save, ឲ្យ: for, ផង: please}
   scene: Someone brought a plate of mango to the office. You have to take a call, and five people are already around the table.
   chunks: "ទុក ឲ្យ ខ្ញុំ | ខ្លះ ផង"
@@ -2521,6 +2530,7 @@
   since: 2026-12
   note: "A safe way to praise a cook: nobody else at the table gets compared."
   reply: អរគុណ | Thank you
+  reply_card: false
   gloss: {នៅ: at, ហាង: a restaurant, ទៅ: even, ទៀត: more}
   scene: Your neighbor is waiting to hear about her soup. The famous place in town charges five dollars for a worse one.
   also: [so-delicious]
@@ -2600,6 +2610,7 @@
   spk: m
   note: "{ហូប} is another everyday word for {ញ៉ាំ}. Say {ពិសា} to older people."
   reply: ឆ្អែត ហើយ | I'm full
+  reply_card: false
   gloss: {ហូប: eat, ទៀត: more, ទៅ: go on}
 
 - id: can-you-cook-khmer-food-q
@@ -2762,6 +2773,7 @@
   gloss: {ម៉េច: how come}
   note: Some people eat {ម្ហូប បួស}, food without meat, on Buddhist holy days, so they may think it's for religion.
   reply: ខ្ញុំ អត់ ចូលចិត្ត ញ៉ាំ សាច់ ទេ | I don't like eating meat
+  reply_card: false
   find: "vegetarian, vegan"
 
 - id: i-dont-eat-meat-or-fish
@@ -2900,6 +2912,7 @@
   gloss: {ចាំ: (let me), ខ្ញុំ: I, ឆុង: make, ឲ្យ: for you}
   note: "{ចាំ} usually means \"wait\". Here it's \"let me do it\"."
   reply: អរគុណ | Thank you
+  reply_card: false
   scene: A neighbor has dropped by one morning and sits down at your kitchen table. The water is already hot.
   chunks: "ចាំ ខ្ញុំ | ឆុង កាហ្វេ ឲ្យ"
   find: "brew, guest, offer a drink"
@@ -3207,6 +3220,7 @@
   since: 2026-12
   gloss: {បាយ: (a meal), ផ្ទះ: house, ខ្ញុំ: my, ណា: "OK?"}
   reply: បាន | OK, sure
+  reply_card: false
   chunks: "ថ្ងៃ សៅរ៍ | មក ញ៉ាំ បាយ | ផ្ទះ ខ្ញុំ ណា"
   find: "invite, dinner, dinner party, have you over"
 
@@ -3235,6 +3249,7 @@
   gloss: {ចុះ: "and…?", បាយ: rice, នៅ: (is) at, ណា: where}
   note: "For many people it isn't a real meal without rice. It doesn't matter how much else is on the table."
   reply: អត់ មាន បាយ ទេ | There's no rice
+  reply_card: false
   find: "foreign food, pasta, western food"
 
 - id: its-ok-if-you-dont-finish-it
@@ -3273,6 +3288,7 @@
   since: 2026-12
   gloss: {ពេទ្យ: doctor, ឲ្យ: tell (to), ហ្អេ: "?"}
   reply: ខ្ញុំ កើត ទឹក នោម ផ្អែម | I have diabetes
+  reply_card: false
   find: "diet, doctor's orders, forbidden food, diabetic"
 
 - id: tried-making-it-not-as-good-as-yours
@@ -3300,6 +3316,7 @@
   gloss: {ចាន: bowl, ចាំ: (then), ក្រោយ: another, ក៏: (also), បាន: is fine}
   note: Bring it back with something in it, and the bowls will keep coming.
   reply: បាទ អរគុណ | Yes, thank you
+  reply_card: false
   find: "return the bowl, plate, dish, container"
 
 - id: youre-always-bringing-me-food
@@ -3429,4 +3446,5 @@
   gloss: {មាន: there is, តែ: only, ទេ: (only that)}
   note: To the cook, a few bits of pork are just there for the taste.
   reply: ខ្ញុំ អត់ ញ៉ាំ សាច់ ទេ | I don't eat meat
+  reply_ctx: 🍜 the cook, after you say you're vegetarian
   find: "bits of pork, just a bit"

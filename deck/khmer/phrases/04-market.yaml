@@ -126,6 +126,7 @@
   note: A friend who asks you this has usually decided already.
   gloss: {ហ្នឹង: that}
   reply: មួយ នេះ ល្អ ជាង | This one's better
+  reply_card: false
   scene: You can't decide between two shirts, so you hold them both up for your roommate.
   chunks: "មួយ នេះ | ឬ មួយ ហ្នឹង?"
 
@@ -304,6 +305,7 @@
   band: 2
   note: Asked after every bank-app transfer, usually ABA.
   reply: បាន ហើយ | Yes, I got it
+  reply_ctx: 📱 a friend, after a bank transfer to you
   gloss: {បាន: got, នៅ: "yet?"}
   scene: Your friend hasn't said anything about the transfer you sent an hour ago on your banking app.
   find: "has the money arrived, did it go through, did you receive it"
@@ -641,7 +643,7 @@
 
 - id: real-thing-q
   km: របស់ សុទ្ធ អត់?
-  en: Is it the real thing (not fake)?
+  en: Is it the real thing? (not fake)
   ctx: 🛒 you, suspicious
   dir: LS
   band: 5
@@ -1188,6 +1190,7 @@
   spk: f
   gloss: {អី: what, បង: you}
   reply: មើល សិន | Just looking
+  reply_card: false
   find: "can i help you, what do you need"
 
 - id: its-so-sweet-fruit
@@ -1235,6 +1238,7 @@
   since: 2026-12
   note: The price can go up when the seller sees a foreigner. Go and admire some fruit.
   reply: បាន | OK, sure
+  reply_card: false
   gloss: {និយាយ: say, អី: anything, ចាំ: let (wait), ឲ្យ: for (you)}
   find: "haggle, negotiate, keep quiet"
 

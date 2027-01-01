@@ -7,6 +7,7 @@
   topic: renting
   spk: f
   reply: ប៉ុន្មាន? | How much?
+  reply_card: false
   gloss: {ទេ: "?"}
 
 - id: aircon-broken
@@ -388,6 +389,7 @@
   topic: everyone
   gloss: {ពេល: time, ណា: which, បាន: can}
   reply: ស្អែក | Tomorrow
+  reply_ctx: 📞 a friend, inviting you over
   scene: The repairman is booked solid today. You still need him.
   find: "what day, what time, appointment, schedule"
 
@@ -1247,6 +1249,7 @@
   spk: f
   gloss: {អុជ: light, សុំ: ask permission from, នៅ: "yet?"}
   reply: នៅ ទេ | Not yet
+  reply_card: false
   note: The owners of the water and the land were here before you. Many people ask them politely before the first night.
   find: "ghosts, blessing, offering, new house"
 
@@ -1841,6 +1844,7 @@
   since: 2026-12
   gloss: {ហើយ: already, នៅ: "or not yet?"}
   reply: វៀច បន្តិច | It's a bit crooked
+  reply_card: false
   find: "level, even, lined up, aligned"
 
 - id: build-a-bit-crooked
@@ -1891,6 +1895,7 @@
   since: 2026-12
   gloss: {បាន: (to get), ខ្ពស់: high, ប៉ុណ្ណា: how much}
   reply: ខ្ពស់ ប៉ុណ្ណឹង បាន ហើយ | This high is fine
+  reply_card: false
   find: "height, how tall"
 
 - id: build-this-high-is-fine
@@ -2047,6 +2052,7 @@
   gloss: {ផ្ទះ: house, នេះ: this, អស់: cost (use up), ប៉ុន្មាន: how much}
   note: Not a rude question here. {អត់ ទាន់ ដឹង ទេ} is polite, and usually true.
   reply: អត់ ទាន់ ដឹង ទេ | I don't know yet
+  reply_card: false
   find: "price of the house, how much did you pay, spend"
 
 - id: build-how-many-coming-tomorrow-q
@@ -2155,6 +2161,7 @@
   gloss: {សុំ: ask for, បាន: can, ទេ: "?"}
   note: Many builders buy the materials with your money as they go along. It's fine to ask for the receipt.
   reply: ត្រូវការ ប៉ុន្មាន? | How much do you need?
+  reply_card: false
   find: "materials, timber, lumber, advance, cash"
 
 - id: build-how-come-nobody-came-today-q
@@ -2338,6 +2345,7 @@
   after: where-should-i-put-it-q
   gloss: {ឲ្យ: (want me to), ចាក់: pour / dump, ត្រង់: at, ណា: where}
   reply: ចាក់ ក្បែរ របង | Dump it by the fence
+  reply_card: false
   find: "truckload, gravel, unload, bricks"
 
 - id: build-dump-it-by-the-fence

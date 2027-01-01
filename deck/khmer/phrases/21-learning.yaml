@@ -200,6 +200,7 @@
   spk: f
   gloss: {ទេ: (not), ហ្នឹង: that}
   reply: សុំ ទោស | Sorry / excuse me
+  reply_card: false
 
 - id: whats-the-difference
   km: ខុស គ្នា ម៉េច?
@@ -304,6 +305,7 @@
   spk: f
   note: "{ស្មាន ថា} = I thought so, and I was wrong."
   reply: ចេះ បន្តិចបន្តួច | Just a tiny bit
+  reply_card: false
   gloss: {ស្មាន: thought, ថា: that, បង: you (bong), ទេ: (not)}
 
 - id: learned-a-new-word-today
@@ -479,6 +481,7 @@
   note: Your cue to grin and say {[បាទ|ចាស]}.
   gloss: {គាត់: "[he|she]"}
   reply: បាទ | Yes
+  reply_card: false
   topic: everyone
 
 - id: they-say-you-dont-speak-khmer
@@ -491,6 +494,7 @@
   spk: f
   gloss: {គាត់: "[he|she]", ទេ: (not)}
   reply: ចេះ បន្តិចបន្តួច | Just a tiny bit
+  reply_card: false
   note: Correcting them in Khmer is one of the small joys of living here.
   find: "cant speak, doesnt understand"
 
@@ -504,6 +508,7 @@
   spk: m
   note: The standard compliment. It often comes after one hello, so enjoy it and keep practicing.
   reply: ចេះ បន្តិចបន្តួច | Just a tiny bit
+  reply_card: false
   gloss: {និយាយ: speak, ច្បាស់: clearly, ណាស់: so}
 
 - id: what-does-it-say-here-q
@@ -583,6 +588,7 @@
   spk: f
   note: Often said with a worried laugh. Answer in Khmer and watch the shoulders drop.
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_card: false
   gloss: {ខ្ញុំ: I, ទេ: (not)}
 
 - id: your-khmer-is-getting-better-and-better
@@ -1012,6 +1018,7 @@
   since: 2026-12
   spk: m
   reply: អត់ ចេះ ទេ | No, I can't
+  reply_card: false
   gloss: {ខ្មែរ: Khmer, ដែរ: too, ហ្អេ: "?"}
 
 - id: can-read-a-tiny-bit
@@ -1075,6 +1082,7 @@
   since: 2026-12
   spk: f
   reply: ស្តាប់ បាន ខ្លះ | I understand some
+  reply_ctx: 💬 someone asks your friend about you, right beside you
   note: They ask the person beside you, not you. Answer it yourself once and watch their faces.
   gloss: {គាត់: "[he|she]", ស្តាប់: understand (hear), បាន: can, ទេ: "?"}
 

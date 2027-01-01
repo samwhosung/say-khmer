@@ -1665,6 +1665,7 @@
   gloss: {ផ្ទះ: house, ខ្ញុំ: my, បុណ្យ: ceremony, ថ្ងៃ: days, ណា: "OK?"}
   note: "{បុណ្យ} can be a funeral, so don't congratulate anyone before you know. The speakers often start before sunrise."
   reply: អត់ អី ទេ | That's OK / it's nothing
+  reply_card: false
   find: "funeral, party, loudspeakers, music, noise"
 
 - id: dont-throw-paper-in-the-toilet
