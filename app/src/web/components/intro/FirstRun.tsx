@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router'
 import type { Rating } from '@shared/api'
@@ -21,7 +21,9 @@ import { fillSettings, settingsStore, useSettings } from '../../lib/settings'
 import { useStore } from '../../lib/store'
 import { topicsOf } from '../../lib/topics'
 import { DeckError } from '../DeckError'
-import { PhraseTop } from '../PhraseTop'
+import { phraseOf } from '../Phrase'
+import { PHRASE_SIZE, PhraseTop } from '../PhraseTop'
+import { Roman } from '../RomanText'
 import { LeaveLine } from '../leave/LeaveLine'
 import { LevelPicker } from '../level/LevelPicker'
 import { CardCue } from '../study/CardCue'
@@ -31,6 +33,8 @@ import { SaidBack, SideHeading } from '../study/SideHeading'
 import { TaskLine } from '../study/TaskHead'
 import { Button, Spinner } from '../ui/Button'
 import { useSettled } from '../ui/useSettled'
+import { chipsOf, endsSelection } from '../word/tap'
+import { WordHost } from '../word/WordHost'
 import { TopicsStep, YesStep } from './AboutYou'
 import { Frame, type Place } from './Frame'
 import { OtherAppLine } from './OtherAppLine'
@@ -258,6 +262,8 @@ function CardStep({
   // Next, Show the meaning and Got it follow each other in the same place, and his answers are real.
   const settled = useSettled(revealed)
   const answered = useRef(false)
+  // The sheet of a word he tapped: the keys are its own while it's open.
+  const [wordOpen, setWordOpen] = useState(false)
   const voice = noteAudio(note, kind)
   const cue = cueFor(note, kind, (id) => getNote(data.deck, id))
 
@@ -288,7 +294,7 @@ function CardStep({
   // The keys of a session: Space, then 1 and 2.
   const keys = useRef<(e: KeyboardEvent) => void>(() => {})
   keys.current = (e) => {
-    if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || (e.target as HTMLElement | null)?.closest?.('button')) return
+    if (wordOpen || e.metaKey || e.ctrlKey || e.altKey || e.repeat || (e.target as HTMLElement | null)?.closest?.('button')) return
     if (e.key === ' ') {
       e.preventDefault()
       if (revealed) rate(3)
@@ -322,7 +328,9 @@ function CardStep({
         {/* Held sideways or with big phone text, the buttons under the sound need the room more than who says it. */}
         {cue && !revealed && !look && <CardCue cue={cue} className={cn('mb-6 tiny:mb-3', kind === 'listen' ? 'low:hidden' : 'low:mb-1')} />}
         {revealed || look ? (
-          <Answer note={note} kind={kind} look={look} script={showKhmerScript} />
+          <WordHost leaves={false} onOpen={setWordOpen}>
+            <Answer note={note} kind={kind} look={look} script={showKhmerScript} />
+          </WordHost>
         ) : kind === 'listen' ? (
           <ListenFront note={note} spellingShown={showRomanizationOnListen} />
         ) : (
@@ -336,17 +344,45 @@ function CardStep({
   )
 }
 
-/** The answer, bare: the phrase as on every card. Chips and notes can wait for a real session. */
+/** The answer, bare: the phrase as on every card. Its words wait for a tap on it, and notes for a real session. */
 function Answer({ note, kind, look, script }: { note: Note; kind: 'listen' | 'say'; look: boolean; script: boolean }) {
-  const f = useFace().face(note)
+  const { deck } = useDeck()
+  const { face, targetLang } = useFace()
+  const f = face(note)
   const voice = noteAudio(note, kind)
   const heard = kind === 'listen'
+  const words = chipsOf(deck, note)
+  const [open, setOpen] = useState(false)
+  // PhraseTop plays the phrase on a tap. Here the same tap opens its words, and the next one closes them, which is silent.
+  const tap = (e: MouseEvent) => {
+    if (!words.length || !(e.target as Element).closest('button')?.querySelector('[data-opens]') || endsSelection(e)) return
+    if (open) e.stopPropagation()
+    setOpen(!open)
+  }
   return (
-    <div className="relative w-full animate-rise">
+    <div className="relative w-full animate-rise" onClickCapture={tap}>
       <SideHeading>
         <SaidBack note={note} kind={kind} look={look && 'look'} />
       </SideHeading>
-      <PhraseTop drawing={note.id} r={note.r} meaning={f.meaning} script={script && f.script} meaningFirst={heard || look} audio={voice.audio} slow={voice.slow} theirs={heard && !look} />
+      <PhraseTop
+        drawing={note.id}
+        r={note.r}
+        phrase={
+          <span data-opens className="block">
+            <Roman r={note.r} lang={targetLang} dotted={words.length > 0} {...PHRASE_SIZE} />
+          </span>
+        }
+        meaning={f.meaning}
+        script={script && f.script}
+        meaningFirst={heard || look}
+        audio={voice.audio}
+        slow={voice.slow}
+        theirs={heard && !look}
+        trouble={[]}
+        words={open ? words : undefined}
+        spk={phraseOf(note, kind).spk}
+        from={note.id}
+      />
     </div>
   )
 }

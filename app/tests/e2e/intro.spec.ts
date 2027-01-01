@@ -43,6 +43,19 @@ for (const scheme of ['light', 'dark'] as const) {
     await expect(run.getByText(firstNote.en, { exact: true })).toBeVisible()
     await expect(run.getByText(firstNote.r, { exact: true })).toBeVisible()
     await shot('2-answer')
+    // Closed, and nothing says so; whoever taps the phrase sees its words, and a word's sheet. Nothing there leads out of it.
+    const words = run.getByRole('group', { name: 'Words' })
+    await expect(words).toHaveCount(0)
+    const phrase = run.getByRole('main').getByRole('button', { name: firstNote.r, exact: true })
+    await phrase.click()
+    await words.getByRole('button').first().click()
+    const sheet = page.getByRole('dialog', { name: /^Word: / })
+    await expect(sheet).toBeVisible()
+    await expect(sheet.getByRole('link')).toHaveCount(0)
+    await page.keyboard.press('Escape')
+    await expect(sheet).toBeHidden()
+    await phrase.click()
+    await expect(words).toHaveCount(0)
     await run.getByRole('button', { name: /^Got it/ }).click()
 
     // Then said, from the English.
