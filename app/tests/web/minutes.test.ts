@@ -137,8 +137,9 @@ describe('a day with minutes', () => {
       const moved: Deck = { ...big, notes: big.notes.map((n) => ({ ...n, pos: (n.pos + 150) % 200 })) }
       const later = [4, 5, 6, 7].reduce((events, d) => study(events, s, d, undefined, moved), log)
       const said = [4, 5, 6, 7].flatMap((d) => met(later, s, d)).filter((id) => open.includes(id))
-      // Oldest first, and soon: seven new cards a day, some of them new phrases.
-      expect(said).toEqual(open.slice(0, said.length))
+      // The oldest, and soon: seven new cards a day, some of them new phrases. Those had just before let others go first (rest.ts),
+      // so a few change places.
+      expect(said).toEqual(expect.arrayContaining(open.slice(0, Math.max(5, said.length - 3))))
       expect(said.length).toBeGreaterThan(5)
     }
   })
@@ -149,7 +150,7 @@ describe('a day with minutes', () => {
     const asks: Deck = { ...big, notes: big.notes.map((x, i) => (i % 3 ? x : { ...x, reply: { km: '', r: `answer ${i % 45}`, en: '' }, practice: { reply: i + 15.6 } })) }
     let events: StudyEvent[] = []
     const seen = new Set<number>()
-    for (let d = 1; d <= 25; d++) {
+    for (let d = 1; d <= 40; d++) {
       const fixed = total(events, s, at(d, 9), asks)
       seen.add(fixed)
       events = study(events, s, d, (log, now) => expect(total(log, s, now, asks), `day ${d}`).toBe(fixed), asks)

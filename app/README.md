@@ -42,7 +42,7 @@ drawings           drawings, sounds   files, keeps  works out what comes next, a
 | a card, its front or its back | `src/web/components/study/CardFaces.tsx`, `PracticeFaces.tsx` there, `src/web/components/NoteBack.tsx` and `PhraseTop.tsx` |
 | what a tap on a phrase or a word does | `src/web/components/Phrase.tsx`, `src/web/components/word/` |
 | which questions somebody is asked to answer | `src/web/lib/practice.ts`; which ones are asked at all: `reply_card` in the phrases |
-| when a card comes back, how many a day | `src/web/lib/scheduler.ts`, `minutes.ts`, `day.ts` |
+| when a card comes back, how many a day | `src/web/lib/scheduler.ts`, `rest.ts`, `minutes.ts`, `day.ts` |
 | which card comes next in a session | `src/web/lib/studySession.ts` |
 | the order of the phrases for someone's topics | `src/web/lib/plan.ts` (the deck's own order: `deck/builder/order.py`) |
 | the phrasebook and its search | `src/web/components/phrases/`, `src/web/lib/search.ts` |

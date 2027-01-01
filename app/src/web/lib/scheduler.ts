@@ -34,6 +34,7 @@ import { liftedDay } from './lift'
 import { fullDayGoal, mostNew, newToday, roomFor } from './minutes'
 import { answersLeft, estimateMinutes } from './pace'
 import { answerOf, pickPractice, SAME_ANSWER_DAYS, type PracticeCandidate } from './practice'
+import { missedLast, oneOfEach, readyBy, REST_DAYS } from './rest'
 import { useSettings } from './settings'
 import { useStore } from './store'
 import { isForHim } from './topics'
@@ -138,6 +139,8 @@ const KNEW_MOST = 20
 /** A phrase missed in this many days is a hard one for practice; one met this long ago can be an easy one. */
 const MISSED_LATELY_DAYS = 14
 const LONG_KNOWN_DAYS = 30
+/** The session opens with this many cards of the phrases had longest ago, before what was missed the last time. */
+const OPENING = 10
 /** Below this chance of still knowing it, a card counts as already lost when catching up. */
 const RECOVERABLE = 0.5
 
@@ -450,6 +453,9 @@ function practiceNotes(deck: Deck, s: CardState): string[] {
   return out
 }
 
+/** The phrases a card shows or gives away. */
+const notesOf = (deck: Deck, s: CardState): string[] => (isPhraseCard(s.card) ? [s.card.noteId] : practiceNotes(deck, s))
+
 /** The card a practice card builds on: for one that asks for its listen card where he only says the phrase, the say card. */
 const builtOn = (id: string, states: Map<string, CardState>): CardState | undefined => states.get(id) ?? states.get(cardId(parseCardId(id).noteId, 'say'))
 
@@ -564,6 +570,8 @@ interface NewToday {
   today: number
   /** Cards he has had a first look at today but not answered. */
   looked: ReadonlySet<CardState>
+  /** Phrases had in the last days (rest.ts). */
+  resting: (s: CardState) => boolean
   /** Saying a phrase comes once this many more were heard after it. */
   gap: number
   /** Places for saying while phrases are lined up. */
@@ -576,7 +584,8 @@ interface NewToday {
  *
  * In his normal order, saying a phrase comes once `gap` more were heard after it, oldest first, before anything he
  * hasn't begun. The deck's order puts it at the same distance (sayDelay), but by position, and those move with a new
- * deck or other topics: a phrase begun last week would wait for months.
+ * deck or other topics: a phrase begun last week would wait for months. Phrases had in the last days (`resting`) let
+ * the others go first and don't wait beyond that: a new person would say nothing for their first six days.
  *
  * While phrases are lined up, every third new phrase is still the next one of his normal order: else whoever lines up
  * his own things for a week isn't taught "no" and "sorry". And up to `says` places are for phrases it's time to say.
@@ -596,11 +605,11 @@ function pickNew(news: CardState[], states: Map<string, CardState>, o: NewToday)
   const heard: number[] = []
   for (const s of states.values()) if (s.card.kind === 'listen' && s.introducedAt !== null) heard.push(s.introducedAt)
   heard.sort((a, b) => b - a)
-  /** Whether it's time to say it once these were heard today, on top of `heard`. */
-  const ripe = (s: CardState, today: Iterable<CardState>) => {
-    const more = [...today].filter((x) => x.card.kind === 'listen').length
-    return more > o.gap || heardAt(s) <= (heard[o.gap - more] ?? -1)
-  }
+  /** Whether it's time to say it once this many more (or these) were heard today, on top of `heard`. */
+  const ripeAfter = (s: CardState, more: number) => more > o.gap || heardAt(s) <= (heard[o.gap - more] ?? -1)
+  const ripe = (s: CardState, today: Iterable<CardState>) => ripeAfter(s, [...today].filter((x) => x.card.kind === 'listen').length)
+  /** What can't have its turn today stands last, or it would hold up the ones that can. */
+  const turn = (s: CardState) => (!ripeAfter(s, o.limit) ? 2 : o.resting(s) ? 1 : 0)
 
   const looked = news.filter((s) => o.looked.has(s)).sort(byWish).slice(0, o.limit)
   const linedUp = news.filter((s) => s.prioritized && !looked.includes(s)).sort(byWish)
@@ -612,7 +621,7 @@ function pickNew(news: CardState[], states: Map<string, CardState>, o: NewToday)
   const knownToday = [...states.values()].filter((s) => s.introducedAt !== null && s.introducedAt >= o.today && saidAt(s) < s.introducedAt).length
   const share = Math.max(0, Math.floor((o.introducedToday + o.limit) / 3) - knownToday)
   const basics = [...known.slice(0, share), ...others.filter((s) => heardAt(s) === Infinity && saidAt(s) === Infinity), ...known.slice(share)]
-  const says = others.filter((s) => heardAt(s) < Infinity).sort((a, b) => heardAt(a) - heardAt(b) || byOrder(a, b))
+  const says = others.filter((s) => heardAt(s) < Infinity).sort((a, b) => turn(a) - turn(b) || heardAt(a) - heardAt(b) || byOrder(a, b))
 
   // The phrases he has begun: how many lined-up ones in a row when today began, and how many of each today.
   const all = [...states.values()].filter((s) => s.introducedAt !== null && isPhraseCard(s.card))
@@ -673,18 +682,20 @@ export function buildQueue(
 
   const learningNow: CardState[] = []
   const learningSoon: CardState[] = []
-  const reviews: CardState[] = []
-  const practiceReviews: CardState[] = []
+  /** Everything in review that's due today, also what rests and what was put away today. */
+  const due: CardState[] = []
   const news: CardState[] = []
   const practiceNews: CardState[] = []
   const answersToday: ReviewEntry[] = []
-  /** Notes with a card answered today: a practice card waits for a day its siblings aren't studied. */
+  /** When each phrase was last had before today, in any form, one that isn't asked any more included. */
+  const lastHad = new Map<string, number>()
+  /** The answers to each phrase, card by card. */
+  const answersTo = new Map<string, (readonly ReviewEntry[])[]>()
+  /** Phrases with a card answered today: no other card of theirs comes. */
   const touched = new Set<string>()
   let introducedToday = 0
   /** Of those, the ones he knew at first sight. */
   let knewToday = 0
-  /** Reviews that were due when the day began, not counting the ones already answered. */
-  let stillDue = 0
   /** The practice cards he has started, before today and today. */
   const practiceBefore: CardState[] = []
   const practiceToday: CardState[] = []
@@ -693,7 +704,22 @@ export function buildQueue(
     const s = states.get(card.id)
     if (!s) continue
     const phrase = isPhraseCard(card)
-    const answeredToday = s.history.length > 0 && s.history[s.history.length - 1].at >= today
+    // Not the ones dated after today: the phone's clock was ahead for a while, and its phrase would stay away until then.
+    let last = s.history.length - 1
+    let answeredToday = false
+    for (; last >= 0 && s.history[last].at >= today; last--)
+      if (s.history[last].at < tomorrow) {
+        answeredToday = true
+        answersToday.push(s.history[last])
+      }
+    const before = s.history[last]
+    if (before)
+      for (const n of notesOf(deck, s)) {
+        if (before.at > (lastHad.get(n) ?? 0)) lastHad.set(n, before.at)
+        const list = answersTo.get(n)
+        if (list) list.push(s.history)
+        else answersTo.set(n, [s.history])
+      }
     // What isn't asked (any more) is never waiting, or it would be due for ever. But answered today, before the update or on
     // a phone that still has an older version, it was work like any other: it counts toward the day's reviews and new answer
     // cards, and keeps the cards that share its answer away.
@@ -709,21 +735,18 @@ export function buildQueue(
       else practiceToday.push(s)
     } else if (s.introducedAt !== null && !phrase && !ahead && asked) practiceBefore.push(s)
     if (phrase && s.introducedAt !== null && !ahead && opts.sessionStart !== undefined && s.introducedAt >= opts.sessionStart) introducedThisSession++
-    for (let i = s.history.length - 1; i >= 0 && s.history[i].at >= today; i--) answersToday.push(s.history[i])
     // A practice card answered today also marks the phrases it shares its answer with.
-    if (answeredToday)
-      for (const n of phrase ? [card.noteId] : practiceNotes(deck, s)) touched.add(n)
+    if (answeredToday) for (const n of notesOf(deck, s)) touched.add(n)
     if (!asked) continue
 
-    // Ones he buried or suspended today count: putting a card away doesn't end a catch-up day.
-    if ((!s.suspended || s.suspendedAt! >= today) && s.phase === 'review' && s.due! < tomorrow) stillDue++
+    // Ones he buried or suspended today count: putting a card away doesn't end a catch-up day, or bring another one of its phrase.
+    if ((!s.suspended || s.suspendedAt! >= today) && s.phase === 'review' && s.due! < tomorrow) due.push(s)
     if (s.suspended || isBuried(s, now) || !kindOk(s.card)) continue
     if (s.phase === 'new') {
       if (!phrase) practiceNews.push(s)
       else if (!s.skipped && !waitingForListen(s, states, today)) news.push(s)
-    } else if (s.phase === 'review') {
-      if (s.due! < tomorrow) (phrase ? reviews : practiceReviews).push(s)
-    } else if (s.due! <= now) learningNow.push(s)
+    } else if (s.phase === 'review') continue
+    else if (s.due! <= now) learningNow.push(s)
     else if (s.due! <= now + LEARN_AHEAD_MS) learningSoon.push(s)
   }
 
@@ -731,14 +754,31 @@ export function buildQueue(
 
   const byDue = (a: CardState, b: CardState) => a.due! - b.due! || a.card.order - b.card.order
 
+  // A phrase somebody had rests, and one card of it comes a day (rest.ts).
+  const hadAt = (s: CardState) => Math.max(0, ...notesOf(deck, s).map((n) => lastHad.get(n) ?? 0))
+  for (const c of [...learningNow, ...learningSoon]) touched.add(c.card.noteId)
+  const ready = due.flatMap((s) => {
+    const notes = notesOf(deck, s)
+    const had = notes.flatMap((n) => (answersTo.get(n) ?? []).flatMap((answers) => answers.flatMap((h) => (h.at < today ? h.at : []))))
+    return readyBy(tomorrow, s, notes, had, settings) ?? []
+  })
+  const wholeDay = new Set(touched)
+  const planned = oneOfEach(ready, wholeDay)
+  // Only hearing or only saying: of each phrase the card of that kind.
+  const one = mode === 'listen' || mode === 'say'
+  const reviews = (one ? oneOfEach(ready.filter((d) => kindOk(d.state.card)), touched) : planned).filter((d) => !d.state.suspended && !isBuried(d.state, now))
+  if (!one) for (const n of wholeDay) touched.add(n)
+  const restFrom = daysBefore(today, REST_DAYS, settings)
+  const resting = (s: CardState) => hadAt(s) >= restFrom
+
   // Back after some days off, a pile of reviews is waiting: a goal for today, and nothing new on top. With
   // minutes, a day that asks for far more than fits.
   const activity = activityOf(events, settings, courseOf(deck))
   const reviewsDoneToday = answersToday.filter((h) => h.phase === 'review').length
   // The same all day: an answer moves a card from one to the other.
-  const due = stillDue + reviewsDoneToday
+  const dueToday = planned.length + reviewsDoneToday
   const room = roomFor(settings, activity, today)
-  const wanted = room === null ? catchUpGoal(due, usualDay(activity, today)) : fullDayGoal(due, roomFor(settings, activity, today, true)!)
+  const wanted = room === null ? catchUpGoal(dueToday, usualDay(activity, today)) : fullDayGoal(dueToday, roomFor(settings, activity, today, true)!)
   const catchingUp = wanted !== null
   const goal = catchingUp ? Math.min(wanted, settings.maxReviewsPerDay) : null
   const doAll = catchingUp && (opts.doAll ?? liftedDay.get() === today)
@@ -746,35 +786,35 @@ export function buildQueue(
   const newLimit =
     mode === 'extra'
       ? Math.max(0, EXTRA_NEW_BATCH - introducedThisSession)
-      : Math.max(0, (catchingUp ? (room === null ? 0 : 1) : newToday(settings, due, room)) - introducedToday)
+      : Math.max(0, (catchingUp ? (room === null ? 0 : 1) : newToday(settings, dueToday, room)) - introducedToday)
   // Saying a phrase comes after about a day's worth of new cards for someone with minutes: 15 phrases (sayDelay) are a
   // day at 15 a day, but a week or more at 7. Someone who only wants to say them has nothing to wait for.
   const gap = settings.levels?.[deckCourse(deck)] === SAY_LEVEL ? 0 : room === null ? deck.sayDelay : mostNew(settings)
   // A phrase he has had a first look at today is asked today, or it would come back as new tomorrow.
   const looks = metOn(now, settings)
   const looked = new Set(news.filter((s) => looks.has(s.card.noteId) && (s.card.kind === 'listen' || !states.get(cardId(s.card.noteId, 'listen'))?.history.length)))
-  const newCards = pickNew(news, states, { limit: newLimit, introducedToday, today, looked, gap, says: mode === 'extra' ? 0 : SAY_PLACES })
-  for (const c of [...learningNow, ...learningSoon, ...reviews, ...newCards]) touched.add(c.card.noteId)
-
-  // A practice review waits while a sibling is studied today (one would give the other away),
-  // a phrase card or another practice card: checked one at a time, oldest due first.
-  const practiceDue: CardState[] = []
-  for (const s of practiceReviews.sort(byDue)) {
-    const notes = practiceNotes(deck, s)
-    if (notes.some((n) => touched.has(n))) continue
-    practiceDue.push(s)
-    notes.forEach((n) => touched.add(n))
-  }
+  // Saying a phrase for the first time doesn't come beside another card of it, unless it was lined up or has just had its first look.
+  const free = news.filter((s) => s.prioritized || looked.has(s) || !touched.has(s.card.noteId))
+  const newCards = pickNew(free, states, { limit: newLimit, introducedToday, today, looked, resting, gap, says: mode === 'extra' ? 0 : SAY_PLACES })
+  for (const c of newCards) touched.add(c.card.noteId)
 
   learningNow.sort(byDue)
   learningSoon.sort(byDue)
-  const waiting = [...reviews, ...practiceDue]
+  const waiting = reviews.map((d) => d.state)
   // "Do all" means all of them: he asked for it, so the daily maximum doesn't hold them back either.
   const reviewsToday = doAll ? Infinity : Math.min(settings.maxReviewsPerDay, goal ?? Infinity)
-  const dueReviews = (catchingUp ? byWorthSaving(waiting, settings, today) : waiting.sort(byDue)).slice(0, Math.max(0, reviewsToday - reviewsDoneToday))
+  const chosen = (catchingUp ? byWorthSaving(waiting, settings, today) : waiting.sort(byDue)).slice(0, Math.max(0, reviewsToday - reviewsDoneToday))
+  // Which ones, and then in what order: the day opens with what was had longest ago. Then comes what was missed the last
+  // time and steps left over from a session that was broken off, so whoever stops early gets to them, then the others.
+  const lastDay = new Map(chosen.map((s) => [s, dayStart(hadAt(s), settings)]))
+  const inOrder = chosen.sort((a, b) => lastDay.get(a)! - lastDay.get(b)! || byDue(a, b))
+  const known = inOrder.filter((s) => !missedLast(s.history, settings))
+  const again = [...learningNow.filter((s) => s.lastReview! < today), ...inOrder.filter((s) => missedLast(s.history, settings))]
+  const opening = Math.max(0, OPENING - answersToday.length)
+  const reviewing = [...known.slice(0, opening), ...again, ...known.slice(opening)]
 
   // New practice cards: their own daily limit (none in extra mode or on a catch-up day), only once what they
-  // build on has settled, and never on a day their siblings are studied. Which ones: practice.ts.
+  // build on has settled, its phrases have rested, and never on a day their siblings are studied. Which ones: practice.ts.
   const practiceLimit = mode === 'extra' || catchingUp ? 0 : Math.max(0, (settings.practicePerDay ?? 0) - practiceToday.length)
   const daysStudied = [...activity.keys()].filter((d) => d < today).length
   let practice: CardState[] = []
@@ -788,7 +828,7 @@ export function buildQueue(
       themes.set(theme, (themes.get(theme) ?? 0) + 1)
     }
     practice = pickPractice(
-      practiceNews.filter((s) => practiceReady(deck, s, states, settledBefore, settings.topics)).map((s) => practiceCandidate(deck, s, states, settings, today)),
+      practiceNews.filter((s) => practiceReady(deck, s, states, settledBefore, settings.topics) && (s.prioritized || !resting(s))).map((s) => practiceCandidate(deck, s, states, settings, today)),
       {
         limit: practiceLimit,
         themes,
@@ -806,10 +846,11 @@ export function buildQueue(
   const sinceNew = lastNew < 0 ? answersToday.length : lastNew
 
   const fresh = spread(newCards, practice)
-  const cards = separateSiblings([...learningNow, ...interleave(dueReviews, fresh, sinceNew), ...learningSoon], lastReviewedNote(events, now))
+  const steps = learningNow.filter((s) => s.lastReview! >= today)
+  const cards = separateSiblings([...steps, ...interleave(reviewing, fresh, sinceNew), ...learningSoon], lastReviewedNote(events, now))
   return {
     cards,
-    counts: { new: newCards.length, learning: learningNow.length + learningSoon.length, review: dueReviews.length, practice: practice.length },
+    counts: { new: newCards.length, learning: learningNow.length + learningSoon.length, review: chosen.length, practice: practice.length },
     catchUp: catchingUp ? { goal: doAll ? null : goal, all: waiting.length } : null,
   }
 }

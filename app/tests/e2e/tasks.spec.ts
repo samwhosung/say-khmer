@@ -17,10 +17,10 @@ type App = keyof typeof ORIGINS
 const DECKS: Record<App, Deck> = { km: deck, en: deckEn }
 
 const seen = (cardId: string, days: number[]): StudyEvent[] => days.map((x) => ({ id: randomUUID(), cardId, kind: 'review', rating: 3, at: Date.now() - x * DAY, deviceId: 'seed' }))
-/** Seen twice, a while ago: due today. What an answer card builds on isn't: it would hold it back. */
+/** Seen twice, a while ago: due today. What an answer card builds on isn't, and has rested: it would hold it back. */
 const due = (d: Deck, note: Note, kind: CardKind): StudyEvent[] => [
   ...seen(`${note.id}:${kind}`, [20, 18]),
-  ...(kind === 'reply' ? practicePrereqs(note, kind, (id) => d.notes.find((n) => n.id === id)).flatMap((id) => seen(id, [40, 39, 20, 1])) : []),
+  ...(kind === 'reply' ? practicePrereqs(note, kind, (id) => d.notes.find((n) => n.id === id)).flatMap((id) => seen(id, [40, 39, 20, 5])) : []),
 ]
 
 /** Study for someone with these answers, `fresh` new phrases and no automatic sound. */

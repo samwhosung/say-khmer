@@ -44,10 +44,10 @@ async function open(page: Page, now: number, events: StudyEvent[]) {
 const session = (page: Page) => page.getByRole('region', { name: 'Today’s session' })
 
 test('back after a break: a goal for today, no new phrases, and the choice to do it all', async ({ page }) => {
-  // One he missed on the last day is still being learned: it counts like the others, in every number here.
+  // One he missed on the last day is still being learned: it counts like the others, in every number here, on top of the goal of 60.
   const missed = shownNotes.find((x) => x.dir.includes('S') && x.id !== 'eaten-yet' && !cards.includes(`${x.id}:say`))!
   await open(page, at(25, 12), [...learned, review(`${missed.id}:say`, at(10, 10), 1)])
-  await expect(session(page)).toContainText(/^Today’s sessionAbout \d+ minutes60 phrases to review/)
+  await expect(session(page)).toContainText(/^Today’s sessionAbout \d+ minutes61 phrases to review/)
   await expect(session(page)).toContainText('Catching up. New phrases wait until you’re caught up.')
   // The run is over; what he learned isn't.
   await expect(page.getByText('102 phrases started')).toBeVisible()
@@ -64,11 +64,11 @@ test('back after a break: a goal for today, no new phrases, and the choice to do
   await expect(session(page)).toContainText(/^Today’s sessionAbout \d+ minutes102 phrases to review/)
   // And he can change his mind, for good too.
   await session(page).getByRole('button', { name: 'Do fewer today' }).click()
-  await expect(session(page)).toContainText(/^Today’s sessionAbout \d+ minutes60 phrases to review/)
+  await expect(session(page)).toContainText(/^Today’s sessionAbout \d+ minutes61 phrases to review/)
   await page.reload()
   await session(page).getByRole('button', { name: 'Do all 102' }).click()
   await session(page).getByRole('button', { name: 'Start' }).click()
-  await expect.poll(() => studyCounts(page)).toMatchObject({ due: 102, new: 0 })
+  await expect.poll(() => studyCounts(page)).toMatchObject({ due: 101, new: 0 })
   // Also in the middle of it, when it turns out to be too much.
   await page.getByRole('button', { name: /^Show (the meaning|the Khmer|one answer)/ }).click()
   await page.getByRole('button', { name: /^Got it/ }).click()
@@ -76,8 +76,8 @@ test('back after a break: a goal for today, no new phrases, and the choice to do
   await session(page).getByRole('button', { name: 'Do fewer today' }).dblclick()
   await expect(session(page).getByRole('button', { name: 'Continue' })).toBeVisible()
   await expect(session(page).getByRole('button', { name: /^Do all/ })).toBeVisible()
-  // The card he answered was the one still being learned: the goal's reviews are all to come.
-  await expect.poll(async () => (await todayCounts(page)).due).toBe(60)
+  // The card he answered was one of the goal's reviews: what he missed the last time comes after the first ten.
+  await expect.poll(async () => (await todayCounts(page)).due).toBe(59)
 })
 
 test('part way through the day: Continue, how far he is and how long it takes; a day off keeps the run', async ({ page }) => {

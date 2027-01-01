@@ -179,7 +179,7 @@ describe('new queue', () => {
 
     // Minutes later it would be an echo.
     expect(ids(queueAt([review('hello:listen', at(5, 9))], at(5, 9, 30)).queue.cards)).not.toContain('hello:say')
-    const after = queueAt([review('hello:listen', at(4, 9))], at(5, 9, 1), settings({ newPerDay: 20 })).queue
+    const after = queueAt([review('hello:listen', at(4, 9)), review('hello:listen', at(4, 9, 10))], at(5, 9, 1), settings({ newPerDay: 20 })).queue
     expect(ids(after.cards)).toContain('hello:say')
   })
 
@@ -299,7 +299,7 @@ describe('new queue', () => {
 })
 
 describe('session order', () => {
-  it('never shows both cards of a note back to back, nor right after the last answer', () => {
+  it('never shows two cards of a note on a day, nor one right after its last answer', () => {
     // Both cards of hello and thanks are review cards due; hello:listen was just answered (Again).
     const events = [
       ...graduate('hello:listen', at(1, 9)),
@@ -310,13 +310,11 @@ describe('session order', () => {
     ]
     const { queue } = queueAt(events, at(10, 8, 1), settings({ newPerDay: 0 }))
     const notes = queue.cards.map((c) => c.card.noteId)
-    expect(notes).toHaveLength(4)
-    expect(notes[0]).not.toBe('hello')
-    for (let i = 1; i < notes.length; i++) expect(notes[i]).not.toBe(notes[i - 1])
+    expect(notes).toEqual(['thanks', 'hello'])
   })
 
   it('mixes about one new card per three reviews', () => {
-    const events = ['hello:listen', 'thanks:listen', 'hello:say', 'so-comfy:listen', 'thanks:say', 'want-water:listen'].flatMap((id, i) =>
+    const events = ['hello:listen', 'thanks:listen', 'massage-good:listen', 'so-comfy:listen', 'water:say', 'want-water:listen'].flatMap((id, i) =>
       graduate(id, at(1, 9, i)),
     )
     const { queue } = queueAt(events, at(20, 9), settings({ newPerDay: 2 }))
@@ -387,8 +385,9 @@ describe('summaries', () => {
     const events = [...graduate('hello:listen', at(5, 9)), review('thanks:listen', at(5, 9, 5), 1)].map((e) => ({ ...e, durationMs: 6000 }))
     const now = at(5, 12)
     const states = computeStates(deck, events, settings(), now)
-    // thanks:listen is relearning (due in minutes); hello:listen is due in ~2 days. 10 new cards are introducible.
-    expect(tomorrowsQueue(deck, [...events].sort(compareEvents), settings(), now).queue.counts).toMatchObject({ learning: 1, review: 0, new: 10 })
+    // thanks:listen is relearning (due in minutes); hello:listen is due in ~2 days. 9 new cards are introducible (saying
+    // thanks waits for a day without its listen card).
+    expect(tomorrowsQueue(deck, [...events].sort(compareEvents), settings(), now).queue.counts).toMatchObject({ learning: 1, review: 0, new: 9 })
     const log = { events: [...events].sort(compareEvents), unsynced: new Set<string>(), version: 1, loaded: true }
     const stats = computeStats(deck, states, log, settings(), now, 7)
     expect(stats.byDay).toHaveLength(7)
@@ -543,7 +542,7 @@ describe('catching up', () => {
     expect(go(many(170), at(60, 9))).toMatchObject({ catchUp: { goal: 200, all: 340 }, counts: { review: 200 } })
   })
 
-  it('saves the fading ones first; a phrase known for long can wait, and one long lost comes last', () => {
+  it('takes the fading ones first; a phrase known for long comes after them, and one long lost waits', () => {
     // n0 is well known and due, n1 was learned last week, n2 was learned once, years ago.
     const events = [
       ...learned.filter((e) => !['n0:say', 'n1:say', 'n2:say'].includes(e.cardId)),
@@ -552,11 +551,15 @@ describe('catching up', () => {
       ...graduate('n1:say', at(293, 9)),
       ...graduate('n2:say', at(-3000, 9)),
     ]
-    const order = ids(run(events, at(300, 9), settings({ newPerDay: 0 }), 'normal', true).queue.cards)
-    expect(order).toHaveLength(100)
-    expect(order.slice(0, 2)).toEqual(['n1:say', 'n0:say'])
-    expect(order.indexOf('n0:say')).toBeLessThan(order.indexOf('n2:say'))
-    expect(order.at(-1)).toBe('n2:say')
+    const today = ids(run(events, at(300, 9), settings({ newPerDay: 0 })).queue.cards)
+    expect(today).toHaveLength(60)
+    expect(today).toEqual(expect.arrayContaining(['n0:say', 'n1:say']))
+    expect(today).not.toContain('n2:say')
+    // With room for one it's the fading one, and then the one known for long.
+    for (const [room, chosen] of [[1, ['n1:say']], [2, ['n0:say', 'n1:say']]] as const)
+      expect(ids(run(events, at(300, 9), settings({ newPerDay: 0, maxReviewsPerDay: room })).queue.cards)).toEqual(chosen)
+    // They come in the order of every day: what was had longest ago first.
+    expect(today.at(-1)).toBe('n1:say')
   })
 
   it('forecasts no new cards for another catch-up day tomorrow', () => {
@@ -624,7 +627,7 @@ describe('starting level', () => {
     const events = [...graduate('hello:listen', at(1, 9)), review('thanks:say', at(1, 9))]
     const { states, queue } = run(events, 2, at(5, 9))
     for (const id of ['hello:listen', 'hello:say', 'thanks:say']) expect(states.get(id)!.skipped).toBe(false)
-    expect(ids(queue.cards)).toEqual(expect.arrayContaining(['hello:say', 'thanks:say']))
+    expect(ids(queue.cards)).toEqual(expect.arrayContaining(['hello:listen', 'thanks:say']))
     // He says "thank you" already: he isn't asked what it means as if it were new.
     expect(states.get('thanks:listen')!.skipped).toBe(true)
   })
@@ -653,7 +656,7 @@ describe('starting level', () => {
     expect(after.states.get('so-comfy:say')!.skipped).toBe(false)
     // Not minutes later, as an echo: from the next day on.
     expect(ids(after.queue.cards)).not.toContain('so-comfy:say')
-    expect(ids(run([ev('so-comfy:listen', at(5, 8), 'prioritize'), review('so-comfy:listen', at(5, 8, 30))], 2, at(6, 9)).queue.cards)).toContain('so-comfy:say')
+    expect(ids(run([ev('so-comfy:listen', at(5, 8), 'prioritize'), review('so-comfy:listen', at(5, 8, 30)), review('so-comfy:listen', at(5, 8, 40))], 2, at(6, 9)).queue.cards)).toContain('so-comfy:say')
   })
 
   it('changing the level later only changes which untouched cards are offered', () => {

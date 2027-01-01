@@ -107,8 +107,10 @@ describe('practice queue', () => {
     const firstTwo = learnedDay1.filter((e) => e.at < at(2, 0))
     expect(practiceIn(run(firstTwo, at(2, 9)).queue.cards)).toEqual([])
     expect(practiceIn(run(firstTwo, at(3, 9)).queue.cards)).toEqual([])
-    const day4 = run(learnedDay1, at(4, 9))
-    expect(practiceIn(day4.queue.cards)).toEqual(expect.arrayContaining(['massage-good:reply', 'want-water:reply']))
+    // And until the phrase, had on day 3, has rested (rest.ts).
+    expect(practiceIn(run(learnedDay1, at(5, 9)).queue.cards)).toEqual([])
+    const day6 = run(learnedDay1, at(6, 9))
+    expect(practiceIn(day6.queue.cards)).toEqual(expect.arrayContaining(['massage-good:reply', 'want-water:reply']))
   })
 
   it('has its own daily limit, separate from new phrases', () => {
@@ -138,7 +140,7 @@ describe('practice queue', () => {
     const started = [...learnedDay1, review('softer:reply', at(5, 9))]
     const none = settings({ topics: [] })
     const due = new Date(run(started, at(20, 9), none, 'normal', topical).states.get('softer:reply')!.due!).getDate()
-    expect(practiceIn(run(started, at(due, 12), none, 'normal', topical).queue.cards)).toContain('softer:reply')
+    expect(practiceIn(run(started, at(due + 1, 12), none, 'normal', topical).queue.cards)).toContain('softer:reply')
   })
 
   it('is off at 0 and absent from extra mode', () => {
@@ -187,7 +189,8 @@ describe('practice queue', () => {
     const back = new Date(run(knew, at(6, 9), all).states.get('want-water:listen')!.due!).getDate()
     expect(back).toBeGreaterThanOrEqual(8)
     const asked = [...knew, review('want-water:listen', at(back, 9)), review('want-water:say', at(back, 9, 5))]
-    expect(on(back + 1, asked)).toContain('want-water:reply')
+    expect(on(back + 2, asked)).not.toContain('want-water:reply')
+    expect(on(back + 3, asked)).toContain('want-water:reply')
     // Hidden, it never comes back itself: what builds on it doesn't wait for that.
     const hide = (cardId: string): StudyEvent => ({ ...review(cardId, at(3, 9)), kind: 'suspend', rating: undefined })
     expect(on(6, [...knew, hide('want-water:listen'), hide('want-water:say')])).toContain('want-water:reply')
@@ -209,7 +212,7 @@ describe('practice queue', () => {
     const s = settings({ practicePerDay: 10 })
     const events = [...learnedDay1, review('massage-good:reply', at(4, 9))]
     const due = run(events, at(20, 9), s, 'normal', linked).states.get('massage-good:reply')!.due!
-    const day = new Date(due).getDate()
+    const day = new Date(due).getDate() + 1 // due after two days, and both of them are rest
     const before = practiceIn(run(events, at(day, 9), s, 'normal', linked).queue.cards)
     expect(before).toContain('massage-good:reply')
     expect(before).not.toContain('so-comfy:reply')
@@ -218,7 +221,7 @@ describe('practice queue', () => {
     // Both begun and both due: one of them a day.
     const both = [...learnedDay1, review('massage-good:reply', at(4, 9)), review('so-comfy:reply', at(5, 9))]
     const states = run(both, at(20, 9), s, 'normal', linked).states
-    const sameDay = new Date(Math.max(states.get('massage-good:reply')!.due!, states.get('so-comfy:reply')!.due!)).getDate()
+    const sameDay = new Date(Math.max(states.get('massage-good:reply')!.due!, states.get('so-comfy:reply')!.due!)).getDate() + 1
     const q = practiceIn(run(both, at(sameDay, 12), s, 'normal', linked).queue.cards).filter((id) => /^(massage-good|so-comfy):/.test(id))
     expect(q).toHaveLength(1)
   })
@@ -226,7 +229,7 @@ describe('practice queue', () => {
   it('holds a due practice review back while a sibling is studied that day', () => {
     const events = [...learnedDay1, review('want-water:reply', at(5, 9))]
     const due = run(events, at(20, 9)).states.get('want-water:reply')!.due!
-    const day = new Date(due).getDate()
+    const day = new Date(due).getDate() + 1 // due after two days, and both of them are rest
     expect(practiceIn(run(events, at(day, 12)).queue.cards)).toContain('want-water:reply')
     const sibling = [...events, review('want-water:say', at(day, 11))]
     expect(practiceIn(run(sibling, at(day, 12)).queue.cards)).not.toContain('want-water:reply')
@@ -324,7 +327,7 @@ describe('which practice cards come today', () => {
       review('softer:listen', at(5, 9, 10)),
       review('softer:listen', at(7, 9)),
     ]
-    const practice = practiceIn(run(events, at(9, 9), settings({ practicePerDay: 2, newPerDay: 0 })).queue.cards)
+    const practice = practiceIn(run(events, at(10, 9), settings({ practicePerDay: 2, newPerDay: 0 })).queue.cards)
     expect(practice).toEqual(['softer:reply', 'hello:reply']) // the others come earlier in the deck
   })
 

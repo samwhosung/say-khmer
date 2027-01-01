@@ -165,7 +165,7 @@ describe('no answer comes back too soon', () => {
 
   it('where all that’s ready has the same answer, one comes, and the next after 21 days', () => {
     const days = study(asking(Array.from({ length: 6 }, () => 'OK, sure')), 50)
-    expect(days.filter((x) => x.answers.length).map((x) => [x.day, x.answers.length])).toEqual([[5, 1], [27, 1], [49, 1]])
+    expect(days.filter((x) => x.answers.length).map((x) => [x.day, x.answers.length])).toEqual([[6, 1], [28, 1], [50, 1]])
   })
 
   it('the day’s cards stay the same whatever he answers first', () => {
@@ -187,6 +187,6 @@ describe('no answer comes back too soon', () => {
 
   it('the hand-picked ones come first', () => {
     const d = asking(['a', 'b', answer('c', { rank: 2 }), answer('d', { rank: 1 })])
-    expect(study(d, 5)[0].answers).toEqual(['d', 'c'])
+    expect(study(d, 6)[1].answers).toEqual(['d', 'c'])
   })
 })

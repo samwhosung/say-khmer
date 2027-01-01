@@ -79,6 +79,7 @@ app/
         db.ts            IndexedDB schema + access; `write()` for everything he does
         events.ts        the append-only event log (reviews etc.)
         scheduler.ts     FSRS replay → card states; queue building; summaries for Today and Stats
+        rest.ts          when a phrase comes back: two days of rest, a week of waiting at most
         day.ts           study days, activity, the streak rule, catch-up days
         practice.ts      which new answer cards come today · pace.ts: the time estimate
         otherWays.ts     other phrases that are right too · aside.ts: what to say, without what's only about it
@@ -406,8 +407,8 @@ interface StudyEvent {           // src/shared/api.ts
 - **Today's queue:**
   1. Learning/relearning cards due now (or within 20 min, to avoid idle
      waits at the end).
-  2. Review cards due before the end of today, oldest-due first, capped at
-     `maxReviewsPerDay`.
+  2. Review cards due before the end of today whose phrase has rested (below), one of each phrase, at most
+     `maxReviewsPerDay` of them: the ones due for longest.
   3. New cards in card order, today's number minus the new cards already
      introduced today, with prioritized cards first (`pickNew`: every third new phrase is still from the
      normal order, and up to two places are for `ripe` say cards). Before all of them, phrases he had a
@@ -446,13 +447,24 @@ interface StudyEvent {           // src/shared/api.ts
   due today (done ones, and ones buried or suspended today, included) are
   more than 60 and more than 1.5 usual days, there are no new phrase or
   answer cards and the goal is max(60, 1.25 × usual) reviews, never above
-  `maxReviewsPerDay`. That takes about as long as a usual day. They come in the order worth saving: the
+  `maxReviewsPerDay`. That takes about as long as a usual day. Which ones: the
   cards that lose the most recall by waiting one more day first (young ones,
   sliding fast), long-known ones later, and last the ones he has probably
-  forgotten already (below 50%). All of it is derived from the log, so
+  forgotten already (below 50%). They come in the order of every day (below). All of it is derived from the log, so
   devices agree; "Do all N" lifts the goal, and `maxReviewsPerDay` with it,
   for the day on one device (localStorage), and "Do fewer today" brings it back.
   `newPerDay` never changes. While reviews are left over, nothing offers more new phrases.
+- **A phrase rests** (`lib/rest.ts`, decisions/0027). A due card comes once two whole study days have passed since its
+  phrase was last answered in any form (`comesBack`; for an answer card also the phrase it's answered with). Two exceptions: a card
+  with a Not yet on its own last day comes when it's due, and its phrase keeps none waiting for more than 7 days, counted from the first
+  day the phrase was had while the card was due (days off don't count). Of each
+  phrase one card comes a day (`oneOfEach`): one that has waited as long as it may, else one they missed, else the one due for
+  longest. What rests isn't in `due`, so it makes no catch-up day. New answer cards rest as well. A first Say doesn't (a new person
+  says their first phrases the next day), but phrases that aren't resting go first, and none comes beside another card of its
+  phrase, unless it was lined up or has just had its first look. Due dates don't change: the log replays as before, and an older
+  version goes on with its own queue. An answer dated after today (a clock that was ahead) doesn't count as today's.
+- **Order of the session:** steps of today, then ten cards of the phrases had longest ago (`OPENING`), then what was missed the
+  last time and steps left over from an earlier day, then the other reviews, longest ago first. New cards are mixed in.
 - **Streak** (`day.ts` `streakOf`, for Today and Stats): one missed day in any
   7 doesn't end a run. The number counts days studied, never the day off.
 - Mix new cards into reviews (evenly: a new one after every 1 to 3 reviews). Never show
@@ -543,10 +555,10 @@ interface StudyEvent {           // src/shared/api.ts
   - A new one of a topic the learner didn't pick never comes by itself, not even for a phrase
     they know or their level counts as known (`isForHim`, decisions/0017). One they have
     started keeps coming back.
-  - Never on the same day as a sibling: a new or due answer card waits while
+  - Never on the same day as a sibling, like every card ("A phrase rests"): a new or due answer card waits while
     its note or its answer's phrase has a card in today's queue or was answered today.
-  - No same-day steps (FSRS without learning steps): Got it on a new one comes
-    back in 2 days, Not yet tomorrow.
+  - No same-day steps (FSRS without learning steps): after a Got it on a new one it's due
+    in 2 days and has rested the day after, after a Not yet it comes tomorrow.
   - In Stats they are "situations answered". The level's
     "started" rule ignores them, so answering one never un-skips a note.
 
