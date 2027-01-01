@@ -96,21 +96,28 @@ const answer = (words) => async (page) => {
   }
   throw new Error(`"${words}" didn't come up`)
 }
-/** Taps the right picture, so that the phrase shows. */
-async function guess(page) {
-  const id = await page.locator('[data-item]').getAttribute('data-item')
-  await page.locator(`[data-item] button:has(svg[data-art="${id}"])`).click()
+/** Taps the right amount, so that its words show. */
+async function pick(page) {
+  const id = await page.locator('[data-price]').getAttribute('data-price')
+  const { display } = COURSES.km.deck.drill.prices.find((p) => p.id === id)
+  await page.locator('[data-answers]').getByText(display, { exact: true }).click()
 }
-/** Without the line about a backup, and without Sounds, which Say Khmer's own site doesn't show yet. */
+/** Without the line about a backup, and without Sounds, which Say Khmer's own site doesn't show yet: the row has a column less there. */
 async function tidy(page) {
   await page.getByRole('button', { name: /^(Not now|ពេលក្រោយ)$/ }).click()
-  if (!page.url().includes('//en.')) await page.locator('li:has(a[href="/sounds"])').evaluateAll((all) => all.forEach((x) => x.remove()))
+  if (!page.url().includes('//en.')) await page.locator('li:has(a[href="/sounds"])').evaluateAll((all) =>
+    all.forEach((x) => {
+      const { style } = x.parentElement
+      style.gridTemplateColumns = style.gridTemplateColumns.replace(/\d+/, (n) => n - 1)
+      x.remove()
+    }),
+  )
 }
 const PHONES = {
   'today.png': { course: 'km', days: 9, path: '/', then: tidy },
   'answer.png': { course: 'km', days: 9, due: 'like-cambodia:listen', path: '/study', then: answer('Do you like Cambodia?') },
   'phrasebook.png': { course: 'km', days: 9, path: '/phrases' },
-  'game.png': { course: 'km', days: 14, path: '/play/pictures', then: guess },
+  'game.png': { course: 'km', days: 14, path: '/drill/prices', then: pick },
   'english-today.png': { course: 'en', days: 9, path: '/', then: tidy },
   'english-answer.png': { course: 'en', days: 9, due: 'en-ride-where-to:listen', path: '/study', then: answer('Where do you want to go?') },
 }

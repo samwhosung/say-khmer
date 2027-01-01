@@ -10,9 +10,9 @@
 
 <p align="center">
 <img src="docs/img/today.png" width="155" alt="Say Khmer, Today: how many minutes, what is waiting, and a row of games">
-<img src="docs/img/answer.png" width="155" alt="An answer: Do you like Cambodia? jol-jet srok khmae te? With a drawing, the sound, every word explained and a reply">
+<img src="docs/img/answer.png" width="155" alt="An answer: Do you like Cambodia? jol-jet srok khmae te? With a drawing, the sound and every word explained">
 <img src="docs/img/phrasebook.png" width="155" alt="The phrasebook: a search field, how well you know each phrase, and a tile for every theme">
-<img src="docs/img/game.png" width="155" alt="A game: hear a phrase, tap the drawing that fits">
+<img src="docs/img/game.png" width="155" alt="Prices: hear an amount, tap it, and see what each word says">
 </p>
 
 ## A few phrases
