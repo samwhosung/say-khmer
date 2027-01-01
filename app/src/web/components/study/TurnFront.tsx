@@ -1,23 +1,27 @@
-// The your-turn card (decisions/0009): a dialogue that stops at each of his lines. He says it out
-// loud, then hears it and compares, and goes on when he's ready. One rating at the end (the transcript
-// is the back). The card drives the footer button and Space through `onAction`.
-import { useCallback, useEffect, useRef, useState } from 'react'
+// A conversation with a part for him (decisions/0009): it stops at each of his lines. He says it out loud, then hears it and
+// compares, and goes on when he's ready. The card drives the footer button and the keys through `onAction`.
+import { useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { Lightbulb } from 'lucide-react'
-import type { Dialogue } from '@shared/content'
-import { playSequence, stopAudio, useAudioTrouble, useSequence, wontLoad } from '../../lib/audio'
+import type { Dialogue, DialogueLine } from '@shared/content'
+import { playAudio, playSequence, stopAudio, useAudioTrouble, useSequence, wontLoad } from '../../lib/audio'
 import { cn } from '../../lib/cn'
+import { useDeck } from '../../lib/content'
 import { useFace } from '../../lib/course'
 import { useT } from '../../lib/i18n'
+import { saidLines } from '../../lib/play/part'
+import { useSettings } from '../../lib/settings'
 import type { TurnStep } from '../../lib/studySession'
 import { Bubble, BubbleLabel } from '../Bubble'
 import { Roman } from '../RomanText'
-import { RoundPlay, SequencePlayButton, SequenceSlowButton } from '../ui/PlayButton'
+import { PlayButton, RoundPlay, SequencePlayButton, SequenceSlowButton } from '../ui/PlayButton'
+import { chipsOf, OpenPhrase } from '../word/tap'
+import { WordChips } from '../WordChips'
 import { FrontButton } from './FrontButton'
 import { Hint } from './Hint'
-import { FirstTime, Moment } from './PracticeFaces'
 import { stop } from './SideHeading'
-import { SoundTrouble } from './SoundTrouble'
+import { CardPhrase, SoundTrouble } from './SoundTrouble'
 import { taskOf } from './TaskHead'
+import { FirstTime, Moment } from './YourLine'
 
 /**
  * "Go on" turns into "Skip to my turn" by itself when their reply starts, and a tap already on its
@@ -30,6 +34,10 @@ const REPLY_STARTED_MS = 800
 export interface FrontAction {
   label: string
   run: () => void
+  /** Back to his last turn. Missing: he hasn't had one. */
+  undo?: () => void
+  /** The voice that was heard last, or the slow one. */
+  play?: (slow: boolean) => void
 }
 
 const turnKey = (note: Dialogue, at: number, slow = false) => `${note.id}:turn:${at}${slow ? ':slow' : ''}`
@@ -40,23 +48,21 @@ export function TurnFront({
   from,
   onStep,
   onAction,
-  onHint,
   onDone,
 }: {
   note: Dialogue
   autoplay: boolean
-  /** Where he left this conversation, if he comes back to it. */
-  from: TurnStep | null
+  /** It opens at this line of his: he came back from the end. */
+  from?: number
   onStep: (step: TurnStep) => void
   onAction: (a: FrontAction | null) => void
-  /** He looked at a hint: the honest answer is Not yet. */
-  onHint: () => void
   /** The conversation is over: show the back. */
   onDone: () => void
 }) {
   const { dialogue: t, faces } = useT('study')
   const { tasks } = useT('cards')
   const { face, targetLang } = useFace()
+  const opened = useContext(OpenPhrase)
   const lines = note.lines
   const nextYou = useCallback((i: number) => {
     let j = i
@@ -64,25 +70,26 @@ export function TurnFront({
     return j
   }, [lines])
   const first = nextYou(0)
-  const [step, setStep] = useState<TurnStep>(() =>
-    from ? (from.mode === 'playing' ? { mode: 'idle', at: from.at } : from) : first === 0 ? { mode: 'yours', at: 0 } : { mode: 'idle', at: 0 },
-  )
+  const [step, setStep] = useState<TurnStep>(() => (from !== undefined ? { mode: 'yours', at: from } : first === 0 ? { mode: 'yours', at: 0 } : { mode: 'idle', at: 0 }))
   /** His lines whose hint he opened, and their lines whose sound wouldn't load. */
   const [hinted, setHinted] = useState<Set<number>>(() => new Set())
   const [unheard, setUnheard] = useState<Set<number>>(() => new Set())
   /** The first tap folds the explanation away: from then on the room is for the conversation. */
-  const [touched, setTouched] = useState(from !== null && (from.mode === 'done' || from.at > 0))
+  const [touched, setTouched] = useState(from !== undefined)
   // Each start of playback gets a token; a promise from an older one does nothing.
   const token = useRef(0)
+  /** He has tapped something in the talk while they were talking: another sound, or a word to read about. */
+  const lookedBack = useRef(false)
 
   /**
    * Play their lines from `i` up to his next turn. `tapped`: he asked for it, so if the browser
    * won't play them the conversation moves on anyway rather than leaving the card stuck. Stopped
-   * autoplay just waits for a tap. Lines that won't load are shown instead (below).
+   * autoplay just waits for a tap, and so does a talk he stopped himself by looking back. Lines that won't load are shown instead (below).
    */
   const runFrom = useCallback(
     (i: number, tapped = false) => {
       const my = ++token.current
+      lookedBack.current = false
       if (i >= lines.length) return setStep({ mode: 'done' })
       const j = nextYou(i)
       if (j === i) return setStep({ mode: 'yours', at: i })
@@ -90,7 +97,7 @@ export function TurnFront({
       const files = lines.slice(i, j).map((l) => l.audio)
       void playSequence(files, turnKey(note, i)).then((ok) => {
         if (token.current !== my || (!ok && wontLoad(files))) return
-        if (!ok && !tapped) return setStep({ mode: 'idle', at: i })
+        if (!ok && (!tapped || lookedBack.current)) return setStep({ mode: 'idle', at: i })
         setStep(j >= lines.length ? { mode: 'done' } : { mode: 'yours', at: j })
       })
     },
@@ -102,13 +109,13 @@ export function TurnFront({
       token.current++
       setStep({ mode: 'model', at })
       // It stays until he taps "Go on": this is the moment to compare. With automatic sound off it has its play button.
-      if (autoplay) void playSequence([lines[at].audio], turnKey(note, at))
+      if (autoplay) void playAudio(lines[at].audio)
       else stopAudio()
     },
-    [autoplay, lines, note],
+    [autoplay, lines],
   )
 
-  // Start: their opening lines play by themselves when autoplay is on (or the ones he left at).
+  // Start: their opening lines play by themselves when autoplay is on.
   useEffect(() => {
     if (autoplay && step.mode === 'idle') runFrom(step.at)
     else stopAudio() // whatever the last card was playing
@@ -127,34 +134,76 @@ export function TurnFront({
     setStep(to >= lines.length ? { mode: 'done' } : { mode: 'yours', at: to })
   }
 
-  // Their lines won't load: he reads them instead, and goes on.
-  const noSound = useAudioTrouble(step.mode === 'playing' ? lines.slice(step.at, step.to).map((l) => l.audio) : [])
+  /** The lines before his current turn (to hear them again), at either speed. */
+  const before = (at: number) => {
+    let i = at
+    while (i > 0 && !lines[i - 1].you) i--
+    return { from: i, files: lines.slice(i, at) }
+  }
+  const at = step.mode === 'done' ? lines.length : step.at
+
+  // Their lines won't load, as they talk or when he wants to hear them again: he reads them instead, and goes on.
+  const heard = step.mode === 'playing' ? { from: step.at, files: lines.slice(step.at, step.to) } : step.mode === 'yours' ? before(at) : { from: at, files: [] }
+  const noSound = useAudioTrouble(heard.files.flatMap((l) => [l.audio, l.audioSlow])) !== null
   useEffect(() => {
-    if (!noSound || step.mode !== 'playing') return
-    const { at, to } = step
-    setUnheard((s) => new Set([...s, ...Array.from({ length: to - at }, (_, k) => at + k)]))
-    endRun(to)
+    if (!noSound) return
+    setUnheard((s) => new Set([...s, ...heard.files.map((_, k) => heard.from + k)]))
+    if (step.mode === 'playing') endRun(step.to)
   }, [noSound])
 
-  // Whatever the length of the conversation so far, what he has to do now is on screen. Before it begins, that's how it goes, on top.
+  // Whatever the length of the conversation so far, what he has to do now is on screen. Until there is a talk to look back on it stands at its top.
+  const talk = useRef<HTMLDivElement>(null)
   const now = useRef<HTMLDivElement>(null)
+  const mine = useRef<HTMLLIElement>(null)
   useEffect(() => {
-    if (touched || step.mode !== 'idle' || step.at > 0) now.current?.scrollIntoView({ block: 'nearest' }) // no return: newer browsers give a promise back
-  }, [step, touched])
+    if (step.mode === 'model') mine.current?.scrollIntoView({ block: 'nearest' })
+    else if (at > 0) now.current?.scrollIntoView({ block: 'nearest' })
+    else talk.current!.closest('main')?.scrollTo(0, 0)
+  }, [step])
+
+  /** His line gets small again as he goes on. Where the talk is longer than the screen it keeps its height then, or all of it would slide down and up again. */
+  const keepHeight = (on: boolean) => {
+    const { style, offsetHeight } = talk.current!
+    style.minHeight = on && talk.current!.closest('main')?.scrollTop ? `${offsetHeight}px` : ''
+  }
 
   /** When the step last changed by itself: a tap meant for the button before it does nothing. */
   const changedAt = useRef(0)
 
-  // The footer button follows the step.
+  // The footer button and the keys follow the step.
   useEffect(() => {
     changedAt.current = Date.now()
     onStep(step)
+    if (step.mode === 'done') {
+      onAction(null)
+      onDone()
+      return
+    }
+    const last = saidLines(note, step).at(-1)
     const offer = (label: string, run: () => void) =>
       onAction({
         label,
         run: () => {
           setTouched(true)
+          keepHeight(step.mode === 'model')
+          opened.set(null) // what he looked at a moment ago: the room is for what comes now
           run()
+        },
+        undo:
+          last === undefined
+            ? undefined
+            : () => {
+                token.current++
+                stopAudio()
+                keepHeight(false)
+                opened.set(null)
+                setStep({ mode: 'yours', at: last })
+              },
+        play: (slow) => {
+          if (step.mode === 'playing') return // they are talking
+          if (step.mode === 'model') return void playAudio(slow ? lines[at].audioSlow : lines[at].audio)
+          const { from, files } = before(at)
+          if (files.length) void playSequence(files.map((l) => (slow ? l.audioSlow : l.audio)), turnKey(note, from, slow))
         },
       })
     if (step.mode === 'idle') offer(step.at === 0 ? t.start : t.goOn, () => runFrom(step.at, true))
@@ -165,33 +214,22 @@ export function TurnFront({
         endRun(step.to)
       })
     else if (step.mode === 'yours') offer(t.showMyLine, () => showMine(step.at))
-    else if (step.mode === 'model')
+    else
       offer(t.goOn, () => {
         stopAudio()
         runFrom(step.at + 1, true)
       })
-    else {
-      onAction(null)
-      onDone()
-    }
   }, [step])
 
-  /** The lines before his current turn (to hear them again), at either speed. */
-  const before = (at: number) => {
-    let i = at
-    while (i > 0 && !lines[i - 1].you) i--
-    return { from: i, files: lines.slice(i, at) }
-  }
-  const at = step.mode === 'done' ? lines.length : step.at
   const playingRun = useSequence(step.mode === 'playing' ? lines.slice(step.at, step.to).map((l) => l.audio) : [], step.mode === 'playing' ? turnKey(note, step.at) : '-')
   /** Their line that's being said right now. */
   const speaking = step.mode === 'playing' ? step.at + (playingRun.index ?? 0) : -1
 
   const yourAt = step.mode === 'yours' ? step.at : -1
   const yours = yourAt >= 0 ? lines[yourAt] : null
-  /** What he answers: the last thing they said before his turn. */
-  const prev = yours || step.mode === 'model' ? before(at) : null
-  /** Their lines up to here he has answered: nothing is given away any more, so they show their words. */
+  /** What he answers: what they said right before his turn. */
+  const prev = yours ? before(at) : null
+  /** Their lines up to here he has answered: nothing is given away any more, so each is a phrase to open. */
   const readable = step.mode === 'model' ? at : before(at).from
   const asks = tasks[taskOf(note, 'turn', step)]
   /** The talk so far, up to the line that is said, or the one of his that is shown. */
@@ -204,85 +242,49 @@ export function TurnFront({
       <Roman r={`${firstWord} …`} lang={targetLang} size="text-[20px]" />
     </Hint>
   ) : (
-    <FrontButton
-      onClick={() => {
-        setHinted((h) => new Set(h).add(yourAt))
-        onHint()
-      }}
-      icon={<Lightbulb size={15} />}
-    >
+    <FrontButton onClick={() => setHinted((h) => new Set(h).add(yourAt))} icon={<Lightbulb size={15} />}>
       {faces.firstWord}
     </FrontButton>
   )
   return (
-    <div className="flex w-full max-w-md flex-col">
-      {!touched && <FirstTime kind="turn" className="mb-5" />}
-
+    <div ref={talk} className="flex w-full max-w-md flex-col">
       {/* The talk so far. Theirs are only to hear until he has answered them, unless they couldn't be heard. */}
-      <ol className="flex w-full flex-col gap-2">
+      <ol className="flex w-full flex-col gap-2" onClickCapture={() => (lookedBack.current = true)}>
         {lines.slice(0, said).map((l, i) => {
-          if (l.you) {
-            // His line just now, to compare with what he said; the ones before are small.
-            const now = step.mode === 'model' && i === at
+          if (step.mode === 'model' && i === at) return <MyLine key={`mine ${i}`} line={l} ref={mine} />
+          if (l.you || unheard.has(i) || i < readable)
             return (
               <li key={i} className="flex flex-col">
-                <Bubble by="you" faint={!now} className={now ? 'px-4 py-3 animate-fade' : 'px-3.5 py-1 text-muted'}>
-                  <span className="sr-only">{t.you}</span>
-                  {now ? (
-                    <>
-                      <Roman r={l.r} lang={targetLang} size="text-[24px]" />
-                      <div className="mt-1 flex items-center gap-3">
-                        <SequencePlayButton files={[l.audio]} seqKey={turnKey(note, i)} size="sm" />
-                        <div className="min-w-0 text-[15px] khmer:text-[17px]">{face(l).meaning}</div>
-                      </div>
-                    </>
-                  ) : (
-                    <span lang={targetLang} className="text-[15px]">
-                      {l.r}
-                    </span>
-                  )}
+                <Bubble by={l.you ? 'you' : 'them'} faint={i < at - 1} className="min-w-3/5 px-2.5 py-1">
+                  <span className="sr-only">{l.you ? t.you : l.who}</span>
+                  {/* While they talk he can read along: the words open, and it goes on. */}
+                  <CardPhrase of={l} whose={l.you ? 'his' : 'theirs'} quiet={() => step.mode === 'playing'} />
                 </Bubble>
               </li>
             )
-          }
           // The last thing they said before his line, however many lines: here he can hear it again.
           const last = prev !== null && i === at - 1
-          const words = unheard.has(i) || i < readable
           return (
-            <li key={i} className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
-              <Bubble by="them" faint={!last && i !== speaking} className={cn('flex items-center gap-2.5', last ? 'py-1.5 pl-1.5 pr-4' : 'px-3.5 py-1')}>
-                {last && (
-                  <SequencePlayButton files={prev.files.map((x) => x.audio)} seqKey={turnKey(note, prev.from)} size="sm" label={t.replay} />
-                )}
+            <li key={i} className="flex flex-col">
+              <Bubble by="them" faint={!last && i !== speaking} className={cn('flex items-center gap-2.5', last ? 'p-1.5' : 'px-3.5 py-1')}>
+                {last && <SequencePlayButton files={prev.files.map((x) => x.audio)} seqKey={turnKey(note, prev.from)} variant="ink" label={t.replay} />}
                 <span className="sr-only">{l.who}</span>
-                {words && !(prev && i >= prev.from) ? (
-                  <span lang={targetLang} className="text-[15px] text-muted">
-                    {l.r}
-                  </span>
-                ) : words ? (
-                  <div className="min-w-0 py-1">
-                    <Roman r={l.r} lang={targetLang} size="text-[19px]" />
-                    <div className="text-[15px] text-muted khmer:text-[17px] khmer:text-fg">{face(l).meaning}</div>
-                  </div>
-                ) : (
-                  <span aria-hidden className={cn('text-[17px] leading-6 tracking-[2px]', i === speaking ? 'animate-pulse' : !last && 'text-muted')}>
-                    •••
-                  </span>
-                )}
+                <span aria-hidden className={cn('text-[17px] leading-6 tracking-[2px]', i === speaking ? 'animate-pulse' : !last && 'text-muted')}>
+                  •••
+                </span>
+                {last && <SequenceSlowButton files={prev.files.map((x) => x.audioSlow)} seqKey={turnKey(note, prev.from, true)} />}
               </Bubble>
-              {last && <SequenceSlowButton files={prev.files.map((x) => x.audioSlow)} seqKey={turnKey(note, prev.from, true)} />}
             </li>
           )
         })}
       </ol>
-      {prev && <SoundTrouble files={[...prev.files.flatMap((l) => [l.audio, l.audioSlow]), ...(step.mode === 'model' ? [lines[at].audio] : [])]} />}
 
       {/* Announces the step for screen readers, in the words of the head (TaskHead), and on his turn what he wants to say. */}
       <span role="status" className="sr-only">
         {step.mode === 'playing' || yours ? `${asks.verb}. ${stop(asks.line)}` : ''}
         {yours && ` ${yours.cue ?? face(yours).meaning}`}
       </span>
-      <div ref={now} className="scroll-my-3">
+      <div ref={now} className="scroll-mb-8 scroll-mt-3">
         {step.mode === 'idle' && (
           <div className="flex justify-center py-4">
             <RoundPlay
@@ -302,17 +304,58 @@ export function TurnFront({
             like the translation of what they just said. */}
         {yours &&
           (yours.cue ? (
-            <Moment text={yours.cue} hint={hint} className="mt-6 animate-fade low:mt-3" />
+            <Moment text={yours.cue} hint={hint} className={cn('animate-fade', at > 0 && 'mt-5 low:mt-3')} />
           ) : (
-            <div className="mt-4 flex flex-col animate-fade low:mt-2">
+            // Held sideways the hint stands beside it: what they said has to stay in sight too.
+            <div className={cn('flex flex-col animate-fade low:landscape:flex-row-reverse low:landscape:items-center low:landscape:gap-2', at > 0 && 'mt-4 low:mt-2')}>
               <Bubble by="also" className="px-4 py-3 low:py-2">
                 <BubbleLabel>{t.you}</BubbleLabel>
                 <div className="text-[24px] font-semibold leading-tight tracking-tight text-balance low:text-[20px]">“{face(yours).meaning}”</div>
               </Bubble>
-              <div className="mt-2 flex min-h-12 items-center self-end low:mt-0">{hint}</div>
+              <div className="mt-2 flex min-h-12 shrink-0 items-center self-end low:mt-0 low:landscape:self-center">{hint}</div>
             </div>
           ))}
       </div>
+      {/* Under the talk: when it goes, nothing of it moves. */}
+      {!touched && <FirstTime kind="turn" className="mt-5 low:mt-2" />}
     </div>
+  )
+}
+
+/** His line as it's shown, to compare with what he said: a phrase that is open, with its words and both its sounds. */
+function MyLine({ line, ref }: { line: DialogueLine; ref: React.Ref<HTMLLIElement> }) {
+  const { deck } = useDeck()
+  const [{ showKhmerScript }] = useSettings()
+  const { face, targetLang } = useFace()
+  const { you } = useT('study').dialogue
+  const { play } = useT('phrases').list
+  const c = useT('common')
+  const { target, meaning, script } = face(line)
+  return (
+    <li ref={ref} className="flex scroll-mb-8 scroll-mt-3 flex-col">
+      <Bubble by="you" className="flex min-w-3/5 flex-col gap-2.5 px-3 py-2.5 animate-fade low:gap-1.5 low:py-1.5">
+        {/* Slow stands on a row of its own, and beside the phrase on a phone held sideways. */}
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5">
+          <PlayButton src={line.audio} label={play(target)} />
+          <div className="min-w-0 flex-1 basis-0">
+            <span className="sr-only">{you}</span>
+            <button type="button" onClick={() => void playAudio(line.audio)} className="block w-full select-text text-left">
+              <Roman r={target} lang={targetLang} size="text-[24px] low:text-[20px]" small="text-[20px] low:text-[18px]" />
+            </button>
+            {showKhmerScript && script && (
+              <div lang="km" className="text-[17px] text-muted">
+                {script}
+              </div>
+            )}
+            <div className="text-[15px] leading-snug text-muted khmer:text-[17px] khmer:text-fg">{meaning}</div>
+          </div>
+          <div className="w-full low:landscape:w-auto">
+            <SequenceSlowButton files={[line.audioSlow]} label={`${c.slow} “${target}”`} />
+          </div>
+        </div>
+        <SoundTrouble files={[line.audio, line.audioSlow]} className="-my-1.5" />
+        <WordChips words={chipsOf(deck, line)} spk={line.spk} from={line.noteId} single start />
+      </Bubble>
+    </li>
   )
 }

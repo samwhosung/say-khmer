@@ -1,11 +1,12 @@
 import { useCallback, useMemo, useState } from 'react'
-import { Link, Navigate, useNavigate, useParams } from 'react-router'
-import { ChevronRight } from 'lucide-react'
-import { dialogueAudio, type Dialogue } from '@shared/content'
+import { Link, Navigate, useParams } from 'react-router'
+import { Check, ChevronRight } from 'lucide-react'
+import type { Dialogue } from '@shared/content'
 import { Art } from '../../components/Art'
 import { useListPlace } from '../../components/phrases/useListPlace'
 import { ConversationEnd } from '../../components/play/ConversationEnd'
 import { ConversationFront } from '../../components/play/ConversationFront'
+import { soundsOf } from '../../components/play/packClips'
 import { PlayGate, Waiting } from '../../components/play/PlayGate'
 import { Round } from '../../components/play/Round'
 import { useRoundSound } from '../../components/play/useRoundSound'
@@ -18,7 +19,7 @@ import { getNote } from '../../lib/content'
 import { useFace } from '../../lib/course'
 import { useT } from '../../lib/i18n'
 import { usePlayData, type PlayData } from '../../lib/play/data'
-import { conversations, freshest, hasPart, nextConversation } from '../../lib/play/part'
+import { hasPart, partList, saidLines } from '../../lib/play/part'
 import { lately, remember } from '../../lib/play/round'
 import type { TurnStep } from '../../lib/studySession'
 
@@ -32,30 +33,18 @@ export default function Part() {
 }
 
 function List({ deck, met }: PlayData) {
-  useListPlace('part', true, { tab: false })
   const t = useT('play')
-  const { face } = useFace()
-  // Ones he hasn't played yet first, then the one longest ago. As it was when the list opened: no row moves under his finger.
+  // As it was when the list opened: no row moves under his finger.
   const [used] = useState(() => lately('part'))
-  const list = freshest(conversations(deck, met), used)
+  // After a talk the list has another order, and the one that comes next stands on top: his old place in it means nothing then.
+  useListPlace(`part ${used.at(-1) ?? ''}`, true, { tab: false })
+  const { notPlayed, played } = partList(deck, met, used)
   // The rest, which he hasn't met: each one's own page lets him play it too.
   const all = deck.themes.find((th) => th.id === 'talk')
   return (
     <BackScreen title={t.strip.part} back="/" backLabel={useT('common').back}>
-      <ul className="pt-1">
-        {list.map((n) => (
-          <li key={n.id} data-note-id={n.id} className="border-b border-line">
-            <Link to={`/play/part/${n.id}`} className="-mx-2 flex items-center gap-3 rounded-xl px-2 py-3 transition-colors hover:bg-surface-2 active:bg-surface-2">
-              <Art noteId={n.id} className="size-14" />
-              <span className="min-w-0 flex-1">
-                <span className="block text-[17px] font-semibold leading-snug">{face(n).meaning}</span>
-                <span className="mt-0.5 block text-[15px] leading-snug text-muted">{t.part.yourLines(n.lines.filter((l) => l.you).length)}</span>
-              </span>
-              <ChevronRight size={18} aria-hidden className="shrink-0 text-faint" />
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <Talks title={t.part.notPlayed} talks={notPlayed} />
+      <Talks title={t.part.played} talks={played} done />
       {all && (
         <Link to={`/phrases?theme=${all.id}`} className="mb-8 mt-4 flex min-h-14 items-center gap-3 rounded-card border border-line bg-surface px-4 py-2.5 transition-colors hover:bg-surface-2 active:bg-surface-2">
           <span aria-hidden>{all.emoji}</span>
@@ -64,6 +53,32 @@ function List({ deck, met }: PlayData) {
         </Link>
       )}
     </BackScreen>
+  )
+}
+
+/** One half of the list. `done`: he has played these. */
+function Talks({ title, talks, done }: { title: string; talks: Dialogue[]; done?: boolean }) {
+  const t = useT('play').part
+  const { face } = useFace()
+  if (!talks.length) return null
+  return (
+    <section aria-label={title}>
+      <h2 className="px-1 pb-1 pt-4 text-[13px] font-semibold text-muted">{title}</h2>
+      <ul>
+        {talks.map((n) => (
+          <li key={n.id} data-note-id={n.id} className="border-b border-line">
+            <Link to={`/play/part/${n.id}`} className="-mx-2 flex items-center gap-3 rounded-xl px-2 py-3 transition-colors hover:bg-surface-2 active:bg-surface-2">
+              <Art noteId={n.id} className="size-14" />
+              <span className="min-w-0 flex-1">
+                <span className="block text-[17px] font-semibold leading-snug">{face(n).meaning}</span>
+                <span className="mt-0.5 block text-[15px] leading-snug text-muted">{t.yourLines(n.lines.filter((l) => l.you).length)}</span>
+              </span>
+              {done ? <Check size={20} role="img" aria-label={t.played} className="shrink-0 text-good" /> : <ChevronRight size={18} aria-hidden className="shrink-0 text-faint" />}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 
@@ -79,41 +94,59 @@ export function PartOne() {
 /** `data` and `note` as they were when it opened: a deck arriving meanwhile must not change the lines under him. */
 function Play(opened: { data: PlayData; note: Dialogue }) {
   const [{ data, note }] = useState(opened)
-  const navigate = useNavigate()
   const leave = useLeave('/play/part')
-  const t = useT('play').part
-  const name = useT('play').strip.part
-  /** How often he has started it: Again starts it afresh. */
-  const [take, setTake] = useState(1)
+  const t = useT('play')
+  const { done } = useT('common')
+  /** How often it was started: Again starts it afresh, and Undo from the end opens it at his last turn (`from`). */
+  const [take, setTake] = useState<{ n: number; from?: number }>({ n: 1 })
   const [over, setOver] = useState(false)
   const [action, setAction] = useState<FrontAction | null>(null)
   const [turn, setTurn] = useState<TurnStep | null>(null)
-  useRoundSound(useMemo(() => dialogueAudio(note), [note]))
+  useRoundSound(useMemo(() => soundsOf(data.deck, [{ note, kind: 'turn' }]), [data, note]))
   const onDone = useCallback(() => {
     remember('part', note.id)
     setOver(true)
   }, [note])
-
-  if (over) {
-    const next = nextConversation(data.deck, data.met, note.id, lately('part'))
-    const again = {
-      label: t.again,
-      run: () => {
-        setTake(take + 1)
-        setTurn(null)
-        setOver(false)
-      },
-    }
-    // In place of this one, so closing goes back to the list, or to the phrase he came from.
-    return <ConversationEnd note={note} onClose={leave} actions={next ? [{ label: t.next, run: () => navigate(`/play/part/${next.id}`, { replace: true }) }, again] : [again]} />
+  const open = (from?: number) => {
+    setTake({ n: take.n + 1, from })
+    setTurn(null)
+    setAction(null)
+    setOver(false)
   }
+  const his = saidLines(note, { mode: 'done' })
+
+  if (over)
+    return (
+      // Done leads to the list, where the next one stands on top, or to the page of the conversation he came from.
+      <ConversationEnd
+        note={note}
+        steps={[his.length, his.length]}
+        onClose={leave}
+        onUndo={() => open(his.at(-1))}
+        actions={[
+          { label: done, run: leave },
+          { label: t.part.again, run: () => open() },
+        ]}
+      />
+    )
   return (
-    // How far along the conversation is, the card shows itself, line by line.
-    <Round name={name} step={take} done={0} of={1} onClose={leave} big={action} task={taskOf(note, 'turn', turn)}>
+    <Round
+      name={t.strip.part}
+      step={take.n}
+      done={saidLines(note, turn).length}
+      of={his.length}
+      onClose={leave}
+      onUndo={action?.undo}
+      onPlay={action?.play}
+      big={action}
+      task={taskOf(note, 'turn', turn)}
+      flag={turn?.mode === 'model' ? { id: note.id, kind: 'turn' } : null}
+      top
+    >
       <SideHeading>
         <SaidFront note={note} kind="turn" />
       </SideHeading>
-      <ConversationFront key={take} deck={data.deck} note={note} onStep={setTurn} onAction={setAction} onDone={onDone} />
+      <ConversationFront key={take.n} deck={data.deck} note={note} from={take.from} onStep={setTurn} onAction={setAction} onDone={onDone} />
     </Round>
   )
 }

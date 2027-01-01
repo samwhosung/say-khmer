@@ -23,8 +23,6 @@ import { AlsoAnswers } from './OtherWays'
 import { CardPhrase, SoundTrouble } from './SoundTrouble'
 import { TapHint, YourLine } from './YourLine'
 
-export { FirstTime, Moment } from './YourLine'
-
 /**
  * Reply front: the note plays, said to him, in their bubble on the left, and under it his own is still empty (decisions/0024). One
  * help: what they said, which comes by itself when the sound won't load. Whoever then still doesn't know what to say gets an idea of
