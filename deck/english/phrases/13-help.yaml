@@ -272,6 +272,7 @@
   gloss: call = តេទៅ
   note: "{I lost} គឺបាត់ខ្លួនឯង។ បើមានគេលួច គេថា {Someone stole my phone}"
   reply: I'll call your number | ចាំខ្ញុំតេទៅលេខអ្នក
+  reply_card: false
   find: missing, find my phone, បាត់របស់, រកទូរស័ព្ទ
 
 - id: en-looking-for-my-phone
@@ -427,6 +428,7 @@
   band: 2
   spk: m
   reply: No, I'm OK | អត់ទេ ខ្ញុំអត់អីទេ
+  reply_card: false
   scene: ជនបរទេសម្នាក់រអិលជើងដួល។ អ្នកឃើញឈាមនៅលើខោគាត់។
   also: [en-are-you-ok, en-need-help]
   find: injured, accident, fall, គ្រោះថ្នាក់, ដួល
@@ -543,6 +545,7 @@
   band: 2
   spk: f
   reply: Thanks, I will | បាទ/ចាស អរគុណ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: មិត្តបរទេសឡើងឡាន លើកដៃលាអ្នក។ គាត់បើកទៅកំពតម្នាក់ឯង មេឃជិតភ្លៀង។
   also: [en-careful-road, en-be-careful]
   find: careful, road, trip, goodbye, ធ្វើដំណើរ, តាមផ្លូវ, លាគ្នា
@@ -656,6 +659,7 @@
   spk: m
   note: "{gone} នៅទីនេះគឺរកអត់ឃើញ ឬមានគេយកបាត់"
   reply: I'll help you look | ចាំខ្ញុំជួយរក
+  reply_card: false
   find: lost, stolen, purse, ចោរលួច
   gloss: look = រក
   since: 2026-12
@@ -934,6 +938,7 @@
   spk: f
   note: ឲ្យគេប្រាប់សិន កុំទាន់យកចេញមកបង្ហាញ អញ្ចឹងទើបដឹងថាជារបស់គេមែន។ បើសួររកមនុស្ស ថា {What does he look like?}
   reply: It's small and black | តូច ពណ៌ខ្មៅ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: ជនបរទេសម្នាក់មករកកាបូបដែលបាត់។ ក្នុងទូអ្នកមានកាបូបបីដែលគេភ្លេច។
   gloss: what = ម៉េច | look like = រាង
   find: describe, color, size, lost, ពណ៌អី, រូបរាង, បាត់
@@ -949,6 +954,7 @@
   spk: m
   note: "{were} គឺនិយាយពីពេលមុន។ {Where are you sitting?} គឺសួរថាឥឡូវអង្គុយនៅណា"
   reply: By the window | ក្បែរបង្អួច
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: ជនបរទេសម្នាក់មករកទូរស័ព្ទដែលភ្លេចម្សិលមិញ។ ហាងមានតុម្ភៃ អត់ដឹងឆែកតុណាមុន។
   gloss: were = ពេលហ្នឹង | by = ក្បែរ
   find: seat, table, lost, look for, តុ, កៅអី, បាត់
@@ -1054,6 +1060,7 @@
   band: 3
   spk: f
   reply: On the table, I think | ខ្ញុំគិតថានៅលើតុ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: មិត្តបរទេសរកវ៉ែនតាពេញផ្ទះអត់ឃើញ។ អ្នកចង់ជួយរក តែអត់ដឹងចាប់ផ្តើមពីកន្លែងណា។
   chunks: Where | did you last see it?
   find: lost, find, missing, បាត់របស់, រកអត់ឃើញ, ភ្លេច
@@ -1154,6 +1161,7 @@
   spk: f
   note: ពេលប្រញាប់ គេចង់ដឹងប៉ុន្មាននាទី ជាងប៉ុន្មានគីឡូ
   reply: About forty minutes by car | ជិះឡានប្រហែលសែសិបនាទី
+  reply_card: false
   find: emergency, clinic, doctor, distance, ambulance, មន្ទីរពេទ្យ, គ្លីនិក, អាសន្ន, ចម្ងាយ
   since: 2026-12
 
@@ -1633,6 +1641,7 @@
   spk: m
   note: "{get} នៅទីនេះគឺមើលទាន់ ឬកត់ទាន់ មិនមែនបានយកស្លាកទេ"
   reply: Only the last two numbers | មើលទាន់តែលេខពីរខាងចុង
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: ឡានមួយបុកកង់ជនបរទេស ហើយបើករត់បាត់។ អ្នកចង់ជួយគាត់ប្តឹងប៉ូលិស។
   find: license plate, hit and run, car, ផ្លាកលេខ, លេខឡាន, បុករត់
   since: 2026-12
@@ -1662,6 +1671,7 @@
   spk: m
   note: គេចង់ដោះស្រាយគ្នានៅកន្លែងហ្នឹង។ គេក៏អាចថា {Can we just settle this here?}
   reply: $20 for the light | ថ្លៃអំពូលភ្លើង 20 ដុល្លារ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: settle, compensation, crash, repair, សំណង, ដោះស្រាយ, ខូច
   since: 2026-12
 
@@ -1726,6 +1736,7 @@
   spk: f
   note: បើគេជិះម៉ូតូ ថា {Are you OK to ride?}។ បើគេស្រវឹង ប្រាប់ថា {Let's get a tuk-tuk}
   reply: No, I'll leave it here | អត់ទេ ខ្ញុំទុកឡាននៅនេះសិន
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: មិត្តបរទេសរកសោឡានក្នុងហោប៉ៅ។ ញ៉ាំការមិញ គេផឹកបៀរបួនកំប៉ុង។
   also: [en-bar-tuk-tuk]
   find: drunk, tired, beer, ride, ស្រវឹង, បើកបរ, ងងុយ
@@ -1961,5 +1972,6 @@
   spk: m
   note: "{temper} គឺចរិតឆាប់ខឹង។ {lose my temper} គឺទប់កំហឹងអត់បាន មិនមែនបាត់អីទេ"
   reply: It's OK. I understand | អត់អីទេ ខ្ញុំយល់
+  reply_card: false
   find: angry, apologize, shout, ខឹង, ស្រែក, សុំទោស
   since: 2026-12

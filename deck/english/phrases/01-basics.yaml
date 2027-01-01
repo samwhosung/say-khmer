@@ -1018,6 +1018,7 @@
   spk: f
   note: ខ្ចីពីគេ ប្រើ {borrow}។ ឲ្យគេខ្ចី ប្រើ {lend}
   reply: Sure, here you are | បាន នេះ អញ្ជើញ
+  reply_card: false
   scene: ទូរស័ព្ទជិតអស់ថ្ម ហើយអ្នកភ្លេចយករបស់សាកមក។ មិត្តរួមការងារមានមួយ។
   find: lend, cable, battery, phone charger, ខ្សែសាក, សាកថ្ម, អស់ថ្ម
   since: 2026-12
@@ -1047,6 +1048,7 @@
   spk: m
   note: "{sure} ចាប់ផ្តើមដោយសំឡេងដូច {she} មិនមែន s ទេ"
   reply: Yes, I'm sure | បាទ/ចាស ប្រាកដ
+  reply_card: false
   find: certain, is that right, ច្បាស់ទេ
   since: 2026-12
   art: sure-q
@@ -1061,6 +1063,7 @@
   spk: f
   note: សួរដូច {Do you understand?} តែស្រាលជាង។ គេចង់ឲ្យប្រាប់ត្រង់ៗ។ បើយល់ និយាយថា {Yes, thanks}
   reply: Not really, sorry | អត់សូវយល់ទេ សុំទោស
+  reply_card: false
   find: understand, get it, is that clear, ច្បាស់ទេ
   since: 2026-12
   art: can-you-follow
@@ -1405,6 +1408,7 @@
   band: 2
   spk: f
   reply: Sure, go ahead | បាន សួរមក
+  reply_card: false
   scene: អ្នកលើកដៃក្នុងថ្នាក់។ គ្រូពន្យល់ត្រង់មួយ អ្នកឆ្ងល់។
   also: [en-dont-understand, en-what-does-that-mean]
   find: may I, សំណួរ, ឆ្ងល់
@@ -1434,6 +1438,7 @@
   spk: f
   note: គេចង់ដឹងរឿងដែលកើតឡើង អត់ទាន់បន្ទោសអ្នកទេ
   reply: The printer stopped working | ម៉ាស៊ីនព្រីនឈប់ដើរ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: មិត្តរួមការងារបរទេសដើរចូលមក ដៃរុំបង់។ ម្សិលមិញគាត់នៅធម្មតា។
   also: [en-whats-wrong, en-are-you-ok, en-are-you-hurt]
   find: what's wrong, problem, accident, កើតអី, បញ្ហា
@@ -1890,6 +1895,7 @@
   spk: f
   note: "សមសម្រាប់មនុស្សចាស់ ឬអ្នកអត់ស្គាល់។ {Would you like some help?} ក៏គួរសមដូចគ្នា"
   reply: Yes, please. You're very kind | បាទ/ចាស អរគុណ ចិត្តល្អណាស់
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: លោកយាយបរទេសម្នាក់ឈរនៅជើងជណ្តើរ ជាមួយវ៉ាលីធំពីរ។ អ្នកអត់ស្គាល់គាត់ទេ។
   same: [en-need-help, en-fast-need-a-hand]
   chunks: Can I help you | with that?
@@ -1906,6 +1912,7 @@
   spk: m
   note: មិនមែនមួយនាទីគត់ទេ។ គេនៅរវល់ ទុកឲ្យគេធ្វើចប់សិន
   reply: Sure, take your time | បាន អត់បាច់ប្រញាប់ទេ
+  reply_card: false
   find: wait, hold on, one minute, busy, ចាំបន្តិច, រវល់, មួយនាទី
   since: 2026-12
 
@@ -1932,6 +1939,7 @@
   spk: f
   note: វែង តែន័យស្មើ {Can you help me?}។ រឿងដែលគេត្រូវការ នៅឃ្លាបន្ទាប់
   reply: Sure, what do you need? | បាន ត្រូវការអីដែរ?
+  reply_card: false
   find: can you help me, ask for help, favor, ពឹង, សុំជួយ
   since: 2026-12
 
@@ -2006,6 +2014,7 @@
   spk: m
   note: "{take a look} គឺមើលមួយភ្លែត។ កុំទាញពីដៃគេ សួរសិន"
   reply: Sure, here you are | បាន នេះ
+  reply_card: false
   scene: ជនបរទេសមើលក្រដាសជាភាសាខ្មែរ ហើយធ្វើមុខឆ្ងល់។ អ្នកអាចអានឲ្យគាត់បាន។
   also: [en-i-can-help, en-need-help]
   cue: 📄 គេកាន់អីមួយ
@@ -2111,6 +2120,7 @@
   spk: f
   note: "{join us} គឺមកធ្វើអីមួយជាមួយយើង។ ញ៉ាំបាយ លេងបាល់ ឬដើរលេង ក៏ប្រើបាន"
   reply: I'd love to, thanks! | បាន អរគុណណា!
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: អ្នកនិងមិត្តភក្តិកំពុងញ៉ាំគុយទាវ។ គ្រូបរទេសរបស់អ្នកចូលមក ហើយតុពេញអស់។
   also: [en-sit-down]
   chunks: Would you like | to join us?
@@ -2145,6 +2155,7 @@
   spk: m
   note: "{take this} ត្រង់នេះ គឺលើកទូរស័ព្ទ មិនមែនយករបស់អីទេ"
   reply: Sure, no problem | បាន អត់អីទេ
+  reply_card: false
   find: phone call, answer, ringing, ទូរស័ព្ទរោទ៍, ទទួលទូរស័ព្ទ
   since: 2026-12
 
@@ -2159,6 +2170,7 @@
   spk: f
   note: គេចង់ដឹងការពិត។ ប្រាប់ថាអត់ គេអត់អន់ចិត្តទេ
   reply: OK. Then no, sorry | អូខេ អញ្ចឹងអត់ទេ សុំទោស
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: honest, truth, shy, no, កុំក្រែងចិត្ត, និយាយត្រង់ៗ, ការពិត
   since: 2026-12
 
@@ -2244,6 +2256,7 @@
   spk: m
   note: "ឮគេកណ្តាស់ ជនបរទេសច្រើននិយាយអញ្ចេះភ្លាម ទោះអត់ស្គាល់គ្នាក៏ដោយ"
   reply: Thank you! | អរគុណ!
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: មិត្តរួមការងារបរទេសកណ្តាស់ខ្លាំងៗ។ នៅស្រុកគេ អ្នកនៅក្បែរតែងនិយាយអីមួយភ្លាម។
   find: "sneeze, achoo, polite, cold, កណ្តាស់, ផ្តាសាយ, ជូនពរ"
   since: 2026-12

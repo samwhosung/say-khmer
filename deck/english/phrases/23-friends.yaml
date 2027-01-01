@@ -843,6 +843,7 @@
   art: play-volleyball-q
   spk: m
   reply: Sure, but I'm not very good | លេងក៏បាន តែខ្ញុំអត់សូវពូកែទេ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: ជនបរទេសម្នាក់ឈរញញឹមមើលនៅមាត់ទីលាន។ អ្នក និងមិត្តៗកំពុងវាយបាល់ទះ។
   also: [en-need-one-more-player]
   find: join, game, invite, បបួល, ចូលលេង
@@ -916,6 +917,7 @@
   band: 3
   spk: m
   reply: It's at two a.m. | ម៉ោងពីរយប់
+  reply_card: false
   scene: យប់នេះក្រុមដែលអ្នកចូលចិត្តលេងបាល់។ អ្នកចង់កំណត់ម៉ោងរោទ៍ មិត្តបរទេសដឹងកម្មវិធី។
   note: ចាប់ពីកណ្តាលអធ្រាត្រដល់មុនថ្ងៃត្រង់ គេថា {a.m.} ដូច្នេះម៉ោងពីរយប់ គឺ {two a.m.}
   find: match, football, start, kickoff, ប្រកួត, បាល់, ម៉ោងលេង
@@ -933,6 +935,7 @@
   spk: f
   note: បាល់ទាត់ពីរទល់សូន្យ ជនជាតិអាមេរិកថា {two to nothing} អង់គ្លេសថា {two nil}
   reply: Two to one | ពីរទល់មួយ
+  reply_ctx: 📺 មកដល់ក្រោយគេ · 2–1
   scene: អ្នកមកដល់ហាងកាហ្វេ បាល់លេងកន្លះម៉ោងហើយ។ មិត្តបរទេសអង្គុយមើលតាំងពីដើម។
   find: points, goals, result, who is winning, ពិន្ទុ, លទ្ធផល, គ្រាប់
   since: 2026-12
@@ -948,6 +951,7 @@
   art: who-won-the-fight
   spk: f
   reply: Nobody. It was a tie | អត់មានទេ ស្មើគ្នា
+  reply_card: false
   scene: អ្នកជួបមិត្តដែលមើលប្រដាល់គូធំយប់មិញរហូតដល់ចប់។ អ្នកគេងលក់មុន។
   find: winner, result, champion, draw, លទ្ធផល, ជើងឯក, ស្មើ
   since: 2026-12
@@ -1189,6 +1193,7 @@
   band: 3
   spk: f
   reply: No, it's canceled | អត់ទេ ឈប់លេងហើយ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: អ្នកឆាតក្នុងគ្រុប។ ម៉ោងប្រាំណាត់គ្នាទាត់បាល់ តែមេឃងងឹត អត់មានអ្នកណានិយាយអីសោះ។
   find: rain, cancel, game, practice, ភ្លៀង, លុប, ឈប់លេង, ហាត់
   since: 2026-12
@@ -1357,6 +1362,7 @@
   spk: m
   note: ដូរ {fishing} បាន៖ {Do you want to go swimming?}
   reply: Sure! What time? | ទៅ! ម៉ោងប៉ុន្មាន?
+  reply_card: false
   find: fish, river, lake, hook, រកត្រី, ត្រី, សន្ទូច, បឹង
   since: 2026-12
 
@@ -1462,6 +1468,7 @@
   band: 3
   spk: f
   reply: A little | បន្តិចបន្តួច
+  reply_card: false
   scene: មិត្តបរទេសរើសរឿងមួយ ក្នុងរូបមានផ្ទះចាស់ងងឹត។ អ្នកខ្លាចខ្មោច ហើយយប់នេះត្រូវគេងម្នាក់ឯង។
   find: horror, ghost, afraid, movie, ខ្មោច, កុន, ភ័យ
   since: 2026-12
@@ -1531,6 +1538,7 @@
   spk: f
   note: រូបគូរដោយថ្នាំលាប គឺ {a painting}
   reply: An artist from Battambang | សិល្បករម្នាក់មកពីបាត់ដំបង
+  reply_card: false
   find: painting, art, picture, paint, artist, គំនូរ, សិល្បៈ, វិចិត្រករ
   since: 2026-12
 
@@ -1545,6 +1553,7 @@
   spk: m
   note: កៅអីក្នុងហាងកាហ្វេ ក៏សួរអញ្ចឹងបាន មុនយក
   reply: No, go ahead | អត់ទេ ប្រើទៅ
+  reply_card: false
   scene: អ្នកចង់ហាត់នឹងម៉ាស៊ីនមួយ។ បរទេសម្នាក់ឈរផឹកទឹកក្បែរនោះ អត់ដឹងថាហាត់ចប់ហើយនៅ។
   find: gym, machine, chair, take, ម៉ាស៊ីន, កៅអី, ទំនេរ, ហាត់ប្រាណ
   since: 2026-12
@@ -1559,6 +1568,7 @@
   spk: m
   note: "{work out} គឺហាត់ប្រាណ មិនមែនធ្វើការនៅខាងក្រៅទេ"
   reply: Three times a week | មួយអាទិត្យបីដង
+  reply_card: false
   find: gym, exercise, fitness, training, ក្លឹបហាត់ប្រាណ, លើកដែក, ញឹកញាប់
   since: 2026-12
 

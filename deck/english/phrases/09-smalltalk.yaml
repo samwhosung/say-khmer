@@ -799,6 +799,7 @@
   spk: m
   note: ភ្ញៀវចូលចិត្តជជែកលេង។ គេអាចសួរទៀត៖ {How long have you been cutting hair?} គឺ កាត់សក់យូរប៉ុណ្ណាហើយ?
   reply: From my uncle | រៀនពីពូខ្ញុំ
+  reply_card: false
   find: barber school, training, job, វគ្គបណ្តុះបណ្តាល, សាលាកាត់សក់, ជាងកាត់សក់
   since: 2026-12
 
@@ -1031,6 +1032,7 @@
   spk: m
   note: និយាយលឿន ឮដូច «ហាវយ៉ាឌូអ៊ីន»។ គេមិនមែនសួរថាកំពុងធ្វើអីទេ
   reply: Good, you? | សុខសប្បាយ ចុះអ្នកវិញ?
+  reply_card: false
   find: how's it going, how are you, greeting, សួរសុខទុក្ខ, សួស្តី, ហាវយ៉ាឌូអ៊ីន
   since: 2026-12
 
@@ -1517,6 +1519,7 @@
   spk: m
   note: "{grab} នៅទីនេះគឺយកឲ្យ មិនមែនហៅ Grab ទេ"
   reply: Sure. This one? | បាន មួយនេះមែនទេ?
+  reply_card: false
   find: get, bring, pass me, hand me, take, ហុច, យកមក, ជួយយក
   since: 2026-12
 
@@ -1574,6 +1577,7 @@
   spk: f
   note: "{watch} នៅទីនេះគឺមើលកុំឲ្យបាត់ ហើយ {stuff} គឺឥវ៉ាន់របស់គេទាំងអស់"
   reply: Sure, no problem | បាន អត់បញ្ហាទេ
+  reply_card: false
   find: keep an eye on, look after, bag, laptop, មើលកាបូប, យាមឥវ៉ាន់, ផ្ញើឥវ៉ាន់
   since: 2026-12
 
@@ -1728,6 +1732,7 @@
   band: 3
   spk: m
   reply: Really? Where is it? | មែនអី? នៅឯណា?
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: មិត្តបរទេសសួរថាយប់នេះមានអីលេង។ នៅមាត់ទន្លេមានតារាមកច្រៀង អត់បាច់ទិញសំបុត្រ។
   find: music, show, singer, stage, តន្ត្រី, ច្រៀង, ឆាក, តារា
   chunks: There's | a free concert | tonight
@@ -1842,6 +1847,7 @@
   spk: m
   note: នៅអាមេរិក និងអឺរ៉ុប {spring} គឺខែមីនា ដល់ខែឧសភា
   reply: When's that? In March? | ពេលណាហ្នឹង? ខែមីនាមែនទេ?
+  reply_card: false
   find: return, season, goodbye, March, ត្រឡប់មកវិញ, រដូវ, លាគ្នា
   since: 2026-12
 
@@ -2023,6 +2029,7 @@
   spk: f
   note: "{soaked} ខ្លាំងជាង {wet}៖ ទទឹកពីក្បាលដល់ជើង"
   reply: I got caught in the rain | ខ្ញុំត្រូវភ្លៀងតាមផ្លូវ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: wet, rain, raincoat, umbrella, សើម, ភ្លៀង, អាវភ្លៀង, ឆ័ត្រ
   since: 2026-12
 

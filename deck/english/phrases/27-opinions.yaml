@@ -68,6 +68,7 @@
   spk: f
   note: "ទន់ជាង {I don't like it}។ ជាងកាត់សក់ឮអញ្ចេះ ភ្ញៀវអត់ពេញចិត្តហើយ សួរគេថា {What should I change?}"
   reply: That's OK. What don't you like? | អត់អីទេ អត់ចូលចិត្តត្រង់ណា?
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: មិត្តបរទេសសួរថាមួកថ្មីគេម៉េចដែរ។ អ្នកគិតថាអត់សូវស្អាត តែអត់ចង់និយាយត្រង់ពេក។
   also: [en-not-for-me]
   find: not happy, unhappy, complaint, not my style, អត់ពេញចិត្ត, អត់ស្អាត, អត់ត្រូវចិត្ត
@@ -887,6 +888,7 @@
   spk: f
   note: "{Sleep on it} មិនមែនឲ្យទៅដេកលើអីទេ គឺកុំទាន់សម្រេចថ្ងៃនេះ"
   reply: OK, I'll tell you tomorrow | អូខេ ស្អែកខ្ញុំប្រាប់
+  reply_card: false
   find: think about it, decide, decision, take your time, គិតសិន, សម្រេចចិត្ត, កុំប្រញាប់
   since: 2026-12
 
@@ -944,5 +946,6 @@
   spk: f
   note: ជនបរទេសច្រើនចង់ស្តាប់គំនិតពិត ទោះអ្នកអត់យល់ស្របក៏ដោយ
   reply: I really do agree | ខ្ញុំយល់ស្របមែនទែន
+  reply_card: false
   find: honest, really, truth, ការគួរសម, និយាយត្រង់, ពិត
   since: 2026-12

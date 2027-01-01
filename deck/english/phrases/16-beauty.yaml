@@ -8,6 +8,7 @@
   spk: m
   note: "{haircut} គឺកាត់សក់ {shave} គឺកោរពុកមាត់"
   reply: It's $5 | ប្រាំដុល្លារ
+  reply_ctx: 💈 ភ្ញៀវសួរ · $5
   find: barber, price, hair cut, ជាងកាត់សក់, តម្លៃ, ថ្លៃកាត់សក់
   since: 2026-12
 
@@ -73,6 +74,7 @@
   spk: f
   note: បើស្តាប់ម៉ូតអត់យល់ សួរ {Do you have a photo?} គឺ មានរូបទេ?
   reply: Yes, I can | បាទ/ចាស បាន
+  reply_card: false
   find: picture, style, same as this, រូបភាព, តាមរូប, ម៉ូតសក់
   since: 2026-12
 
@@ -171,6 +173,7 @@
   spk: m
   note: "{Do you do…?} គឺសួរថាហាងមានធ្វើហ្នឹងទេ៖ {Do you do nails?}"
   reply: Yes, it's $1 a kilo | បាទ/ចាស មួយគីឡូមួយដុល្លារ
+  reply_ctx: 🧺 ភ្ញៀវសួរ · $1/kg
   find: wash clothes, laundromat, បោកគក់, បោកអ៊ុត, ហាងបោកអ៊ុត
   since: 2026-12
 
@@ -304,6 +307,7 @@
   spk: m
   note: ប្តូរបាន៖ {this zipper} ខ្សែរូត, {this strap} ខ្សែ, {this shoe} ស្បែកជើង
   reply: It's $2 | ពីរដុល្លារ
+  reply_card: false
   scene: ខ្សែកាបូបអ្នកដាច់។ អ្នកយកទៅបង្ហាញជាង មុននឹងសម្រេចចិត្ត។
   also: [en-how-much]
   find: repair, zipper, strap, broken, ជួសជុល, រូត, ដាច់, ថ្លៃជួសជុល
@@ -364,6 +368,7 @@
   spk: m
   note: "{take off} នៅហាងកាត់សក់ គឺកាត់ចេញ មិនមែនដោះចេញទេ"
   reply: OK, just a little | បាន តែបន្តិចទេ
+  reply_card: false
   find: leave it long, not too short, haircut, ទុកវែង, កាត់សក់, ម៉ូតសក់
   since: 2026-12
 
@@ -378,6 +383,7 @@
   spk: m
   note: គេចង់ឲ្យអ្នកលើកកញ្ចក់តូច ឲ្យគេឃើញសក់ពីក្រោយ
   reply: Sure. Is it OK? | បាន ប៉ុណ្ណឹងបានទេ?
+  reply_card: false
   find: mirror, behind, haircut, កញ្ចក់, កាត់សក់, មើលសក់
   since: 2026-12
 
@@ -819,6 +825,7 @@
   spk: f
   note: សក់រួញ ពេលស្ងួតឡើងខ្លីជាងពេលសើម៖ {It gets shorter when it dries}។ កាត់តែបន្តិចម្តងៗ
   reply: Yes, a few times | បាទ/ចាស ធ្លាប់ពីរបីដង
+  reply_card: false
   find: wavy, afro, experience, សក់អង្កាញ់, សក់ក្រញាញ់, បទពិសោធន៍
   since: 2026-12
 
@@ -832,6 +839,7 @@
   spk: f
   note: គេចង់ឲ្យសក់ស្រាល កុំឲ្យក្តៅ។ មិនមែនចង់ឲ្យខ្លីទេ
   reply: Sure, no problem | បាន អត់អីទេ
+  reply_card: false
   find: thick hair, heavy, layers, សក់ក្រាស់, សក់ស្តើង, កាត់ឲ្យស្រាល
   since: 2026-12
 
@@ -901,6 +909,7 @@
   spk: m
   note: ស្ត្រីនៅមុខហាងកាត់សក់ប្រុស អាចសួរថា {Do you cut women's hair too?} គឺ មានកាត់ឲ្យស្រីដែរទេ?
   reply: Yes, it's $3 | បាទ/ចាស បីដុល្លារ
+  reply_card: false
   find: children, child, son, haircut, កូនក្មេង, កាត់សក់កូន
   since: 2026-12
 
@@ -958,6 +967,7 @@
   gloss: feels = មានអារម្មណ៍ថា | so = ណាស់ | smooth = ទន់រលោង | great = ស្អាត
   note: "{smooth} រលោងពេលស្ទាប។ ស្បែកមុខ ក៏ប្រើពាក្យនេះដែរ៖ {smooth skin}"
   reply: And it looks great! | ហើយស្អាតទៀត!
+  reply_card: false
   find: soft, shiny, treatment, happy, រលោង, ទន់, អ៊ុតសក់
   since: 2026-12
 
@@ -1002,6 +1012,7 @@
   gloss: anything open = ម៉ោងទំនេរ | at = នៅម៉ោង
   note: "{open} នៅទីនេះគឺម៉ោងទំនេរ មិនមែនសួរថាហាងបើកទេ"
   reply: Yes, at two | បាទ/ចាស ម៉ោងពីរ
+  reply_ctx: 📱 ភ្ញៀវផ្ញើសារមក · 14:00
   find: free time, available, booking, slot, ទំនេរ, កក់ម៉ោង, ណាត់
   since: 2026-12
 
@@ -1060,6 +1071,7 @@
   spk: f
   gloss: take off = ជូតចេញ
   reply: Sure, it's $2 | បាន ពីរដុល្លារ
+  reply_card: false
   find: remove, remover, gel removal, លាងក្រចក, ដោះជែល, ថ្នាំលាបក្រចក
   since: 2026-12
 
@@ -1128,6 +1140,7 @@
   spk: f
   gloss: makeup = ផាត់មុខ
   reply: Yes, we do both | បាទ/ចាស មានទាំងពីរ
+  reply_card: false
   find: wedding, party, make-up, hairstyle, តុបតែងមុខ, អ៊ុតសក់, ទៅការ
   since: 2026-12
 
@@ -1184,6 +1197,7 @@
   spk: m
   note: "{express} គឺធ្វើឲ្យលឿនជាងធម្មតា ហើយច្រើនថ្លៃជាង។ ប្រាប់តម្លៃគេមុន"
   reply: Yes, it's $2 a kilo | បាទ/ចាស មួយគីឡូពីរដុល្លារ
+  reply_card: false
   find: fast, urgent, same day, rush, ប្រញាប់, បោកលឿន, ឆាប់
   since: 2026-12
 
@@ -1212,6 +1226,7 @@
   gloss: wash = បោក
   note: "{whites} គឺខោអាវពណ៌ស។ ខោអាវពណ៌ គេហៅ {colors}"
   reply: Sure, no problem | បាន អត់អីទេ
+  reply_card: false
   find: white clothes, colors, mix, wash separately, អាវស, កុំលាយ, ឡូកគ្នា
   since: 2026-12
 
@@ -1306,6 +1321,7 @@
   gloss: copy = កាត់ឲ្យដូច
   note: "{copy} នៅទីនេះគឺដេរអាវថ្មីឲ្យដូចអាវចាស់ មិនមែនថតចម្លងក្រដាសទេ"
   reply: Sure. Can you leave it here? | បាន ទុកអាវនេះនៅទីនេះសិនបានទេ?
+  reply_card: false
   find: same as this, make another, sew, dress, ដេរអាវ, តាមគំរូ, កាត់អាវថ្មី
   since: 2026-12
 
@@ -1358,6 +1374,7 @@
   spk: m
   note: "{suit} គឺអាវធំ និងខោក្រណាត់ដូចគ្នា។ កុំភ្លេចសំឡេង t ខាងចុង"
   reply: It's $150, jacket and pants | 150 ដុល្លារ ទាំងអាវ ទាំងខោ
+  reply_card: false
   find: jacket, formal, wedding, custom, tailor, ឈុត, អាវធំ, ការ, កាត់ដេរ
   since: 2026-12
 
@@ -1399,6 +1416,7 @@
   gloss: fix = ធ្វើឲ្យវិញ
   note: "{nail} ក្រៅពីក្រចក ក៏មានន័យថាដែកគោលដែរ"
   reply: Yes, have a seat | បាន អង្គុយសិន
+  reply_card: false
   find: broken nail, repair, cracked, ក្រចកបាក់, ក្រចកប្រេះ, ជួសជុល
   since: 2026-12
 
@@ -1471,6 +1489,7 @@
   gloss: it's = វា | too much = ដិតពេក | tone it down = បន្ថយ
   note: "{tone it down} គឺធ្វើឲ្យស្រាលជាងមុន។ គេអត់ខឹងទេ គេគ្រាន់តែអត់ធ្លាប់ផាត់ដិត"
   reply: Of course, no problem | បាន អត់អីទេ
+  reply_card: false
   find: lighter, natural, too heavy, too strong, ស្រាលជាងនេះ, ផាត់មុខដិត
   since: 2026-12
 
@@ -1524,6 +1543,7 @@
   spk: m
   note: ភ្ញៀវអាចសួរបន្ត {Are the shoes and jewelry included?} គឺ គិតទាំងស្បែកជើង និងគ្រឿងអលង្ការឬអត់
   reply: Yes, it's $15 each | បាទ/ចាស មួយឈុតដប់ប្រាំដុល្លារ
+  reply_card: false
   find: costume, Khmer dress, hire, Angkor, ជួលឈុត, សំពត់, ថតរូប
   since: 2026-12
 

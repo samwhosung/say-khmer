@@ -178,6 +178,7 @@
   spk: m
   note: អត់ទាន់ច្បាស់ ឆ្លើយថា {I don't know yet}
   reply: Next month | ខែក្រោយ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: សង្សាររៀបវ៉ាលីទៅលេងគ្រួសារនៅប្រទេសគេ។ អ្នកចង់ដឹងថាត្រូវនៅម្នាក់ឯងយូរប៉ុណ្ណា។
   find: return, trip, leave, how long, ត្រឡប់មកវិញ, ទៅយូរអត់, ថ្ងៃណាមក
   art: time-when-back
@@ -607,6 +608,7 @@
   spk: m
   note: បើអត់ចង់ ឆ្លើយត្រង់ៗថា {Not really}។ បើឆ្លើយ {Yes} គេគិតថាយល់ព្រមពិតៗ
   reply: Yes, that's fine | បាទ/ចាស បាន
+  reply_card: false
   scene: អ្នកប្រាប់មិត្តបរទេសថា ប្អូនអ្នកចង់ទៅញ៉ាំបាយជាមួយដែរ។ គេស្ងៀមបន្តិច។
   find: agree, okay, permission, យល់ព្រម, បានអត់, ព្រមទេ
   since: 2026-12
@@ -774,6 +776,7 @@
   spk: f
   note: អាយុអត់ប្រើ {have} ទេ។ ក្មេងប្រុស៖ {How old is he?} {He's three}
   reply: She's three | បីឆ្នាំ
+  reply_card: false
   scene: អ្នកឃើញកូនស្រីរបស់ម្តាយបរទេសម្នាក់ មាឌប៉ុនកូនអ្នក។ អ្នកឆ្ងល់ថាអ្នកណាបង។
   find: age, daughter, girl, baby, years old, កូនស្រី, ក្មេង
   since: 2026-12
@@ -807,6 +810,7 @@
   spk: m
   note: "{watch} ត្រង់នេះគឺមើលថែ មិនមែនអង្គុយមើលទេ"
   reply: Sure, no problem | បាន អត់បញ្ហាទេ
+  reply_card: false
   scene: អ្នកត្រូវទៅផ្សារមួយភ្លែត។ កូនពីរនាក់លេងនៅផ្ទះ ហើយសង្សារទំនេរ។
   find: babysit, look after, children, មើលក្មេង, មើលថែ, ផ្ញើកូន
   since: 2026-12
@@ -1182,6 +1186,7 @@
   spk: m
   note: "{come over} គឺមកលេងផ្ទះ។ បើមកតែម្នាក់៖ {My friend is coming over}"
   reply: How many people? | ប៉ុន្មាននាក់?
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: visitors, guests, visit, party, មានភ្ញៀវ, មកលេង, ជប់លៀង
   since: 2026-12
 
@@ -1278,6 +1283,7 @@
   spk: m
   note: ជនបរទេសខ្លះអត់ដែលឃើញស្នាមកោសខ្យល់ទេ គេអាចស្មានថាមានគេវាយអ្នក
   reply: It's from coining. It doesn't hurt | ស្នាមកោសខ្យល់ទេ អត់ឈឺទេ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: marks, bruise, red, hurt, ស្នាម, ជាំ, កោសខ្យល់
   since: 2026-12
   gloss: from = មកពី
@@ -1650,6 +1656,7 @@
   band: 3
   spk: m
   reply: Sure. What should I say? | បាន ឲ្យខ្ញុំនិយាយថាម៉េច?
+  reply_card: false
   find: owner, rent, house, apartment, translate, ថៅកែផ្ទះ, ផ្ទះជួល, ថ្លៃផ្ទះ
   since: 2026-12
 
@@ -1824,6 +1831,7 @@
   spk: f
   note: "{finally} គឺចាំយូរហើយ ទើបបាន។ គេអាចឱបអ្នកភ្លាម ស្រុកគេធម្មតាទេ"
   reply: It's so nice to meet you too! | ខ្ញុំក៏សប្បាយចិត្តណាស់ដែរ!
+  reply_card: false
   find: first meeting, mother-in-law, parents, ម្តាយក្មេក, ស្គាល់គ្នា, លើកដំបូង
   since: 2026-12
 
@@ -1880,6 +1888,7 @@
   spk: f
   note: ចុងពាក្យ {both} ដាក់ចុងអណ្តាតប៉ះធ្មេញ ហើយផ្លុំខ្យល់ស្រាលៗ
   reply: Yes, Khmer and English | បាទ/ចាស ទាំងខ្មែរ ទាំងអង់គ្លេស
+  reply_card: false
   find: bilingual, two languages, kid, ពីរភាសា, កូនកាត់, អង់គ្លេស
   since: 2026-12
 
@@ -1966,6 +1975,7 @@
   spk: f
   note: "{land} គឺយន្តហោះចុះដល់ដី។ ពេលហោះឡើងវិញ គេថា {take off}"
   reply: At ten in the morning | ម៉ោងដប់ព្រឹក
+  reply_card: false
   find: arrive, arrival, plane, flight, airport, មកដល់, កប៉ាល់ហោះ, ព្រលានយន្តហោះ
   since: 2026-12
 
@@ -2120,6 +2130,7 @@
   spk: m
   note: "{big} ត្រង់នេះគឺធំ មិនមែនធាត់ទេ។ ក្មេងប្រុស គេថា {He's getting so big!}"
   reply: She'll be five next month | ខែក្រោយគម្រប់ប្រាំឆ្នាំហើយ
+  reply_card: false
   find: grow up, tall, grandchild, age, ធំឡើង, ចៅ, អាយុ
   since: 2026-12
 
@@ -2148,6 +2159,7 @@
   spk: m
   note: "{this time} គឺលើកនេះ។ ច្រើនតែគេគ្រាន់តែចង់យល់ ប្រាប់គេត្រង់ៗទៅល្អជាង"
   reply: My mom needs medicine | ម៉ាក់ខ្ញុំត្រូវការថ្នាំ
+  reply_card: false
   find: send money, support, transfer, home, វេរលុយ, ផ្ញើលុយ, ជួយគ្រួសារ
   since: 2026-12
 
@@ -2262,6 +2274,7 @@
   spk: f
   note: អត់ចាំចំនួនច្បាស់ក៏អត់អី ដាក់ {about} ពីមុខ គឺប្រហែល
   reply: About two hundred | ប្រហែលពីររយនាក់
+  reply_card: false
   find: interview, party, how big, people, សម្ភាស, ញ៉ាំការ, មង្គលការ
   since: 2026-12
 
@@ -2431,6 +2444,7 @@
   spk: f
   note: គេសង្ឃឹមថាអ្នកចាំថ្ងៃសំខាន់។ អត់ភ្លេច ត្រូវឆ្លើយថា {No}
   reply: Of course not! Happy anniversary! | ភ្លេចម៉េចបាន! រីករាយខួបស្នេហ៍!
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: remember, anniversary, birthday, important day, ចាំ, ខួប, ថ្ងៃសំខាន់
   since: 2026-12
 

@@ -89,6 +89,7 @@
   spk: m
   note: "{owe} នៅទីនេះ គឺភ្ញៀវចង់ដឹងថាត្រូវឲ្យលុយប៉ុន្មាន។ {That's $12} ក៏បាន"
   reply: It's $5 | ប្រាំដុល្លារ
+  reply_ctx: 🍺 ភ្ញៀវសួរ · $5
   find: how much, bill, total, pay, គិតលុយ, សរុប
 
 - id: en-bar-glass-ice
@@ -199,6 +200,7 @@
   spk: m
   note: ក៏អាចឮ {What's on tap?} គឺសួរថាមានបៀរស្រស់អីខ្លះ
   reply: Yes, we do | បាទ/ចាស មាន
+  reply_card: false
   find: on tap, tap beer, draught, បៀរកែវ, ស្រាបៀរ
 
 - id: en-bar-pool
@@ -212,6 +214,7 @@
   spk: f
   note: "{pool} នៅទីនេះគឺប៊ីយ៉ា មិនមែនអាងហែលទឹកទេ"
   reply: Yes, go ahead | ទំនេរ អញ្ជើញ
+  reply_card: false
   find: billiards, play pool, snooker, លេងប៊ីយ៉ា, ស្នូកឃ័រ
 
 - id: en-bar-your-turn
@@ -418,6 +421,7 @@
   spk: f
   note: គេចង់ដឹងថាស្រាក្រឡុកហ្នឹងលាយពីអី។ រាប់តែឈ្មោះគ្រឿងឲ្យគេ ក៏គ្រប់គ្រាន់ដែរ
   reply: It has rum, lime, and mint | មានស្រារ៉ុម ក្រូចឆ្មា និងជីរអង្កាម
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   gloss: what's = មានអី | lime = ក្រូចឆ្មា | mint = ជីរអង្កាម
   find: ingredients, cocktail, menu, គ្រឿង, លាយអី, ស្រាក្រឡុក
   since: 2026-12
@@ -432,6 +436,7 @@
   spk: m
   note: "{still on} គឺនៅមាន អត់ទាន់ចប់។ បើនៅមាន ឆ្លើយថា {Yes, until seven}"
   reply: Sorry, it just ended | សុំទោស ទើបអស់ម៉ោងអម្បាញ់មិញ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   gloss: is = តើ | still = នៅ | on = មាន | just = ទើបតែ
   find: discount, cheap drinks, promotion, បញ្ចុះតម្លៃ, ប្រូម៉ូសិន
   since: 2026-12
@@ -460,6 +465,7 @@
   spk: m
   note: ភ្ញៀវបើក {tab} រួចហើយ ឥឡូវចង់ឲ្យកត់ថែម។ គេបង់ពេលចេញ មិនមែនជំពាក់ទុកថ្ងៃក្រោយទេ
   reply: OK. What's the name? | អូខេ ឈ្មោះអី?
+  reply_card: false
   gloss: put = កត់ | on = ក្នុង
   find: pay later, bill, open a tab, កត់លុយ, បង់ក្រោយ, បញ្ជី
   since: 2026-12
@@ -518,6 +524,7 @@
   spk: f
   note: "{live music} គឺមានអ្នកលេងភ្លេង និងច្រៀងផ្ទាល់ មិនមែនចាក់ពីទូរស័ព្ទទេ"
   reply: Yes, the band starts at nine | មាន ក្រុមភ្លេងចាប់ផ្តើមម៉ោងប្រាំបួន
+  reply_ctx: 📱 ភ្ញៀវតេមក · 🎵 21:00
   gloss: at = ម៉ោង
   find: band, singer, concert, តន្ត្រី, អ្នកចម្រៀង, ច្រៀងផ្ទាល់
   since: 2026-12
@@ -532,6 +539,7 @@
   spk: m
   note: បើអត់គិតលុយ ឆ្លើយថា {It's free}។ ពេលខ្លះគេលេងភ្នាល់គ្នាថា {Loser buys the drinks!} គឺអ្នកចាញ់ប៉ាវស្រា
   reply: A dollar a game | មួយហ្គេមមួយដុល្លារ
+  reply_card: false
   find: pool, billiards, price, play, ប៊ីយ៉ា, តម្លៃ, លេង
   since: 2026-12
 
@@ -545,6 +553,7 @@
   spk: m
   note: "{cover} នៅទីនេះគឺធ្វើការជំនួសគេមួយភ្លែត មិនមែនគ្របទេ។ ប្តូរបាន៖ {the door}, {the front desk}។ និយាយថា {Can you watch the bar for me?} ក៏ត្រូវដែរ"
   reply: Sure, go ahead | បាន ទៅចុះ
+  reply_card: false
   scene: ភ្ញៀវឈរមុខបារ តែអ្នកត្រូវទៅយកធុងបៀរក្រោយហាង។ មិត្តរួមការងារបរទេសទំនេរ។
   chunks: Can you | cover the bar?
   gloss: cover = មើលជំនួស | go ahead = ទៅចុះ
@@ -703,6 +712,7 @@
   spk: m
   note: ពេលខ្លះគេសួរលេង ពេលខ្លះគេចង់បបួលទៅក្រៅ។ អ្នកអត់បាច់ប្រាប់ម៉ោងពិតទេ
   reply: Late. Then I go straight home | យប់ជ្រៅ ហើយខ្ញុំទៅផ្ទះភ្លាម
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   gloss: finish = ចេញពីធ្វើការ | late = យប់ជ្រៅ | then = រួច | straight = ភ្លាម
   find: get off work, shift, after work, ចេញម៉ោង, ឈប់ធ្វើការ, វេន
   since: 2026-12
@@ -731,6 +741,7 @@
   spk: f
   note: "{request} នៅទីនេះគឺបទដែលភ្ញៀវចង់ឲ្យក្រុមភ្លេងលេង។ ឲ្យគេសរសេរ ងាយជាងស្តាប់ឈ្មោះបទពេលភ្លេងខ្លាំង"
   reply: Sure. Write the title here | បាន សរសេរឈ្មោះបទនៅនេះ
+  reply_card: false
   gloss: take = ទទួល | requests = បទដែលគេសុំ | title = ឈ្មោះបទ
   find: song, play, band, ចម្រៀង, សុំចម្រៀង, ក្រុមភ្លេង
   since: 2026-12
@@ -745,6 +756,7 @@
   spk: m
   note: "{the game} ច្រើនគឺបាល់ទាត់ តែអាចជាកីឡាផ្សេង។ បើអត់ច្បាស់ សួរថា {Which game?}"
   reply: Yes, on the big screen | មាន លើអេក្រង់ធំ
+  reply_card: false
   gloss: showing = បើកឲ្យមើល | game = ការប្រកួត
   find: football, soccer, sports, match, TV, បាល់ទាត់, ទូរទស្សន៍, ផ្សាយផ្ទាល់
   since: 2026-12
@@ -821,6 +833,7 @@
   spk: m
   note: "{stock} គឺដាក់ឥវ៉ាន់បំពេញកន្លែងដែលអស់។ ប្តូរបាន៖ {the shelves} គឺធ្នើរ"
   reply: Sure. Which beers? | បាន យកបៀរណាខ្លះ?
+  reply_card: false
   gloss: stock = ដាក់ឥវ៉ាន់បំពេញ | which = ណា
   find: fill, refill, beers, shelves, បំពេញ, ដាក់បៀរ, ទូទឹកកក
   since: 2026-12
@@ -849,6 +862,7 @@
   spk: m
   note: "{make} នៅទីនេះគឺរកលុយបាន មិនមែនធ្វើទេ។ បើសួរថា {How much do you make?} គឺសួរប្រាក់ខែអ្នក"
   reply: $640, with tips | 640 ដុល្លារ ទាំងលុយធីប
+  reply_card: false
   gloss: did = តើ | make = រកលុយបាន | with = ទាំង
   find: sales, cash, total, count the money, រាប់លុយ, ចំណូល, សរុប
   since: 2026-12
@@ -863,6 +877,7 @@
   spk: f
   note: "{quiz night} គឺយប់ដែលភ្ញៀវចែកជាក្រុម ប្រកួតគ្នាឆ្លើយសំណួរ។ {Up to six} គឺតិចជាងប្រាំមួយក៏បាន តែកុំឲ្យលើស"
   reply: Up to six | ច្រើនបំផុតប្រាំមួយនាក់
+  reply_card: false
   gloss: can be = អាចមាន | on = ក្នុង | up to = ច្រើនបំផុត
   find: quiz night, trivia, group, players, ហ្គេម, សំណួរ, ចូលរួម
   since: 2026-12

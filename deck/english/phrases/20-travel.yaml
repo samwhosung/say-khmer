@@ -327,6 +327,7 @@
   spk: m
   note: បើទៅលេងម្នាក់ឯង ឆ្លើយថា {I'm alone. I'm staying at a hotel}
   reply: With my daughter and her husband | ជាមួយកូនស្រី និងកូនប្រសា
+  reply_card: false
   find: immigration, live, relatives, family, alone, អន្តោប្រវេសន៍, នៅផ្ទះអ្នកណា, សាច់ញាតិ
   since: 2026-12
 
@@ -472,6 +473,7 @@
   gloss: look = មើល
   note: គេឆែកអញ្ចឹងជាធម្មតា មិនមែនអ្នកធ្វើអីខុសទេ។ ចាំគេបើកខ្លួនឯង កុំលូកដៃចូល
   reply: Sure, go ahead | បាន មើលចុះ
+  reply_card: false
   find: security, check, search, open, customs, airport, ឆែកកាបូប, សន្តិសុខ, ព្រលាន
   since: 2026-12
 
@@ -564,6 +566,7 @@
   gloss: can i = សុំ | get out = ចេញទៅ
   note: ពេលដើរកាត់មុខគេ និយាយតែ {Excuse me} ក៏គ្រប់គ្រាន់
   reply: Sure, go ahead | បាន អញ្ជើញ
+  reply_card: false
   scene: លើយន្តហោះ អ្នកត្រូវទៅបន្ទប់ទឹក ក៏ក្រោកឈរ។ មនុស្សពីរនាក់ក្បែរអ្នកកំពុងមើលកុន បាំងផ្លូវ។
   also: [en-excuse-me]
   find: excuse me, pass, seat, plane, bathroom, សុំផ្លូវ, កៅអី, ចេញទៅបន្ទប់ទឹក
@@ -864,6 +867,7 @@
   spk: m
   note: "{Would you mind} សួរថា ប្រកាន់ទេ។ ដូច្នេះ {No, not at all} គឺព្រម។ កុំឆ្លើយតែ {Yes} គេច្រឡំថាអត់ព្រម"
   reply: Sure, no problem | បាន អត់អីទេ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: change seats, swap, plane, sit together, move, ដូរកន្លែង, អង្គុយជាមួយគ្នា, កន្លែងអង្គុយ
   since: 2026-12
 
@@ -878,6 +882,7 @@
   gloss: sign = ភ្លើងសញ្ញា | on = បើក
   note: គេចង់ឲ្យអ្នកអង្គុយ ហើយពាក់ខ្សែក្រវាត់។ {It's just a little turbulence} គឺយន្តហោះញ័របន្តិចបន្តួច កុំភ័យ
   reply: OK, I'll sit down | បាទ/ចាស ខ្ញុំទៅអង្គុយ
+  reply_card: false
   find: plane, turbulence, sit down, fasten, landing, អង្គុយចុះ, យន្តហោះញ័រ
   since: 2026-12
 

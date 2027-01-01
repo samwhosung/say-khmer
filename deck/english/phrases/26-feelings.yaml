@@ -365,6 +365,7 @@
   spk: m
   note: បើអត់ចង់ប្រាប់ ឆ្លើយថា {Nothing, I'm just tired} ក៏បាន
   reply: I'm worried about my mom | ខ្ញុំបារម្ភពីម៉ាក់
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: thinking, worried, quiet, ព្រួយ, មានរឿងអី, បារម្ភ
   since: 2026-12
 
@@ -452,6 +453,7 @@
   spk: m
   note: "{I'm bored} គឺខ្ញុំអផ្សុក។ កុំថា {I'm boring} ព្រោះប្រែថា ខ្ញុំជាមនុស្សគួរឲ្យធុញ"
   reply: No, I'm fine | អត់ទេ ខ្ញុំធម្មតា
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: មិត្តបរទេសអង្គុយលេងទូរស័ព្ទ ចេះតែមើលនាឡិកា។ គ្រប់គ្នាជជែកគ្នាជាខ្មែរ។
   also: [en-are-you-ok]
   find: boring, nothing to do, ធុញ, ធុញទ្រាន់, អត់មានអីធ្វើ
@@ -711,6 +713,7 @@
   spk: f
   note: គេសួរសិន ព្រោះគេគោរពអ្នក។ បើអត់ចង់ ប្រាប់ថា {I'd rather not, thanks} គេអត់ខឹងទេ
   reply: Sure | បាន
+  reply_card: false
   find: hugs, goodbye, comfort, អោប, ឱបគ្នា, លាគ្នា
   since: 2026-12
 

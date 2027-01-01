@@ -353,6 +353,7 @@
   spk: m
   note: ឆ្លើយខ្លីៗបានហើយ៖ {This one is bigger} មួយនេះធំជាង
   reply: This one is newer | មួយនេះថ្មីជាង
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: អ្នកលក់ថាទូរស័ព្ទពីរនេះអត់ដូចគ្នាទេ។ អ្នកមើលទៅដូចគ្នា។
   find: different, compare, which is better, ប្រៀបធៀប, ផ្សេងគ្នា, មួយណាល្អ
   since: 2026-12
@@ -442,6 +443,7 @@
   spk: m
   note: គាត់អត់ដឹងឈ្មោះវាទេ អញ្ចឹងគាត់បង្ហាញរូប ប្រអប់ ឬគ្រឿងចាស់
   reply: Let me check | ចាំខ្ញុំរកមើលសិន
+  reply_card: false
   find: same, similar, photo, រូប, បែបនេះ
   since: 2026-12
 
@@ -495,6 +497,7 @@
   spk: m
   note: ភាគច្រើនគាត់ចង់ប្រាប់ដោយគួរសមថា អត់ទិញទេ
   reply: OK, thank you! | បាទ/ចាស អរគុណ!
+  reply_card: false
   find: return, maybe later, ត្រឡប់មកវិញ, ពេលក្រោយ
   since: 2026-12
 
@@ -523,6 +526,7 @@
   spk: f
   note: ឆ្លើយថា {Let me take a look} ក៏បាន។ គាត់អាចប្រាប់ថាខូចអី ដូចជា {My screen is cracked} គឺបែកអេក្រង់
   reply: Let me check | ចាំខ្ញុំមើលឲ្យសិន
+  reply_card: false
   find: repair, broken, cracked screen, ធ្វើ, ខូច, បែកអេក្រង់
   since: 2026-12
 
@@ -580,6 +584,7 @@
   gloss: delivery = ថ្លៃដឹក
   note: បើគាត់សួរថា {How much is delivery?} គឺសួរថ្លៃដឹក
   reply: Yes, delivery is $1.50 | មាន ថ្លៃដឹកមួយដុល្លារកន្លះ
+  reply_card: false
   find: delivery, shipping, ដឹកជញ្ជូន, ថ្លៃដឹក
   since: 2026-12
 
@@ -593,6 +598,7 @@
   band: 2
   spk: f
   reply: It's $1.50 in Phnom Penh | នៅភ្នំពេញ មួយដុល្លារកន្លះ
+  reply_ctx: 💬 អ្នកទិញសួរ · $1.50
   find: delivery fee, shipping cost, ដឹកប៉ុន្មាន, សេវាដឹក, ដឹកជញ្ជូន
   since: 2026-12
 
@@ -1055,6 +1061,7 @@
   spk: f
   note: ភ្ញៀវសួរបែបនេះ ច្រើនតែសង្ឃឹមថាអ្នកចុះថ្លៃឲ្យបន្តិច ព្រោះគេទិញច្រើន
   reply: $25 for everything | ទាំងអស់ម្ភៃប្រាំដុល្លារ
+  reply_ctx: 🛍️ ភ្ញៀវរើសបានច្រើនមុខ · $25
   find: total, all together, altogether, សរុប, គិតលុយ, ទាំងអស់គ្នា
   since: 2026-12
 
@@ -1138,6 +1145,7 @@
   spk: f
   note: គេសួរបែបនេះដែរពី {silk} (សូត្រ) និង {leather} (ស្បែក)។ បើពិតមែន ឆ្លើយថា {Yes, it is}
   reply: No, it's silver-plated | អត់ទេ គ្រាន់តែជ្រលក់ទឹកប្រាក់
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: fake, jewelry, ring, bracelet, genuine, ក្លែងក្លាយ, គ្រឿងអលង្ការ, ចិញ្ចៀន, កងដៃ
   since: 2026-12
 
@@ -1363,6 +1371,7 @@
   spk: f
   note: "{sister} ប្រើបានទាំងបងស្រី ទាំងប្អូនស្រី។ ប្តូរតាមអ្នកធ្វើ៖ {my mom} (ម៉ាក់ខ្ញុំ), {my husband} (ប្តីខ្ញុំ)"
   reply: No, my sister did | អត់ទេ បងស្រីខ្ញុំធ្វើ
+  reply_card: false
   find: handmade, homemade, who made it, ធ្វើដោយដៃ, អ្នកណាធ្វើ, ត្បាញ, ដេរ
   since: 2026-12
 
@@ -1415,6 +1424,7 @@
   band: 3
   spk: f
   reply: Sure. Is it a gift? | បាន ទិញជូនគេមែនទេ?
+  reply_card: false
   find: label, sticker, remove, gift, ស្លាក, កាត់ស្លាក, តម្លៃ, កាដូ
   since: 2026-12
 
@@ -1444,6 +1454,7 @@
   spk: m
   note: ត្រង់នេះ {say} មិនមែននិយាយទេ គឺអក្សរហ្នឹងសរសេរថាម៉េច។ គេសួរបែបនេះពីផ្លាក និងម៉ឺនុយដែរ
   reply: It says "Cambodia" | វាសរសេរថា «កម្ពុជា»
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: read, sign, Khmer letters, written, អាន, អក្សរ, ផ្លាក, ម៉ឺនុយ
   since: 2026-12
 
@@ -1458,6 +1469,7 @@
   spk: f
   note: ត្រង់នេះ {room} គឺកន្លែងទំនេរ មិនមែនបន្ទប់ទេ
   reply: It's light and easy to carry | វាស្រាល ងាយយកទៅ
+  reply_card: false
   find: luggage, bag, full, heavy, space, ពេញ, កាបូប, ឥវ៉ាន់ច្រើន, អីវ៉ាន់
   since: 2026-12
 
@@ -1755,6 +1767,7 @@
   spk: f
   note: គេច្រើនសួរតទៅទៀតថា {Is it cheaper for a week?} គឺជួលមួយអាទិត្យ បានថោកជាងទេ
   reply: It's $8 a day | មួយថ្ងៃប្រាំបីដុល្លារ
+  reply_card: false
   find: price, a day, daily, weekly, rent, តម្លៃ, ជួល, មួយអាទិត្យ
   since: 2026-12
 
@@ -1784,6 +1797,7 @@
   gloss: take it = លេប | says = ដាក់ថា
   note: អានតែអ្វីដែលមានលើប្រអប់ ហើយប្តូរលេខតាមហ្នឹង៖ {every six hours} ប្រាំមួយម៉ោងម្តង, {once a day} មួយថ្ងៃម្តង
   reply: The box says every eight hours | លើប្រអប់ដាក់ថា ប្រាំបីម៉ោងម្តង
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: medicine, pill, dose, hours, once a day, every eight hours, លេបថ្នាំ, មួយថ្ងៃប៉ុន្មានដង
   since: 2026-12
 
@@ -1826,6 +1840,7 @@
   spk: m
   note: ភ្ញៀវអាចថា {My screen is cracked} គឺអេក្រង់ខ្ញុំប្រេះហើយ។ ប្តូរពាក្យបាន៖ {a new battery} ថ្មថ្មី
   reply: It's $40. It takes an hour | សែសិបដុល្លារ ធ្វើអស់មួយម៉ោង
+  reply_ctx: 📱 ភ្ញៀវហុចទូរស័ព្ទមក · $40
   find: cracked, broken screen, battery, replace, repair, បែកអេក្រង់, ប្រេះ, ប្តូរ, ថ្ម
   since: 2026-12
 
@@ -1915,6 +1930,7 @@
   gloss: for = ឲ្យ | a minute = មួយភ្លែត
   note: '{set up} គឺធ្វើម៉េចឲ្យប្រើបានភ្លាម៖ ដាក់ស៊ីម បើកអ៊ីនធឺណិត ដាក់ភាសា'
   reply: Sure, give me a minute | បាន ចាំខ្ញុំមួយភ្លែតណា
+  reply_card: false
   find: SIM, install, activate, settings, new phone, ស៊ីម, ដំឡើង, ដាក់ស៊ីម
   since: 2026-12
 
@@ -1972,6 +1988,7 @@
   spk: m
   note: បើគេថា {The brakes don't work} គឺហ្វ្រាំងអត់ស៊ី កុំទាន់ឲ្យគេជិះទៅវិញ
   reply: Sure, let me take a look | បាន ចាំខ្ញុំមើលសិន
+  reply_card: false
   find: brake, motorcycle, moto, stop, safe, ហ្វ្រាំង, ហ្វ្រាំងអត់ស៊ី, ឆែកហ្វ្រាំង, ជាងម៉ូតូ
   since: 2026-12
 
@@ -1987,6 +2004,7 @@
   spk: f
   note: "{oil} នៅទីនេះគឺប្រេងម៉ាស៊ីន មិនមែនសាំងទេ។ ជនជាតិអាមេរិកហៅសាំងថា {gas}"
   reply: Sure. Give me twenty minutes | បាន ចាំម្ភៃនាទីណា
+  reply_card: false
   find: oil change, engine oil, motorcycle, moto, service, ប្តូរប្រេង, ដូរប្រេងម៉ូតូ, ប្រេងម៉ាស៊ីន, ជាងម៉ូតូ
   since: 2026-12
   art: oil-change
@@ -2180,6 +2198,7 @@
   gloss: are = គឺ | these = នេះ
   note: ដូរឈ្មោះផ្លែឈើបាន៖ {oranges} ក្រូច {mangoes} ស្វាយ
   reply: Two dollars a kilo | មួយគីឡូពីរដុល្លារ
+  reply_card: false
   find: fruit, price, kilo, market, ប៉ោម, ផ្លែឈើ, តម្លៃ
   since: 2026-12
 
@@ -2310,6 +2329,7 @@
   gloss: for = រយៈពេល
   note: '{come with} គឺមានភ្ជាប់មកជាមួយស្រាប់។ {Does it come with a charger?} គឺសួរថា មានឆ្នាំងសាកមកជាមួយទេ'
   reply: Yes, for one month | មាន ធានាមួយខែ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: guarantee, charger, new phone, broken, ការធានា, ធានាប៉ុន្មានខែ, ទូរស័ព្ទថ្មី
   since: 2026-12
 
@@ -2556,6 +2576,7 @@
   spk: f
   note: កុំភ្លេចសំឡេង s នៅចុង {photos}។ បើចង់មើលវីដេអូ ថា {Can I see a video?}
   reply: Sure, I'll send you some | បាន ចាំខ្ញុំផ្ញើឲ្យ
+  reply_card: false
   scene: អ្នកចង់ទិញកាបូបតាមអនឡាញ។ គេបង្ហោះតែមួយសន្លឹក មើលអត់ឃើញខាងក្នុងសោះ។
   find: pictures, video, another picture, រូបភាព, វីដេអូ
   since: 2026-12
@@ -2588,6 +2609,7 @@
   spk: f
   note: "{size chart} គឺតារាងប្រាប់ថា សាយ S, M, L ធំប៉ុណ្ណា"
   reply: Yes, I'll send it to you | មាន ចាំខ្ញុំផ្ញើឲ្យ
+  reply_card: false
   find: measurements, size guide, small, large, ទំហំ, សាយ, ខ្នាត, វាស់
   since: 2026-12
 
@@ -2619,6 +2641,7 @@
   spk: m
   gloss: what's = អី | with = ទាំង | delivery = ថ្លៃដឹក | the total = សរុប
   reply: It's $25 with delivery | 25 ដុល្លារ ទាំងថ្លៃដឹក
+  reply_card: false
   scene: អ្នកកុម្ម៉ង់ក្រែមពីរ ម្សៅមួយតាមអនឡាញ ហើយមានថ្លៃផ្ញើទៀត។ អ្នកត្រូវវេរលុយឥឡូវ។
   also: [en-how-much]
   find: how much altogether, all together, sum, ទាំងអស់ប៉ុន្មាន, គិតលុយ
@@ -2635,6 +2658,7 @@
   gloss: delivery = ថ្លៃដឹក | delivery = ថ្លៃដឹក | include = គិតទាំង
   note: បើសួរតែថ្លៃដឹក ថា {How much is delivery?}
   reply: No, delivery is $2 | អត់ទេ ថ្លៃដឹកពីរដុល្លារ
+  reply_card: false
   cue: 💬 អ្នកជាអ្នកទិញ
   find: delivery fee, free delivery, shipping included, រួមថ្លៃដឹក, សេវាដឹក
   since: 2026-12
@@ -2689,6 +2713,7 @@
   spk: f
   note: ភ្ញៀវក៏អាចសុំអ្នកដែរ ពេលអ្នកថាវេរលុយឲ្យគាត់វិញហើយ
   reply: Sure, here it is | បាន នេះណា
+  reply_card: false
   scene: ភ្ញៀវសួរថ្លៃរ៉ូបក្រហមក្នុងផេក តែមានរ៉ូបក្រហមដប់។ អ្នកចង់ឃើញដូចគាត់ឃើញក្នុងទូរស័ព្ទ។
   also: [en-shop-show-me-a-picture]
   find: screen shot, capture, proof of payment, រូបថតអេក្រង់, វិក្កយបត្រ
@@ -2818,6 +2843,7 @@
   gloss: from = មកពី
   note: គេខ្លាចទិញត្រូវរបស់ក្លែងក្លាយ។ គេអាចសួរថា {Is it original?} ក៏ន័យដូចគ្នា
   reply: Yes, it's from Korea | បាទ/ចាស មកពីកូរ៉េ
+  reply_card: false
   find: real, original, genuine, fake, copy, ពិត, ក្លែងក្លាយ, ហ្សីន
   since: 2026-12
 
@@ -2940,6 +2966,7 @@
   gloss: only = តែ
   note: បើឲ្យគេមកយកបាន ឆ្លើយថា {Sure, I'll send you the location}
   reply: Sorry, we only sell online | សុំទោស យើងលក់តែតាមអនឡាញទេ
+  reply_card: false
   find: pickup, collect, come and get it, មកយក, ទៅយកខ្លួនឯង, មកយកផ្ទាល់
   since: 2026-12
 
@@ -3259,6 +3286,7 @@
   spk: f
   gloss: peel = ចិតសំបក | give me = ចាំ
   reply: Sure, give me two minutes | បាន ចាំពីរនាទីណា
+  reply_card: false
   find: fruit, skin, cut, ចិតសំបក, ម្នាស់, ផ្លែឈើ
   since: 2026-12
 

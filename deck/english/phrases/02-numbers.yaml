@@ -17,6 +17,7 @@
   spk: m
   note: ខ្លីៗ គេនិយាយថា {How much?}
   reply: It's $5 | ប្រាំដុល្លារ
+  reply_ctx: 🛍️ ភ្ញៀវសួរ · $5
   scene: អ្នកឃើញអាវមួយស្អាតណាស់ក្នុងហាងនៅក្រៅប្រទេស តែអត់មានស្លាកតម្លៃទេ។
   find: how much is this, how much is this one, how much is that, price, cost, how much money, តម្លៃ, ប៉ុន្មានលុយ
   art: how-much
@@ -361,6 +362,7 @@
   spk: m
   note: បើគេចង់ដូរលុយធំយកលុយរាយ គេសួរថា {Do you have change for a twenty?}
   reply: Yes, I do | បាទ/ចាស មាន
+  reply_card: false
   find: small bills, small money, លុយរាយ, ដូរលុយ
 
 - id: en-no-change
@@ -432,6 +434,7 @@
   spk: f
   note: ប្តូរពណ៌បាន៖ {Blue looks good on you}
   reply: Really? Thank you! | មែនអី? អរគុណ!
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: មិត្តបរទេសស្លៀករ៉ូបថ្មី ពណ៌ដូចត្របកឈូក ស្អាតណាស់។
   also: [en-shop-looks-good]
   find: compliment, dress, clothes, beautiful, សរសើរ, ស្អាត, ផ្កាឈូក, សម
@@ -758,6 +761,7 @@
   spk: m
   note: អក្សរ p ក្នុងពាក្យ {receipt} គេអត់អានទេ
   reply: Sure, one moment | បាន ចាំបន្តិច
+  reply_card: false
   scene: អ្នកទិញសម្ភារៈឲ្យកន្លែងធ្វើការ។ ថៅកែចង់ឃើញក្រដាសបញ្ជាក់តម្លៃ។
   find: bill, invoice, proof, ប៊ុង, ក្រដាសបង់លុយ, បង្កាន់ដៃ
   since: 2026-12
@@ -775,6 +779,7 @@
   spk: f
   note: "{these} ប្រើពេលសួរថ្លៃរបស់ច្រើន។ ពេលឆ្លើយ ថែម {each} នៅខាងចុង គេដឹងថាជាថ្លៃមួយៗ"
   reply: They're $3 each | មួយ បីដុល្លារ
+  reply_card: false
   find: price, cost, how much for these, តម្លៃ, ថ្លៃប៉ុន្មាន
   since: 2026-12
 
@@ -865,6 +870,7 @@
   spk: m
   note: ភ្ញៀវប្រហែលចង់បានថ្លៃពិសេស ព្រោះគាត់ទិញច្រើនជាងមួយ
   reply: Two for $5 | ពីរ យកប្រាំដុល្លារ
+  reply_card: false
   find: two for, discount, bargain, ទិញពីរ, តថ្លៃ
   since: 2026-12
 
@@ -880,6 +886,7 @@
   spk: f
   note: ក៏អាចឮ {How much is a kilo?}
   reply: It's $2 a kilo | មួយគីឡូពីរដុល្លារ
+  reply_ctx: 🥭 ភ្ញៀវសួរ · $2/kg
   find: kilogram, kg, weight, គីឡូក្រាម, ថ្លឹង
   since: 2026-12
 
@@ -1059,6 +1066,7 @@
   spk: f
   note: "{both} គឺទាំងពីរ។ ចុងពាក្យ ដាក់ចុងអណ្តាតរវាងធ្មេញ ហើយផ្លុំខ្យល់"
   reply: It's $8 for both | ពីរនាក់ប្រាំបីដុល្លារ
+  reply_card: false
   scene: អ្នកទៅលេងកោះជាមួយមិត្តម្នាក់។ អ្នកចង់ដឹងថ្លៃទូកសរុប មុនឡើង។
   also: [en-how-much]
   find: two people, price, total, cost, តម្លៃ, ថ្លៃពីរនាក់, សរុប
@@ -1074,6 +1082,7 @@
   spk: f
   note: កុំភ្លេចសំឡេង t នៅចុង {cost}
   reply: No, it's included | អត់ទេ គិតរួមហើយ
+  reply_card: false
   scene: អ្នកទិញទូរស័ព្ទថ្មី។ អ្នកលក់ថាចាំគាត់បិទកញ្ចក់ការពារអេក្រង់ឲ្យដែរ តែអត់និយាយពីលុយទេ។
   find: additional, more money, free, included, ថែមលុយ, គិតថែម, ថ្លៃបន្ថែម
   since: 2026-12
@@ -1149,6 +1158,7 @@
   band: 2
   spk: m
   reply: 20,000 riel | ពីរម៉ឺនរៀល
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: exchange, dollars, convert, local money, លុយខ្មែរ, លុយរៀល, ដុល្លារ
   since: 2026-12
 
@@ -1212,6 +1222,7 @@
   spk: m
   note: គិតងាយៗ 4,000 រៀលប្រហែលមួយដុល្លារ។ បើគិតមិនជាក់ ថែម {about} ពីមុខ
   reply: About five dollars | ប្រហែលប្រាំដុល្លារ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: exchange, convert, riel, USD, ប្តូរលុយ, រៀល, អត្រាប្តូរប្រាក់
   since: 2026-12
 
@@ -1283,5 +1294,6 @@
   spk: f
   note: "{a couple} គឺពីរ។ ជួនកាលគេចង់បានពីរបី មិនច្បាស់ទេ សួរថា {Two?}"
   reply: Sure. Here you go | បាន នេះណា
+  reply_card: false
   find: two, pair, buy, some, ពីរបី, ទិញ, យកពីរ
   since: 2026-12

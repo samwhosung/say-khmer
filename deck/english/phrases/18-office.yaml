@@ -154,6 +154,7 @@
   spk: m
   note: ប្រាប់ម៉ោង ដាក់ {at} ពីមុខ ដូចជា {at two} ឬ {at nine thirty}
   reply: It's at two | ម៉ោងពីរ
+  reply_ctx: 📅 នៅការិយាល័យ · 14:00
   scene: រសៀលនេះក្រុមអ្នកត្រូវអង្គុយនិយាយការងារជាមួយប្រធាន តែអ្នកភ្លេចម៉ោង។
   find: when, schedule, start, កិច្ចប្រជុំ, ម៉ោងណា, កាលវិភាគ
   since: 2026-12
@@ -169,6 +170,7 @@
   spk: f
   note: "{by Friday} គឺយឺតបំផុតថ្ងៃសុក្រ។ បើខ្លាចអត់ទាន់ សុំគេជាមុនថា {Can I have one more day?}"
   reply: Yes, by Friday | បាទ/ចាស យ៉ាងយូរថ្ងៃសុក្រ
+  reply_card: false
   find: deadline, due, done by, ថ្ងៃកំណត់, ឲ្យទាន់
   since: 2026-12
 
@@ -214,6 +216,7 @@
   spk: m
   note: ផ្តើមចម្លើយថា {He says} ហើយនិយាយតែរឿងសំខាន់ក៏បាន
   reply: He says he can come tomorrow | គាត់ថាស្អែកគាត់មកបាន
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: translate, interpreter, she said, បកប្រែ, និយាយថាម៉េច
   since: 2026-12
 
@@ -286,6 +289,7 @@
   spk: m
   note: ខ្លះសួរថា {How many are done?}។ ឆ្លើយតែលេខក៏បាន
   reply: About two hundred | ប្រហែលពីររយ
+  reply_card: false
   find: count, pieces, done, factory, ចំនួន, រោងចក្រ, រួចប៉ុន្មាន
   since: 2026-12
 
@@ -314,6 +318,7 @@
   spk: f
   note: ធ្វើចប់ ផ្ញើសារខ្លីៗថា {It's done} ក៏បានហើយ
   reply: OK, I will | បាទ/ចាស ចាំខ្ញុំប្រាប់
+  reply_card: false
   find: tell me, finished, finish, ចប់, ហើយ, ជូនដំណឹង
   since: 2026-12
 
@@ -550,6 +555,7 @@
   spk: m
   note: "{holiday} គឺថ្ងៃបុណ្យឈប់សម្រាក។ ថ្ងៃឈប់ផ្ទាល់ខ្លួន គេថា {day off}"
   reply: Yes, the office is closed | មែនហើយ ការិយាល័យបិទ
+  reply_card: false
   find: day off, closed, public holiday, ថ្ងៃបុណ្យ, បិទ
   since: 2026-12
 
@@ -761,6 +767,7 @@
   band: 2
   spk: m
   reply: Sure. Can you see my screen? | បាន ឃើញអេក្រង់ខ្ញុំទេ?
+  reply_card: false
   scene: មិត្តរួមការងារពន្យល់តារាងមួយតាមវីដេអូ។ អ្នកឮតែសំឡេង អត់ឃើញតារាងទេ។
   find: show, Zoom, video call, computer, online meeting, បង្ហាញ, កុំព្យូទ័រ, ហ្ស៊ូម
   since: 2026-12
@@ -824,6 +831,7 @@
   spk: m
   note: "{in} គឺមកធ្វើការ។ បើគាត់ធ្វើការពីផ្ទះ ឆ្លើយ {He's working from home today}"
   reply: No, he's on leave until Monday | អត់ទេ គាត់សុំច្បាប់ ថ្ងៃច័ន្ទទើបមកវិញ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: here, at work, absent, off, looking for, រកមនុស្ស, អវត្តមាន, ឈប់
   since: 2026-12
 
@@ -1038,6 +1046,7 @@
   spk: m
   note: "{push} នៅទីនេះគឺពន្យារពេល មិនមែនរុញទេ។ ពេលអ្នកនិយាយ ប្រើ {move} ក៏បាន"
   reply: Sorry, I have another meeting at three | សុំទោស ម៉ោងបីខ្ញុំជាប់ប្រជុំមួយទៀត
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: move, later, postpone, delay, reschedule, ពន្យារពេល, ប្តូរម៉ោង, លើកពេល
   since: 2026-12
 
@@ -1114,6 +1123,7 @@
   spk: f
   note: "{take notes} គឺសរសេរតែចំណុចសំខាន់ៗ មិនបាច់កត់គ្រប់ពាក្យទេ"
   reply: Sure. I'll send them this afternoon | បាន រសៀលនេះខ្ញុំផ្ញើជូន
+  reply_card: false
   find: minutes, write down, meeting, summary, កំណត់ហេតុ, សរសេរ, សង្ខេប
   since: 2026-12
 
@@ -1249,6 +1259,7 @@
   spk: f
   note: "{double-check} គឺមើលម្តងទៀតឲ្យប្រាកដ មិនមែនថាអ្នកធ្វើខុសទេ"
   reply: Sure, I'll do it now | បាន ខ្ញុំធ្វើឥឡូវ
+  reply_card: false
   find: budget, mistake, look again, correct, count, ពិនិត្យ, លេខ, បូកលេខ, ថវិកា
   since: 2026-12
 
@@ -1306,6 +1317,7 @@
   topic: everyone
   spk: m
   reply: Sure, I'll message you | បាន ចាំខ្ញុំផ្ញើសារទៅ
+  reply_card: false
   find: forget, remember, message, tell me again, ភ្លេច, ចាំ, ប្រាប់ម្តងទៀត
   since: 2026-12
 
@@ -1364,6 +1376,7 @@
   spk: m
   note: "{latest} គឺថ្មីចុងក្រោយគេ មិនមែនយឺតដូច {late} ទេ"
   reply: No, it's in the shared folder | អត់ទេ អាថ្មីនៅក្នុងថតឯកសាររួម
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: new, updated, old file, last, final, ថ្មី, ចាស់, ឯកសារ, កែហើយ
   since: 2026-12
 
@@ -1378,6 +1391,7 @@
   spk: f
   note: "{copy me} គឺដាក់ក្នុង CC មិនមែនថតចម្លងទេ។ ខ្លះនិយាយ {Please CC me}"
   reply: OK, I will | បាន
+  reply_card: false
   find: CC, include, send, add me, ចម្លង, ភ្ជាប់ឈ្មោះ, អ៊ីម៉ែល
   since: 2026-12
 
@@ -1455,6 +1469,7 @@
   spk: m
   note: មិនមែនគេចង់ស្តីឲ្យទេ។ ស្តាប់ចប់ និយាយ {Thanks for the feedback}
   reply: Sure, go ahead | បាន ថាមកចុះ
+  reply_card: false
   find: advice, comment, opinion, improve, suggestion, មតិ, ណែនាំ, កែលម្អ
   since: 2026-12
 
@@ -1531,6 +1546,7 @@
   spk: f
   note: "{sign} នៅទីនេះមិនមែនតែស៊ីញ៉េទេ។ សរសេរឈ្មោះ និងពាក្យខ្លីមួយ ដូចជា {Happy birthday!}"
   reply: Sure. Whose birthday is it? | បាន ខួបអ្នកណាដែរ?
+  reply_card: false
   scene: អ្នកហុចកាតខួបកំណើតមិត្តម្នាក់ឲ្យមិត្តរួមការងារបរទេស។ គ្រប់គ្នាដាក់ឈ្មោះហើយ ខ្វះតែគាត់។
   also: [en-office-sign-this]
   find: birthday card, write, name, congratulations, ខួបកំណើត, សរសេរ, ហត្ថលេខា, កាដូ
@@ -1635,6 +1651,7 @@
   spk: f
   note: ឮ {Can you ask her} គឺគេឲ្យអ្នកសួរបន្ត។ សំណួរពិតនៅខាងក្រោយ៖ {how she gets water}
   reply: Sure, let me ask her | បាន ចាំខ្ញុំសួរគាត់
+  reply_card: false
   find: well, pump, ask him, interview, អណ្តូង, ទឹកស្អាត, សម្ភាស
   since: 2026-12
 
@@ -1746,6 +1763,7 @@
   spk: f
   note: គេសួរចំនួនគ្រួសារ មិនមែនចំនួនមនុស្សទេ។ ចំនួនមនុស្ស គេសួរថា {How many people}
   reply: About two hundred | ប្រហែលពីររយ
+  reply_card: false
   find: households, population, how many people, ប្រជាជន, ខ្នងផ្ទះ, ចំនួន
   since: 2026-12
 
@@ -1787,6 +1805,7 @@
   spk: m
   note: ច្រើនតែជាសំណួរធម្មតា មិនមែនសង្ស័យអ្នកទេ។ ប្រាប់ថាទិញអី ឬសម្រាប់អី ជាការស្រេច
   reply: Lunch for the workshop | បាយថ្ងៃត្រង់សម្រាប់សិក្ខាសាលា
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: expense, cost, spend, receipt, ចំណាយ, លុយ, វិក្កយបត្រ
   since: 2026-12
 
@@ -1874,6 +1893,7 @@
   spk: f
   note: គេមិនមែនអរគុណអ្នកទេ។ គេឲ្យអ្នកប្រាប់អ្នកភូមិជាភាសាខ្មែរ
   reply: Sure, I'll tell them | បាន ខ្ញុំប្រាប់ពួកគាត់ឲ្យ
+  reply_card: false
   find: thanks, welcome, tell them, villagers, អរគុណ, បកប្រែ, ស្វាគមន៍
   since: 2026-12
 
@@ -1902,6 +1922,7 @@
   spk: m
   note: គេអត់ខឹងទេ។ គេឃើញគាត់និយាយយូរ តែអ្នកប្រាប់ខ្លី គេចង់ដឹងឲ្យអស់
   reply: No, she also said it's far | អត់ទេ គាត់និយាយទៀតថា វាឆ្ងាយ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: translate, interpreter, what else, he said, បកប្រែ, និយាយអីទៀត, ខ្លី
   since: 2026-12
 
@@ -2070,6 +2091,7 @@
   spk: f
   note: បើចាយលើស និយាយថា {We're over budget}
   reply: About $2,000 | ប្រហែលពីរពាន់ដុល្លារ
+  reply_card: false
   find: money, remaining, spend, project, លុយនៅសល់, គម្រោង, ចំណាយ
   since: 2026-12
 
@@ -2240,6 +2262,7 @@
   spk: f
   note: ឆ្លើយមួយចំណុចច្បាស់ៗ ល្អជាងរៀបរាប់វែង។ ដូរតាមគម្រោងអ្នក៖ {More families have clean water now}
   reply: More kids are in school now | ឥឡូវក្មេងបានចូលរៀនច្រើនជាងមុន
+  reply_card: false
   find: progress, results, different, better, លទ្ធផល, រីកចម្រើន, ប្រែប្រួល
   since: 2026-12
 
@@ -2254,6 +2277,7 @@
   spk: m
   note: "{challenge} ត្រង់នេះគឺរឿងពិបាក មិនមែនការប្រកួតទេ។ ឆ្លើយត្រង់ៗបាន គេអត់បន្ទោសអ្នកទេ"
   reply: The roads in the rainy season | ផ្លូវនៅរដូវវស្សា
+  reply_card: false
   find: problem, difficult, hard, donor, បញ្ហា, លំបាក, ឧបសគ្គ
   since: 2026-12
 
@@ -2441,6 +2465,7 @@
   band: 3
   spk: m
   reply: About three hundred | ប្រហែលបីរយនាក់
+  reply_card: false
   find: staff, employees, people, line, បុគ្គលិក, ចំនួន, កម្មករ
   since: 2026-12
 
@@ -2454,6 +2479,7 @@
   spk: f
   note: អ្នកខ្លះនិយាយខ្លីជាងនេះថា {Follow the sample}
   reply: OK, I'll show my team | បាទ/ចាស ចាំខ្ញុំបង្ហាញក្រុមខ្ញុំ
+  reply_card: false
   find: same, copy, follow, quality, pattern, ដូចគ្នា, គុណភាព, កាត់ដេរ
   since: 2026-12
 
@@ -2549,6 +2575,7 @@
   spk: m
   note: គេអាចសួរខ្លីថា {What's the rate?}។ ពេលឆ្លើយ ដាក់លេខថ្ងៃហ្នឹង
   reply: 4,050 riel to the dollar | មួយដុល្លារ បួនពាន់ហាសិបរៀល
+  reply_ctx: 💵 អតិថិជនកាន់លុយដុល្លារ · $1 = 4,050៛
   find: dollar, riel, change money, currency, ដូរលុយ, លុយរៀល, លុយដុល្លារ
   since: 2026-12
 
@@ -2653,6 +2680,7 @@
   spk: m
   note: "{line} នៅរោងចក្រ គឺក្រុមដេរមួយជួរ។ នៅហាង គឺជួរមនុស្សចាំ"
   reply: A machine broke down | ម៉ាស៊ីនមួយខូច
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: stopped, machine, problem, waiting, ម៉ាស៊ីន, បញ្ហា, កាត់ដេរ
   since: 2026-12
 
@@ -2840,6 +2868,7 @@
   band: 3
   spk: f
   reply: OK, let me take a look | ចាំខ្ញុំមើលបន្តិច
+  reply_card: false
   scene: ផ្នែក IT សួរថាមានរឿងអី។ បើកឯកសារមួយ ចាំប្រាំនាទីទើបចេញ រាល់ព្រឹកអញ្ចឹង។
   find: laptop, frozen, stuck, old, គាំង, ឡេបថប, ដើរយឺត
   since: 2026-12
@@ -2883,6 +2912,7 @@
   gloss: and = ហើយ
   spk: f
   reply: OK, I'll come and take a look | អូខេ ចាំខ្ញុំទៅមើលឲ្យ
+  reply_card: false
   scene: ផ្នែក IT សួរថាឥឡូវស្រួលហើយឬនៅ។ អ្នកបិទបើកកុំព្យូទ័រហើយ តែបើកឯកសារនៅតែចាំប្រាំនាទី។
   chunks: It's still slow | even though I restarted it
   find: computer, restart, although, laptop, គាំង, ដើរយឺត, កុំព្យូទ័រ
@@ -2910,6 +2940,7 @@
   band: 3
   spk: f
   reply: OK, I'll tell them | បាទ/ចាស ចាំខ្ញុំប្រាប់គេ
+  reply_card: false
   find: quality, mistake, careful, too fast, គុណភាព, ខុស, ប្រយ័ត្ន, ពិនិត្យ
   since: 2026-12
 
@@ -2980,6 +3011,7 @@
   spk: m
   note: "{ship} គឺផ្ញើទំនិញចេញ ទោះតាមឡាន យន្តហោះ ឬកប៉ាល់ក៏ដោយ"
   reply: Next Friday, the twentieth | សុក្រក្រោយ ថ្ងៃទីម្ភៃ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: shipping, send, delivery, export, buyer, order, នាំចេញ, ដឹកជញ្ជូន, កុងតឺន័រ
   since: 2026-12
 

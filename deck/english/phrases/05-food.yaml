@@ -478,6 +478,7 @@
   spk: m
   note: បើហឹរបន្តិច ឆ្លើយថា {Yes, a little}។ ភ្ញៀវអត់ចូលចិត្តហឹរ ច្រើនថា {Not spicy, please}
   reply: No, it's not spicy | អត់ហឹរទេ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: hot, chili, not spicy, ម្ទេស, ហឹរខ្លាំង
   since: 2026-12
 
@@ -491,6 +492,7 @@
   spk: f
   note: ភ្ញៀវមកពីអឺរ៉ុប និងអូស្ត្រាលី ច្រើនថា {the bill} ជាង {the check}។ ពេលយកមកដល់តុ ថា {Here's your bill}
   reply: Sure, I'll bring it right away | បាទ/ចាស ចាំខ្ញុំយកមកឲ្យឥឡូវហ្នឹង
+  reply_card: false
   find: check, pay, receipt, វិក្កយបត្រ, សុំគិតលុយ, បង់លុយ
   since: 2026-12
 
@@ -801,6 +803,7 @@
   spk: m
   note: ក៏អាចឮ {Can we pay separately?} គឺម្នាក់ៗចេញថ្លៃរបស់ខ្លួន
   reply: Sure, no problem | បាន អត់អីទេ
+  reply_card: false
   find: share, pay separately, separate checks, គិតរៀងខ្លួន, ចេញម្នាក់ៗ
   since: 2026-12
 
@@ -1054,6 +1057,7 @@
   spk: m
   note: "{clear} គឺយកចានចេញ ហើយជូតតុ"
   reply: Sure, right away | បាទ/ចាស ឥឡូវហ្នឹង
+  reply_card: false
   find: clean, wipe, dishes, ជូតតុ, លើកចាន, សម្អាត
   since: 2026-12
 
@@ -1202,6 +1206,7 @@
   spk: m
   note: ភ្ញៀវអត់ហៅម្ហូបទេ។ យកម៉ឺនុយភេសជ្ជៈទៅឲ្យ ហើយថា {Here's the drink menu}
   reply: No problem. What would you like? | អត់អីទេ យកអីដែរ?
+  reply_card: false
   find: only drinks, not eating, beer, coffee, អត់ញ៉ាំបាយ, ផឹកតែទឹក, អត់ហៅម្ហូប
   since: 2026-12
 
@@ -1230,6 +1235,7 @@
   spk: f
   note: បើភ្ញៀវសួរ {What's your favorite?} គឺចង់ដឹងថាអ្នកឯងចូលចិត្តមួយណា
   reply: Most people get the amok | គេច្រើនហៅអាម៉ុក
+  reply_card: false
   find: best, famous, favorite, recommend, ល្បី, លក់ដាច់, ណែនាំ, ពេញនិយម
   since: 2026-12
 
@@ -1356,6 +1362,7 @@
   spk: f
   note: ភាគច្រើនគាត់ចង់ហៅថែម ឬចង់ញ៉ាំបង្អែម កុំទាន់គិតលុយ
   reply: Of course, here you go | បាន នេះ អញ្ជើញ
+  reply_card: false
   find: order more, dessert, food list, ហៅថែម, បញ្ជីម្ហូប
   since: 2026-12
 
@@ -1386,6 +1393,7 @@
   spk: m
   note: ភ្ញៀវចង់ដឹងថានៅហៅម្ហូបបានទៀតអត់។ បើអស់ម៉ោងហើយ ថា {Sorry, the kitchen is closed}
   reply: Yes, until nine thirty | នៅធ្វើដល់ម៉ោងប្រាំបួនកន្លះ
+  reply_ctx: 🍜 ម៉ោងប្រាំបួនយប់ · –21:30
   find: close, last order, too late, still serving, បិទ, ហៅម្ហូបទាន់អត់, អស់ម៉ោង
   since: 2026-12
 
@@ -1481,6 +1489,7 @@
   band: 4
   spk: f
   reply: Sure, I'll tell the kitchen | បាន ចាំខ្ញុំប្រាប់ខាងផ្ទះបាយ
+  reply_card: false
   find: children, hungry, bring first, កូន, ម្ហូបកូន, ឃ្លាន
   since: 2026-12
 
@@ -1494,6 +1503,7 @@
   spk: m
   note: ពាក្យសម្រាប់ប្រាប់រសជាតិ៖ {sweet} ផ្អែម {sour} ជូរ {salty} ប្រៃ {bitter} ល្វីង
   reply: A little sweet and sour | ផ្អែមជូរបន្តិច
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: flavor, sweet, sour, salty, bitter, ផ្អែម, ជូរ, ប្រៃ, ល្វីង
   since: 2026-12
 
@@ -1579,6 +1589,7 @@
   spk: m
   note: ស្តាប់លំដាប់ឲ្យច្បាស់៖ អីនៅមុខ {instead of} គឺគាត់យក អីនៅក្រោយ គឺគាត់អត់យក
   reply: Sure, no problem | បាន អត់បញ្ហាទេ
+  reply_card: false
   find: change, swap, replace, vegetarian, ប្តូរ, តមសាច់, អត់យកសាច់
   since: 2026-12
 
@@ -1607,6 +1618,7 @@
   spk: m
   note: "{halal} គឺម្ហូបដែលអ្នកកាន់សាសនាឥស្លាមញ៉ាំបាន។ កុំទាយ។ ក៏អាចឮ {We don't eat pork}"
   reply: Let me ask the kitchen | ចាំខ្ញុំសួរខាងផ្ទះបាយសិន
+  reply_card: false
   find: muslim, Islam, pork, អ៊ីស្លាម, សាច់ជ្រូក, សាសនា
   since: 2026-12
 
@@ -1650,6 +1662,7 @@
   gloss: this = ហ្នឹង | rice = អង្ករ
   note: ភ្ញៀវខ្លះញ៉ាំម្សៅស្រូវសាលីអត់បានទេ ប្រាប់គាត់ឲ្យច្បាស់ថាម្សៅអី
   reply: Yes, but it's rice flour | មាន តែម្សៅអង្ករទេ
+  reply_card: false
   find: wheat, bread, noodles, allergy, gluten, ម្សៅមី, ម្សៅអង្ករ, ស្រូវសាលី, ទាស់
   since: 2026-12
 
@@ -1749,6 +1762,7 @@
   spk: f
   note: "{asked for} គឺបានសុំ ឬបានហៅ។ ភ្ញៀវថាអញ្ចឹង ព្រោះម្ហូបមកខុសពីអីដែលគាត់ប្រាប់។ ដូរពាក្យចុងបាន ដូចជា {no onions}"
   reply: I'm so sorry. I'll get you a new one | សុំទោសណាស់ ចាំខ្ញុំយកថ្មីមកឲ្យ
+  reply_card: false
   chunks: I asked for | no chili
   find: spicy, wrong order, mistake, ហឹរ, ធ្វើខុស, ខុសម្ហូប
   since: 2026-12
@@ -1805,6 +1819,7 @@
   spk: m
   note: "{in twenty minutes} គឺម្ភៃនាទីទៀត មិនមែនក្នុងរយៈពេលម្ភៃនាទីទេ។ គាត់ចង់ឲ្យម្ហូបមកលឿន"
   reply: OK, I'll tell the kitchen | បាន ចាំខ្ញុំប្រាប់ខាងផ្ទះបាយ
+  reply_card: false
   find: hurry, bus, late, quick, ប្រញាប់, ឡានក្រុង, 20 នាទី, លឿនៗ
   since: 2026-12
 
@@ -1818,6 +1833,7 @@
   band: 3
   spk: f
   reply: Sure, let me help you | បាន ចាំខ្ញុំជួយ
+  reply_card: false
   scene: អ្នកមកគ្នាប្រាំបីនាក់។ អ្នករត់តុនាំទៅតុសម្រាប់បួននាក់ តែក្បែរនោះមានតុទំនេរមួយទៀត។
   find: big group, join tables, move, ផ្គុំតុ, តភ្ជាប់តុ, មនុស្សច្រើន
   since: 2026-12
@@ -1861,6 +1877,7 @@
   spk: f
   note: ពេលមកដល់ គាត់អាចសុំផ្ញើនំមុន៖ {Can you keep this cake in the fridge?} គឺដាក់ក្នុងទូទឹកកក
   reply: Sure, I'll light the candles | បាន ចាំខ្ញុំអុជទៀន
+  reply_card: false
   find: birthday, candles, fridge, surprise, នំខេក, ខួបកំណើត, ទៀន
   since: 2026-12
 
@@ -1918,6 +1935,7 @@
   spk: f
   note: ភ្ញៀវចង់ដឹងថាគួរឲ្យធីបទៀតអត់។ ក៏អាចឮ {Is tax included?}។ {tax} គឺពន្ធ
   reply: No, it's not included | អត់ទាន់គិតចូលទេ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: tip, tax, service charge, ធីប, ពន្ធ, វិក្កយបត្រ
   since: 2026-12
 
@@ -2070,6 +2088,7 @@
   spk: f
   note: ដូរឈ្មោះនំតាមអ្វីដែលហាងអ្នកមាន ដូចជា {chocolate cake} ឬ {carrot cake}
   reply: Banana cake and cheesecake | នំខេកចេក និងឈីសខេក
+  reply_card: false
   find: dessert, pastry, sweets, chocolate cake, នំ, បង្អែម
   since: 2026-12
 
@@ -2275,6 +2294,7 @@
   spk: f
   note: ទឹកដោះគោខាប់ក៏ផ្អែមដែរ ប្រាប់ភ្ញៀវថា {The milk is sweet}
   reply: Yes, a little | បាទ/ចាស ដាក់បន្តិចហើយ
+  reply_card: false
   find: sweet, sweetened, syrup, ផ្អែម, ដាក់ស្ករ, ទឹកដោះគោខាប់
   since: 2026-12
 
@@ -2315,6 +2335,7 @@
   spk: f
   note: ភ្ញៀវខ្លះផឹកកាហ្វេធម្មតាហើយ គេងអត់លក់។ ក៏អាចឮ {Is there caffeine in this?} គឺសួរថាមានជាតិកាហ្វេអ៊ីនអត់
   reply: Sorry, we don't | សុំទោស អត់មានទេ
+  reply_card: false
   find: caffeine, without caffeine, coffee at night, គេងអត់លក់, កាហ្វេអ៊ីន
   since: 2026-12
 
@@ -2340,6 +2361,7 @@
   band: 3
   spk: f
   reply: Sure, no problem | បាន អត់អីទេ
+  reply_card: false
   find: bottle, tumbler, own cup, no plastic, កែវផ្ទាល់ខ្លួន, អត់យកប្លាស្ទិក
   since: 2026-12
 
@@ -2353,6 +2375,7 @@
   band: 3
   spk: m
   reply: I'm so sorry. I'll make a new one | សុំទោសមែនទែន ចាំខ្ញុំធ្វើថ្មីឲ្យ
+  reply_card: false
   find: wrong drink, wrong order, mistake, ខុស, ធ្វើខុស, ដូរកែវថ្មី
   since: 2026-12
 
@@ -2523,6 +2546,7 @@
   spk: f
   note: រួចសួរបន្តថា {When will you pick it up?} គឺសួរថាមកយកពេលណា
   reply: Sure. For how many people? | បាន សម្រាប់ប៉ុន្មាននាក់?
+  reply_card: false
   find: birthday cake, book, custom cake, នំខួបកំណើត, កក់នំ
   since: 2026-12
 
@@ -2753,6 +2777,7 @@
   band: 3
   spk: m
   reply: OK, right away | បាទ/ចាស ឥឡូវហ្នឹង
+  reply_card: false
   find: clean hands, hygiene, wash, អនាម័យ, លាងដៃ
   since: 2026-12
 
@@ -2819,6 +2844,7 @@
   art: gas-turned-off-yet-q
   spk: f
   reply: Yes, I did | បាទ/ចាស បិទហើយ
+  reply_card: false
   scene: អ្នក និងមិត្តរួមការងារចាក់សោទ្វារផ្ទះបាយហើយ។ អ្នកនឹកឃើញធុងហ្គាស ហើយបារម្ភ។
   find: stove, safety, close up, fire, ចង្ក្រាន, ភ្លើងឆេះ, សុវត្ថិភាព
   since: 2026-12
@@ -2850,6 +2876,7 @@
   gloss: give = ប្រាប់
   note: "{recipe} មានបីព្យាង្គ ចុងពាក្យឮដូច {pea}"
   reply: Sure, I'll write it down for you | បាន ចាំខ្ញុំសរសេរឲ្យ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: អ្នកញ៉ាំនំនៅផ្ទះមិត្តបរទេស ឆ្ងាញ់ខ្លាំងណាស់។ អ្នកចង់សាកធ្វើនៅផ្ទះឲ្យកូនញ៉ាំ។
   find: how to make, cook, ingredients, រូបមន្ត, វិធីធ្វើ, ធ្វើម្ហូប
   since: 2026-12

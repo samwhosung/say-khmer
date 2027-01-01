@@ -43,6 +43,7 @@
   spk: f
   note: ប្តូរកន្លែងបាន៖ {How much to the market?}, {How much to the riverside?}
   reply: It's $15 | ដប់ប្រាំដុល្លារ
+  reply_ctx: 🛺 ភ្ញៀវសួរ · $15
   find: price, fare, cost, flight, plane, ថ្លៃប៉ុន្មាន, តម្លៃ, ជើងហោះហើរ
 
 - id: en-ride-three-dollars
@@ -437,6 +438,7 @@
   spk: m
   note: "{small tour} គឺអង្គរវត្ត បាយ័ន និងតាព្រហ្ម។ សំបុត្រចូលប្រាសាទគិតដាច់ដោយឡែក៖ {The ticket is not included}"
   reply: It's $15 for the day | មួយថ្ងៃដប់ប្រាំដុល្លារ
+  reply_card: false
   find: price, small circuit, temples, Angkor, តម្លៃ, វង់តូច, ប្រាសាទ, អង្គរវត្ត, បាយ័ន, តាព្រហ្ម
   since: 2026-12
 
@@ -507,6 +509,7 @@
   band: 3
   spk: f
   reply: About seven hours | ប្រហែលប្រាំពីរម៉ោង
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: how many hours, time, all day, temples, យូរប៉ុណ្ណា, វង់តូច, ប្រាសាទ
   since: 2026-12
 
@@ -593,6 +596,7 @@
   spk: f
   note: ភ្ញៀវអាចសួរដែរថា {Do you know the way?}។ បើអត់ស្គាល់ផ្លូវ កុំឆ្លើយ {Yes}
   reply: Yes, it's $3 | បាន បីដុល្លារ
+  reply_ctx: 🛺 ភ្ញៀវបង្ហាញទូរស័ព្ទ · $3
   find: go here, address, map, screen, take us, នាំទៅ, អាសយដ្ឋាន, ផែនទី
   since: 2026-12
 
@@ -855,6 +859,7 @@
   spk: m
   note: "{Pub Street} គឺផ្លូវមានបារ និងហាងបាយច្រើន នៅជិតផ្សារចាស់"
   reply: It's $3 | បីដុល្លារ
+  reply_card: false
   find: bar, night, siem reap, price, ផ្លូវបារ, ផ្សារចាស់, តម្លៃ, ដើរលេងយប់
   since: 2026-12
 
@@ -940,6 +945,7 @@
   band: 2
   spk: f
   reply: OK, no problem | បាន អត់បញ្ហាទេ
+  reply_card: false
   find: put it, outside, drop off, delivery, ដាក់មុខផ្ទះ, ផ្ញើទុក
   since: 2026-12
   art: leave-it-in-front-of-house
@@ -1041,6 +1047,7 @@
   spk: m
   note: ភ្ញៀវអាចនិយាយមុនថា {I think we passed it} គឺដូចជាហួសហើយ
   reply: Sure, no problem | បាន អត់បញ្ហាទេ
+  reply_card: false
   find: u-turn, go back, too far, missed it, ត្រឡប់ក្រោយ, ហួស
   since: 2026-12
   art: turn-around
@@ -1109,6 +1116,7 @@
   band: 3
   spk: f
   reply: Yes, enough to get there | បាទ/ចាស ល្មមទៅដល់ហើយ
+  reply_card: false
   scene: មិត្តបរទេសបើកឡានទៅខេត្តជាមួយអ្នក។ ខាងមុខមានតែព្រៃ អត់មានហាងលក់សាំងទេ។
   find: fuel, petrol, gas station, full tank, សាំង, អស់សាំង, ចាក់សាំង
   since: 2026-12
@@ -1150,6 +1158,7 @@
   spk: m
   note: ចំណែក {the Genocide Museum} ឬ {S-21} គឺទួលស្លែង
   reply: It's $15, there and back | ដប់ប្រាំដុល្លារ ទាំងទៅទាំងមក
+  reply_card: false
   find: choeung ek, round trip, tuol sleng, history, ប្រវត្តិសាស្ត្រ, ទៅមក
   since: 2026-12
 
@@ -1178,6 +1187,7 @@
   spk: f
   note: "ចង់សួរភ្ញៀវវិញ និយាយថា {Do you need a ride tomorrow?} កុំឲ្យគេច្រឡំថាបបួលដើរលេង"
   reply: Yes, I'm free | បាទ/ចាស ទំនេរ
+  reply_card: false
   find: available, busy, book, schedule, រវល់, កក់
   since: 2026-12
 
@@ -1369,6 +1379,7 @@
   band: 3
   spk: f
   reply: Sure, in ten minutes | បាន ដប់នាទីទៀតឈប់
+  reply_card: false
   find: toilet, wc, restroom, pee, rest stop, បង្គន់, នោម, សម្រាក, បត់ជើងតូច, បត់ជើង
   since: 2026-12
 
@@ -1383,6 +1394,7 @@
   spk: m
   note: សួរភ្ញៀវផងថា {Do you like Khmer food?}
   reply: Yes, I know a good place | បាទ/ចាស ខ្ញុំស្គាល់កន្លែងល្អមួយ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: restaurant, food, lunch, recommend, hungry, ហាងបាយ, ណែនាំ, ឃ្លាន
   since: 2026-12
 
@@ -1792,6 +1804,7 @@
   spk: m
   note: "{charge} ត្រង់នេះគឺគិតលុយ មិនមែនសាកថ្មទេ។ បើគិតលុយ ប្រាប់តាំងពីដំបូង៖ {Yes, $2 an hour}"
   reply: No, it's free | អត់គិតទេ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: waiting fee, extra, how much, per hour, ថ្លៃចាំ, រង់ចាំ, បន្ថែម
   since: 2026-12
 
@@ -1892,6 +1905,7 @@
   spk: m
   note: ម៉ាស៊ីនខ្លះអស់លុយ ខ្លះគិតថ្លៃសេវាច្រើន
   reply: Yes, there's one near here | មាន នៅជិតនេះមួយ
+  reply_card: false
   find: cash machine, bank, withdraw, money, out of cash, ដកលុយ, ធនាគារ, អស់លុយ
   since: 2026-12
 
@@ -1990,6 +2004,7 @@
   spk: f
   note: រកហើយអត់ឃើញ ប្រាប់ថា {I looked, but it's not here}
   reply: Sure, hold on | បាន ចាំបន្តិច
+  reply_card: false
   find: lost, left, forgot, bag, wallet, ភ្លេច, បាត់, រកមើល
   since: 2026-12
 
@@ -2078,6 +2093,7 @@
   spk: f
   note: គេនៅម្នាក់ឯង ខ្លាចមានរឿង។ ចាំឃើញគេបិទទ្វាររួច ចាំចេញទៅ
   reply: Sure, I'll wait | បាន ខ្ញុំចាំ
+  reply_card: false
   find: alone, safe, night, door, gate, សុវត្ថិភាព, ម្នាក់ឯង, ទ្វារ, រង់ចាំ
   since: 2026-12
 
@@ -2165,6 +2181,7 @@
   spk: f
   note: ប្តូរកន្លែងបាន៖ {Is the pharmacy still open?}
   reply: Yes, until eleven | នៅបើក ដល់ម៉ោងដប់មួយ
+  reply_ctx: 🌙 ភ្ញៀវចង់ទៅលេងទៀត · –23:00
   find: closed, closing time, late, shopping, បិទ, ដល់ម៉ោងប៉ុន្មាន, ទិញឥវ៉ាន់
   since: 2026-12
 
@@ -2193,6 +2210,7 @@
   spk: m
   note: បើជួលគេ ឆ្លើយថា {No, I rent it}
   reply: Yes, but I'm still paying for it | បាទ/ចាស តែខ្ញុំបង់រំលស់អត់ទាន់អស់ទេ
+  reply_card: false
   find: rent, owner, buy, loan, belong, ជួល, ម្ចាស់, ទិញ, កម្ចី
   since: 2026-12
 
@@ -2264,6 +2282,7 @@
   spk: f
   note: "{trunk} គឺកន្លែងដាក់ឥវ៉ាន់ក្រោយឡាន។ ជនជាតិអង់គ្លេស និងអូស្ត្រាលីហៅ {boot}"
   reply: Sure, let me help you | បាន ចាំខ្ញុំជួយ
+  reply_card: false
   find: boot, luggage, suitcase, back of the car, វ៉ាលី, ឥវ៉ាន់, ក្រោយឡាន
   since: 2026-12
 
@@ -2411,6 +2430,7 @@
   spk: f
   note: ប្តូរកន្លែងបាន៖ {How much for a car to Battambang?}
   reply: It's $60 one way | ទៅមួយជើងហុកសិបដុល្លារ
+  reply_card: false
   find: price, taxi, hire, rent, Battambang, តម្លៃ, ជួលឡាន, បាត់ដំបង
   since: 2026-12
 
@@ -2502,6 +2522,7 @@
   spk: f
   note: ទុករួចហើយ ផ្ញើសារប្រាប់គេថា {I left it with the guard}
   reply: OK, I'll do that | បាន ចាំខ្ញុំទុកឲ្យ
+  reply_card: false
   find: security, lobby, reception, drop off, អ្នកយាម, ទុកឲ្យ
   since: 2026-12
 
@@ -2515,6 +2536,7 @@
   spk: f
   note: "{pull over} គឺចូលក្បែរផ្លូវហើយឈប់។ {for a second} គឺតែបន្តិច មិនមែនមួយវិនាទីពិតៗទេ"
   reply: Sure, just a moment | បាន ចាំបន្តិច
+  reply_card: false
   find: stop, side of the road, park, ចត, ឈប់, ចិញ្ចើមផ្លូវ
   since: 2026-12
 
@@ -2561,6 +2583,7 @@
   spk: m
   note: "{gets in} ត្រង់នេះគឺមកដល់។ ប្រើជាមួយយន្តហោះក៏បាន៖ {Our flight gets in at four}"
   reply: OK, I'll be there | បាន ខ្ញុំទៅចាំ
+  reply_card: false
   find: arrive, bus station, pick up, time, មកដល់, ចំណតឡានក្រុង, ទៅទទួល
   since: 2026-12
 
@@ -2602,6 +2625,7 @@
   spk: f
   note: អ្នកខ្លះពុលឡាន អង្គុយមុខស្រួលជាង។ គេប្រាប់ថា {I get carsick}
   reply: Sure, go ahead | បាន អញ្ជើញ
+  reply_card: false
   find: front seat, passenger seat, carsick, កៅអីមុខ, ពុលឡាន
   since: 2026-12
 
@@ -2880,6 +2904,7 @@
   band: 4
   spk: f
   reply: OK, I will | បាន ចាំខ្ញុំផ្ញើ
+  reply_card: false
   find: picture, proof, parcel, package, រូបថត, កញ្ចប់, ដឹកដល់
   since: 2026-12
 
@@ -2894,6 +2919,7 @@
   spk: f
   note: គេច្រើននិយាយពេលភ្លៀង ឬយប់ជ្រៅ ព្រោះគេបារម្ភពីអ្នក
   reply: Thanks, you too! | អរគុណ អ្នកក៏ដូចគ្នា!
+  reply_card: false
   find: be careful, take care, goodbye, ប្រយ័ត្ន, សុវត្ថិភាព, លាគ្នា
   since: 2026-12
 

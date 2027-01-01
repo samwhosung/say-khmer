@@ -568,6 +568,7 @@
   spk: f
   note: "{Water} ត្រង់នេះគឺស្រោចទឹក មិនមែនទឹកផឹកទេ។ {Plants} គឺទាំងផ្កា ទាំងដើមឈើ"
   reply: Sure. Every day? | បាន រាល់ថ្ងៃមែនទេ?
+  reply_card: false
   find: garden, flowers, gardener, សួន, អ្នកថែសួន
   since: 2026-12
 
@@ -582,6 +583,7 @@
   spk: f
   note: "{For six} គឺសម្រាប់ប្រាំមួយនាក់ តែ {at six} គឺម៉ោងប្រាំមួយ"
   reply: Sure. What time? | បាន ម៉ោងប៉ុន្មាន?
+  reply_card: false
   find: cook, food, guests, ចុងភៅ, ចម្អិន, បាយល្ងាច
   since: 2026-12
 
@@ -675,6 +677,7 @@
   spk: f
   note: និយាយពីក្មេង {good} មានន័យថាស្លូត ស្តាប់បង្គាប់។ គេខ្លះសួរថា {Did anything happen today?} គឺសួរថាថ្ងៃនេះមានរឿងអីទេ
   reply: Yes, they were very good | បាទ/ចាស ស្លូតណាស់
+  reply_card: false
   find: behave, kids, nice, ស្លូតបូត, ស្តាប់បង្គាប់, ក្មេងម៉េចដែរ
   since: 2026-12
 
@@ -706,6 +709,7 @@
   spk: m
   note: ជាងទឹកហៅថា {plumber} តែអក្សរ b អត់អានទេ
   reply: Yes, I am | បាទ/ចាស មែនហើយ
+  reply_card: false
   find: plumber, repairman, handyman, ជាងទឹក, ជាងអគ្គិសនី
   since: 2026-12
 
@@ -736,6 +740,7 @@
   spk: f
   note: និយាយពីការងារផ្ទះ {do} អាចមានន័យថាសម្អាត ឬលាង ដូចជា {do the dishes}
   reply: Sure, I'll do them first | បាន ខ្ញុំធ្វើបន្ទប់ទឹកមុនគេ
+  reply_card: false
   find: clean, toilet, restroom, បង្គន់, លាងបន្ទប់ទឹក, បោសសម្អាត
   since: 2026-12
 
@@ -750,6 +755,7 @@
   band: 2
   spk: f
   reply: Yes, I can come at four | បាន ម៉ោងបួនខ្ញុំទៅ
+  reply_card: false
   find: emergency, hurry, as soon as possible, ប្រញាប់, មកភ្លាម
   since: 2026-12
 
@@ -887,6 +893,7 @@
   spk: m
   note: ប្តូរបាន៖ {tomorrow afternoon} រសៀលស្អែក {Monday morning} ព្រឹកថ្ងៃច័ន្ទ
   reply: Sure. What time? | បាន ម៉ោងប៉ុន្មាន?
+  reply_card: false
   find: appointment, afternoon, schedule, ណាត់, ស្អែកព្រឹក, រសៀលស្អែក
   since: 2026-12
 
@@ -977,6 +984,7 @@
   spk: f
   note: គេនិយាយលឿន {let him in} ជាប់គ្នា សំឡេង h ស្ទើរតែអត់ឮ
   reply: Sure, I'll open the gate | បាន ចាំខ្ញុំបើកទ្វាររបង
+  reply_card: false
   find: open the door, gate, visitor, allow, បើកទ្វារ, ឲ្យចូល
   since: 2026-12
 
@@ -1020,6 +1028,7 @@
   band: 2
   spk: m
   reply: Sure, before it gets hot | បាន ទៅមុនថ្ងៃក្តៅ
+  reply_card: false
   find: play, outside, playground, សួនច្បារ, ដើរលេង, កន្លែងលេង
   since: 2026-12
 
@@ -1233,6 +1242,7 @@
   spk: f
   note: "{Parts} នៅទីនេះគឺគ្រឿងបន្លាស់។ បើអត់ទាន់គិតគ្រឿង៖ {Parts are extra}"
   reply: It's $20, parts included | 20 ដុល្លារ គិតទាំងគ្រឿងហើយ
+  reply_ctx: 💵 មុនចាប់ផ្តើមធ្វើ · $20
   find: quote, cost, how much, សួរតម្លៃ, ថ្លៃឈ្នួល, ប៉ុន្មាន
   since: 2026-12
 
@@ -1493,6 +1503,7 @@
   spk: m
   chunks: Can you | hold her, please?
   reply: Sure, I've got her | បាន ចាំខ្ញុំបី
+  reply_card: false
   scene: អ្នកកំពុងបីកូនស្រីគេ តែត្រូវទៅលាងដបទឹកដោះ។ ម្តាយក្មេងឈរក្បែរនោះ។
   find: carry, baby, pick up, ពរ, បីក្មេង, បីជួយ
   since: 2026-12
@@ -1609,6 +1620,7 @@
   spk: m
   note: អ្នកអង់គ្លេសហៅព្រីភ្លើងថា {socket}។ ឯឌុយគឺ {plug}
   reply: OK, let me take a look | អូខេ ចាំខ្ញុំមើលសិន
+  reply_card: false
   find: socket, plug, electricity, ឌុយ, ដោត, ព្រីខូច
   since: 2026-12
 
@@ -1638,6 +1650,7 @@
   band: 3
   spk: m
   reply: Yes, everything's included | បាទ/ចាស គិតទាំងអស់ហើយ
+  reply_card: false
   find: spare parts, extra, total, គ្រឿងបន្លាស់, គិតបញ្ចូល
   since: 2026-12
 
@@ -1666,6 +1679,7 @@
   spk: f
   note: អានថា {thirty-eight point five}។ ជនជាតិអាមេរិកប្រើលេខផ្សេង៖ {a hundred and one} របស់គេ គឺប្រហែល 38.3
   reply: Yes, it's 38.5 | ហើយ 38.5
+  reply_ctx: 🤒 ម្តាយក្មេងតេមកសួរ · 38.5°
   find: fever, thermometer, hot, ក្តៅខ្លួន, ទែម៉ូម៉ែត្រ, គ្រុន
   since: 2026-12
 
@@ -1678,6 +1692,7 @@
   band: 3
   spk: f
   reply: Sure. All of them? | បាទ/ចាស បិទទាំងអស់មែនទេ?
+  reply_card: false
   find: rain, shut, window, ភ្លៀង, បិទទ្វារ
   since: 2026-12
 
@@ -1706,6 +1721,7 @@
   band: 3
   spk: f
   reply: I'm not sure. I'll ask her mom | ខ្ញុំអត់ច្បាស់ទេ ចាំខ្ញុំសួរម៉ាក់គេ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: អ្នករៀបធ្វើម្ហូបឲ្យកូនស្រីគេថ្ងៃដំបូង។ អ្នកខ្លាចមានម្ហូបខ្លះញ៉ាំទៅរមាស់ខ្លួន។
   find: allergy, peanuts, eggs, seafood, ទាស់, រមាស់ខ្លួន, អាលែកស៊ី
   since: 2026-12
@@ -1809,6 +1825,7 @@
   band: 3
   spk: f
   reply: OK, I'll keep the gate closed | បាទ/ចាស ខ្ញុំបិទទ្វាររបងទុក
+  reply_card: false
   find: stranger, security, gate, alone, មនុស្សចម្លែក, អត់ស្គាល់
   since: 2026-12
 
@@ -1881,6 +1898,7 @@
   spk: m
   note: "{Trip} នៅទីនេះគឺលោតដាច់ភ្លើង មិនមែនដើរលេងទេ។ {Keeps} គឺចេះតែ"
   reply: Let me check | ចាំខ្ញុំឆែកមើល
+  reply_card: false
   find: fuse, electricity, power, ឌីសុងទ័រលោត, ដាច់ភ្លើង, កុងទ័រ
   since: 2026-12
 
@@ -1895,6 +1913,7 @@
   spk: f
   note: "{babysit} គឺមើលកូនឲ្យគេពីរបីម៉ោង ពេលឪពុកម្តាយអត់នៅ។ អត់ទាក់ទងនឹងអង្គុយទេ"
   reply: Sure. Until what time? | បាន ដល់ម៉ោងប៉ុន្មាន?
+  reply_card: false
   find: evening, extra hours, watch the kids, មើលក្មេង, ថែមម៉ោង, ថ្ងៃសុក្រ
   since: 2026-12
 
@@ -1982,6 +2001,7 @@
   spk: m
   note: "{on a call} អាចជានិយាយទូរស័ព្ទ ឬប្រជុំតាមកុំព្យូទ័រ"
   reply: Sure, I'll do it later | បាន ចាំបន្តិចទៀតខ្ញុំធ្វើ
+  reply_card: false
   find: busy, meeting, vacuum cleaner, ម៉ាស៊ីនបូមធូលី, ប្រជុំ, រវល់
   since: 2026-12
 
@@ -2193,6 +2213,7 @@
   spk: f
   note: ចង់រាប់នៅមុខគេ និយាយថា {Let me just count it} គេអត់ប្រកាន់ទេ
   reply: Thank you very much | អរគុណច្រើន
+  reply_card: false
   find: salary, wages, money, payday, បើកប្រាក់ខែ, ប្រាក់បៀវត្ស
   since: 2026-12
 
@@ -2240,6 +2261,7 @@
   spk: f
   note: គេក៏អាចថា {bug spray} គឺថ្នាំបាញ់លើខ្លួនការពារមូស។ មូសគ្រុនឈាមខាំពេលថ្ងៃដែរ
   reply: OK, I'll do it now | បាទ/ចាស ចាំខ្ញុំលាបឥឡូវ
+  reply_card: false
   find: sun cream, beach, pool, bug spray, ឡេការពារថ្ងៃ, ឡេលាបខ្លួន, ថ្នាំបាញ់មូស
   since: 2026-12
 
@@ -2486,6 +2508,7 @@
   band: 3
   spk: f
   reply: Of course | បាទ/ចាស បាន
+  reply_card: false
   find: tidy, mess, dust, បោសសម្អាត, សំរាម, ធូលី
   since: 2026-12
 
@@ -2515,6 +2538,7 @@
   band: 3
   spk: f
   reply: OK, I'll be careful | បាទ/ចាស ខ្ញុំប្រយ័ត្ន
+  reply_card: false
   find: fragile, vase, glass, expensive, ផុយ, ថូ, របស់ថ្លៃ
   since: 2026-12
 
@@ -2530,6 +2554,7 @@
   spk: m
   note: ឆ្លើយបន្តបាន៖ {If it breaks again, call me} ខូចទៀត តេមកខ្ញុំ
   reply: Yes, three months | បាទ/ចាស មាន បីខែ
+  reply_card: false
   find: warranty, promise, free repair, ការធានា, ខូចវិញ
   since: 2026-12
 
@@ -2732,6 +2757,7 @@
   band: 3
   spk: f
   reply: Sure. How many times a day? | បាន មួយថ្ងៃប៉ុន្មានដង?
+  reply_card: false
   find: pet, cat food, vacation, trip, ចំណីឆ្មា, ទៅលេងឆ្ងាយ
   since: 2026-12
 
@@ -2791,6 +2817,7 @@
   spk: m
   note: "{Hard hat} គឺមួកការដ្ឋាន។ មួកជិះម៉ូតូហៅថា {helmet}"
   reply: OK, I'll put it on now | អូខេ ខ្ញុំពាក់ឥឡូវហ្នឹង
+  reply_card: false
   gloss: put it on = ពាក់វា
   find: helmet, safety, construction, មួកការដ្ឋាន, សំណង់
   since: 2026-12
@@ -2943,6 +2970,7 @@
   gloss: too = ពេក | bright = ចាំង
   note: ចង់ឲ្យបើកវិញ ថា {open the curtains}
   reply: Sure. Is it too bright? | បាន ចាំងពេកមែនទេ?
+  reply_card: false
   scene: ថ្ងៃចាំងពីបង្អួច មើលកុនអត់ឃើញសោះ។ មិត្តបរទេសអង្គុយជិតបង្អួចជាងអ្នក។
   find: window, light, sun, dark, sleep, វាំងនន, បង្អួច, ចាំង
   since: 2026-12
@@ -2986,6 +3014,7 @@
   band: 3
   spk: m
   reply: OK, I'll measure again | អូខេ ខ្ញុំវាស់ម្តងទៀត
+  reply_card: false
   find: tape measure, length, saw, ម៉ែត្រ, កាត់ខុស, ប្រវែង
   since: 2026-12
 

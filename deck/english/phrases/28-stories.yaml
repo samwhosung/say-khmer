@@ -49,6 +49,7 @@
   band: 2
   spk: m
   reply: About two years ago | ប្រហែលពីរឆ្នាំមុន
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: មិត្តបរទេសប្រាប់ថាធ្លាប់រស់នៅបាត់ដំបង។ អ្នកអត់ដែលដឹងសោះ ចង់ដឹងថាប៉ុន្មានឆ្នាំមុន។
   also: [en-really]
   find: what year, how long ago, ពេលណា, ឆ្នាំណា, យូរហើយ
@@ -94,6 +95,7 @@
   spk: m
   note: "សួរបានទាំងពីកុន ម្ហូប ដំណើរ ឬថ្ងៃដំបូងនៅកន្លែងធ្វើការ"
   reply: It was great! You should go | ល្អណាស់! គួរទៅដែរ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: មិត្តបរទេសទើបមើលកុនថ្មីមួយរួច។ អ្នកក៏ចង់មើលដែរ តែខ្លាចខាតលុយ។
   find: "movie, trip, food, party, did you like it, យ៉ាងម៉េចដែរ, សប្បាយទេ, ល្អមើលទេ"
   since: 2026-12
@@ -324,6 +326,7 @@
   band: 3
   spk: f
   reply: I called my brother | ខ្ញុំតេទៅបងប្រុស
+  reply_card: false
   scene: មិត្តនិទានថាឡានខូចកណ្តាលផ្លូវ ម៉ោងពីរយប់។ អ្នកចង់ដឹងថាគាត់ដោះស្រាយម៉េច។
   also: [en-story-and-then-what-happened]
   chunks: So | what did you do?
@@ -443,6 +446,7 @@
   spk: m
   note: "{grow up} គឺធំឡើងពីក្មេង។ គេសួរកន្លែងដែលអ្នករស់នៅកាលហ្នឹង មិនមែនឥឡូវទេ"
   reply: In a village in Takeo | នៅភូមិមួយ ខេត្តតាកែវ
+  reply_card: false
   find: childhood, hometown, born, ស្រុកកំណើត, កើតនៅណា, កាលពីក្មេង
   since: 2026-12
 
@@ -474,6 +478,7 @@
   spk: f
   note: ស្តាប់ពាក្យ {were} ឲ្យច្បាស់។ {How old are you?} ទើបសួរអាយុឥឡូវ
   reply: I was about ten | ប្រហែលដប់ឆ្នាំ
+  reply_card: false
   find: age, childhood, back then, អាយុ, ឆ្នាំ, កាលនៅក្មេង, ពេលនោះ
   since: 2026-12
 
@@ -587,6 +592,7 @@
   spk: m
   note: ស្តាប់រឿងគេហើយអត់ច្បាស់ និយាយ {So} រួចថាអ្វីដែលអ្នកយល់។ បើខុស គេនឹងប្រាប់
   reply: Yes, by two minutes! | មែនហើយ យឺតតែពីរនាទី!
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: មិត្តនិទានថារត់ទៅដល់ចំណត ឃើញតែផ្សែងឡាន។ អ្នកចង់ដឹងថាយល់ត្រូវឬអត់។
   also: [en-story-did-i-get-that-right]
   chunks: So you | missed the bus?
@@ -707,6 +713,7 @@
   spk: m
   note: និយាយស្រាលៗ កុំឲ្យស្តាប់ទៅដូចខឹង។ ទន់ជាងនេះ៖ {Where did you hear that?}
   reply: My neighbor did | អ្នកជិតខាងខ្ញុំប្រាប់
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: មិត្តម្នាក់និយាយថា ហាងអ្នកជិតបិទហើយ។ អ្នកអត់ដែលឮសោះ ឆ្ងល់ថារឿងនេះចេញពីមាត់អ្នកណា។
   find: where did you hear, rumor, gossip, ឮពីណា, ពាក្យចចាមអារ៉ាម, អ្នកណាថា
   since: 2026-12

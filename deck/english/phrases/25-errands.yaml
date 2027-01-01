@@ -53,6 +53,7 @@
   spk: m
   note: សួរបែបនេះពេលទិញម៉ូតូ ទូរស័ព្ទ ឬតុទូ ដែលគេប្រើរួច
   reply: Yes, it's like new | បាទ/ចាស នៅដូចថ្មី
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: ជនបរទេសម្នាក់ជិតទៅស្រុកវិញ លក់ទូទឹកកក 80 ដុល្លារ។ អ្នកឃើញតែរូប។
   find: used, second-hand, old, works well, មួយទឹក, របស់ចាស់, ជជុះ
   since: 2026-12
@@ -66,6 +67,7 @@
   band: 2
   spk: m
   reply: Yes, that's enough | គ្រប់ហើយ
+  reply_card: false
   scene: មិត្តបរទេសបបួលទៅញ៉ាំសាច់អាំង។ អ្នកមានតែ 20 ដុល្លារ អត់ដឹងល្មមឬអត់។
   find: money, how much, bring, budget, ល្មម, យកលុយ, ចំណាយ
   since: 2026-12
@@ -156,6 +158,7 @@
   spk: m
   note: គេសួរពីរបស់ មិនមែនបន្ទោសអ្នកទេ
   reply: It won't turn on | វាបើកអត់ដើរទេ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: broken, problem, not working, damaged, ខូច, អត់ដើរ, ម៉េចដែរ
   since: 2026-12
 
@@ -239,6 +242,7 @@
   band: 3
   spk: f
   reply: Sure, follow me | បាន អញ្ជើញតាមខ្ញុំ
+  reply_card: false
   scene: គេឲ្យតុខាងក្នុងងងឹតៗ។ តុជាប់កញ្ចក់មើលឃើញទន្លេនៅទំនេរ។
   find: table, seat, view, restaurant, តុ, កៅអី, កញ្ចក់
   since: 2026-12
@@ -358,6 +362,7 @@
   art: look-good-in-this
   spk: f
   reply: Yes, it looks great! | សមណាស់!
+  reply_card: false
   scene: អ្នកសាកអាវថ្មី ហើយដើរចេញមករកមិត្តបរទេស។ អ្នកអត់ទាន់ដាច់ចិត្តទិញទេ។
   also: [en-how-does-it-look]
   chunks: Does this | look OK on me?
@@ -404,6 +409,7 @@
   spk: m
   note: "{amount} គឺចំនួនលុយ។ ក្នុង ABA ក៏ឃើញពាក្យនេះដែរ"
   reply: Yes, that's right | បាទ/ចាស គ្រប់ហើយ
+  reply_card: false
   scene: អ្នករាប់លុយថ្លៃបន្ទប់ ភ្លើង និងទឹក ឲ្យម្ចាស់ផ្ទះបរទេស។ អ្នកចង់ឲ្យគាត់មើលម្តងទៀត។
   find: total, pay, correct, count, រាប់លុយ, ត្រូវអត់, បង់លុយ
   since: 2026-12
@@ -517,6 +523,7 @@
   band: 3
   spk: f
   reply: OK, I'll bring it | អូខេ ចាំខ្ញុំយកទៅ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: មិត្តបរទេសចង់ទិញស៊ីមទូរស័ព្ទ។ អ្នកអត់ច្បាស់ទេ តែហាងខ្លះសុំមើលឯកសារ។
   find: bring, document, ID, maybe, ប៉ាស្ព័រ, ឯកសារ, អត្តសញ្ញាណប័ណ្ណ
   since: 2026-12
@@ -721,6 +728,7 @@
   band: 3
   spk: f
   reply: No, tax is an extra 10% | នៅទេ ត្រូវថែមពន្ធ 10% ទៀត
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: អ្នកចង់រៀបខួបកំណើតនៅអូតែលមួយ។ គេថា 12 ដុល្លារម្នាក់ តែក្រោមម៉ឺនុយមានអក្សរ VAT តូចៗ។
   also: [en-any-extra-fees]
   find: VAT, total, price, extra, ពន្ធអាករ, តម្លៃសរុប, បន្ថែម

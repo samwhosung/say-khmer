@@ -28,6 +28,7 @@
   spk: m
   note: បើនៅតែរកគេអត់ឃើញ សួរថែមថា {What can you see around you?}
   reply: I'm in front of the hotel | ខ្ញុំនៅមុខអូតែល
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: អ្នកទៅដល់ហាងកាហ្វេដែលណាត់គ្នា តែរកមិត្តអត់ឃើញសោះ។ អ្នកតេទៅគេ។
   also: [en-phone-im-here]
   find: meet, find you, location, នៅឯណា, រកគ្នា
@@ -209,6 +210,7 @@
   spk: f
   note: ខ្លះសួររកឆ្នាំងសាកថា {Do you have a charger?}
   reply: Sure, go ahead | បាន អញ្ជើញ
+  reply_card: false
   find: charger, battery, plug, អស់ថ្ម, ឆ្នាំងសាក
 
 # --- band 3: problems and messages
@@ -334,6 +336,7 @@
   spk: f
   note: បើបិទសំឡេង តែទុកឲ្យញ័រ គឺ {on vibrate}
   reply: No problem | អត់អីទេ
+  reply_card: false
   scene: អ្នកតេទៅមិត្តវិញ។ គេតេមកប្រាំដង ពេលអ្នកនៅវត្ត អ្នកអត់ឮសោះ។
   also: [en-missed-your-call]
   chunks: Sorry, | my phone was | on silent
@@ -367,6 +370,7 @@
   spk: m
   note: បើគេរកអ្នកផ្សេង ឆ្លើយថា {One moment, please} រួចហុចទូរស័ព្ទឲ្យអ្នកហ្នឹង
   reply: Yes, this is Sokha | បាទ/ចាស ខ្ញុំសុខាហ្នឹងហើយ
+  reply_card: false
   find: looking for, is Sokha there, talk to, រកអ្នកណា, សុំជួប
   since: 2026-12
 
@@ -528,6 +532,7 @@
   spk: f
   note: "{there} ក្នុងនេះមិនមែនសួរកន្លែងទេ គឺសួរថាគេនៅកាន់ទូរស័ព្ទឬអត់"
   reply: Yes, I'm still here | បាទ/ចាស នៅស្តាប់
+  reply_card: false
   find: hello, can you hear me, silent, ស្ងាត់, ឮទេ
   since: 2026-12
 
@@ -572,6 +577,7 @@
   spk: m
   note: "{details} គឺរឿងតូចៗទាំងអស់៖ ថ្ងៃណា ម៉ោងប៉ុន្មាន នៅណា ប៉ុន្មាន"
   reply: Sure, I'll text you tonight | បាន យប់នេះខ្ញុំផ្ញើសារទៅ
+  reply_card: false
   scene: មិត្តបរទេសតេប្រាប់ពីការងារមួយល្អណាស់។ អ្នកនៅលើផ្លូវ កត់អត់កើតទេ។
   find: information, time, place, message, ព័ត៌មាន, លម្អិត, ផ្ញើសារ
   since: 2026-12
@@ -585,6 +591,7 @@
   band: 2
   spk: m
   reply: Sure, here it is | បាន នេះណា
+  reply_card: false
   find: resend, didn't get it, photo, file, ផ្ញើថ្មី, អត់ទទួលបាន
   since: 2026-12
 
@@ -642,6 +649,7 @@
   spk: m
   note: ប្រាប់មុនថាគាត់អត់នៅ៖ {He's not here right now}
   reply: Around two, I think | ប្រហែលម៉ោងពីរ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: return, boss, what time, out, ថៅកែ, អត់នៅ, ត្រឡប់មកវិញ, ចេញទៅក្រៅ
   cue: 📞 អ្នកតេទៅរកគេ
   since: 2026-12
@@ -799,6 +807,7 @@
   spk: m
   note: "{It says} ប្រើពេលប្រាប់គេថា លើអេក្រង់មានសរសេរអី"
   reply: All lowercase, no spaces | អក្សរតូចទាំងអស់ កុំដកឃ្លា
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: Wi-Fi, can't log in, login, incorrect, វ៉ាយហ្វាយ, លេខកូដ, ចូលអត់បាន
   since: 2026-12
 
@@ -838,6 +847,7 @@
   spk: f
   note: "ច្រើនមុខ ថា {photos of them}។ {picture} ក៏ប្រើបានដូចគ្នា"
   reply: Sure, one second | បាន ចាំបន្តិច
+  reply_card: false
   scene: មិត្តបរទេសលក់កង់មួយក្នុងឆាត។ មុននឹងទៅដល់ផ្ទះគេ អ្នកចង់ដឹងថាវានៅស្អាតឬអត់។
   chunks: Can you send me | a photo of it?
   find: "picture, image, message, show me, ផ្ញើរូប, រូបភាព, ថតឲ្យមើល"
@@ -882,6 +892,7 @@
   spk: m
   note: "{forward} គឺយកសារដែលមានស្រាប់ ផ្ញើបន្តឲ្យអ្នកផ្សេង"
   reply: Sure, just a second | បាន ចាំបន្តិច
+  reply_card: false
   scene: គ្រូផ្ញើកាលវិភាគថ្មី តែអ្នកអត់បានទទួលទេ។ មិត្តរួមថ្នាក់បើកឲ្យអ្នកមើលក្នុងទូរស័ព្ទគាត់។
   also: [en-phone-telegram]
   find: share, pass on, send on, message, បញ្ជូនបន្ត, សារ, ស៊ែរ

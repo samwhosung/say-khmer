@@ -490,6 +490,7 @@
   spk: m
   note: គេអត់ទាន់ថាយកអ្នកទេ ហើយ {by Friday} គឺថ្ងៃសុក្រ ឬមុនហ្នឹង
   reply: OK, thank you | បាទ/ចាស អរគុណ
+  reply_card: false
   find: result, phone, wait, លទ្ធផល, ចាំចម្លើយ
   since: 2026-12
 
@@ -989,6 +990,7 @@
   spk: f
   note: មុនទៅសម្ភាស មើលវេបសាយគេសិន។ អាចថែមថា {I looked at your website}
   reply: You have three hotels | ក្រុមហ៊ុនមានអូតែលបី
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   gloss: about = ពី
   find: website, business, research, គេហទំព័រ, ស្គាល់ក្រុមហ៊ុន
   since: 2026-12
@@ -1114,6 +1116,7 @@
   spk: m
   note: "{Walk me through} មិនមែនឲ្យដើរទេ គឺឲ្យប្រាប់មួយៗតាមលំដាប់"
   reply: Sure. I'll start with my last job | បាន ខ្ញុំចាប់ផ្តើមពីការងារមុន
+  reply_card: false
   gloss: with = ពី
   find: resume, experience, explain, ប្រវត្តិរូប, បទពិសោធន៍
   since: 2026-12
@@ -1709,6 +1712,7 @@
   spk: f
   note: ស្តាប់ទៅដូចខ្លាំង តែភាគច្រើនគេគ្រាន់តែបង្ហាញរបៀបធ្វើ។ គេក៏ថា {Do it this way instead}
   reply: Like this? | អញ្ចេះមែនទេ?
+  reply_card: false
   gloss: Not = កុំ | like that = អញ្ចឹង | like this = អញ្ចេះ
   find: show me, wrong way, this way, instead, របៀបធ្វើ, ធ្វើខុស
   since: 2026-12
@@ -1849,6 +1853,7 @@
   band: 3
   spk: m
   reply: Sure. What time is Sokha coming? | បាន សុខាមកម៉ោងប៉ុន្មាន?
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   gloss: stay = នៅចាំ | coming = មក
   find: wait, cover, late, stay longer, នៅចាំ, ជំនួស, ដូរវេន
   since: 2026-12

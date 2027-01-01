@@ -72,6 +72,7 @@
   band: 3
   spk: f
   reply: Sure! | បាន!
+  reply_card: false
   note: អ្នកអាចប្តូរគ្នាបាន៖ {You teach me English!}
   find: learn, lesson, show me, teacher, រៀន, គ្រូ, ប្រាប់របៀប
 
@@ -195,6 +196,7 @@
   spk: m
   note: របស់ច្រើន ឬមួយគូ សួរថា {What do you call these?}
   reply: It's called a krama | គេហៅថាក្រមា
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   chunks: What do you | call this?
   same: [en-whats-this-in-english]
   find: name of this, what is it called, ឈ្មោះរបស់, ហៅម៉េច
@@ -329,6 +331,7 @@
   spk: m
   note: ប្តូរ {tomorrow} ជាអ្វីដែលអ្នកគិតថាគេចង់និយាយ៖ {Do you mean this one?}
   reply: Oh yes, sorry! Tomorrow | អូ មែនហើយ សុំទោស! ស្អែកទេ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: មិត្តបរទេសថា «ជួបគ្នាយប់នេះ» តែគាត់ណាត់អ្នកថ្ងៃសុក្រ។ ថ្ងៃនេះទើបថ្ងៃព្រហស្បតិ៍។
   find: check, wrong day, are you sure, ច្រឡំថ្ងៃ, ថ្ងៃស្អែក, បញ្ជាក់
   since: 2026-12
@@ -594,6 +597,7 @@
   spk: f
   note: ជាអង់គ្លេស {Could you} គួរសមជាង {Can you} ហើយថែម {please} ទៀតកាន់តែល្អ
   reply: This one, for older people | មួយនេះ សម្រាប់មនុស្សចាស់
+  reply_card: false
   find: respectful, formal, manners, ពិរោះ, សុភាព, ពាក្យគួរសម
   since: 2026-12
 
@@ -733,6 +737,7 @@
   spk: m
   note: គេចង់បានសំឡេងខ្មែរជាអក្សរអង់គ្លេស មិនមែនឲ្យបកប្រែទេ
   reply: Sure. Here you go | បាន នេះណា
+  reply_card: false
   find: romanize, Latin alphabet, spelling, អក្សរឡាតាំង, អក្ខរក្រម, ប្រកប
   since: 2026-12
 

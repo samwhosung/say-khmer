@@ -1,0 +1,44 @@
+# The questions worth answering first, hand-picked: a real moment, and a short answer that fits hardly anything else.
+# One id per line. As soon as somebody has met the phrase, its answer card comes before all others that are ready
+# (reply.rank). They stand in the order people meet them, so a line's place says little by itself. An id whose card rests
+# (reply_card: false) can't be here. Most belong to a topic: whoever didn't pick it meets them last.
+en-food-allergic-peanuts
+en-grab-dinner-friday
+en-house-no-need-tomorrow
+en-massage-that-hurts
+en-hotel-check-in-please
+en-house-less-salt
+en-food-here-to-pick-up-order
+en-bar-buy-drink
+en-office-any-update
+en-house-give-medicine
+en-office-do-one-again
+en-hotel-locked-out
+en-house-tell-him-khmer
+en-shop-pregnant-is-this-safe
+en-ride-take-me-to-hospital
+en-job-you-got-the-job
+en-mind-if-open-window
+en-bar-something-in-my-drink
+en-going-to-throw-up
+en-food-im-vegan
+en-ride-drove-past-me
+en-partner-feel-left-out
+en-food-chicken-raw-inside
+en-ride-not-my-hotel
+en-hotel-why-need-passport
+en-story-how-did-it-end
+en-hotel-two-beds-not-one
+en-job-pay-deposit-first
+en-lets-say-half-past-six
+en-house-fix-broke-again
+en-abroad-keep-it-down
+en-nanny-nobody-else-pick-up
+en-story-now-where-was-i
+en-phone-calling-since-morning
+en-wallet-stolen-send-me-money
+en-online-code-i-sent-you
+en-massage-drink-after-work
+en-ride-cant-remember-hotel
+en-ride-take-him-home
+en-online-sent-too-much

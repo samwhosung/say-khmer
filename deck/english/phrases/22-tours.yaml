@@ -69,6 +69,7 @@
   spk: m
   note: បើសួរម៉ោងត្រឡប់មកវិញ៖ {What time do we get back?}
   reply: At eight | ម៉ោងប្រាំបី
+  reply_card: false
   scene: មិត្តបរទេសជួលឡានទៅលេងខេត្តជាមួយអ្នកស្អែក។ គេអត់ទាន់ប្រាប់ម៉ោងទេ។
   find: depart, go, start, schedule, ចេញដំណើរ, ចេញទៅ
   since: 2026-12
@@ -113,6 +114,7 @@
   spk: m
   note: ភ្ញៀវក៏សួរ {Is lunch included?} ដែរ។ បើអត់គិតបញ្ចូលទេ ប្រាប់មុនព្រមតម្លៃ កុំឲ្យភ្ញៀវខឹងពេលក្រោយ
   reply: No, it's not included | អត់ទេ អត់គិតបញ្ចូលទេ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: price, entrance fee, lunch, extra, រួមបញ្ចូល, ថ្លៃចូល
   since: 2026-12
 
@@ -127,6 +129,7 @@
   spk: f
   note: បើគិតម្នាក់ៗមែន ឆ្លើយថា {Yes, per person}
   reply: No, it's for the whole boat | អត់ទេ គិតមួយទូកទាំងមូល
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: each, price, group, whole boat, ម្នាក់ៗ, ម៉ៅ
   since: 2026-12
 
@@ -806,6 +809,7 @@
   spk: f
   note: ចម្លើយផ្សេងដែលប្រើញឹកញាប់៖ {Daily life} ជីវិតប្រចាំថ្ងៃ · {A story about the gods} រឿងទេវតា
   reply: A big battle | ចម្បាំងធំមួយ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: wall, story, bas-relief, sculpture, រូបចម្លាក់, រឿងរ៉ាវ, ជញ្ជាំង
   since: 2026-12
 
@@ -989,6 +993,7 @@
   spk: m
   note: "{good for} នៅទីនេះមិនមែនថា «ល្អ» ទេ គឺ «ប្រើបាន»"
   reply: Three days | បីថ្ងៃ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: valid, pass, one day, three days, expire, សុពលភាព, សំបុត្រអង្គរ
   since: 2026-12
 
@@ -1003,6 +1008,7 @@
   spk: m
   note: ក្មេងក្រោមដប់ពីរឆ្នាំអត់បាច់ទិញសំបុត្រអង្គរទេ តែគេសុំមើលអាយុក្នុងលិខិតឆ្លងដែន
   reply: Only for the kids | យកតែរបស់ក្មេងៗបានហើយ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: id, ticket office, kids, age, documents, ប៉ាស្ព័រ, ឯកសារ, អាយុ
   since: 2026-12
 
@@ -1333,6 +1339,7 @@
   band: 4
   spk: m
   reply: A copy. The real one's in the museum | របស់ចម្លង។ របស់ដើមនៅសារមន្ទីរ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: original, fake, statue, museum, ក្លែងក្លាយ, រូបសំណាក, ពិត
   since: 2026-12
 
@@ -1762,6 +1769,7 @@
   spk: f
   note: បើភ្ញៀវបារម្ភ ប្រាប់ថែមថា {It's all flat} គឺផ្លូវរាបស្មើទាំងអស់
   reply: About twenty kilometers | ប្រហែលម្ភៃគីឡូ
+  reply_card: false
   find: bicycle, bike, cycling, distance, kilometers, កង់, ចម្ងាយ, គីឡូ
   since: 2026-12
 
@@ -1807,6 +1815,7 @@
   spk: m
   note: "{hill} តូច {mountain} ធំ"
   reply: An old temple. Let's go up! | ប្រាសាទចាស់មួយ តោះឡើង!
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: mountain, climb, temple, view, ភ្នំ, ឡើងភ្នំ, កំពូលភ្នំ
   since: 2026-12
 
@@ -1821,6 +1830,7 @@
   spk: m
   note: ប្រាប់ម៉ោងឲ្យច្បាស់ ហើយបង្ហាញលេខលើទូរស័ព្ទផង។ បើខកជើងចុងក្រោយ ភ្ញៀវត្រូវដេកលើកោះ
   reply: At four. Don't be late! | ម៉ោងបួន កុំមកយឺតណា!
+  reply_ctx: ⛴️ ភ្ញៀវសួរនៅលើកោះ · 16:00
   find: ferry, time, schedule, return, island, ម៉ោងទូក, កោះ, ត្រឡប់
   since: 2026-12
 
@@ -1835,6 +1845,7 @@
   spk: f
   note: "{making} នៅទីនេះគឺធ្វើម្ហូប ដូច {cooking} ដែរ"
   reply: Fish amok and mango salad | អាម៉ុកត្រី និងញាំស្វាយ
+  reply_card: false
   find: cooking class, menu, dish, food, រៀនធ្វើម្ហូប, មុខម្ហូប
   since: 2026-12
 
@@ -1903,6 +1914,7 @@
   spk: f
   note: គេចង់បានថ្នាំបាញ់លើស្បែក មិនមែនថ្នាំសម្លាប់មូសក្នុងបន្ទប់ទេ។ ជនជាតិអាមេរិកច្រើនហៅថា {bug spray}
   reply: Yes, here you go | មាន នេះណា
+  reply_card: false
   find: repellent, bug spray, insects, bite, មូសខាំ, ថ្នាំលាប, ថ្នាំមូស
   since: 2026-12
 
@@ -2189,6 +2201,7 @@
   spk: m
   note: "{change} នៅទីនេះគឺដូរឡាន មិនមែនលុយអាប់ទេ។ បើត្រូវដូរ ប្រាប់កន្លែង៖ {Yes, in Phnom Penh}"
   reply: No, it goes straight there | អត់ទេ ឡាននេះទៅដល់តែម្តង
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: transfer, direct, bus, connection, ឡានក្រុង, ប្តូរឡាន, បន្តដំណើរ
   since: 2026-12
 

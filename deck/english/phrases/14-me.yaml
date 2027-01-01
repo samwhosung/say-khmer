@@ -589,6 +589,7 @@
   spk: f
   note: បើគេមានកូនតែម្នាក់ សួរថា {How old is your son?} ឬ {How old is your daughter?}
   reply: They're six and nine | ម្នាក់ប្រាំមួយឆ្នាំ ម្នាក់ទៀតប្រាំបួនឆ្នាំ
+  reply_card: false
   scene: អ្នកជជែកជាមួយម្តាយបរទេសម្នាក់មុខសាលា។ កូនពីរនាក់របស់គាត់មាឌប៉ុនៗកូនអ្នក។
   find: children, son, daughter, age, អាយុកូន, កូនប្រុស, កូនស្រី
   since: 2026-12
@@ -834,6 +835,7 @@
   spk: f
   note: ឆ្លើយខ្លីៗថា {Ten years} ក៏បាន។ ប្តូរលេខតាមអ្នក
   reply: We've been married ten years | ពួកខ្ញុំរៀបការបានដប់ឆ្នាំហើយ
+  reply_card: false
   gloss: We've been = ពួកខ្ញុំបាន
   find: wedding, anniversary, years, husband, wife, ការ, ខួបរៀបការ, ប្តីប្រពន្ធ
   since: 2026-12
@@ -861,6 +863,7 @@
   band: 3
   spk: f
   reply: No, two is enough! | អត់ទេ ពីរនាក់ល្មមហើយ!
+  reply_card: false
   find: another baby, children, pregnant, ថែមកូន, យកកូនទៀត
   since: 2026-12
 
@@ -960,6 +963,7 @@
   spk: f
   note: ដឹងស្រាប់ហើយ គ្រាន់តែចង់ឲ្យគេថាត្រូវ ទើបសួរអញ្ចឹង។ បើពិបាកនិយាយ ថា {right?} ក៏បាន
   reply: Yes, I am. Have we met? | បាទ/ចាស មែនហើយ យើងធ្លាប់ជួបគ្នាពីមុនទេ?
+  reply_card: false
   find: relative, family, are you, right, ស្គាល់, ជីដូនមួយ, សាច់ញាតិ
   since: 2026-12
 

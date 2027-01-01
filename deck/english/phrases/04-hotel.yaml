@@ -267,6 +267,7 @@
   spk: m
   note: "{Can I get} គឺសុំ។ អាចឮ {Can I get some water?} ឬ {Can I get a blanket?}"
   reply: Sure, I'll bring one | បាន ចាំខ្ញុំយកទៅឲ្យ
+  reply_card: false
   find: towels, bath, shower, កន្សែងងូតទឹក, កន្សែងពោះគោ, សុំថែម
 
 - id: en-hotel-one-more-night
@@ -279,6 +280,7 @@
   spk: f
   note: មើលបញ្ជីសិន។ បើបន្ទប់ហ្នឹងមានគេកក់ហើយ ប្រាប់ថា {You'll need to change rooms}
   reply: Sure, same room | បាន បន្ទប់ដដែល
+  reply_card: false
   find: extend, longer, extra night, ស្នាក់បន្ត, នៅថែម, បន្ថែមមួយយប់
 
 # --- band 3: laundry, housekeeping, problems, house rules
@@ -334,6 +336,7 @@
   spk: m
   note: ភ្ញៀវខ្លះអត់ដឹងថាត្រូវបើកម៉ាស៊ីនទឹកក្តៅសិន។ បើទើបបើក ប្រាប់ថា {Please wait ten minutes}
   reply: I'm sorry. Let me check | សុំទោស ចាំខ្ញុំមើលសិន
+  reply_card: false
   find: shower, cold water, heater, ងូតទឹក, ទឹកត្រជាក់, ម៉ាស៊ីនទឹកក្តៅ
 
 - id: en-hotel-full
@@ -385,6 +388,7 @@
   spk: m
   note: ភ្ញៀវអាចសួរបន្តថា {Do you have anything cheaper?} គឺចង់បានបន្ទប់ថោកជាងនេះ
   reply: It's $15 a night | មួយយប់ដប់ប្រាំដុល្លារ
+  reply_ctx: 🏨 ភ្ញៀវដើរចូល · $15
   find: price, cost, room rate, តម្លៃបន្ទប់, ប៉ុន្មានលុយ
   since: 2026-12
 
@@ -518,6 +522,7 @@
   band: 2
   spk: f
   reply: From seven to ten | ពីម៉ោងប្រាំពីរដល់ម៉ោងដប់
+  reply_ctx: 🏨 ភ្ញៀវសួរ · 7:00–10:00
   find: morning, food, អាហារពេលព្រឹក, ញ៉ាំពេលព្រឹក
   since: 2026-12
 
@@ -532,6 +537,7 @@
   spk: m
   note: បើអត់គិតបញ្ចូលទេ ប្រាប់តម្លៃ៖ {No, it's $5 extra}
   reply: Yes, it's included | បាទ/ចាស គិតបញ្ចូលហើយ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: free breakfast, extra, អាហារពេលព្រឹក, បាយព្រឹកហ្វ្រី
   since: 2026-12
 
@@ -669,6 +675,7 @@
   spk: m
   note: ចង់ដឹងម៉ោង សួរថា {What time?}
   reply: Sure, I'll come back later | បាន បន្តិចទៀតខ្ញុំមកវិញ
+  reply_card: false
   find: not now, busy, do not disturb, ពេលក្រោយ, កុំទាន់
   since: 2026-12
 
@@ -726,6 +733,7 @@
   spk: f
   note: បើគេសួរ {What time can we check in?} គឺម៉ោងចូលបន្ទប់ ឆ្លើយថា {From two o'clock}
   reply: At noon | ម៉ោងដប់ពីរថ្ងៃត្រង់
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: checkout, leave, noon, ឆេកអៅ, ចេញម៉ោងប៉ុន្មាន
   since: 2026-12
 
@@ -824,6 +832,7 @@
   spk: f
   note: "{won't} ជាមួយរបស់របរ គឺវាអត់ដើរ ដូចជា {The door won't open} ទ្វារបើកអត់បាន"
   reply: I'm so sorry. I'll send someone now | សុំទោសណាស់ ខ្ញុំឲ្យគេទៅមើលឥឡូវហ្នឹង
+  reply_card: false
   find: bathroom, blocked, clogged, broken, បន្ទប់ទឹក, ស្ទះ, ខូច
   since: 2026-12
 
@@ -867,6 +876,7 @@
   spk: m
   note: អាចឮពាក្យផ្សេង៖ {mosquitoes} មូស {cockroaches} កន្លាត {bed bugs} សង្កើច
   reply: I'm so sorry. I'll come now | សុំទោសណាស់ ខ្ញុំទៅឥឡូវហ្នឹង
+  reply_card: false
   find: bugs, insects, mosquito, cockroach, មូស, កន្លាត, សត្វល្អិត
   since: 2026-12
 
@@ -911,6 +921,7 @@
   spk: f
   note: "{fresh} នៅទីនេះគឺទើបបោកស្អាត។ អាចឮ {clean sheets} កម្រាលពូកស្អាត"
   reply: Sure, here you go | បាន នេះណា
+  reply_card: false
   find: clean, change, sheets, ជូតខ្លួន, កម្រាលពូក, ប្តូរកន្សែង
   since: 2026-12
 
@@ -925,6 +936,7 @@
   spk: m
   note: បើមានផែនទី ចង្អុលហើយថា {This one is my favorite} គឺហាងនេះខ្ញុំចូលចិត្តជាងគេ
   reply: There's a good one near here | នៅជិតនេះមានហាងឆ្ងាញ់មួយ
+  reply_card: false
   find: restaurant, food, recommend, ភោជនីយដ្ឋាន, ហាងបាយ, ណែនាំ
   since: 2026-12
 
@@ -1011,6 +1023,7 @@
   spk: f
   note: បើត្រូវបង់ថែម ប្រាប់ថា {It's $10 more}
   reply: Yes, until two | បាន ដល់ម៉ោងពីរ
+  reply_ctx: 🏨 ភ្ញៀវសួរ · –14:00
   find: checkout, leave later, extra hour, ឆេកអៅ, ចេញយឺត
   since: 2026-12
 
@@ -1225,6 +1238,7 @@
   band: 3
   spk: m
   reply: Sure, here you go | បាន នេះណា
+  reply_card: false
   gloss: photos of = រូបថត
   find: pictures, picture, message, រូបថត, មើលបន្ទប់
   since: 2026-12
@@ -1398,6 +1412,7 @@
   spk: f
   note: សួរមូលហេតុដោយសុភាពថា {Is something wrong with the room?}
   reply: Let me check | ចាំខ្ញុំមើលឲ្យសិន
+  reply_card: false
   find: another room, different room, move, ដូរបន្ទប់
   since: 2026-12
 
@@ -1454,6 +1469,7 @@
   spk: m
   note: "{charge} ត្រង់នេះគឺលុយដែលគិតពីភ្ញៀវ មិនមែនសាកថ្មទេ"
   reply: That's for your laundry | ថ្លៃបោកខោអាវ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   gloss: charge = លុយដែលគិត
   find: bill, extra, fee, mistake, គិតលុយខុស, វិក្កយបត្រ
   since: 2026-12
@@ -1497,6 +1513,7 @@
   spk: f
   note: ភ្ញៀវខ្លះសុំ {a room with a balcony} គឺបន្ទប់មានរានហាល
   reply: Sure, it's $5 more | បាន ថែម 5 ដុល្លារទៀត
+  reply_ctx: 🏨 ភ្ញៀវរើសបន្ទប់ · +$5
   gloss: with = មាន
   find: balcony, view, bright, រានហាល, ពន្លឺ
   since: 2026-12
@@ -1510,6 +1527,7 @@
   band: 3
   spk: m
   reply: Yes, it's $10 a night | បាន មួយយប់ 10 ដុល្លារ
+  reply_ctx: 👨‍👩‍👧 ភ្ញៀវមកជាមួយកូន · $10
   find: one more bed, child, family, គ្រែបន្ថែម, ពូក
   since: 2026-12
 
@@ -1537,6 +1555,7 @@
   spk: m
   note: "{rate} គឺតម្លៃបន្ទប់។ បើគិតជាសប្តាហ៍ គេថា {weekly rate}"
   reply: Yes, it's $350 a month | មាន មួយខែ 350 ដុល្លារ
+  reply_card: false
   find: long stay, price, per month, តម្លៃខែ, ជួលជាខែ
   since: 2026-12
 
@@ -1764,6 +1783,7 @@
   spk: f
   note: ភ្ញៀវខ្លាចគេយកថ្លៃ។ បើគេអត់ប្រាប់ថាទៅណា សួរសិន៖ {Where are you going?}
   reply: It should be about $3 | ធម្មតាប្រហែល 3 ដុល្លារ
+  reply_card: false
   find: price, fare, how much, fair price, ថ្លៃតុកតុក, តម្លៃ, មាត់ទន្លេ
   since: 2026-12
 
@@ -1937,6 +1957,7 @@
   band: 3
   spk: f
   reply: Sure, take your time | បាន អត់ប្រញាប់ទេ
+  reply_card: false
   find: wait, later, housekeeping, ចាំបន្តិច, រង់ចាំ
   since: 2026-12
 
@@ -1999,6 +2020,7 @@
   spk: m
   note: "{bike} ជួនកាលជាកង់ ជួនកាលជាម៉ូតូ។ បើអត់ច្បាស់ សួរថា {A bicycle or a motorbike?}"
   reply: Yes, $2 a day | មាន មួយថ្ងៃពីរដុល្លារ
+  reply_card: false
   find: bicycle, rental, hire, ជួលកង់, ជិះកង់, ទោចក្រយាន
   since: 2026-12
 
@@ -2073,6 +2095,7 @@
   band: 3
   spk: f
   reply: Sure, I'll keep it here | បាន ខ្ញុំទុកឲ្យនៅនេះ
+  reply_card: false
   find: room key, keep, សោបន្ទប់, ទុកសោ
   since: 2026-12
 
@@ -2113,6 +2136,7 @@
   spk: m
   note: ជនបរទេសនៅស្រុកខ្មែរក៏និយាយខ្លីថា {moto} ដែរ តែនៅប្រទេសគេ គេនិយាយ {motorbike} ឬ {motorcycle}
   reply: Sure, park it over here | បាន ចតនៅនេះ
+  reply_card: false
   find: moto, parking, scooter, កន្លែងចត, ទុកម៉ូតូ
   since: 2026-12
 
@@ -2173,6 +2197,7 @@
   spk: f
   note: "{just} ត្រង់នេះគឺតែប៉ុណ្ណឹង។ គេអត់ចង់ឲ្យសម្អាតបន្ទប់ទាំងមូលទេ"
   reply: Sure, no problem | បាន អត់អីទេ
+  reply_card: false
   find: garbage, rubbish, bin, ធុងសំរាម, ចាក់សំរាម
   since: 2026-12
 
@@ -2230,6 +2255,7 @@
   spk: m
   note: "{won't} ត្រង់នេះគឺធ្វើម៉េចក៏អត់បាន ដូចជា {The window won't open} បង្អួចបើកអត់បាន"
   reply: I'll fix it right away | ខ្ញុំជួសឲ្យឥឡូវហ្នឹង
+  reply_card: false
   find: key, broken lock, ខូចសោ, មេសោ, បិទទ្វារ
   since: 2026-12
 
@@ -2356,6 +2382,7 @@
   spk: f
   note: បើចង់ឲ្យខ្ពស់វិញ គេនិយាយថា {Can you raise the seat?}
   reply: Sure. Is this OK? | បាន ប៉ុណ្ណឹងបានទេ?
+  reply_card: false
   find: bicycle, bike, too high, កង់, ខ្ពស់ពេក, កែបកង់
   since: 2026-12
 
@@ -2424,6 +2451,7 @@
   spk: m
   note: ជនជាតិអាមេរិកគិតជា {feet}។ មួយម៉ែត្រប្រហែល {three feet}
   reply: About two meters | ប្រហែលពីរម៉ែត្រ
+  reply_card: false
   find: pool, swim, meters, អាងហែលទឹក, ជម្រៅ, រាក់
   since: 2026-12
 
@@ -2467,6 +2495,7 @@
   spk: f
   note: ប្តូរ {boat} ជា {bus} ឡានក្រុង ឬ {van} ឡានវ៉ាន់ ក៏បាន
   reply: From the riverside | ចេញពីមាត់ទន្លេ
+  reply_card: false
   find: ferry, pier, dock, កំពង់ផែ, ជិះទូក, កាណូត
   since: 2026-12
 
@@ -2481,6 +2510,7 @@
   spk: f
   note: "{keep it down} គឺបន្ថយសំឡេង មិនមែនដាក់របស់ចុះទេ"
   reply: Sure, I'll talk to them | បាទ/ចាស ចាំខ្ញុំទៅប្រាប់គេ
+  reply_card: false
   find: noise, loud, neighbors, ឡូឡា, សំឡេងខ្លាំង, រំខាន, សំឡេងរំខាន, ភ្ញៀវត្អូញត្អែរ
   since: 2026-12
 
@@ -2540,6 +2570,7 @@
   spk: f
   note: របស់ដែលគេភ្លេចញឹកញាប់៖ {a charger} ខ្សែសាក {a passport} លិខិតឆ្លងដែន {glasses} វ៉ែនតា
   reply: I'll go look | ចាំខ្ញុំទៅមើល
+  reply_card: false
   find: lost, jewelry, left behind, បាត់ក្រវិល, គ្រឿងអលង្ការ, ភ្លេចឥវ៉ាន់
   since: 2026-12
 
@@ -2583,6 +2614,7 @@
   spk: m
   note: "{over} គឺត្រឡប់ {easy} ត្រង់នេះគឺតិចៗ មិនមែនងាយទេ។ បើគេថា {Sunny side up} គឺចៀនអត់ត្រឡប់"
   reply: Sure, just a minute | បាទ/ចាស ចាំបន្តិច
+  reply_card: false
   find: fried egg, breakfast, sunny side up, ពងមាន់ចៀន, ពងចៀន
   since: 2026-12
 

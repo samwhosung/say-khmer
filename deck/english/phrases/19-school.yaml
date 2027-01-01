@@ -51,6 +51,7 @@
   spk: f
   note: គេលើកទឹកចិត្តទេ មិនមែនស្តីឲ្យទេ
   reply: OK, I'll try | អូខេ ខ្ញុំនឹងសាកមើល
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   topic: everyone
   scene: មិត្តបរទេសចង់ច្រៀងខារ៉ាអូខេដែរ តែមុខឡើងក្រហម អត់ហ៊ានកាន់មីក្រូ។
   find: nervous, speak up, ខ្មាស, ខ្លាច
@@ -123,6 +124,7 @@
   spk: m
   note: ពេលឆ្លើយ ប្តូរ {accounting} ជា {tourism} {nursing} ឬ {English} តែកុំភ្លេចពាក្យ {I'm} ខាងដើម
   reply: I'm studying accounting | ខ្ញុំរៀនគណនេយ្យ
+  reply_card: false
   scene: អ្នកជួបនិស្សិតបរទេសម្នាក់ ចង់ដឹងថាគេរៀនខាងណា។
   find: major, ជំនាញ, subject, university, មុខវិជ្ជា, សាកលវិទ្យាល័យ
   since: 2026-12
@@ -240,6 +242,7 @@
   spk: m
   note: ប្រឡងធំចុងឆមាស គេហៅថា {exam}
   reply: Next Monday | ថ្ងៃច័ន្ទក្រោយ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: គ្រូនិយាយពីប្រឡង តែអ្នកស្តាប់អត់ទាន់ថ្ងៃខែ។
   gloss: When's = ថ្ងៃណា | next = ក្រោយ | the test = ប្រឡង
   find: exam, quiz, តេស្ត, ថ្ងៃប្រឡង
@@ -404,6 +407,7 @@
   spk: m
   note: "{homework} អត់ដែលថែម s ទេ ទោះមានច្រើនក៏ដោយ"
   reply: Just page twelve | តែទំព័រដប់ពីរទេ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: គ្រូចេញទៅបាត់ អ្នកកត់អត់ទាន់ថាយប់នេះត្រូវធ្វើលំហាត់ណា។ មិត្តក្បែរកត់ទាន់។
   find: assignment, exercise, លំហាត់, មេរៀន, ធ្វើអីនៅផ្ទះ
   since: 2026-12
@@ -431,6 +435,7 @@
   spk: f
   note: ចង់សួរម៉ោងចេញ ថា {What time does class end?}
   reply: At eight | ម៉ោងប្រាំបី
+  reply_card: false
   scene: គ្រូបរទេសថាល្ងាចស្អែករៀនថ្ងៃដំបូង។ អ្នកខ្លាចមកយឺត។
   chunks: What time | does class start?
   find: when, begin, schedule, lesson, ម៉ោងចូលរៀន, ចាប់ផ្តើមរៀន, កាលវិភាគ
@@ -993,6 +998,7 @@
   spk: f
   note: គ្រូបរទេសច្រើនឲ្យហៅតែឈ្មោះ មិនមែនឈ្លើយទេ។ ជាភាសាអង់គ្លេស គេអត់សូវហៅ {Teacher} ទេ
   reply: OK, thanks, Emma | អូខេ អរគុណ អេម៉ា
+  reply_card: false
   gloss: call me = ហៅខ្ញុំថា
   find: name, teacher, ឈ្មោះ, គ្រូ, ហៅ
   since: 2026-12
@@ -1082,6 +1088,7 @@
   spk: m
   note: "{deadline} គឺថ្ងៃចុងក្រោយដែលគេទទួល។ ហួសថ្ងៃហ្នឹង គេអត់យកទេ"
   reply: The end of this month | ចុងខែនេះ
+  reply_card: false
   gloss: When's = ថ្ងៃណា
   find: due date, last day, apply, ថ្ងៃចុងក្រោយ, ថ្ងៃកំណត់
   since: 2026-12
@@ -1250,6 +1257,7 @@
   spk: m
   note: បើដឹងថាគេឈឺ ឆ្លើយថា {He's out sick today}
   reply: Dara. He's sick | ដារ៉ា គេឈឺ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: absent, attendance, roll call, sick, អវត្តមាន, ឈប់រៀន, ស្រង់ឈ្មោះ
   since: 2026-12
 
@@ -1263,6 +1271,7 @@
   band: 2
   spk: f
   reply: Sure. Here you go | បាន នេះណា
+  reply_card: false
   find: lunch box, bottle, help, lid, ប្រអប់បាយ, ដប, គម្រប
   since: 2026-12
 
@@ -1375,6 +1384,7 @@
   spk: m
   note: គេថា {Can you pass these out?} ក៏មាន
   reply: Sure. One each? | បាន ម្នាក់មួយមែនទេ?
+  reply_card: false
   find: pass out, distribute, worksheets, papers, ចែកក្រដាស, សន្លឹកកិច្ចការ
   since: 2026-12
 
@@ -1401,6 +1411,7 @@
   spk: f
   note: គេសួរព្រោះចង់ដឹង មិនមែនស្តីឲ្យអ្នកទេ
   reply: I told them to wait | ខ្ញុំប្រាប់ឲ្យគេចាំ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: say, translate, explain, បកប្រែ, ពន្យល់, និយាយថាម៉េច
   since: 2026-12
 
@@ -1668,6 +1679,7 @@
   spk: f
   note: "{watch my class} គឺគ្រាន់តែនៅមើលសិស្សមួយភ្លែត។ ចង់ឲ្យគេបង្រៀនជំនួស ថា {Can you cover my class?}"
   reply: Sure, go ahead | បាន ទៅចុះ
+  reply_card: false
   scene: ពេទ្យតេមករឿងម៉ាក់អ្នក ពេលអ្នកកំពុងបង្រៀន។ គ្រូថ្នាក់ក្បែរទំនេរ។
   also: [en-partner-watch-the-kids]
   find: look after, for a minute, busy, រវល់, មើលសិស្ស, មើលជំនួស
@@ -1684,6 +1696,7 @@
   spk: m
   note: "{cover my class} គឺបង្រៀនជំនួស មិនមែនយកអីមកគ្របទេ"
   reply: Sure. What time? | បាន ម៉ោងប៉ុន្មាន?
+  reply_card: false
   find: substitute, replace, teach for me, គ្រូជំនួស, សុំច្បាប់
   since: 2026-12
 
@@ -1710,6 +1723,7 @@
   band: 3
   spk: m
   reply: Sure. No problem | បាន អត់អីទេ
+  reply_card: false
   find: lunch box, food, drop off, ប្រអប់បាយ, ម្ហូប, ផ្ញើឲ្យកូន
   since: 2026-12
 
@@ -1792,6 +1806,7 @@
   spk: m
   note: សាលាអន្តរជាតិច្រើនមាន {nurse} ប្រចាំសាលា មើលក្មេងឈឺ ឬមុតដៃជើង
   reply: Sure. I'll take her now | បាន ខ្ញុំនាំគេទៅឥឡូវ
+  reply_card: false
   find: sick, clinic, hurt, គិលានុបដ្ឋាយិកា, ឈឺ, របួស
   since: 2026-12
 

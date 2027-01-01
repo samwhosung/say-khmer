@@ -443,6 +443,7 @@
   spk: f
   note: "{hard} នៅទីនេះគឺខ្លាំងដៃ មិនមែនពិបាកទេ"
   reply: OK, no problem | បាន អត់បញ្ហាទេ
+  reply_card: false
   find: softer, gentle, too strong, ស្រាលៗ, ថ្នមៗ, ឈឺ
   since: 2026-12
 
@@ -496,6 +497,7 @@
   spk: f
   note: ឮពាក្យ {pregnant} កុំទាន់ចាប់ផ្តើម ទៅប្រាប់ម្ចាស់ហាងសិន
   reply: Thank you for telling me | អរគុណដែលបានប្រាប់ខ្ញុំ
+  reply_card: false
   find: baby, belly, having a baby, កូនក្នុងពោះ, មានកូន, ពពោះ
   since: 2026-12
 
@@ -539,6 +541,7 @@
   spk: m
   note: "{focus on} គឺធ្វើត្រង់ហ្នឹងឲ្យច្រើន។ {skip} គឺកុំធ្វើ៖ {Please skip my feet} គឺកុំម៉ាស្សាជើង"
   reply: Sure, no problem | បាន អត់បញ្ហាទេ
+  reply_card: false
   find: back pain, waist, more time, ឈឺចង្កេះ, ឈឺខ្នង, សង្កត់
   since: 2026-12
 
@@ -1107,6 +1110,7 @@
   spk: f
   note: ក្នុងតារាងតម្លៃ គេច្រើនសរសេរថា {couples massage}។ មិត្តភក្តិពីរនាក់ក៏ធ្វើបានដែរ
   reply: Sure. In the same room? | បាន យកបន្ទប់តែមួយមែន?
+  reply_card: false
   find: couple, couples massage, two people, same room, មួយគូ, គូស្នេហ៍, ពីរនាក់
   since: 2026-12
 
@@ -1206,6 +1210,7 @@
   spk: m
   note: គេចង់ប្រាប់ថា គេរោយស្មា រោយក និងឈឺខ្នង
   reply: Your shoulders are really tight | ស្មាតឹងណាស់
+  reply_card: false
   find: desk, office, work, neck, shoulders, ការិយាល័យ, រោយស្មា, រោយក
   since: 2026-12
 

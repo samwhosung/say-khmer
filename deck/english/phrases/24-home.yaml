@@ -162,6 +162,7 @@
   spk: f
   note: ជនបរទេសហៅឆ្កែថា {he} ឬ {she} ដូចហៅមនុស្ស
   reply: No, he's friendly | អត់ទេ វាស្លូត
+  reply_card: false
   find: dog, dangerous, scared, pet, សត្វចិញ្ចឹម, ឆ្កែខាំ, ខ្លាចឆ្កែ, កាច
   since: 2026-12
 
@@ -388,6 +389,7 @@
   spk: m
   note: បើកូនប្រុស គេសួរថា {What grade is he in?}
   reply: She's in sixth grade | រៀនថ្នាក់ទីប្រាំមួយ
+  reply_card: false
   find: school, class, year, daughter, son, រៀនថ្នាក់ទីប៉ុន្មាន, សាលា, កូនស្រី
   since: 2026-12
 
@@ -402,6 +404,7 @@
   spk: m
   note: "ម៉ោងចូល ថា {What time does school start?}"
   reply: At eleven | ម៉ោងដប់មួយ
+  reply_card: false
   scene: ថ្ងៃដំបូងនៅសាលាថ្មី។ អ្នកជូនកូនដល់ថ្នាក់ហើយ តែអត់ដឹងថាត្រូវត្រឡប់មកយកវិញពេលណា។
   chunks: What time | does school end?
   find: "finish, pick up, kids, get out, ចេញពីរៀន, យកកូន, ចប់រៀន, ម៉ោងសាលា"
@@ -445,6 +448,7 @@
   spk: f
   note: "ញ៉ាំអីអត់បាន សួរឲ្យចំតែម្តង៖ {Does it have peanuts?} មានសណ្តែកដីទេ"
   reply: Just pork and vegetables | មានតែសាច់ជ្រូក និងបន្លែ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: មិត្តបរទេសដាក់ស៊ុបមួយចាននៅមុខអ្នក ពណ៌បៃតង អ្នកអត់ដែលឃើញពីមុនមក។
   find: "ingredients, allergy, food, soup, made of, គ្រឿងផ្សំ, អាឡែស៊ី, មានអីខ្លះ"
   since: 2026-12
@@ -459,6 +463,7 @@
   band: 3
   spk: m
   reply: Yes, around three | បាទ/ចាស ប្រហែលម៉ោងបី
+  reply_card: false
   find: barking, noise, bark, woke, neighbor, ឆ្កែព្រុស, សំឡេង, ដាស់
   since: 2026-12
 

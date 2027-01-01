@@ -29,6 +29,7 @@
   spk: f
   note: ជនជាតិអង់គ្លេស និងអូស្ត្រាលី ច្រើនថា {toilet}។ ជនជាតិអាមេរិកថា {restroom} ឬ {bathroom}
   reply: Over there | នៅខាងនោះ
+  reply_card: false
   find: bathroom, WC, loo, បន្ទប់ទឹក, បត់ជើងតូច
   since: 2026-12
 
@@ -240,6 +241,7 @@
   band: 2
   spk: m
   reply: No, it's near here | អត់ទេ នៅជិតនេះ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   note: គេចង់ដឹងថាដើរបានឬអត់។ ប្រាប់ពេលក៏បាន៖ {Ten minutes by tuk-tuk}
   find: distance, how far, walk, near, ចម្ងាយ, ជិត, ប៉ុន្មានគីឡូ
 
@@ -330,6 +332,7 @@
   band: 2
   spk: f
   reply: At ten p.m. | ម៉ោងដប់យប់
+  reply_ctx: ☕ ភ្ញៀវសួរ · 22:00
   note: ឆ្លើយខ្លី {At ten} ក៏បាន
   find: closing time, how late, until when, ម៉ោងបិទ, បើកដល់ម៉ោងប៉ុន្មាន
 
@@ -574,6 +577,7 @@
   spk: f
   note: សួរថា {How long will it take?} ក៏បាន។ អក្សរ l ក្នុង {half} គេអត់អានទេ
   reply: About half an hour | ប្រហែលកន្លះម៉ោង
+  reply_card: false
   scene: ជាងមើលម៉ូតូអ្នក ហើយថាជួសជុលបាន។ អ្នកមានណាត់នៅរសៀលនេះ។
   also: [en-when-will-it-be-ready]
   find: how much time, minutes, hours, រយៈពេល, យូរទេ, ប៉ុន្មានម៉ោង
@@ -680,6 +684,7 @@
   band: 3
   spk: f
   reply: The city. About ten minutes | ជិតក្រុង ប្រហែលដប់នាទី
+  reply_card: false
   find: near, far, hotel, distance, ជិត, ឆ្ងាយ, ក្រុង, ព្រលានយន្តហោះ
   since: 2026-12
 
@@ -694,6 +699,7 @@
   spk: f
   note: "{church} សម្រាប់គ្រិស្តសាសនា។ វត្តយើងហៅ {pagoda} ឬ {temple}"
   reply: Yes, next to the university | មាន នៅជាប់សាកលវិទ្យាល័យ
+  reply_card: false
   find: Christian, Sunday, pray, religion, ព្រះវិហារ, សាសនា, គ្រិស្ត
   since: 2026-12
 
@@ -736,6 +742,7 @@
   spk: m
   note: "{garage} គឺកន្លែងចតឡានក្នុងអគារ ជាន់នីមួយៗគេហៅ {level}៖ {level two}"
   reply: Yes, one level down | មាន ចុះក្រោមមួយជាន់ទៀត
+  reply_card: false
   find: car park, car, basement, mall, ចំណតឡាន, ចតឡាន, ក្រោមដី
   since: 2026-12
 
@@ -807,6 +814,7 @@
   spk: m
   note: គេអត់កំពុងរត់ទេ គេគ្រាន់តែប្រាប់ថានឹងយឺតជាងម៉ោងណាត់
   reply: No problem | អត់បញ្ហាទេ
+  reply_card: false
   find: "delay, not on time, wait for me, មកយឺត, ចាំបន្តិច, ហួសម៉ោង"
   since: 2026-12
 
@@ -1003,6 +1011,7 @@
   spk: f
   gloss: at = នៅម៉ោង
   reply: Yes, at three | បាទ/ចាស ម៉ោងបី
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: booking, reservation, scheduled, ណាត់ជួប, កក់ទុក, គ្លីនិក
   since: 2026-12
 
@@ -1116,6 +1125,7 @@
   spk: m
   note: ឆ្លើយជាម៉ោងក៏បាន៖ {About ten minutes by tuk-tuk}
   reply: About two kilometers | ប្រហែលពីរគីឡូ
+  reply_card: false
   find: distance, kilometer, km, near, ចម្ងាយ, គីឡូ, ជិត
   since: 2026-12
 
@@ -1216,6 +1226,7 @@
   spk: m
   note: ចង់សួរម៉ោងបិទ៖ {What time does it close?}
   reply: At eight | ម៉ោងប្រាំបី
+  reply_card: false
   scene: អ្នកចង់ទៅសារមន្ទីរព្រឹកស្អែក ខ្លាចទៅដល់មុនម៉ោង។ អ្នកសួរបុគ្គលិកអូតែល។
   find: opening hours, close, museum, shop, ម៉ោងបើក, ម៉ោងបិទ, ហាង
   since: 2026-12
@@ -1721,6 +1732,7 @@
   spk: f
   note: ទិសទាំងបួន៖ {north}, {south}, {east}, {west}
   reply: In the south, near the coast | ខាងត្បូង ជិតមាត់សមុទ្រ
+  reply_card: false
   scene: មិត្តបរទេសប្រាប់ឈ្មោះក្រុងកំណើតគេ។ អ្នកអត់ដឹងថានៅខាងលើ ឬខាងក្រោមផែនទី។
   find: east, west, map, province, ទិស, ខាងកើត, ខាងលិច, ផែនទី
   since: 2026-12

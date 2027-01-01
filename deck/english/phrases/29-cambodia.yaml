@@ -109,6 +109,7 @@
   spk: m
   note: "{coming up} គឺជិតមកដល់ មិនមែន «ឡើងមក» ទេ"
   reply: Pchum Ben, next month | បុណ្យភ្ជុំ ខែក្រោយ
+  reply_card: false
   find: festival, day off, Pchum Ben, calendar, ថ្ងៃឈប់សម្រាក, បុណ្យភ្ជុំ, ប្រតិទិន
   since: 2026-12
 
@@ -625,6 +626,7 @@
   band: 3
   spk: f
   reply: A little. My grandpa told me about it | ដឹងខ្លះ តាខ្ញុំធ្លាប់ប្រាប់
+  reply_card: false
   find: story, old, past, building, ប្រវត្តិសាស្ត្រ, រឿងដើម, បុរាណ
   since: 2026-12
 
@@ -639,6 +641,7 @@
   spk: f
   note: "{queen} ម្ចាស់ក្សត្រី {the Queen Mother} ម្តាយរបស់ព្រះមហាក្សត្រ"
   reply: Yes, with the Queen Mother | បាទ/ចាស ជាមួយសម្តេចម៉ែ
+  reply_card: false
   find: royal, palace, picture, queen, ស្តេច, វាំង, រូប
   since: 2026-12
 

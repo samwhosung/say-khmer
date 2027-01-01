@@ -129,6 +129,7 @@
   spk: m
   note: "{Get well soon!} ក៏ដូចគ្នា"
   reply: Thank you | អរគុណ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: មិត្តបរទេសឆាតប្រាប់ថា គាត់ផ្តាសាយ ដេកនៅផ្ទះ។
   also: [en-take-care]
   find: get well soon, sick, ជាសះស្បើយ
@@ -358,6 +359,7 @@
   spk: f
   note: អានតាមអីដែលគេសរសេរលើថង់។ បើអត់ច្បាស់ ឆ្លើយថា {I'll ask the pharmacist} គឺចាំខ្ញុំសួរអ្នកលក់ថ្នាំ
   reply: Twice a day, after meals | មួយថ្ងៃពីរដង ក្រោយញ៉ាំបាយ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: pills, dose, pharmacy, how many, លេបប៉ុន្មាន, ថ្នាំគ្រាប់, ឱសថស្ថាន, របៀបលេប
   since: 2026-12
 
@@ -386,6 +388,7 @@
   spk: m
   note: ចម្លើយផ្សេងទៀត៖ {Last night}, {Two days ago}
   reply: This morning | ពីព្រឹកមិញ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: ជនបរទេសម្នាក់កាន់ពោះ ដើរអត់ចង់រួច។ ពេទ្យក្នុងទូរស័ព្ទចង់ដឹងថាប៉ុន្មានម៉ោងហើយ។
   chunks: false
   find: since when, how long, hurt, តាំងពីថ្ងៃណា, ចាប់ផ្តើមឈឺ, យូរប៉ុណ្ណា
@@ -458,6 +461,7 @@
   band: 2
   spk: f
   reply: Just some rice porridge | បានតែបបរបន្តិច
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: អ្នកជិតខាងបរទេសឈឺដេកតាំងពីព្រឹក។ អ្នកទៅមើលគាត់ ឃើញចង្ក្រានស្ងាត់ ចានស្អាតទាំងអស់។
   also: [en-can-i-bring-you-anything]
   chunks: Have you eaten | anything today?
@@ -563,6 +567,7 @@
   spk: f
   note: ជនបរទេសទើបមកដល់ស្រុកខ្មែរ ច្រើនជួបរឿងនេះ។ គេខ្លះនិយាយថា {I ate something bad}
   reply: Do you want to see a doctor? | ចង់ទៅឲ្យពេទ្យមើលទេ?
+  reply_card: false
   find: ate something bad, stomach, diarrhea, vomit, រាគ, ឈឺពោះ, ពុលម្ហូប, ក្អួត
   since: 2026-12
 
@@ -633,6 +638,7 @@
   spk: f
   note: "{help} ត្រង់នេះ គឺថ្នាំស័ក្តិសិទ្ធិ ធ្វើឲ្យធូរ"
   reply: Yes, a little | ធូរបន្តិច
+  reply_card: false
   find: pills, better, work, feel, ត្រូវថ្នាំ, បាត់ឈឺ, លេបថ្នាំ
   since: 2026-12
 
@@ -646,6 +652,7 @@
   band: 3
   spk: f
   reply: Yes, it's in my bag | មាន នៅក្នុងកាបូប
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: មិត្តបរទេសស្រាប់តែឈឺក្បាល សុំអង្គុយ។ គាត់មានជំងឺលើសឈាម។
   chunks: Do you have your medicine | with you?
   find: "pills, tablets, bring, carry, asthma, ថ្នាំពេទ្យ, យកថ្នាំមក, លេបថ្នាំ"
@@ -716,6 +723,7 @@
   band: 3
   spk: m
   reply: Some water, please | សុំទឹកខ្លះ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: need, food, water, sick, help, ត្រូវការអី, ទិញឲ្យ, យកទៅជូន
   since: 2026-12
 
@@ -744,6 +752,7 @@
   spk: f
   note: គ្រូពេទ្យនិយាយ {vomit} មនុស្សធម្មតាច្រើនថា {throw up}
   reply: Yes, twice | បាទ/ចាស ពីរដង
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   find: throw up, sick, stomach, food poisoning, ក្អួត, ចង្អោរ, ឈឺពោះ
   since: 2026-12
 
@@ -831,6 +840,7 @@
   spk: f
   note: បន្ទាប់មកគេថា {Please roll up your sleeve} គឺមូរដៃអាវឡើង។ វាស់រួច ចង់ដឹងថាលើសអត់ សួរថា {Is it high?}
   reply: Sure, go ahead | បាទ/ចាស អញ្ជើញ
+  reply_card: false
   find: nurse, clinic, high blood pressure, លើសឈាម, សម្ពាធឈាម, គិលានុបដ្ឋាក
   since: 2026-12
 
@@ -857,6 +867,7 @@
   spk: f
   note: ចង់ដឹងថាត្រូវមកទៀតអត់ សួរថា {Do I have to come back?}
   reply: OK, thank you | បាទ/ចាស អរគុណ
+  reply_card: false
   find: return, again, doctor, follow-up, ត្រឡប់មកវិញ, ពិនិត្យម្តងទៀត, អត់បាត់
   since: 2026-12
 
@@ -952,6 +963,7 @@
   spk: f
   note: "{Want to…?} គឺ {Do you want to…?} និយាយខ្លី ប្រើជាមួយមិត្តភក្តិ"
   reply: Not now, but thank you | ឥឡូវអត់ទាន់ទេ តែអរគុណ
+  reply_card: false  # until a Khmer speaker has read a line for it (reply_ctx)
   scene: មិត្តបរទេសប្រាប់ថាមានរឿងច្រើន រួចស្ងាត់មាត់។ អ្នកមានពេល ចង់ឲ្យគាត់ធូរចិត្ត។
   also: [en-whats-wrong]
   chunks: Want to talk | about it?
@@ -1087,6 +1099,7 @@
   spk: m
   note: បើអត់ទាន់ចេញទេ ឆ្លើយថា {She's still in the hospital} ឬ {She's coming home tomorrow}
   reply: Yes, she's doing much better | ចេញហើយ គាត់ធូរច្រើនហើយ
+  reply_card: false
   find: mother, home, discharged, better, ម្តាយ, អ្នកម៉ាក់, មន្ទីរពេទ្យ, ចេញពេទ្យ
   since: 2026-12
 
@@ -1286,6 +1299,7 @@
   gloss: trying to = ខំ | quit = ផ្តាច់
   note: បន្ថែមបានថា {It's bad for your health} ខូចសុខភាពណាស់
   reply: I know. I'm trying to quit | ដឹងហើយ ខ្ញុំកំពុងខំផ្តាច់
+  reply_card: false
   scene: មិត្តបរទេសក្អកពេញមួយព្រឹក តែនៅដកបារីទីបីមកអុជទៀត។ អ្នកបារម្ភពីគាត់។
   find: cigarette, quit, cough, lungs, បារី, ផ្តាច់បារី, សុខភាព, សួត
   since: 2026-12
