@@ -4,7 +4,7 @@ import { isDialogue, type Deck, type Dialogue, type Note, type Pack } from '@sha
 import type { Met } from '@web/lib/play/met'
 import { drillSets } from '@web/lib/drill'
 import { askedIn, ASKED_AFTER, canWarmUp, dealWarmUp, NEW_MAX, nextSet, offeredOn, PACK_DRILL, packSounds, saidToHim, sideOf, WARM_UP, warmedUp } from '@web/lib/play/packs'
-import { freshest, nextConversation } from '@web/lib/play/part'
+import { freshest } from '@web/lib/play/part'
 import { seeded } from '@web/lib/play/round'
 import { deck as fixture, dialogue } from '../fixtures/deck'
 
@@ -73,6 +73,13 @@ describe('a round of Warm up', () => {
     // Among phrases he knows, too.
     const mixed = deal(twenty.slice(0, 9), met(['n0', 'n2', 'n4', 'n5', 'n6', 'n8']))
     expect(names(mixed)).toEqual(['say:n0', 'look:n1', 'say:n2', 'look:n3', 'say:n1', 'say:n4', 'say:n3', 'say:n5', 'say:n6', 'look:n7', 'say:n8', 'say:n7'])
+  })
+
+  it('two new ones at the very end have a card in between that waited for them', () => {
+    const late = deal(twenty.slice(0, 10), met(idsOf(twenty.slice(3, 8))))
+    expect(names(late)).toEqual(['look:n0', 'look:n1', 'look:n2', 'say:n0', 'say:n3', 'say:n1', 'say:n4', 'say:n5', 'say:n6', 'say:n7', 'look:n8', 'look:n9', 'say:n2', 'say:n8', 'say:n9'])
+    // With no other new one to wait, the first of the two comes after one card, and the last is last.
+    expect(names(deal(twenty.slice(0, 4), met(['n0', 'n1'])))).toEqual(['say:n0', 'say:n1', 'look:n2', 'look:n3', 'say:n2', 'say:n3'])
   })
 
   it('the next round brings the others first, then those asked longest ago', () => {
@@ -175,29 +182,11 @@ describe('a set’s sounds', () => {
   })
 })
 
-describe('Next conversation', () => {
+describe('Your part', () => {
   const notes = ['dlg-a', 'dlg-b', 'dlg-c', 'dlg-d'].map((id) => conversation(id))
-  const deck: Deck = { ...fixture, notes }
-  const all = met(notes.map((n) => n.id))
-  const next = (id: string, used: string[], who = all) => nextConversation(deck, who, id, used)?.id
-
-  it('is the next in the list he hasn’t played lately, around the end', () => {
-    expect(next('dlg-b', ['dlg-b'])).toBe('dlg-c')
-    expect(next('dlg-b', ['dlg-c', 'dlg-b'])).toBe('dlg-d')
-    expect(next('dlg-d', ['dlg-d'])).toBe('dlg-a')
-  })
-
-  it('once he has played them all, the one longest ago', () => {
-    expect(next('dlg-a', ['dlg-c', 'dlg-b', 'dlg-d', 'dlg-a'])).toBe('dlg-c')
-  })
 
   it('the list: what he hasn’t played first, in its order, then the one longest ago', () => {
     expect(freshest(notes.filter(isDialogue), ['dlg-c', 'dlg-a']).map((n) => n.id)).toEqual(['dlg-b', 'dlg-d', 'dlg-c', 'dlg-a'])
-  })
-
-  it('from one he hasn’t met, the first he has; none when there’s no other', () => {
-    expect(next('dlg-a', [], met(['dlg-c', 'dlg-d']))).toBe('dlg-c')
-    expect(next('dlg-a', [], met(['dlg-a']))).toBeUndefined()
   })
 })
 
@@ -232,7 +221,7 @@ describe('the built sets', () => {
     for (const d of [deck!, deckEn!]) {
       for (const pack of d.packs!.filter((p) => !p.send)) {
         const inSet = pack.notes.map((id) => d.notes.find((n) => n.id === id)!)
-        for (const m of [met([]), met(pack.notes.filter((_, i) => i % 3 === 0)), met(pack.notes)]) {
+        for (const m of [met([]), met(pack.notes.filter((_, i) => i % 3 === 0)), met(pack.notes.filter((_, i) => i % 4 !== 3)), met(pack.notes)]) {
           const asked: string[] = []
           const shown: string[] = []
           const askedYet = new Set<string>()
@@ -252,7 +241,9 @@ describe('the built sets', () => {
             for (const s of looks) {
               const from = round.indexOf(s)
               const to = round.findIndex((x) => x.as !== 'look' && x.note === s.note)
-              expect(to - from >= ASKED_AFTER || (to > from && round.slice(to).every((x) => x === last || isNew.has(x.note.id) || isDialogue(x.note))), `${at}: ${s.note.id}`).toBe(true)
+              // Sooner only as the last one, or where the round has just two new ones and they end it: then there's no card to put in between.
+              const ends = looks.length === 2 && round.slice(from).every((x) => isNew.has(x.note.id) || isDialogue(x.note))
+              expect(to - from >= ASKED_AFTER || (to > from && (round[to] === last || ends)), `${at}: ${s.note.id}`).toBe(true)
             }
             round.forEach((s, i) => {
               if (isDialogue(s.note)) return expect(i, at).toBe(round.length - 1)

@@ -111,14 +111,31 @@ export function dealWarmUp(deck: Deck, pack: Pack, met: Met, { asked, shown }: {
   const waiting = known.filter((n) => !used.includes(n.id))
   const picked = new Set([...waiting, ...phrases.filter(isNew).slice(0, NEW_MAX), ...known.slice(waiting.length)].slice(0, WARM_UP))
 
-  const order: { note: Note; look?: true }[] = []
-  const toAsk: { note: Note; from: number }[] = []
-  for (const note of phrases.filter((n) => picked.has(n))) {
-    if (toAsk.length && order.length >= toAsk[0].from) order.push({ note: toAsk.shift()!.note })
-    if (isNew(note)) toAsk.push({ note, from: order.length + ASKED_AFTER })
-    order.push({ note, ...(isNew(note) && { look: true }) })
+  const inOrder = phrases.filter((n) => picked.has(n))
+  const fresh = inOrder.filter(isNew).length
+  /** `keep`: so many new ones are asked only after all the others have come up. */
+  const lay = (keep: number) => {
+    const order: { note: Note; look?: true }[] = []
+    const toAsk: { note: Note; from: number }[] = []
+    let asks = 0
+    let soon = false
+    const ask = () => {
+      const { note, from } = toAsk.shift()!
+      // The last card of all may come sooner: there is nothing left to put before it.
+      if (++asks < fresh && order.length < from) soon = true
+      order.push({ note })
+    }
+    for (const note of inOrder) {
+      if (toAsk.length && order.length >= toAsk[0].from && fresh - asks > keep) ask()
+      if (isNew(note)) toAsk.push({ note, from: order.length + ASKED_AFTER })
+      order.push({ note, ...(isNew(note) && { look: true }) })
+    }
+    while (toAsk.length) ask()
+    return { order, soon }
   }
-  order.push(...toAsk.map(({ note }) => ({ note })))
+  // Two new ones at the very end would be asked one card after they were shown: then those before them wait, and come in between.
+  const ways = Array.from({ length: fresh + 1 }, (_, keep) => lay(keep))
+  const { order } = ways.find((w) => !w.soon) ?? ways[0]
 
   const steps = order.map(({ note, look }, i): WarmUpStep => {
     const { reply } = note
