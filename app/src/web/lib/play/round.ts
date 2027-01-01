@@ -29,8 +29,7 @@ export function shuffle<T>(items: readonly T[], rng: Rng): T[] {
 
 // ---------------------------------------------------------------- "not lately"
 
-/** 'pictures' is gone; only PlayGate still names it. */
-export type Game = 'part' | 'packs' | 'prices' | 'pictures'
+export type Game = 'part' | 'packs' | 'prices'
 
 /** Beside the games: the new phrases a warm-up has shown him, and the sets Today has offered (lib/play/packs.ts). */
 type Kept = Game | 'shown' | 'today'

@@ -11,15 +11,12 @@ import type { Game } from './round'
 export interface PlayData {
   deck: Deck
   met: Met
-  /** Only Pictures had it (round.ts, `Game`). */
-  clear?: never
 }
 
 export const isReady: Record<Game, (d: PlayData) => boolean> = {
   packs: (d) => readyPacks(d.deck),
   part: (d) => readyPart(d.deck, d.met),
   prices: (d) => readyDrill(d.deck, d.met.words),
-  pictures: () => false,
 }
 
 /** Live: it changes with every answer and every minute. A round takes its own copy (components/play/PlayGate.tsx). Null while loading. */

@@ -8,7 +8,7 @@ import { Button, Spinner } from '../ui/Button'
 
 /**
  * Opens a game once there's enough for a full round. Otherwise (a typed or old link, a deck without
- * what the game needs) it goes home. Waits for the deck, and for Pictures the drawings.
+ * what the game needs) it goes home. Waits for the deck.
  *
  * A game gets what it's dealt from as it was when it opened: the live data is new after every sync and
  * every minute, which must not deal the round again under him. `live` is for lists that show progress.
@@ -16,7 +16,7 @@ import { Button, Spinner } from '../ui/Button'
 export function PlayGate({ game, live, children }: { game: Game; live?: boolean; children: (d: PlayData) => ReactNode }) {
   const now = usePlayData()
   const [opened, setOpened] = useState<PlayData | null>(null)
-  if (!now || (game === 'pictures' && !now.clear)) return <Waiting />
+  if (!now) return <Waiting />
   if (!opened) {
     if (!isReady[game](now)) return <Navigate to="/" replace />
     setOpened(now)

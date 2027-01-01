@@ -10,9 +10,6 @@ const en = {
   strip: {
     label: 'More practice',
     packs: 'Heading out',
-    mix: 'Mix it up',
-    comebacks: 'Comebacks',
-    pictures: 'Pictures',
     part: 'Your part',
     prices: 'Prices',
     /** The same tile where there are times and phone numbers too. */
@@ -33,23 +30,6 @@ const en = {
     again: 'Another round',
     /** Once at every end: a round is no review. */
     justForFun: 'Just for fun: your reviews don’t change.',
-  },
-  comebacks: {
-    /** On the first line of a round. That any answer will do stands in the card's head. */
-    fiveSeconds: 'You have five seconds.',
-    saidIt: 'I said it',
-    mineWorked: 'Mine worked',
-    /** The countdown without its moving bar (reduced motion), and its name. */
-    secondsLeft: (n: number) => `${n} ${n === 1 ? 'second' : 'seconds'} left`,
-  },
-  pictures: {
-    /** The four drawings have no captions before the answer. */
-    picture: (n: number) => `Picture ${n}`,
-    rightAnswer: '(right answer)',
-    yourAnswer: '(your answer)',
-  },
-  mix: {
-    hint: 'Hint',
   },
   part: {
     /** On a conversation's row. */
@@ -80,9 +60,6 @@ const km: typeof en = {
   strip: {
     label: 'ហាត់បន្ថែម',
     packs: 'ត្រៀមខ្លួន',
-    mix: 'ផ្សំពាក្យ',
-    comebacks: 'ឆ្លើយភ្លាម',
-    pictures: 'រូបភាព',
     part: 'ហាត់សន្ទនា',
     prices: 'តម្លៃ',
     numbers: 'លេខ',
@@ -100,20 +77,6 @@ const km: typeof en = {
     score: (right, total) => `បាន\u00a0${right} ក្នុងចំណោម\u00a0${total}`,
     again: 'លេងមួយជុំទៀត',
     justForFun: 'គ្រាន់តែលេងកម្សាន្ត មិនរាប់ចូលក្នុងមេរៀនទេ។',
-  },
-  comebacks: {
-    fiveSeconds: 'អ្នកមានពេល 5 វិនាទី។',
-    saidIt: 'និយាយហើយ',
-    mineWorked: 'ឆ្លើយបាន',
-    secondsLeft: (n) => `នៅ ${n} វិនាទីទៀត`,
-  },
-  pictures: {
-    picture: (n) => `រូបទី ${n}`,
-    rightAnswer: '(ចម្លើយត្រូវ)',
-    yourAnswer: '(ចម្លើយរបស់អ្នក)',
-  },
-  mix: {
-    hint: 'ជំនួយ',
   },
   part: {
     yourLines: (n) => `អ្នកត្រូវនិយាយ ${n} ឃ្លា`,

@@ -346,12 +346,6 @@ html[lang="km"] :is(.tracking-tight, .tracking-wide, .tracking-wider):not([lang=
   }
 }
 
-@keyframes kd-drain {
-  to {
-    transform: scaleX(0);
-  }
-}
-
 /* The next phrase slides in from the side the finger went. */
 @keyframes kd-slide-next {
   from {
@@ -385,11 +379,6 @@ html[lang="km"] :is(.tracking-tight, .tracking-wide, .tracking-wider):not([lang=
 }
 @utility animate-pulse-ring {
   animation: kd-pulse 1.1s ease-out infinite;
-}
-/* A countdown bar running out; its component sets how long. */
-@utility animate-drain {
-  transform-origin: left;
-  animation: kd-drain linear both;
 }
 @utility animate-sheet {
   animation: kd-sheet 240ms var(--ease-out-soft) both;

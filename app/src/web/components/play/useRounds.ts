@@ -1,5 +1,5 @@
-// What Comebacks, Pictures and Mix it up have in common: ten items, each done or missed, then
-// another round. How a round is dealt is in lib/play/<game>.ts.
+// What the games with rounds have in common: some items, each done or missed, then another round.
+// How a round is dealt is in lib/play/<game>.ts.
 import { useCallback, useEffect, useState } from 'react'
 import { useT } from '../../lib/i18n'
 import { lately, newSeed, remember, seeded, type Game, type Rng } from '../../lib/play/round'
