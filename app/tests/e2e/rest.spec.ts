@@ -4,7 +4,7 @@ import intro from '../../src/web/lib/i18n/intro'
 import people from '../../src/web/lib/i18n/people'
 import phrases from '../../src/web/lib/i18n/phrases'
 import rest from '../../src/web/lib/i18n/rest'
-import { deck, deckEn, expect, firstCards, noteById, ORIGIN, seedAnswers, start, test } from './helpers'
+import { deckEn, expect, noteById, ORIGIN, seedAnswers, start, test } from './helpers'
 
 // Small things all over the app, on the screen Facebook's browser leaves on a common Android phone.
 const EN = ORIGIN.replace('//', '//en.')
@@ -70,28 +70,6 @@ test('Say English: the English of a phrase can be copied into a chat', async ({ 
   await page.getByRole('main').getByRole('button', { name: phrases.km.page.copy, exact: true }).click()
   await expect(page.getByRole('main').getByRole('button', { name: phrases.km.page.copied })).toBeVisible()
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(note.r)
-})
-
-test('Mix it up: a sentence that sounds off can be flagged once its answer shows', async ({ page }) => {
-  await start(page)
-  await seedAnswers(page, firstCards(450))
-  await page.goto('/play/mix')
-  const item = page.locator('[data-item]')
-  const id = (await item.getAttribute('data-item'))!
-  const sentence = deck.patterns!.flatMap((p) => p.items).find((s) => s.id === id)!
-  const flag = page.getByRole('button', { name: 'Flag this sentence' })
-  await expect(flag).toHaveCount(0)
-  await page.locator('footer').getByRole('button', { name: /^Show/ }).click()
-  await flag.click()
-  const sheet = page.getByRole('dialog', { name: 'Flag this sentence' })
-  await expect(sheet.getByText(sentence.r, { exact: true })).toBeVisible()
-  await sheet.getByLabel('How would you say it? (optional)').fill('1 2')
-  const sent = page.waitForRequest((r) => r.url().endsWith('/api/flags') && r.method() === 'POST')
-  await sheet.getByRole('button', { name: 'Send flag' }).click()
-  expect((await sent).postDataJSON()).toMatchObject({ noteId: id, kind: 'wrong', suggestion: '1 2', deckVersion: deck.version })
-  await expect(sheet).toBeHidden()
-  // The 1 and 2 typed there answered nothing here.
-  await expect(item).toHaveAttribute('data-item', id)
 })
 
 test('nobody around to say it to: his phone will do, and Back from there is Today', async ({ page }) => {

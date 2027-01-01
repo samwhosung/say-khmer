@@ -9,7 +9,7 @@ const failed = (page: Page) => page.getByText('Couldn’t load the phrases.')
 test('the phrases can’t be loaded: every screen says so, and Try again gets them', async ({ page }) => {
   let down = true
   await page.route('**/content/deck.json', (r) => (down ? r.abort() : r.continue()))
-  for (const path of ['/', '/stats', '/phrases', '/study', '/level-check', '/play/comebacks']) {
+  for (const path of ['/', '/stats', '/phrases', '/study', '/level-check', '/play/part']) {
     await page.goto(path)
     await expect(failed(page), path).toBeVisible()
     await expect(page.getByRole('button', { name: 'Try again' }), path).toBeVisible()

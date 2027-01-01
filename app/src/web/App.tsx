@@ -31,10 +31,7 @@ import Stats from './routes/Stats'
 import Settings from './routes/Settings'
 import Packs from './routes/Packs'
 import Pack from './routes/Pack'
-import Comebacks from './routes/play/Comebacks'
-import Mix from './routes/play/Mix'
 import Part, { PartOne } from './routes/play/Part'
-import Pictures from './routes/play/Pictures'
 import WarmUp from './routes/play/WarmUp'
 import { useDocumentLang } from './lib/course'
 
@@ -74,9 +71,6 @@ const router = createBrowserRouter(withErrorScreen([
   { path: '/drill/sounds/:id', element: later(<SoundDrill />) },
   { path: '/sounds', element: later(<Sounds />) },
   { path: '/sounds/:id', element: later(<SoundGuideRoute />) },
-  { path: '/play/comebacks', element: <Comebacks /> },
-  { path: '/play/pictures', element: <Pictures /> },
-  { path: '/play/mix', element: <Mix /> },
   { path: '/play/part', element: <Part /> },
   { path: '/play/part/:id', element: <PartOne /> },
   { path: '/packs', element: <Packs /> },

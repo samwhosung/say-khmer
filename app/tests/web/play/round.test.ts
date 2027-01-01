@@ -25,23 +25,23 @@ describe('seeded chance', () => {
 
 describe('not lately', () => {
   it('each game remembers its own last 60, the latest last, each once', () => {
-    remember('mix', 'a', 'b')
-    remember('mix', 'a')
-    remember('pictures', 'z')
-    expect(lately('mix')).toEqual(['b', 'a'])
-    expect(lately('pictures')).toEqual(['z'])
-    remember('mix', ...names(ids(LATELY_MAX)))
-    expect(lately('mix')).toEqual(names(ids(LATELY_MAX)))
+    remember('part', 'a', 'b')
+    remember('part', 'a')
+    remember('packs', 'z')
+    expect(lately('part')).toEqual(['b', 'a'])
+    expect(lately('packs')).toEqual(['z'])
+    remember('part', ...names(ids(LATELY_MAX)))
+    expect(lately('part')).toEqual(names(ids(LATELY_MAX)))
   })
 
   it('works without storage, or with something else in it', () => {
-    store.data.set('kd-play-mix', '{"a":1}')
-    expect(lately('mix')).toEqual([])
-    store.data.set('kd-play-mix', '[1,"a"')
-    expect(lately('mix')).toEqual([])
+    store.data.set('kd-play-part', '{"a":1}')
+    expect(lately('part')).toEqual([])
+    store.data.set('kd-play-part', '[1,"a"')
+    expect(lately('part')).toEqual([])
     vi.stubGlobal('localStorage', undefined)
-    expect(lately('mix')).toEqual([])
-    expect(() => remember('mix', 'a')).not.toThrow()
+    expect(lately('part')).toEqual([])
+    expect(() => remember('part', 'a')).not.toThrow()
   })
 
   it('brings what he hasn’t had lately first, then what he had longest ago', () => {
@@ -54,9 +54,9 @@ describe('not lately', () => {
   })
 
   it('two rounds in a row from 25 phrases share none', () => {
-    const first = freshFirst(ids(25), lately('comebacks'), seeded(1)).slice(0, 10)
-    remember('comebacks', ...names(first))
-    const second = freshFirst(ids(25), lately('comebacks'), seeded(2)).slice(0, 10)
+    const first = freshFirst(ids(25), lately('packs'), seeded(1)).slice(0, 10)
+    remember('packs', ...names(first))
+    const second = freshFirst(ids(25), lately('packs'), seeded(2)).slice(0, 10)
     expect(names(second).filter((id) => names(first).includes(id))).toEqual([])
   })
 })

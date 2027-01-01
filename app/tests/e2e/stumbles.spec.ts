@@ -1,6 +1,6 @@
 import { devices, type Page } from '@playwright/test'
 import stumbles from '../../src/web/lib/i18n/stumbles'
-import { clearDrawings, deck, deckEn, expect, firstCards, noteById, ORIGIN, seedAnswers, shownNotes, start, storedEvents, test, toQuestion } from './helpers'
+import { deck, deckEn, expect, firstCards, noteById, ORIGIN, seedAnswers, shownNotes, start, test, toQuestion } from './helpers'
 
 // What newcomers stumbled over in their first days: small things, each of which used to stop somebody for a minute.
 // The phone is a common Android one inside Facebook's browser.
@@ -173,19 +173,4 @@ test('phrases about health and emergencies say that AI wrote them, others don’
   await page.goto('/phrases/how-much')
   await expect(page.getByRole('button', { name: /^Show someone/ })).toBeVisible()
   await expect(line).toHaveCount(0)
-})
-
-test('Pictures on a small phone and with big phone text: all four drawings in sight, and the answer after a tap', async ({ page }) => {
-  await start(page)
-  await clearDrawings(page)
-  await seedAnswers(page, firstCards(60), 3)
-  await page.goto('/play/pictures')
-  await expect(page.getByText('Listen, then tap the right picture').last()).toBeVisible() // the heading for screen readers says the same
-  for (const [width, height] of [[360, 616], [320, 568], [240, 411]]) {
-    await page.setViewportSize({ width, height })
-    for (let i = 1; i <= 4; i++) await expect(page.getByRole('button', { name: `Picture ${i}`, exact: true })).toBeInViewport({ ratio: 0.95 })
-  }
-  await page.getByRole('button', { name: 'Picture 1', exact: true }).click()
-  await expect(page.locator('[data-item] [data-roman], [data-item] [role=status] > div')).toBeInViewport()
-  expect(await storedEvents(page)).toHaveLength(60)
 })

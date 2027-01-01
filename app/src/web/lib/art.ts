@@ -103,7 +103,7 @@ export function useArt(noteId: string): { svg?: string } {
 export const useDrawings = (): Record<string, string> => useStore(store).art?.svg ?? NONE
 const NONE = {}
 
-/** A phrase's drawing right now, outside a component. */
+/** A phrase's drawing right now, outside a component (exported for tests). */
 export const drawingOf = (noteId: string): string | undefined => store.get().art?.svg[noteId]
 
 /** Hook: the drawings are here, or won't come now: what is less urgent may load. */

@@ -20,48 +20,42 @@ interface Tile {
 
 const PACKS: Tile = { key: 'packs', to: '/packs', art: ['on-my-way', 'en-phone-on-my-way'], emoji: '🛵', ready: isReady.packs }
 const NUMBERS: Tile = { key: 'prices', to: '/drill/prices', art: ['price-5000', 'en-bar-owe'], emoji: '🔢', ready: isReady.prices }
-const GAMES: Tile[] = [
-  { key: 'sounds', to: '/sounds', art: ['sing-a-song', 'en-bar-another-song'], emoji: '👄', ready: (d) => SOUNDS_ON && !!d.deck.sounds?.length },
-  { key: 'pictures', to: '/play/pictures', art: ['take-our-photo', 'en-take-photo'], emoji: '🖼️', ready: isReady.pictures },
-  { key: 'part', to: '/play/part', art: ['sitting-chatting', 'en-lets-talk'], emoji: '🎭', ready: isReady.part },
-  { key: 'comebacks', to: '/play/comebacks', art: ['so-naughty', 'en-hows-it-going'], emoji: '💬', ready: isReady.comebacks },
-]
-const MIX: Tile = { key: 'mix', to: '/play/mix', art: ['ill-take-both', 'en-bar-two-for-one'], emoji: '🧩', ready: isReady.mix }
+const PART: Tile = { key: 'part', to: '/play/part', art: ['sitting-chatting', 'en-lets-talk'], emoji: '🎭', ready: isReady.part }
+const SOUNDS: Tile[] = SOUNDS_ON ? [{ key: 'sounds', to: '/sounds', art: ['sing-a-song', 'en-bar-another-song'], emoji: '👄', ready: (d) => !!d.deck.sounds?.length }] : []
 
 /**
  * In the order in which they open for a newcomer, so that a new one comes at the end and the others stay where they are
  * (counted in the built decks). In Say English the numbers are there from the second day on.
  */
-const TILES: Record<Course, Tile[]> = { km: [PACKS, ...GAMES, NUMBERS, MIX], en: [PACKS, NUMBERS, ...GAMES, MIX] }
+const TILES: Record<Course, Tile[]> = { km: [PACKS, ...SOUNDS, PART, NUMBERS], en: [PACKS, NUMBERS, ...SOUNDS, PART] }
 
 /**
- * The optional practice under the day's main card, as one row of tiles that scrolls sideways: the
- * games that have enough for a round, the number drill and Sounds. On a phone four and a half fit, so
- * the cut-off one shows there's more.
+ * The optional practice under the day's main card, in one row, all in sight: the games that have enough for a round, the
+ * number drill and Sounds. As many equal columns as the app has games: one that isn't open yet leaves its place at the end
+ * empty, and the others don't move when it comes.
  */
 export function PlayStrip() {
   const data = usePlayData()
   const t = useT('play').strip
-  const tiles = useMemo(() => (data ? TILES[courseOf(data.deck)].filter((x) => x.ready(data)) : []), [data])
+  const all = data ? TILES[courseOf(data.deck)] : []
+  const tiles = useMemo(() => (data ? all.filter((x) => x.ready(data)) : []), [data, all])
   if (!data || !tiles.length) return null
   // Where there's more than prices to practice, the tile says so.
   const label = (key: Tile['key']) => t[key === 'prices' && drillSets(data.deck).length > 1 ? 'numbers' : key]
   return (
-    <nav aria-label={t.label} className="-mx-4 mt-2">
-      <h2 className="px-4 pb-0.5 pt-1 text-[13px] font-semibold text-muted">{t.label}</h2>
-      {/* Only the tiles scroll: the heading stays. */}
-      <div className="overflow-x-auto px-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        <ul className="flex w-max">
-          {tiles.map((x) => (
-            <li key={x.key} className="min-w-[clamp(76px,(100vw_-_12px)/4.5,92px)]">
-              <Link to={x.to} className="flex flex-col items-center gap-1 rounded-card px-1 py-2 text-center transition-colors hover:bg-surface-2 active:bg-surface-2">
-                <Picture art={x.art} emoji={x.emoji} />
-                <span className="whitespace-nowrap text-[13px] font-medium leading-tight">{label(x.key)}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
+    <nav aria-label={t.label} className="-mx-1 mt-2">
+      <h2 className="px-1 pb-0.5 pt-1 text-[13px] font-semibold text-muted">{t.label}</h2>
+      <ul className="grid" style={{ gridTemplateColumns: `repeat(${all.length}, minmax(0, 1fr))` }}>
+        {tiles.map((x) => (
+          <li key={x.key}>
+            <Link to={x.to} className="flex h-full flex-col items-center gap-1 rounded-card py-2 text-center transition-colors hover:bg-surface-2 active:bg-surface-2">
+              <Picture art={x.art} emoji={x.emoji} />
+              {/* On two lines where there's no room: nothing scrolls sideways. */}
+              <span className="text-[13px] font-medium leading-tight">{label(x.key)}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </nav>
   )
 }

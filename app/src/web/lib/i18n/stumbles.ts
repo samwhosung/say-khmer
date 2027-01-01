@@ -5,8 +5,6 @@ const en = {
   howToRead: 'How to read the spelling',
   /** In that guide, where Sounds are on. */
   toSounds: 'Practice the hard ones',
-  /** Pictures, on the first question of a round. */
-  pictures: 'Listen, then tap the right picture',
   /** Baat or jaa, before one is taken: hear it first. */
   hearWord: (word: string) => `Hear ${word}`,
   /** Under a phrase about health or an emergency, on its page. */
@@ -23,7 +21,6 @@ const km: typeof en = {
   // Never shown: English is written the way it is.
   howToRead: 'របៀបអានអក្សរ',
   toSounds: 'ហាត់សំឡេងពិបាក',
-  pictures: 'ស្តាប់ រួចចុចលើរូបដែលត្រូវ',
   // Never shown: English has one yes.
   hearWord: (word) => `ស្តាប់ ${word}`,
   aiWrote: 'AI ជាអ្នកសរសេរឃ្លានេះ ហើយប្រហែលជាមិនទាន់មានអ្នកពិនិត្យទេ។ បើជារឿងសំខាន់ សូមសួរអ្នកដែលចេះទាំងពីរភាសា។',

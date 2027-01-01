@@ -8,8 +8,8 @@ import play from '../../src/web/lib/i18n/play'
 import study from '../../src/web/lib/i18n/study'
 import { deckEn, expect, firstCards, ORIGIN, seedAnswers, test } from './helpers'
 
-// What Say English shows as soon as its deck has it: words, the number drill, Sounds and Say it, the sets,
-// Mix it up, Pictures. On the smallest phone, all in Khmer. The deck here is the built one with a little of
+// What Say English shows as soon as its deck has it: words, the number drill, Sounds and Say it, the sets.
+// On the smallest phone, all in Khmer. The deck here is the built one with a little of
 // everything put in, so the tests don't wait for the content.
 const EN = ORIGIN.replace('//', '//en.')
 const km = { ...enapp.km, intro: intro.km, phrases: phrases.km, play: play.km, study: study.km }
@@ -167,10 +167,10 @@ test('english: Sounds and Say it, and what it says when the microphone is blocke
   await expect(say.getByText(km.sayIt.errors.denied)).toBeVisible()
 })
 
-test('english: the sets, Mix it up and Pictures are there with their content', async ({ page }) => {
+test('english: the sets are there with their content', async ({ page }) => {
   await open(page)
   const strip = page.getByRole('navigation', { name: km.play.strip.label })
-  for (const name of ['packs', 'mix', 'comebacks', 'pictures', 'part', 'numbers', 'sounds'] as const) await expect(strip.getByRole('link', { name: km.play.strip[name], exact: true })).toHaveCount(1)
+  for (const name of ['packs', 'numbers', 'sounds', 'part'] as const) await expect(strip.getByRole('link', { name: km.play.strip[name], exact: true })).toHaveCount(1)
   await fits(page)
 
   // A set without a drawing shows its emoji.
@@ -195,28 +195,14 @@ test('english: the sets, Mix it up and Pictures are there with their content', a
     await footer.getByRole('button', { name: new RegExp(`^${km.play.round[task === 'listen' ? 'hadMeaning' : 'hadIt']}`) }).click()
   }
   expect([...asked].sort()).toEqual(['listen', 'say'])
-
-  // Mix it up asks in Khmer and answers in English.
-  await page.goto(`${EN}/play/mix`)
-  const item = page.locator('[data-item]')
-  const id = (await item.getAttribute('data-item'))!
-  const sentence = full.patterns!.flatMap((p) => p.items).find((s) => s.id === id)!
-  await expect(item.getByText(sentence.km, { exact: true })).toBeVisible()
-  await page.locator('footer').getByRole('button', { name: new RegExp(`^${cards.km.show.say}`) }).click()
-  await expect(item).toContainText(sentence.r)
-  await fits(page)
-
-  await page.goto(`${EN}/play/pictures`)
-  await expect(page.getByRole('main').getByRole('button').locator('svg[data-art]')).toHaveCount(4)
-  await fits(page)
 })
 
 test('english: without the content in the deck, no tile, no Say it link, and old links lead somewhere', async ({ page }) => {
-  await open(page, { ...full, sounds: undefined, drill: undefined, packs: undefined, patterns: undefined, lexicon: {}, notes: deckEn.notes.map((n) => ({ ...n, words: [] })) }, null)
+  await open(page, { ...full, sounds: undefined, drill: undefined, packs: undefined, lexicon: {}, notes: deckEn.notes.map((n) => ({ ...n, words: [] })) }, null)
   const strip = page.getByRole('navigation', { name: km.play.strip.label })
-  await expect(strip.getByRole('link', { name: km.play.strip.comebacks })).toBeVisible()
-  for (const name of ['packs', 'mix', 'prices', 'numbers', 'sounds'] as const) await expect(strip.getByRole('link', { name: km.play.strip[name], exact: true })).toHaveCount(0)
-  for (const path of ['/packs', '/play/mix', '/play/pictures']) {
+  await expect(strip.getByRole('link', { name: km.play.strip.part })).toBeVisible()
+  for (const name of ['packs', 'prices', 'numbers', 'sounds'] as const) await expect(strip.getByRole('link', { name: km.play.strip[name], exact: true })).toHaveCount(0)
+  for (const path of ['/packs']) {
     await page.goto(`${EN}${path}`)
     await expect(page).toHaveURL(`${EN}/`)
   }

@@ -19,12 +19,9 @@ describe('where drawings appear (decisions/0011)', () => {
   it.each([
     ['components/study/CardFaces.tsx', 'ListenFront'],
     ['components/study/PracticeFaces.tsx', 'ReplyFront'],
-    ['components/study/PracticeFaces.tsx', 'SceneFront'],
     ['components/study/TurnFront.tsx', 'TurnFront'],
     ['components/Dialogue.tsx', 'DialogueFront'],
     ['routes/play/WarmUp.tsx', 'Question'],
-    ['routes/play/Comebacks.tsx', 'Front'],
-    ['routes/play/Mix.tsx', 'Front'],
   ])('%s: %s has none', (file, name) => {
     expect(component(file, name)).not.toMatch(/<Art\b/)
   })

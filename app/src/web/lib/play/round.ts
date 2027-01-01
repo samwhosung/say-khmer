@@ -27,12 +27,10 @@ export function shuffle<T>(items: readonly T[], rng: Rng): T[] {
   return a
 }
 
-/** How many a round of Comebacks, Pictures or Mix it up has. */
-export const ROUND = 10
-
 // ---------------------------------------------------------------- "not lately"
 
-export type Game = 'comebacks' | 'pictures' | 'mix' | 'part' | 'packs' | 'prices'
+/** 'pictures' is gone; only PlayGate still names it. */
+export type Game = 'part' | 'packs' | 'prices' | 'pictures'
 
 /** Beside the games: the new phrases a warm-up has shown him, and the sets Today has offered (lib/play/packs.ts). */
 type Kept = Game | 'shown' | 'today'

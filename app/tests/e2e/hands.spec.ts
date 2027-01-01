@@ -42,15 +42,12 @@ test('a screen reader is told each question and answer in the games, and each qu
   await start(page)
   await seedAnswers(page, firstCards(450))
   for (const [path, show, next] of [
-    ['/play/mix', /^Show/, /^Not yet/],
-    ['/play/comebacks', /^I said it/, /^Not yet/],
+    [`/packs/${deck.packs![0].id}/warm-up`, /^Show/, /^Not yet/],
+    ['/drill/prices/say', /^Show/, /^Not yet/],
   ] as const) {
     await page.goto(path)
     await expect.poll(() => onHeading(page)).toBeTruthy()
     const question = await onHeading(page)
-    // Small text on the orange head is as white as the big one.
-    const head = page.locator('[data-tone=own]')
-    if (path === '/play/comebacks') await expect(head.getByText('Comebacks · 1 / 10')).toHaveCSS('color', 'rgb(255, 255, 255)')
     await page.locator('footer').getByRole('button', { name: show }).click()
     await expect.poll(() => onHeading(page)).not.toBe(question)
     const answer = await onHeading(page)
@@ -59,6 +56,10 @@ test('a screen reader is told each question and answer in the games, and each qu
     await expect.poll(() => onHeading(page)).not.toBe(answer)
     expect(await onHeading(page)).toBeTruthy()
   }
+  // Small text on the orange head is as white as the big one.
+  const mine = deck.notes.find((n) => n.practice?.turn !== undefined && n.lines?.[0].you && n.lines[0].cue)!
+  await page.goto(`/play/part/${mine.id}`)
+  await expect(page.locator('[data-tone=own]').getByText('Your part', { exact: true })).toHaveCSS('color', 'rgb(255, 255, 255)')
   await page.goto('/drill/prices')
   await expect.poll(() => onHeading(page)).toBe('What price did you hear?')
   await page.keyboard.press('1') // the keys still work from there
@@ -190,29 +191,25 @@ test('someone who only hid today’s last card can take it back from the end scr
   await expect(show).toBeVisible()
 })
 
-test('on a phone turned sideways all four answers are in sight, in the drill and in Pictures', async ({ page }) => {
+test('on a phone turned sideways all four answers of the drill are in sight', async ({ page }) => {
   await page.setViewportSize({ width: 640, height: 280 }) // 360 less what the browser takes
   await start(page)
   await seedAnswers(page, firstCards(450))
-  for (const [path, answers] of [
-    ['/drill/prices', page.getByRole('group', { name: 'Answers' }).getByRole('button')],
-    ['/play/pictures', page.getByRole('button', { name: /^Picture \d/ })],
-  ] as const) {
-    await page.goto(path)
-    await expect(answers).toHaveCount(4)
-    for (const a of await answers.all()) await expect(a).toBeInViewport({ ratio: 1 })
-    // In the drill Next comes up under the finger: its second tap doesn't skip the answer.
-    if (path === '/drill/prices') await secondTap(page, 'Next')
-    await answers.last().click()
-    await page.waitForTimeout(500)
-    await expect(page.locator('footer').getByRole('button', { name: /^Next/ })).toBeVisible()
-    await expect(page.getByRole('status').filter({ hasText: /\w/ }).first()).toBeInViewport({ ratio: 0.9 }) // what it was, above the button
-    // The next answers come up where Next was: its second tap doesn't pick one.
-    await page.locator('footer').getByRole('button', { name: /^Next/ }).dblclick()
-    await page.waitForTimeout(500)
-    await expect(answers.last()).toBeEnabled()
-    await expect(page.getByRole('button', { name: /^Next/ })).toHaveCount(0)
-  }
+  const answers = page.getByRole('group', { name: 'Answers' }).getByRole('button')
+  await page.goto('/drill/prices')
+  await expect(answers).toHaveCount(4)
+  for (const a of await answers.all()) await expect(a).toBeInViewport({ ratio: 1 })
+  // Next comes up under the finger: its second tap doesn't skip the answer.
+  await secondTap(page, 'Next')
+  await answers.last().click()
+  await page.waitForTimeout(500)
+  await expect(page.locator('footer').getByRole('button', { name: /^Next/ })).toBeVisible()
+  await expect(page.getByRole('status').filter({ hasText: /\w/ }).first()).toBeInViewport({ ratio: 0.9 }) // what it was, above the button
+  // The next answers come up where Next was: its second tap doesn't pick one.
+  await page.locator('footer').getByRole('button', { name: /^Next/ }).dblclick()
+  await page.waitForTimeout(500)
+  await expect(answers.last()).toBeEnabled()
+  await expect(page.getByRole('button', { name: /^Next/ })).toHaveCount(0)
   // Say English has prices, times and phone numbers to choose from above the first question.
   await page.goto(`${ORIGIN.replace('//', '//en.')}/drill/prices`)
   const prices = page.getByRole('group', { name: enapp.km.drill.answers }).getByRole('button')

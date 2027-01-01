@@ -65,23 +65,17 @@ it('his topics: with the phrases of everyone’s that their sets have, not the s
   for (const f of ['a281.mp3', 'a282.mp3']) expect(topics).not.toContain(f)
 })
 
-it('and what Today’s games play with those phrases: the numbers, Mix it up with its words, the sets of the next days', () => {
-  const word = (km: string) => ({ km, r: km, g: km })
-  const sentence = (id: string, w: string) => ({ id, en: id, r: id, km: id, audio: `${id}.mp3`, words: [word(w)], slot: [0, 1] as [number, number] })
-  const pattern = (id: string, like: string, w: string) => ({ id, en: id, r: id, like, items: [1, 2, 3].map((i) => sentence(`${id}-${i}`, w)).concat(sentence(`${id}-later`, 'w250')) })
+it('and what else Today offers: the numbers and the sets of the next days', () => {
   const pack = (id: string, notes: string[]) => ({ id, emoji: '', title: id, blurb: '', cover: notes[0], notes })
   const games: Deck = {
     ...long,
-    notes: long.notes.map((n, i) => ({ ...n, words: [word(`w${i}`)] })),
-    lexicon: { w3: { ...word('w3'), audio: 'w3.mp3' }, w250: { ...word('w250'), audio: 'w250.mp3' } },
     drill: { prices: [{ id: 'pr-1', value: 500, kind: 'riel', display: '500 riel', km: '', r: '', spk: 'f', ctx: '', audio: 'price.mp3', audioSlow: 'price-slow.mp3' }] },
-    patterns: [pattern('near', 'p2', 'w3'), pattern('far', 'p260', 'w3')],
     packs: [pack('eating-out', ['p1', 'p280']), pack('bars', ['p2', 'p281']), pack('temple', ['p3', 'p282']), pack('wedding', ['p4', 'p283'])],
   }
   const his = data([event('p0:listen')], { minutesPerDay: 0, newPerDay: 5, topics: [] }, games)
   const { soon } = soundSets(his)
-  expect(soon).toEqual(expect.arrayContaining(['price.mp3', 'price-slow.mp3', 'near-1.mp3', 'w3.mp3', 'a280.mp3', 's280.mp3', 'a281.mp3', 'a282.mp3']))
-  for (const f of ['near-later.mp3', 'far-1.mp3', 'w250.mp3', 'a283.mp3']) expect(soon).not.toContain(f)
+  expect(soon).toEqual(expect.arrayContaining(['price.mp3', 'price-slow.mp3', 'a280.mp3', 's280.mp3', 'a281.mp3', 'a282.mp3']))
+  expect(soon).not.toContain('a283.mp3')
   // What is only in a bigger one is said under the button that stays silent.
-  expect([setWith(his, 'near-1.mp3'), setWith(his, 'a283.mp3'), setWith(his, 'gone.mp3')]).toEqual(['soon', 'all', undefined])
+  expect([setWith(his, 'price.mp3'), setWith(his, 'a283.mp3'), setWith(his, 'gone.mp3')]).toEqual(['soon', 'all', undefined])
 })

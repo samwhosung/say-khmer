@@ -7,8 +7,7 @@ import { getNote, notesInOrder } from './content'
 import { dayStart, daysIn } from './day'
 import { emergencyAudio } from './emergency'
 import { mostNew } from './minutes'
-import { metFrom, wordsOf, type Met } from './play/met'
-import { mixAudio } from './play/mix'
+import { metFrom, type Met } from './play/met'
 import { nextSet, packNotes } from './play/packs'
 import { lately } from './play/round'
 import { savedNotes } from './saved'
@@ -54,21 +53,19 @@ function setNotes({ deck, log, settings }: Data, met: Met): Note[] {
 }
 
 /**
- * Those phrases, the emergency phrases and what else Today offers him: the sets of the next days, the numbers to listen for,
- * and what Mix it up can make of these phrases. The other games only play phrases he has met.
+ * Those phrases, the emergency phrases and what else Today offers him: the sets of the next days and the numbers to listen for.
+ * Your part only plays conversations he has met.
  */
 function soonClips(data: Data): string[] {
   const { deck } = data
   const notes = soonNotes(data)
   const met = metFrom(data)
-  const soon = { ...met, known: new Set([...met.known, ...notes.map((n) => n.id)]), words: new Set([...met.words, ...notes.flatMap(wordsOf)]) }
   return [
     ...new Set([
       ...clipsIn(notes),
       ...emergencyAudio(deck),
       ...clipsIn(setNotes(data, met)),
       ...clipsIn(deck.drill),
-      ...mixAudio(deck, soon),
       ...clipsIn(SOUNDS_ON && deck.sounds),
     ]),
   ]
