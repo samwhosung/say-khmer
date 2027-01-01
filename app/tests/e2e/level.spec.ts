@@ -199,7 +199,8 @@ test('level: at half or below it suggests the level under it', async ({ page }) 
   await expect(page.getByText('Starting level: New to Khmer')).toBeVisible()
   // "Start from hello": that one leads, then what he missed, the easiest first (the latest wish comes first).
   const wishes = (await storedEvents(page)).filter((e) => e.kind === 'prioritize').sort((a, b) => b.at - a.at).map((e) => e.cardId.split(':')[0])
-  expect(wishes).toEqual([shownNotes[0].id, ...missed.map((n) => n.id).filter((id) => id !== shownNotes[0].id)])
+  // The check picks by chance: when it asked that one too and he missed it, it's wished for twice, and the later wish counts.
+  expect([...new Set(wishes)]).toEqual([shownNotes[0].id, ...missed.map((n) => n.id).filter((id) => id !== shownNotes[0].id)])
 })
 
 test('level: when the ones he missed are what the level below brings back, it suggests that one', async ({ page }) => {

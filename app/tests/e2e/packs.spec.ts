@@ -2,6 +2,7 @@ import type { Page } from '@playwright/test'
 import common from '../../src/web/lib/i18n/common'
 import enapp from '../../src/web/lib/i18n/enapp'
 import intro from '../../src/web/lib/i18n/intro'
+import phrases from '../../src/web/lib/i18n/phrases'
 import play from '../../src/web/lib/i18n/play'
 import study from '../../src/web/lib/i18n/study'
 import { isDialogue, type Dialogue } from '../../src/shared/content'
@@ -86,7 +87,7 @@ test('a set warms up in its order: what people say to hear, his lines to say, th
     await expect(round.getByText(n.r, { exact: true }).first()).toBeVisible()
     await expect(round.getByText(n.en, { exact: true }).first()).toBeVisible()
     // His answer, unless it is one of the next cards: that one asks him for it.
-    const reply = round.getByRole('region', { name: 'Reply' })
+    const reply = round.getByRole('region', { name: phrases.en.note.reply })
     if (showsReply(pack, n, notes.slice(i + 1))) await expect(reply).toContainText(n.reply!.r)
     else await expect(reply).toHaveCount(0)
     await bar(page, i === 0 ? 'Not yet' : 'I had it').click()
@@ -96,7 +97,7 @@ test('a set warms up in its order: what people say to hear, his lines to say, th
   await expect(page.getByText('8 of 9', { exact: true })).toBeVisible()
   // The last two he says himself and had: one of them to go and use.
   const own = notes.slice(1).filter((n) => !saidToHim(pack, n)).slice(-2)
-  for (const n of own) await expect(page.getByRole('button', { name: `Hear “${n.r}”` })).toBeVisible()
+  for (const n of own) await expect(page.getByRole('button', { name: n.r, exact: true })).toBeVisible()
   await expect(page.getByRole('region', { name: 'Missed today' }).getByRole('listitem')).toHaveCount(1)
   await expect(page.getByRole('region', { name: 'Missed today' })).toContainText(notes[0].r)
   await expect(page.getByText(play.en.round.justForFun)).toBeVisible()

@@ -61,7 +61,8 @@ test('a tricky phrase: a chip, its first word for free, and the phrase built up 
 
   // One tap a piece, each heard, up to the whole phrase; then it closes. The phrase stays, only the piece he's at is orange, and the play button plays it: nothing moves.
   const places = async () => Promise.all([main.getByText(sayNote.en, { exact: true }).last(), main.getByText('Also right:')].map(async (x) => Math.round((await x.boundingBox())!.y)))
-  await expect.poll(async () => (await places()).join() === (await places()).join()).toBe(true)
+  // It rises into its place first. A tap on something that still moves makes Playwright scroll the page itself.
+  await main.evaluate((m) => Promise.all(m.getAnimations({ subtree: true }).filter((a) => a.effect?.getComputedTiming().endTime !== Infinity).map((a) => a.finished)))
   const before = await places()
   await main.getByRole('button', { name: 'Build it up' }).click()
   await expect(main.getByRole('button', { name: `Hear “${words[3]}”`, exact: true })).toBeVisible()
@@ -118,7 +119,12 @@ test('your turn on a small phone: no sound shows their line, and his turn stays 
   await context.route('**/content/audio/**', (r) => r.abort())
   await page.goto(`/play/part/${turn.id}`)
   const main = page.getByRole('main')
-  await expect(page.locator('[data-task]').getByText('Your turn', { exact: true })).toBeVisible()
+  // It starts by itself, unless the browser refuses to on a page nobody has touched yet: then it waits for a tap.
+  const begin = page.locator('footer').getByRole('button', { name: 'Start the conversation' })
+  await expect(async () => {
+    if (await begin.isVisible()) await begin.click({ timeout: 500 })
+    await expect(page.locator('[data-task]').getByText('Your turn', { exact: true })).toBeVisible({ timeout: 1000 })
+  }).toPass()
 
   const mine = turn.lines.map((l, i) => (l.you ? i : -1)).filter((i) => i >= 0)
   const bar = page.locator('footer')
@@ -176,7 +182,9 @@ test('the end: what he missed once more, and one phrase to say to someone, on on
   await expect(button(page, 'Learn \\d+ more')).toBeInViewport({ ratio: 1 })
   await expect(button(page, 'Practice \\d+ more')).toHaveCount(0)
   // Two missed phrases on a phone this short, all three where there is room.
-  const missed = page.getByRole('region', { name: 'Missed today' }).getByRole('button')
+  // Each is a phrase that opens, with a play button beside it.
+  const phrases = (region: string) => page.getByRole('region', { name: region }).locator('button[aria-expanded]:visible')
+  const missed = phrases('Missed today')
   await expect(missed).toHaveCount(2)
   // Once it has risen into its place (animate-rise): until then it stands a few pixels lower.
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBeLessThanOrEqual(0)
@@ -185,7 +193,7 @@ test('the end: what he missed once more, and one phrase to say to someone, on on
   for (const id of long) await expect(missed.filter({ hasText: noteById(id)!.r })).toHaveCount(1)
   await page.setViewportSize(PHONE)
   const say = page.getByRole('region', { name: 'Say this to someone today' })
-  const shown = () => say.getByRole('button', { name: /^Hear/ }).getAttribute('aria-label')
+  const shown = () => phrases('Say this to someone today').innerText()
   const first = await shown()
   expect(first).toContain(noteById(turn)!.r)
   expect(await page.evaluate(() => (JSON.parse(localStorage.getItem('kd-say-today')!) as { ids: string[] }).ids)).toEqual([turn])
