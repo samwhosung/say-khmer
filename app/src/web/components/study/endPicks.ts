@@ -3,16 +3,14 @@ import type { Settings } from '@shared/api'
 import { cardId, isDialogue, noteAudio, type Deck, type Note } from '@shared/content'
 import { getNote } from '../../lib/content'
 import { dayStart, isTricky, type CardState } from '../../lib/scheduler'
+import { phraseOf, replyOf, type PhraseOf, type Whose } from '../Phrase'
 import { SAY_TODAY, SAY_TODAY_TOPICS } from './sayToday'
 
-/** A phrase to hear once more: a note, or his reply to one. */
-export interface EndPhrase {
-  km: string
-  r: string
-  en: string
+/** A phrase to hear once more: a note, or his reply to one. Its drawing is its note's. */
+export interface EndPhrase extends PhraseOf {
   audio: string
-  /** The note whose drawing it shows, if any. */
-  noteId?: string
+  /** Whose line it is. His own, unless it says so. */
+  whose?: Whose
   /** The line this answers: on its own the answer doesn't say what for. */
   to?: { r: string; audio: string }
 }
@@ -23,9 +21,9 @@ export const phraseKey = (p: EndPhrase): string => (p.to ? `${p.to.r} ${p.r}` : 
 /** What a card asked him for, to hear once more: on a reply card his answer, otherwise the phrase itself. */
 export function endPhrase(note: Note, kind: CardState['card']['kind']): EndPhrase | null {
   if (isDialogue(note)) return null // a whole conversation isn't one phrase to repeat
-  if (kind !== 'reply') return { km: note.km, r: note.r, en: note.en, audio: noteAudio(note, kind).audio, noteId: note.id }
-  const reply = note.reply
-  return reply?.audio ? { km: reply.km, r: reply.r, en: reply.en, audio: reply.audio, noteId: reply.noteId, to: { r: note.r, audio: note.audio } } : null
+  if (kind !== 'reply') return { ...phraseOf(note, kind), audio: noteAudio(note, kind).audio, whose: kind === 'listen' ? 'theirs' : 'his' }
+  const reply = replyOf(note)
+  return reply?.audio ? { ...reply, audio: reply.audio, to: { r: note.r, audio: note.audio } } : null
 }
 
 /** The phrases he missed today, the most missed first, then the latest. */

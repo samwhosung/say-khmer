@@ -1,6 +1,6 @@
 // "Bedroom, nightlife & swearing" (settings.adult): the phrases marked `adult`, in the app or nowhere in it.
 import type { StudyEvent } from '@shared/api'
-import { isCourseCard, isDialogue, PRACTICE_KINDS, wordKeys, type Deck, type Note } from '@shared/content'
+import { isCourseCard, isDialogue, PRACTICE_KINDS, wordKeys, type Deck, type Note, type Segment } from '@shared/content'
 import { APP_COURSE } from './app'
 import { eventLog } from './events'
 import { session } from './session'
@@ -8,17 +8,24 @@ import { fillSettings, settingsStore } from './settings'
 
 const filtered = new WeakMap<Deck, Deck>()
 
-/** The Khmer words in a note: its own and its reply's, or its lines'. Khmer has no spaces between words, so a line says which it's made of (not in an older deck). */
-const wordsOf = (n: Note): string[] =>
-  isDialogue(n)
+/** The words of a text one can tap (RomanText): each opens the lexicon's entry. */
+const wordsIn = (text: Segment[] | undefined): string[] => (text ?? []).flatMap((s) => ('km' in s ? wordKeys({ km: s.km, words: s.words ?? [] }) : []))
+
+/** The Khmer words in a note: its own and its reply's, or its lines', and those in the text about it. Khmer has no spaces between words, so a line says which it's made of (not in an older deck). */
+const wordsOf = (n: Note): string[] => [
+  ...(isDialogue(n)
     ? n.lines.flatMap((l) => l.words?.map((w) => w.km) ?? l.km.replace(/[?!។]/g, '').split(/\s+/))
-    : [...wordKeys(n), ...(n.reply?.words ?? []).map((w) => w.km)]
+    : [...wordKeys(n), ...(n.reply ? wordKeys({ km: n.reply.km, words: n.reply.words ?? [] }) : [])]),
+  ...wordsIn(n.note),
+]
 
 /** The lexicon's words that only adult phrases use ("condom"). */
 export function adultWords(deck: Deck): Set<string> {
   const only = new Set(deck.notes.filter((n) => n.adult).flatMap(wordsOf))
   for (const n of deck.notes) if (!n.adult) for (const w of wordsOf(n)) only.delete(w)
-  for (const g of deck.sounds ?? []) for (const w of [...g.examples, ...g.pairs.flatMap((p) => [p.a.km, p.b.km])]) only.delete(w)
+  for (const g of deck.sounds ?? [])
+    for (const w of [...g.examples, ...g.pairs.flatMap((p) => [p.a.km, p.b.km]), ...[g.hard, ...g.steps, g.trick, g.check].flatMap(wordsIn)]) only.delete(w)
+  for (const p of deck.drill?.prices ?? []) for (const w of p.words ?? []) only.delete(w.km)
   return only
 }
 
@@ -70,6 +77,7 @@ function unlink(note: Note, hidden: ReadonlySet<string>): Note {
     delete out.reply
     if (out.practice) out.practice = Object.fromEntries(PRACTICE_KINDS.flatMap((k) => (k !== 'reply' && out.practice![k] !== undefined ? [[k, out.practice![k]]] : [])))
   }
+  if (out.reply?.also?.some(gone)) out.reply = { ...out.reply, also: out.reply.also.filter((id) => !gone(id)) }
   if (out.also?.some(gone)) out.also = out.also.filter((id) => !gone(id))
   if (out.same?.some(gone)) out.same = out.same.filter((id) => !gone(id))
   if (gone(out.lead?.answers)) out.lead = { ...out.lead, answers: undefined }

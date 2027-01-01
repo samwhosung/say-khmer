@@ -70,6 +70,27 @@ describe('withoutAdult', () => {
     expect(withoutAdult(written).lexicon['ថើប']).toBeDefined()
   })
 
+  it('keeps a word that can be tapped in a note, an answer, a guide or a price', () => {
+    const bit = { km: 'ថើប?', r: 'kiss', audio: 'x.mp3' }
+    const thanks = (more: Partial<Note>): Deck => ({ ...full, notes: full.notes.map((n) => (n.id === 'thanks' ? { ...n, ...more } : n)) })
+    expect(adultWords(thanks({ note: [{ t: 'Not ' }, bit] })).size).toBe(0)
+    expect(adultWords(thanks({ note: [{ ...bit, km: 'បាទថើប', words: [w('បាទ'), w('ថើប')] }] })).size).toBe(0)
+    expect(adultWords(thanks({ reply: { ...bit, en: '', words: [] } })).size).toBe(0)
+    expect(adultWords({ ...full, sounds: [{ id: 's', title: '', short: '', hard: [bit], steps: [], trick: [], check: [], examples: [], pairs: [] }] }).size).toBe(0)
+    const price = { id: 'p', value: 1, kind: 'riel' as const, display: '', km: '', r: '', spk: 'f' as const, ctx: '', audio: '', audioSlow: '', words: [w('ថើប')] }
+    expect(adultWords({ ...full, drill: { prices: [price] } }).size).toBe(0)
+  })
+
+  it('hides a word that only a hidden phrase’s note has', () => {
+    const noted = { ...full, notes: full.notes.map((n) => (n.id === 'damn' ? { ...n, note: [{ km: 'ស្រា', r: 'sraa' }] } : n)) }
+    expect([...adultWords(noted)].sort()).toEqual(['ថើប', 'ស្រា'].sort())
+  })
+
+  it('takes a hidden phrase out of the other right answers', () => {
+    const also = { ...full, notes: full.notes.map((n) => (n.id === 'hello' ? { ...n, reply: { km: 'បាទ', r: 'baat', en: 'Yes', also: ['kiss', 'thanks'] } } : n)) }
+    expect(withoutAdult(also).notes.find((n) => n.id === 'hello')!.reply!.also).toEqual(['thanks'])
+  })
+
   it('is the same object every time, and the deck itself with nothing to hide', () => {
     expect(withoutAdult(full)).toBe(d)
     expect(withoutAdult(deck)).toBe(deck)

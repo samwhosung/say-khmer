@@ -131,9 +131,10 @@ const en = {
     /** Takes "Don't show this again" back. */
     showAgain: 'Show it again',
   },
-  /** NoteBack, RomanText. */
+  /** NoteBack, RomanText. What a phrase is called for a screen reader is the phrase itself (Phrase.tsx). */
   note: {
-    reply: 'Reply',
+    /** The learner's own answer, wherever one stands. */
+    reply: 'You could say',
     /** Over a phrase's `ctx`: who says it and where. It fits a line of his own ("you, ordering") as well as somebody else's. */
     situation: 'Situation',
     /** When the answer in the note is the other person's (reply_by: them). */
@@ -148,7 +149,11 @@ const en = {
     alike: (r: string, meaning: string) => `Also written ${r}: “${meaning}”, a different sound`,
     playAlike: (r: string, meaning: string) => `Play ${r}, “${meaning}”`,
     label: (r: string) => `Word: ${r}`,
-    inPhrases: (n: number): string => `In ${n} ${n === 1 ? 'phrase' : 'phrases'}`,
+    /** What it means in the phrase it was tapped in, then what else it can mean. */
+    here: 'Here:',
+    also: 'Also:',
+    /** `more`: not counting the one it was tapped in. */
+    inPhrases: (n: number, more?: boolean): string => `In ${n} ${more ? 'other ' : ''}${n === 1 ? 'phrase' : 'phrases'}`,
     showAll: (n: number) => `Show all ${n}`,
   },
 }
@@ -261,7 +266,7 @@ const km: typeof en = {
     showAgain: 'បង្ហាញវិញ',
   },
   note: {
-    reply: 'ឆ្លើយថា',
+    reply: 'អាចនិយាយថា',
     situation: 'ស្ថានការណ៍',
     theirReply: 'គេឆ្លើយថា',
     aboutTheirs: 'អំពីឃ្លារបស់គេ',
@@ -272,6 +277,9 @@ const km: typeof en = {
     alike: (r, meaning) => `មានពាក្យមួយទៀតសរសេរ ${r} ដែរ៖ “${meaning}” តែអានខុសគ្នា`,
     playAlike: (r, meaning) => `ចាក់ ${r} “${meaning}”`,
     label: (r) => `ពាក្យ៖ ${r}`,
+    // No Khmer speaker has read these two yet.
+    here: 'នៅទីនេះ៖',
+    also: 'ន័យផ្សេងទៀត៖',
     inPhrases: (n) => `មានក្នុង ${n} ឃ្លា`,
     showAll: (n) => `បង្ហាញទាំង ${n}`,
   },
