@@ -35,6 +35,8 @@ test('study offline, then the answers sync when the connection comes back', asyn
 })
 
 test('without a signal the top of Today stays one line, down to 320 px with large text', async ({ page, context }) => {
+  // A day with a long name: "Friday, January 1" has room beside the badge at 320 px too, and then nothing would be tested.
+  await page.clock.install({ time: new Date('2026-09-30T10:00:00') })
   await signUp(page)
   await page.getByRole('button', { name: 'Let’s go' }).click()
   await toQuestion(page)
@@ -42,7 +44,7 @@ test('without a signal the top of Today stays one line, down to 320 px with larg
   await gotIt(page)
   await page.getByRole('button', { name: 'End session' }).click()
   const badge = page.getByRole('button', { name: /^Offline · 1 not backed up/ })
-  const date = page.getByText(/^\w+day, \w+ \d+$/)
+  const date = page.getByText('Wednesday, September 30', { exact: true })
   // 213 px: a page 320 px wide with the phone's text at 150 %.
   for (const [width, both] of [[412, true], [320, false], [213, false]] as const) {
     await page.setViewportSize({ width, height: 640 })
