@@ -135,6 +135,10 @@ test('level: what a phrase of the check meant opens its words, and the keys wait
   // The phrase isn't there before he asks for it.
   await expect(main.locator('button[aria-expanded]')).toHaveCount(0)
   await page.getByRole('button', { name: 'Show the meaning' }).click()
+  // Held sideways the head of the answer stands in the top row, in place of how far he is.
+  await page.setViewportSize({ width: 740, height: 360 })
+  await expect(page.getByText('1 / 12')).toHaveCSS('opacity', '0')
+  await page.setViewportSize({ width: 390, height: 844 })
   await main.locator('button[aria-expanded=false]').click()
   await main.getByRole('group', { name: 'Words' }).getByRole('button').first().click()
   const sheet = page.getByRole('dialog', { name: /^Word: / })

@@ -21,7 +21,7 @@ import { IconButton } from '../components/ui/IconButton'
 import { CueLine } from '../components/study/CardCue'
 import { SaidFront, SideHeading } from '../components/study/SideHeading'
 import { SoundTrouble } from '../components/study/SoundTrouble'
-import { TaskHead } from '../components/study/TaskHead'
+import { HEAD_MIDDLE, TaskHead } from '../components/study/TaskHead'
 import { ActionBar } from '../components/ui/ActionBar'
 import { isKeyboardControl } from '../components/ui/keys'
 import { PlayButton, SlowButton } from '../components/ui/PlayButton'
@@ -196,7 +196,7 @@ function Check({ notes, askedAt, onLeave, ...end }: CheckProps) {
             <IconButton label={t.end} onClick={onLeave}>
               <X size={22} />
             </IconButton>
-            <div className="flex-1 text-center text-[13px] text-muted tabular-nums">
+            <div className={cn('flex-1 text-center text-[13px] text-muted tabular-nums', HEAD_MIDDLE)}>
               <span className="font-semibold text-fg">{t.title}</span> · {at + 1} / {notes.length}
             </div>
             <span aria-hidden className="size-11" />
