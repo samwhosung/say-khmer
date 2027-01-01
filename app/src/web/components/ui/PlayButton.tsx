@@ -5,12 +5,12 @@ import { useT } from '../../lib/i18n'
 
 type Size = 'xl' | 'lg' | 'md' | 'sm'
 
-/** `--kd-ring` is how far the "playing" halo spreads (app.css kd-pulse): 18px, or 10px round a small button. Where there's little height (`low`) the big ones are smaller. */
-const sizes: Record<Size, { box: string; icon: number }> = {
-  xl: { box: 'size-28 low:size-18', icon: 44 },
-  lg: { box: 'size-16 low:size-12 low:[--kd-ring:10px]', icon: 28 },
-  md: { box: 'size-11 [--kd-ring:10px]', icon: 20 },
-  sm: { box: 'size-9 [--kd-ring:10px]', icon: 16 },
+/** `--kd-ring` is how far the "playing" halo spreads (app.css kd-pulse): 18px, or 10px round a small button. Where there's little height (`low`) the big ones are smaller, and the sign in them with them: it's a share of the circle. */
+const sizes: Record<Size, { box: string; icon: string }> = {
+  xl: { box: 'size-28 low:size-18', icon: 'size-[39%]' },
+  lg: { box: 'size-16 low:size-12 low:[--kd-ring:10px]', icon: 'size-[44%]' },
+  md: { box: 'size-11 [--kd-ring:10px]', icon: 'size-[45%]' },
+  sm: { box: 'size-9 [--kd-ring:10px]', icon: 'size-[44%]' },
 }
 
 /** A 36px pill or button that takes taps like a 44px one. */
@@ -47,7 +47,7 @@ export function RoundPlay({ playing, onPlay, size = 'md', label, variant = 'acce
         className,
       )}
     >
-      {playing ? <Volume2 size={s.icon} strokeWidth={2.2} /> : <Play size={s.icon} strokeWidth={2.2} className="translate-x-[6%]" fill="currentColor" />}
+      {playing ? <Volume2 strokeWidth={2.2} className={s.icon} /> : <Play strokeWidth={2.2} className={cn(s.icon, 'translate-x-[6%]')} fill="currentColor" />}
     </button>
   )
 }
