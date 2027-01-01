@@ -15,9 +15,10 @@ export const isPracticeKind = (k: string): k is PracticeKind => (PRACTICE_KINDS 
 
 /**
  * Note text: plain text, or a bit of the language being learned that plays on tap. Khmer
- * bits show as romanization; English bits (the English course) as themselves.
+ * bits show as romanization; English bits (the English course) as themselves. `words`: a bit of several
+ * words, word by word (missing on older decks; one word is in the lexicon).
  */
-export type Segment = { t: string } | { km: string; r: string; audio?: string } | { en: string; audio?: string }
+export type Segment = { t: string } | { km: string; r: string; audio?: string; words?: WordChip[] } | { en: string; audio?: string; words?: WordChip[] }
 
 /**
  * One chip in a phrase's word breakdown: its key in the lexicon (`km`), as shown (`r`), and what it means in this
@@ -62,6 +63,12 @@ export interface Reply {
   noteId?: string
   /** Whose it can only be. 'them': the other person's (he asks, they answer), so no reply card. 'you': his ("My name is John"), so a scene's answer side leaves it out. */
   by?: 'them' | 'you'
+  /** Its Answer them card isn't asked (no clear answer, or the same one as too many others). The card keeps its id and its history. */
+  rest?: true
+  /** Other phrases (note ids) that also answer it, picked by hand. */
+  also?: string[]
+  /** 1, 2, …: the best questions to start with. Without it, after those. */
+  rank?: number
 }
 
 export interface Note {
@@ -117,7 +124,7 @@ export interface Note {
    * Always present on new decks (`{}`: no line on any front); missing on older ones, which show
    * `ctx` everywhere. `bare`: `ctx` says nothing beside the meaning ("💬 anyone", "🔢 number"), so `situationOf` has none.
    */
-  lead?: { hear?: string; say?: string; answers?: string; bare?: true }
+  lead?: { hear?: string; say?: string; answers?: string; bare?: true; /** The line of its Answer them card, where `hear` doesn't fit that. */ reply?: string }
   /** The heading it stands under inside its theme's list: "Ordering". Missing until the deck has groups. */
   group?: string
   /** Bedroom talk or strong swearing: hidden when he turns that off, and not in a recorder's normal batches. */
@@ -131,6 +138,8 @@ export interface Note {
    * baan te?"), each in the learner's own voice. The whole phrase (sayAudio) is the last step and isn't listed.
    */
   chunks?: { km: string; r: string; audio: string }[]
+  /** A conversation: what happened in it, in one sentence, for its answer side. */
+  gist?: string
 }
 
 /** A small hand-picked set for one occasion (deck/khmer/packs.yaml): "Heading out tonight". */
@@ -222,8 +231,15 @@ export function cueFor(note: Note, kind: CardKind, getNote: (id: string) => Note
     const said = lead.answers ? getNote(lead.answers) : undefined
     return lead.say || said ? { line: lead.say, said } : null
   }
-  return lead.hear ? { line: lead.hear } : null
+  const line = (kind === 'reply' && lead.reply) || lead.hear
+  return line ? { line } : null
 }
+
+/**
+ * Whether daily study asks this card. Scenes, turns and resting answers stay in the deck and in everyone's log, but never come
+ * up and never count as due (decisions/0026).
+ */
+export const isDaily = (note: Note | undefined, kind: CardKind): boolean => kind === 'listen' || kind === 'say' || (kind === 'reply' && !note?.reply?.rest)
 
 /**
  * When a phrase is said: by whom and where ("🛺 a driver", "🍽️ you, ordering"). For places that show it whole; nothing where it's
@@ -336,6 +352,8 @@ export interface DrillPrice {
   /** f = a vendor, m = a driver. `ctx` says which ("🛒 vendor"). */
   spk: 'f' | 'm'
   ctx: string
+  /** The number word by word, each with its value (missing on older decks). */
+  words?: WordChip[]
   audio: string
   audioSlow: string
 }
