@@ -31,18 +31,24 @@ export function shuffle<T>(items: readonly T[], rng: Rng): T[] {
 
 export type Game = 'part' | 'packs' | 'prices'
 
-/** Beside the games: the new phrases a warm-up has shown him, and the sets Today has offered (lib/play/packs.ts). */
-type Kept = Game | 'shown' | 'today'
+/**
+ * Beside those: what each set has asked him and the new phrases a warm-up has shown him, the sets Today has offered (all three in
+ * lib/play/packs.ts), and the pairs of the ear drill.
+ */
+export type Kept = Game | 'asked' | 'shown' | 'today' | 'sounds'
 
-/** How many ids each game remembers. */
+/** How many ids each of them remembers... */
 export const LATELY_MAX = 60
+/** ...but for a list that marks what he has played, where a mark mustn't go again, and for what each of some sixty sets has asked. */
+const MORE: Partial<Record<Kept, number>> = { part: 200, asked: 600 }
+export const mostKept = (game: Kept): number => MORE[game] ?? LATELY_MAX
 const key = (game: Kept) => `kd-play-${game}`
 
 /** The ids this game used lately, the latest last. */
 export function lately(game: Kept): string[] {
   try {
     const ids: unknown = JSON.parse(localStorage.getItem(key(game)) ?? '[]')
-    return Array.isArray(ids) ? ids.filter((x): x is string => typeof x === 'string').slice(-LATELY_MAX) : []
+    return Array.isArray(ids) ? ids.filter((x): x is string => typeof x === 'string').slice(-mostKept(game)) : []
   } catch {
     return [] // storage off, or not ours
   }
@@ -52,7 +58,7 @@ export function lately(game: Kept): string[] {
 export function remember(game: Kept, ...ids: string[]): void {
   const kept = lately(game).filter((id) => !ids.includes(id))
   try {
-    localStorage.setItem(key(game), JSON.stringify([...kept, ...ids].slice(-LATELY_MAX)))
+    localStorage.setItem(key(game), JSON.stringify([...kept, ...ids].slice(-mostKept(game))))
   } catch {
     // Storage off: the next round may repeat some.
   }

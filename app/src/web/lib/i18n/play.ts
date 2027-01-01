@@ -2,9 +2,10 @@
 // English is the Khmer course's interface; km is the English course's (Khmer UI), where the sets are
 // for work and study more than for going out. See GLOSSARY.md.
 //
-// Words a game shares with the study screen come from there: "Play again", "They said", "You could
-// say", "Can’t load the sound" (study.faces), the your-turn card (study.dialogue), "Missed today"
-// (study.end), "Copy" and "Learn 6 of these next" (phrases), "Close" and "Done" (common).
+// Words a game shares with the study screen come from there: what a card asks and its big button (cards), "Not yet" and "Got it"
+// (study.rating, study.ratingOwn), "Undo" (study.topBar), "You could say", "Can’t load the sound" (study.faces), the your-turn card
+// (study.dialogue), "Copy" and "Learn 6 of these next" (phrases), "Close" and "Done" (common). The numbers and Sounds have their own
+// words in enapp.ts.
 const en = {
   /** The tiles on Today. A game's own title is the same word. */
   strip: {
@@ -18,16 +19,20 @@ const en = {
   },
   round: {
     progress: 'Progress',
-    /** What the two answers answer, for screen readers. */
+    /** What the two answers answer, for screen readers, where no card's head says it. */
     howDidItGo: 'How did it go?',
     next: 'Next',
+    /** These four: only in the browser tests of the old number drill. They go with it. */
     notYet: 'Not yet',
     hadIt: 'I had it',
-    /** The same after a line said to him: he had to understand it, not say it (one word in English, two in Khmer). */
     notYetMeaning: 'Not yet',
     hadMeaning: 'I had it',
     score: (right: number, total: number) => `${right} of ${total}`,
+    /** Above everything he missed, each to hear and to open. (The Khmer says "listen once more", as after a session.) */
+    missed: 'Missed',
+    /** The quiet button at the end: another round, or where he missed something only that. */
     again: 'Another round',
+    onlyThese: (n: number): string => (n === 1 ? 'Only this one again' : `Only these ${n} again`),
     /** Once at every end: a round is no review. */
     justForFun: 'Just for fun: your reviews don’t change.',
   },
@@ -36,6 +41,9 @@ const en = {
     yourLines: (n: number) => `${n} ${n === 1 ? 'line' : 'lines'} for you`,
     /** The button on a conversation's own page. */
     play: 'Play your part',
+    /** The list's two headings. The second is also what its check mark says to a screen reader. */
+    notPlayed: 'Not played yet',
+    played: 'Played',
     /** The end: hear it all once more. */
     whole: 'The whole conversation',
     again: 'Again',
@@ -45,10 +53,7 @@ const en = {
     where: 'Where are you headed?',
     met: (n: number, total: number) => `${n} of ${total} started`,
     warmUp: 'Warm up',
-    /** The end of its first half, where it only showed him new phrases, and the big button there: now it asks him. */
-    seen: (n: number): string => `You’ve seen ${n} new ${n === 1 ? 'phrase' : 'phrases'}.`,
-    sayThem: 'Now say them',
-    /** The end of a warm-up. */
+    /** The end of a warm-up, over the last lines of his that went well. */
     useOne: 'Go use one.',
     /** A set to copy from (Sweet texts): the next line. */
     another: 'Another',
@@ -75,12 +80,16 @@ const km: typeof en = {
     hadMeaning: 'ចាំបាន',
     // No-break spaces: a number stays with its words when the line wraps.
     score: (right, total) => `បាន\u00a0${right} ក្នុងចំណោម\u00a0${total}`,
+    missed: 'ស្តាប់ម្តងទៀត',
     again: 'លេងមួយជុំទៀត',
+    onlyThese: (n) => `សួរតែ\u00a0${n}\u00a0សំណួរនេះម្តងទៀត`,
     justForFun: 'គ្រាន់តែលេងកម្សាន្ត មិនរាប់ចូលក្នុងមេរៀនទេ។',
   },
   part: {
     yourLines: (n) => `អ្នកត្រូវនិយាយ ${n} ឃ្លា`,
     play: 'ហាត់សន្ទនានេះ',
+    notPlayed: 'មិនទាន់ហាត់',
+    played: 'ហាត់រួចហើយ',
     whole: 'ការសន្ទនាទាំងមូល',
     again: 'ម្តងទៀត',
     next: 'ការសន្ទនាបន្ទាប់',
@@ -89,8 +98,6 @@ const km: typeof en = {
     where: 'ត្រៀមខ្លួនសម្រាប់អី?',
     met: (n, total) => `បានចាប់ផ្តើម\u00a0${n}/${total}`,
     warmUp: 'ហាត់ត្រៀម',
-    seen: (n) => `បានស្តាប់ឃ្លាថ្មី ${n}\u00a0ឃ្លាហើយ។`,
-    sayThem: 'ឥឡូវសាកនិយាយមើល',
     useOne: 'យកមួយទៅនិយាយមើល។',
     another: 'ឃ្លាផ្សេង',
     phrases: 'ឃ្លាទាំងអស់',

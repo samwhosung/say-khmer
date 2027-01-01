@@ -1,14 +1,17 @@
 import type { Page } from '@playwright/test'
+import cards from '../../src/web/lib/i18n/cards'
 import common from '../../src/web/lib/i18n/common'
 import enapp from '../../src/web/lib/i18n/enapp'
 import intro from '../../src/web/lib/i18n/intro'
 import phrases from '../../src/web/lib/i18n/phrases'
 import play from '../../src/web/lib/i18n/play'
 import study from '../../src/web/lib/i18n/study'
-import { isDialogue, type Dialogue } from '../../src/shared/content'
+import { isDialogue, noteAudio, type Dialogue } from '../../src/shared/content'
 import { DEFAULT_SETTINGS } from '../../src/shared/api'
-import { packSounds, saidToHim, showsReply } from '../../src/web/lib/play/packs'
-import { deck, deckEn, expect, firstCards, noteById, ORIGIN, seedAnswers, start, storedEvents, test } from './helpers'
+import type { Met } from '../../src/web/lib/play/met'
+import { dealWarmUp, packSounds, saidToHim, type WarmUpStep } from '../../src/web/lib/play/packs'
+import { seeded } from '../../src/web/lib/play/round'
+import { deck, deckEn, expect, firstCards, noteById, ORIGIN, seedAnswers, SHOW, start, storedEvents, test } from './helpers'
 
 // Heading out (a set's page, Warm up, lines to send) and Your part.
 test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })
@@ -53,61 +56,208 @@ async function playThrough(page: Page, t = study.en.dialogue) {
   }).toPass({ timeout: 30_000 })
 }
 
-test('a set warms up in its order: what people say to hear, his lines to say, then the conversation', async ({ page }) => {
+/** What a round of the set is for somebody who has met these. With ten phrases at most there is nothing left to chance. */
+const dealt = (ids: string[], shown: string[] = [], asked: string[] = []): WarmUpStep[] => {
+  const seen = new Set(ids)
+  const met: Met = { seen, known: seen, notes: seen, hidden: new Set(), words: new Set() }
+  return dealWarmUp(deck, pack, met, { asked: asked.map((id) => `${pack.id}:${id}`), shown }, seeded(1))
+}
+/** Ten phrases of the set and its conversation, all met. */
+const ten = new Set([...said.slice(0, 3), ...his.slice(0, 7), talk])
+const tenIds = pack.notes.filter((id) => ten.has(noteById(id)))
+const warmUp = (page: Page) => page.getByRole('region', { name: 'Warm up' })
+const through = (page: Page) => warmUp(page).getByRole('progressbar')
+const undo = (page: Page) => page.getByRole('button', { name: study.en.topBar.undo, exact: true })
+/** What the head of a card asks. */
+const taskIs = (page: Page, s: WarmUpStep) => expect(warmUp(page).locator(`[data-task="${s.as === 'look' ? 'look' : isDialogue(s.note) ? 'talk' : s.kind}"]`)).toBeVisible()
+
+test('a set warms up in its order: the cards of study, then the conversation, then what to go and use', async ({ page }) => {
   await start(page)
-  // Nine phrases and the conversation (fewer, and it would show him new ones), answered in another order than the set's.
-  const some = new Set([...said.slice(0, 2), ...his.slice(0, 7), talk])
-  const notes = pack.notes.map(noteById).filter((n) => some.has(n))
-  await seedAnswers(page, listen(notes.map((n) => n.id)).reverse())
+  // Answered in another order than the set's.
+  await seedAnswers(page, listen([...tenIds].reverse()))
   const before = await storedEvents(page)
   await page.goto('/packs')
-  await page.getByRole('link', { name: `${pack.title} ${play.en.packs.met(10, pack.notes.length)}` }).click()
+  await page.getByRole('link', { name: `${pack.title} ${play.en.packs.met(11, pack.notes.length)}` }).click()
   await expect(heading(page, pack.title)).toBeVisible()
   await expect(page.getByRole('button', { name: /^Learn \d+ of these next$/ })).toBeVisible()
   await page.getByRole('button', { name: 'Warm up' }).click()
 
-  const round = page.getByRole('region', { name: 'Warm up' })
-  for (const [i, n] of notes.entries()) {
-    await expect(round.getByRole('progressbar')).toHaveAttribute('aria-valuenow', String(i))
-    if (isDialogue(n)) {
+  const round = warmUp(page)
+  const steps = dealt(tenIds)
+  expect(steps.map((s) => s.note.id)).toEqual(tenIds)
+  expect(new Set(steps.map((s) => s.as)).size).toBeGreaterThanOrEqual(3)
+  const flag = round.getByRole('button', { name: study.en.topBar.flag })
+  for (const [i, s] of steps.entries()) {
+    const n = s.note
+    await expect(through(page)).toHaveAttribute('aria-valuenow', String(i))
+    await expect(through(page)).toHaveAttribute('aria-valuemax', String(steps.length))
+    if (s.as === 'part') {
       await playThrough(page)
-      await bar(page, 'Next').click() // nothing to rate: it isn't one phrase
+      await expect(bar(page, 'Got it')).toHaveCount(0) // nothing to rate: it isn't one phrase
+      await bar(page, 'Next').click()
       continue
     }
-    if (saidToHim(pack, n)) {
+    await taskIs(page, s)
+    // The flag would give the answer away.
+    await expect(flag).toBeDisabled()
+    if (s.as === 'say') {
+      await expect(round.getByText(n.r, { exact: true })).toHaveCount(0)
+    } else {
       // By ear: nothing that gives the meaning away.
-      await expect(round.locator('[data-task="listen"]').getByText('What does it mean?')).toBeVisible()
       await expect(round.locator('svg[data-art]')).toHaveCount(0)
       await expect(round.getByText(n.en, { exact: true })).toHaveCount(0)
-    } else {
-      await expect(round.getByText(n.en, { exact: true })).toBeVisible()
-      await expect(round.getByText(n.r, { exact: true })).toHaveCount(0)
     }
-    await bar(page, saidToHim(pack, n) ? 'Show the meaning' : 'Show the Khmer').click()
+    await bar(page, cards.en.show[s.as as 'listen' | 'say' | 'reply']).click()
+    await expect(flag).toBeEnabled()
     await expect(round.getByText(n.r, { exact: true }).first()).toBeVisible()
-    await expect(round.getByText(n.en, { exact: true }).first()).toBeVisible()
+    if (s.as === 'reply') await expect(round.getByText(n.reply!.r, { exact: true }).first()).toBeVisible()
     // His answer, unless it is one of the next cards: that one asks him for it.
-    const reply = round.getByRole('region', { name: phrases.en.note.reply })
-    if (showsReply(pack, n, notes.slice(i + 1))) await expect(reply).toContainText(n.reply!.r)
-    else await expect(reply).toHaveCount(0)
-    await bar(page, i === 0 ? 'Not yet' : 'I had it').click()
+    if (s.keepsAnswer) await expect(round.getByText(phrases.en.note.reply, { exact: true })).toHaveCount(0)
+    await bar(page, i === 0 ? 'Not yet' : 'Got it').click()
   }
 
   await expect(heading(page, 'Go use one.')).toBeVisible()
-  await expect(page.getByText('8 of 9', { exact: true })).toBeVisible()
+  await expect(page.getByText('9 of 10', { exact: true })).toBeVisible()
   // The last two he says himself and had: one of them to go and use.
-  const own = notes.slice(1).filter((n) => !saidToHim(pack, n)).slice(-2)
-  for (const n of own) await expect(page.getByRole('button', { name: n.r, exact: true })).toBeVisible()
-  await expect(page.getByRole('region', { name: 'Missed today' }).getByRole('listitem')).toHaveCount(1)
-  await expect(page.getByRole('region', { name: 'Missed today' })).toContainText(notes[0].r)
+  const own = steps.slice(1).filter((s) => s.as === 'say').slice(-2)
+  for (const { note } of own) await expect(page.getByRole('button', { name: note.r, exact: true })).toBeVisible()
+  await expect(missed(page).getByRole('listitem')).toHaveCount(1)
+  await expect(missed(page)).toContainText(steps[0].note.r)
   await expect(page.getByText(play.en.round.justForFun)).toBeVisible()
+
+  // Only what he missed, and when nothing is left of that, another round.
+  await page.getByRole('button', { name: 'Only this one again' }).click()
+  await expect(through(page)).toHaveAttribute('aria-valuemax', '1')
+  await taskIs(page, steps[0])
+  await bar(page, SHOW).click()
+  await bar(page, 'Got it').click()
+  await expect(page.getByText('1 of 1', { exact: true })).toBeVisible()
+  await expect(missed(page)).toHaveCount(0)
   await page.getByRole('button', { name: 'Another round' }).click()
-  await expect(round.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0')
+  await expect(through(page)).toHaveAttribute('aria-valuenow', '0')
   await round.getByRole('button', { name: 'Close' }).click()
   await expect(page).toHaveURL(`${ORIGIN}/packs/${pack.id}`)
   await page.getByRole('button', { name: 'Back', exact: true }).click()
   await expect(page).toHaveURL(`${ORIGIN}/packs`)
   expect(await storedEvents(page)).toEqual(before)
+})
+const missed = (page: Page) => page.getByRole('region', { name: play.en.round.missed, exact: true })
+
+test('a double tap on an answer never rates the next card too, nor does one that shows it', async ({ page }) => {
+  await start(page)
+  await seedAnswers(page, listen(tenIds))
+  await page.goto(`/packs/${pack.id}/warm-up`)
+  // The page makes both taps itself, where the thumb is: sent from here, the second can come late on a busy computer.
+  const twice = (name: string, gap: number) =>
+    bar(page, name).evaluate(async (el, gap) => {
+      const box = el.getBoundingClientRect()
+      const [clientX, clientY] = [box.x + box.width / 2, box.y + box.height / 2]
+      const tap = (detail: number) => document.elementFromPoint(clientX, clientY)!.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX, clientY, detail }))
+      tap(1)
+      if (gap) await new Promise((r) => setTimeout(r, gap))
+      tap(2)
+    }, gap)
+  for (const [i, gap] of [0, 30, 90, 200].entries()) {
+    await expect(bar(page, SHOW)).not.toHaveAttribute('aria-disabled')
+    await twice(SHOW, gap)
+    await expect(bar(page, 'Got it')).toBeVisible()
+    await expect(through(page)).toHaveAttribute('aria-valuenow', String(i))
+    await expect(bar(page, 'Got it')).not.toHaveAttribute('aria-disabled')
+    await twice(i % 2 ? 'Got it' : 'Not yet', gap)
+    // The next card, still with its question.
+    await expect(bar(page, SHOW)).toBeVisible()
+    await page.waitForTimeout(450)
+    await expect(through(page)).toHaveAttribute('aria-valuenow', String(i + 1))
+    await expect(bar(page, SHOW)).toBeVisible()
+  }
+})
+
+test('Undo takes back the last answer, in the middle and from the end', async ({ page }) => {
+  await start(page)
+  await seedAnswers(page, listen(tenIds))
+  await page.goto(`/packs/${pack.id}/warm-up`)
+  const steps = dealt(tenIds)
+  const asks = steps.filter((s) => s.as !== 'part').length
+  await expect(undo(page)).toBeDisabled()
+  const answer = async (name: string) => {
+    await bar(page, SHOW).click()
+    await bar(page, name).click()
+  }
+  await answer('Not yet')
+  await undo(page).click()
+  // Its question again, and nothing else to take back.
+  await expect(through(page)).toHaveAttribute('aria-valuenow', '0')
+  await taskIs(page, steps[0])
+  await expect(undo(page)).toBeDisabled()
+  for (let i = 0; i < asks; i++) await answer('Got it')
+  await playThrough(page)
+  await bar(page, 'Next').click()
+  await expect(page.getByText(`${asks} of ${asks}`, { exact: true })).toBeVisible()
+
+  // From the end: the last thing he answered, and the conversation isn't played a second time.
+  await undo(page).click()
+  await taskIs(page, steps[asks - 1])
+  await answer('Not yet')
+  await expect(page.getByText(`${asks - 1} of ${asks}`, { exact: true })).toBeVisible()
+  await expect(missed(page)).toContainText(steps[asks - 1].note.r)
+  await page.keyboard.press('u')
+  await taskIs(page, steps[asks - 1])
+})
+
+test('a help marks Not yet, also after Undo, and a tap on a word leads nowhere', async ({ page }) => {
+  await start(page)
+  await seedAnswers(page, listen(tenIds))
+  await page.goto(`/packs/${pack.id}/warm-up`)
+  const steps = dealt(tenIds)
+  const at = steps.findIndex((s) => s.as === 'reply')
+  for (let i = 0; i < at; i++) {
+    await bar(page, SHOW).click()
+    await bar(page, 'Got it').click()
+  }
+  await taskIs(page, steps[at])
+  await page.getByRole('button', { name: study.en.faces.showTheirs }).click()
+  await bar(page, SHOW).click()
+  await expect(bar(page, 'Not yet')).toHaveClass(/ring-2/)
+  await bar(page, 'Got it').click()
+  await undo(page).click()
+  await bar(page, SHOW).click()
+  await expect(bar(page, 'Not yet')).toHaveClass(/ring-2/)
+
+  // A word opens its sheet over the round, which waits behind it.
+  const { pathname } = new URL(page.url())
+  await page.locator('main').getByRole('button', { name: steps[at].note.r, exact: true }).click()
+  const word = steps[at].note.words[0]
+  await page.locator('main').getByRole('button', { name: new RegExp(`^${word.r}\\b`) }).last().click()
+  const sheet = page.getByRole('dialog')
+  await expect(sheet).toBeVisible()
+  await expect(sheet.getByRole('link')).toHaveCount(0)
+  await page.keyboard.press('2')
+  await sheet.getByRole('button', { name: 'Close' }).click()
+  await expect(through(page)).toHaveAttribute('aria-valuenow', String(at))
+  expect(new URL(page.url()).pathname + new URL(page.url()).search).toBe(pathname)
+})
+
+test('everything he missed stands at the end, and Done is in sight on the smallest phones', async ({ page }) => {
+  await start(page)
+  await seedAnswers(page, listen(tenIds.filter((id) => id !== talk.id)))
+  await page.goto(`/packs/${pack.id}/warm-up`)
+  const steps = dealt(tenIds.filter((id) => id !== talk.id))
+  for (const s of steps.filter((x) => !isDialogue(x.note))) {
+    await taskIs(page, s)
+    await bar(page, SHOW).click()
+    await bar(page, 'Not yet').click()
+  }
+  // The conversation, which he hasn't met, is one to listen to, with nothing to rate.
+  await taskIs(page, steps.at(-1)!)
+  await bar(page, SHOW).click()
+  await expect(bar(page, 'Got it')).toHaveCount(0)
+  await bar(page, 'Next').click()
+  await expect(heading(page, '0 of 10')).toBeVisible()
+  await expect(missed(page).getByRole('listitem')).toHaveCount(10)
+  for (const [width, height] of [[390, 844], [320, 568], [277, 492], [740, 360]]) {
+    await page.setViewportSize({ width, height })
+    for (const name of ['Done', 'Only these 10 again']) await expect(page.getByRole('button', { name, exact: true })).toBeInViewport({ ratio: 1 })
+  }
 })
 
 test('a double tap on the way out goes back one screen, not two', async ({ page }) => {
@@ -178,10 +328,11 @@ test('with automatic sound off, nothing plays until he taps', async ({ page }) =
       }),
     { ...DEFAULT_SETTINGS, autoplay: false },
   )
-  await seedAnswers(page, listen(pack.notes))
+  // The first of these is said to him.
+  await seedAnswers(page, listen([...said, ...his].slice(0, 10).map((n) => n.id)))
   await page.goto(`/packs/${pack.id}/warm-up`)
-  const round = page.getByRole('region', { name: 'Warm up' })
-  await expect(round.locator('[data-task="listen"]').getByText('What does it mean?')).toBeVisible()
+  const round = warmUp(page)
+  await expect(round.locator('[data-task="listen"], [data-task="reply"]')).toBeVisible()
   await page.waitForTimeout(500)
   expect(await sound(page)).toEqual({ plays: 0, playing: false })
   await round.getByRole('button', { name: study.en.faces.playAgain, exact: true }).click()
@@ -189,12 +340,12 @@ test('with automatic sound off, nothing plays until he taps', async ({ page }) =
   // Nor does a line of his own as it's shown.
   const show = bar(page, 'Show the Khmer')
   for (let i = 0; i < pack.notes.length && !(await show.isVisible()); i++) {
-    await bar(page, 'Show the meaning').click()
-    await bar(page, 'I had it').click()
-    await expect(show.or(bar(page, 'Show the meaning'))).toBeVisible()
+    await bar(page, SHOW).click()
+    await bar(page, 'Got it').click()
+    await expect(bar(page, SHOW)).toBeVisible()
   }
   await show.click()
-  await expect(bar(page, 'I had it')).toBeVisible()
+  await expect(bar(page, 'Got it')).toBeVisible()
   await page.waitForTimeout(500)
   expect((await sound(page)).plays).toBe(1)
 
@@ -213,56 +364,59 @@ test('with automatic sound off, nothing plays until he taps', async ({ page }) =
   expect(await sound(page)).toEqual({ plays, playing: false })
 })
 
-test('a set helps a newcomer on the first evening: its phrases are shown to him, then asked', async ({ page }) => {
+test('a set helps a newcomer on the first evening: five of its phrases are shown, then asked, and the next time come others', async ({ page }) => {
   await start(page)
-  await page.goto('/phrases')
-  await page.getByRole('link', { name: /^Phrases by situation/ }).click()
   await page.goto(`/packs/${pack.id}`)
-  await page.getByRole('button', { name: 'Warm up' }).click()
-  // Ten to hear and repeat, with nothing to answer.
-  const next = page.locator('footer').getByRole('button', { name: /^Next/ })
-  for (let i = 0; i < 10; i++) {
-    await expect(page.locator('[data-task="look"]')).toBeVisible()
-    await expect(bar(page, 'I had it')).toHaveCount(0)
-    await next.click()
-  }
-  // The first half: no score, and the big button goes on to the second.
-  await expect(heading(page, play.en.packs.seen(10))).toBeVisible()
-  await expect(page.getByText(/^\d+ of \d+$/)).toHaveCount(0)
-  // Only shown so far, not asked: this set isn't behind him yet.
   const warmed = () => page.evaluate(() => localStorage.getItem('kd-play-packs') ?? '')
+  const play = async (steps: WarmUpStep[]) => {
+    for (const [i, s] of steps.entries()) {
+      await expect(through(page)).toHaveAttribute('aria-valuenow', String(i))
+      await taskIs(page, s)
+      if (s.as === 'look') {
+        // To hear and repeat, with nothing to answer. What only others say has the gray head of theirs.
+        await expect(bar(page, 'Got it')).toHaveCount(0)
+        await expect(page.locator('[data-task="look"]')).toHaveAttribute('data-tone', s.note.dir === 'L' ? 'theirs' : 'given')
+        await expect(warmUp(page).getByText(s.note.r, { exact: true }).first()).toBeVisible()
+        await bar(page, 'Next').click()
+        continue
+      }
+      await bar(page, SHOW).click()
+      await bar(page, isDialogue(s.note) ? 'Next' : 'Got it').click()
+    }
+  }
+  await page.getByRole('button', { name: 'Warm up' }).click()
+  const first = dealt([])
+  expect(first.filter((s) => s.as === 'look')).toHaveLength(5)
+  // He closes it in the middle: this set isn't behind him yet, and nothing he has seen is shown as new again.
+  await play(first.slice(0, 4))
+  await page.getByRole('button', { name: 'Close' }).click()
   expect(await warmed()).not.toContain(pack.id)
-  // He leaves here and comes back another time: now they're asked, not shown as new again.
-  await page.getByRole('button', { name: common.en.done, exact: true }).click()
   await page.reload()
   await page.getByRole('button', { name: 'Warm up' }).click()
-  await bar(page, 'Show').click()
-  for (let i = 0; i < 10; i++) {
-    if (i) await bar(page, 'Show').click()
-    await bar(page, 'I had it').click()
-  }
-  await expect(page.getByText('10 of 10', { exact: true })).toBeVisible()
+  const shown = first.slice(0, 4).filter((s) => s.as === 'look').map((s) => s.note.id)
+  const asked = first.slice(0, 5).filter((s) => s.as !== 'look').map((s) => s.note.id)
+  const second = dealt([], shown, asked)
+  expect(second.filter((s) => s.as === 'look' && shown.includes(s.note.id))).toEqual([])
+  await play(second)
+  const n = second.filter((s) => s.as !== 'look' && !isDialogue(s.note)).length
+  await expect(page.getByText(`${n} of ${n}`, { exact: true })).toBeVisible()
   expect(await warmed()).toContain(pack.id)
   expect(await storedEvents(page)).toEqual([]) // a game, no review
 })
 
-test('the first half of a warm-up leads straight on to the second', async ({ page }) => {
+test('a set he has opened has all its sounds without a signal, slow ones too, and says which lines he hears', async ({ page, context }) => {
   await start(page)
-  await page.goto(`/packs/${pack.id}/warm-up`)
-  for (let i = 0; i < 10; i++) await bar(page, 'Next').click()
-  await page.getByRole('button', { name: play.en.packs.sayThem }).click()
-  for (let i = 0; i < 10; i++) {
-    await bar(page, 'Show').click()
-    await bar(page, i ? 'I had it' : 'Not yet').click()
-  }
-  await expect(page.getByText('9 of 10', { exact: true })).toBeVisible()
-})
-
-test('a set he has opened has its sounds without a signal, and says which lines he hears', async ({ page, context }) => {
-  await start(page)
+  await seedAnswers(page, listen(tenIds))
   await page.goto(`/packs/${pack.id}`)
   const saved = () => page.evaluate(async () => (await (await caches.open('kd-audio')).keys()).map((r) => r.url.split('/').at(-1)!))
-  await expect.poll(async () => { const has = await saved(); return packSounds(deck, pack).filter((f) => !has.includes(f)) }, { timeout: 30_000 }).toEqual([])
+  const needs = new Set(packSounds(deck, pack))
+  for (const n of pack.notes.map(noteById)) {
+    if (isDialogue(n)) for (const l of n.lines) needs.add(l.audioSlow)
+    else needs.add(noteAudio(n, saidToHim(pack, n) ? 'listen' : 'say').slow)
+  }
+  await expect.poll(async () => { const has = await saved(); return [...needs].filter((f) => !has.includes(f)) }, { timeout: 30_000 }).toEqual([])
+  // Single words come last.
+  await expect.poll(async () => { const n = (await saved()).length; await page.waitForTimeout(700); return (await saved()).length - n }, { timeout: 30_000 }).toBe(0)
   const row = (id: string) => page.locator(`li[data-note-id="${id}"]`)
   await expect(row(said[0].id)).toContainText('you hear')
   await expect(row(said[0].id)).toContainText(`${study.en.faces.youCouldSay}: ${said[0].reply!.r}`)
@@ -271,6 +425,20 @@ test('a set he has opened has its sounds without a signal, and says which lines 
   await row(said[0].id).getByRole('button').click()
   await page.waitForTimeout(700)
   await expect(page.getByText(/isn’t saved on your device/)).toHaveCount(0)
+
+  // And so does the round.
+  const silent = page.getByText(study.en.faces.noSoundOffline)
+  await page.getByRole('button', { name: 'Warm up' }).click()
+  for (const s of dealt(tenIds).filter((x) => x.as !== 'part')) {
+    await taskIs(page, s)
+    if (s.as !== 'say') await warmUp(page).getByRole('button', { name: 'slow' }).first().click()
+    await bar(page, SHOW).click()
+    await warmUp(page).getByRole('button', { name: /slow/ }).last().click()
+    await page.waitForTimeout(150)
+    await expect(silent).toHaveCount(0)
+    await bar(page, 'Got it').click()
+  }
+  await expect(silent).toHaveCount(0)
 })
 
 test('the number drill opened from a set leads back to it, also after another kind of number', async ({ page }) => {
@@ -345,7 +513,15 @@ test('Sweet texts: one line at a time, to copy into a chat', async ({ page, cont
     const note = notes.find((n) => n.km === script)!
     seen.push(note.id)
     if (i === 0) {
-      await expect(card.getByText(note.r, { exact: true })).toBeVisible()
+      const phrase = card.getByRole('button', { name: note.r, exact: true })
+      await expect(phrase).toBeVisible()
+      // A phrase like any other: its words open, and a word its sheet, which Back closes.
+      await phrase.click()
+      await card.getByRole('button', { name: new RegExp(`^${note.words[0].r}\\b`) }).last().click()
+      await expect(page.getByRole('dialog')).toBeVisible()
+      await page.goBack()
+      await expect(page.getByRole('dialog')).toHaveCount(0)
+      await expect(card.locator('[lang=km]')).toHaveCount(1)
       await card.getByRole('button', { name: 'Copy' }).click()
       await expect(card.getByRole('button', { name: 'Copied' })).toBeVisible()
       expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(note.km)
@@ -368,7 +544,7 @@ test('Sweet texts: one line at a time, to copy into a chat', async ({ page, cont
   await expect(card.getByRole('button', { name: 'Can’t copy' })).toBeVisible()
 
   // The next line comes up in silence: he mustn't hear the last one under it.
-  await card.getByRole('button', { name: common.en.playAudio, exact: true }).click()
+  await card.getByRole('button', { name: /^Play / }).click()
   await expect.poll(async () => (await sound(page)).playing).toBe(true)
   await card.getByRole('button', { name: 'Another' }).click()
   expect((await sound(page)).playing).toBe(false)

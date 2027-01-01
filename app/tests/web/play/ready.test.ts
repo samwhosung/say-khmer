@@ -5,7 +5,7 @@ import type { Deck, Note } from '@shared/content'
 import { withoutAdult } from '@web/lib/adult'
 import { isReady, type PlayData } from '@web/lib/play/data'
 import { metFrom, type Met } from '@web/lib/play/met'
-import { packProgress, warmUpNotes } from '@web/lib/play/packs'
+import { canWarmUp, packProgress } from '@web/lib/play/packs'
 import { conversations, hasPart, readyPart } from '@web/lib/play/part'
 import { computeStates } from '@web/lib/scheduler'
 import { deck as fixture, deckWithDialogue, dialogue, withLevels } from '../fixtures/deck'
@@ -80,10 +80,10 @@ describe('Heading out', () => {
   const pack = { id: 'out', emoji: '', title: '', blurb: '', cover: 'n0', notes: ['n3', 'gone', 'n1', 'n2'] }
   const deck = withNotes(phrases(5), { packs: [pack] })
 
-  it('keeps the set’s order; a hidden phrase counts as met but isn’t warmed up', () => {
+  it('is open as soon as the deck has sets; a hidden phrase counts as met', () => {
     const m = met(deck, [event('n1:listen'), event('n3:listen'), event('n2:listen'), event('n2:say', 'suspend')])
     expect(packProgress(deck, pack, m)).toEqual({ met: 3, total: 3 })
-    expect(warmUpNotes(deck, pack, m).map((n) => n.id)).toEqual(['n3', 'n1'])
+    expect(canWarmUp(deck, pack, m)).toBe(true)
     expect(isReady.packs({ deck, met: m })).toBe(true)
     expect(isReady.packs({ deck: fixture, met: m })).toBe(false)
   })

@@ -3,8 +3,9 @@ import { describe, expect, it } from 'vitest'
 import { isDialogue, type Deck, type Dialogue, type Note, type Pack } from '@shared/content'
 import type { Met } from '@web/lib/play/met'
 import { drillSets } from '@web/lib/drill'
-import { canWarmUp, nextSet, offeredOn, PACK_DRILL, packSounds, saidToHim, showsReply, WARM_UP, warmedUp, warmUpNotes } from '@web/lib/play/packs'
+import { askedIn, ASKED_AFTER, canWarmUp, dealWarmUp, NEW_MAX, nextSet, offeredOn, PACK_DRILL, packSounds, saidToHim, sideOf, WARM_UP, warmedUp } from '@web/lib/play/packs'
 import { freshest, nextConversation } from '@web/lib/play/part'
+import { seeded } from '@web/lib/play/round'
 import { deck as fixture, dialogue } from '../fixtures/deck'
 
 const met = (ids: string[]): Met => ({ seen: new Set(ids), known: new Set(ids), notes: new Set(ids), words: new Set(), hidden: new Set() })
@@ -37,42 +38,82 @@ describe('Warm up', () => {
     expect(saidToHim(set([ready]), ready)).toBe(true)
   })
 
-  it('shows what he could say, unless he’s about to be asked for it', () => {
-    const asked = phrase('how-old', { reply: { ...reply, noteId: 'im-forty' }, practice: { reply: 3 } })
-    const pack = set([])
-    expect(showsReply(pack, asked, [phrase('x')])).toBe(true)
-    expect(showsReply(pack, asked, [phrase('x'), phrase('im-forty')])).toBe(false)
-    // An answer that is no phrase of its own never comes up as one.
-    expect(showsReply(pack, phrase('q', { reply, practice: { reply: 3 } }), [phrase('x')])).toBe(true)
-    // Not under his own lines, and never what they answer him.
-    expect(showsReply(pack, phrase('his', { dir: 'S', reply: { ...reply, by: 'them' } }), [])).toBe(false)
-    expect(showsReply(set([], { hear: ['h'] }), phrase('h', { dir: 'LS', reply: { ...reply, by: 'them' } }), [])).toBe(false)
-  })
-
-  it('takes a conversation only if it has a role for him', () => {
-    const notes = [phrase('a'), conversation('dlg-listen', false), conversation('dlg-role')]
-    const pack = set(notes)
-    const deck: Deck = { ...fixture, notes, packs: [pack] }
-    expect(warmUpNotes(deck, pack, met(pack.notes)).map((n) => n.id)).toEqual(['a', 'dlg-role'])
-  })
-
-  it('a newcomer gets the set’s first ten, and whoever has met some gets those with the next ones beside them', () => {
-    const notes = [...Array.from({ length: 14 }, (_, i) => phrase(`n${i}`)), conversation('dlg-role')]
-    const pack = set(notes)
-    const deck: Deck = { ...fixture, notes, packs: [pack] }
-    const warm = (m: Met) => warmUpNotes(deck, pack, m).map((n) => n.id)
-    expect(warm(met([]))).toEqual(notes.slice(0, WARM_UP).map((n) => n.id))
-    // In the set's order; the conversation only once he has met it, a phrase he hid never.
-    expect(warm(met(['n12', 'dlg-role']))).toEqual([...notes.slice(0, 8).map((n) => n.id), 'n12', 'dlg-role'])
-    expect(warm({ ...met([]), hidden: new Set(['n0']) })[0]).toBe('n1')
-    // Enough of his own: only those.
-    const own = notes.slice(3, 14).map((n) => n.id)
-    expect(warm(met(own))).toEqual(own)
-  })
-
   it('is there from the first day, but never for lines to send', () => {
-    expect(canWarmUp(set([]), [phrase('a')])).toBe(true)
-    expect(canWarmUp(set([], { send: true }), [phrase('a')])).toBe(false)
+    const notes = [phrase('a')]
+    const there = (pack: Pack, m = met([])) => canWarmUp({ ...fixture, notes, packs: [pack] }, pack, m)
+    expect(there(set(notes))).toBe(true)
+    expect(there(set(notes, { send: true }))).toBe(false)
+    expect(there(set(notes), { ...met([]), hidden: new Set(['a']) })).toBe(false)
+  })
+})
+
+describe('a round of Warm up', () => {
+  /** "look:n1", "say:n1"…, as dealt. */
+  const deal = (notes: Note[], m: Met, { asked = [], shown = [], seed = 1, more = {} }: { asked?: string[]; shown?: string[]; seed?: number; more?: Partial<Pack> } = {}) => {
+    const pack = set(notes, more)
+    return dealWarmUp({ ...fixture, notes, packs: [pack] }, pack, m, { asked, shown }, seeded(seed))
+  }
+  const names = (steps: ReturnType<typeof deal>) => steps.map((s) => `${s.as}:${s.note.id}`)
+  const twenty = Array.from({ length: 20 }, (_, i) => phrase(`n${i}`, { r: `n${i}`, dir: 'S', reply: undefined, practice: undefined }))
+  const idsOf = (notes: Note[]) => notes.map((n) => n.id)
+  const askedOf = (steps: ReturnType<typeof deal>) => steps.filter((s) => s.as !== 'look').map((s) => s.note.id)
+
+  it('at most ten phrases, in the set’s order; the same seed deals the same round', () => {
+    const all = met(idsOf(twenty))
+    const round = deal(twenty, all)
+    expect(round).toHaveLength(WARM_UP)
+    const places = askedOf(round).map((id) => idsOf(twenty).indexOf(id))
+    expect(places).toEqual([...places].sort((a, b) => a - b))
+    expect(names(deal(twenty, all))).toEqual(names(round))
+    expect(names(deal(twenty, all, { seed: 2 }))).not.toEqual(names(round))
+  })
+
+  it('a newcomer gets the set’s first five, each shown, then asked three cards on or last', () => {
+    expect(names(deal(twenty, met([])))).toEqual(['look:n0', 'look:n1', 'look:n2', 'say:n0', 'look:n3', 'say:n1', 'look:n4', 'say:n2', 'say:n3', 'say:n4'])
+    // Among phrases he knows, too.
+    const mixed = deal(twenty.slice(0, 9), met(['n0', 'n2', 'n4', 'n5', 'n6', 'n8']))
+    expect(names(mixed)).toEqual(['say:n0', 'look:n1', 'say:n2', 'look:n3', 'say:n1', 'say:n4', 'say:n3', 'say:n5', 'say:n6', 'look:n7', 'say:n8', 'say:n7'])
+  })
+
+  it('the next round brings the others first, then those asked longest ago', () => {
+    const all = met(idsOf(twenty))
+    const pack = set(twenty)
+    const first = askedOf(deal(twenty, all))
+    const second = askedOf(deal(twenty, all, { asked: first.map((id) => `${pack.id}:${id}`), seed: 2 }))
+    expect(second.filter((id) => first.includes(id))).toEqual([])
+    // Closed in the middle: only what it has asked comes later. What another set asked doesn't count.
+    const closed = first.slice(0, 4)
+    const next = askedOf(deal(twenty.slice(0, 12), met(idsOf(twenty.slice(0, 12))), { asked: ['p:n3', 'p:n1', 'p:n2', 'other:n5'] }))
+    expect(next).toEqual(idsOf(twenty.slice(0, 12)).filter((id) => !['n1', 'n2'].includes(id)))
+    expect(closed).toHaveLength(4)
+  })
+
+  it('a phrase it has shown him is asked the next time, not shown as new again', () => {
+    expect(names(deal(twenty.slice(0, 2), met([]), { shown: ['n0'] }))).toEqual(['say:n0', 'look:n1', 'say:n1'])
+  })
+
+  it('a hidden phrase stays out', () => {
+    expect(askedOf(deal(twenty.slice(0, 3), { ...met(['n0', 'n1', 'n2']), hidden: new Set(['n1']) }))).toEqual(['n0', 'n2'])
+  })
+
+  it('a line said to him: he answers it once he has met it; he understands it if it’s new, its card rests, or his answer is still to come', () => {
+    const q = (id: string, more: Partial<NonNullable<Note['reply']>> = {}) => phrase(id, { r: id, dir: 'LS', reply: { ...reply, ...more }, practice: { reply: 3 } })
+    const notes = [q('open'), q('rests', { rest: true }), q('comes', { noteId: 'his' }), q('same-words', { r: 'his' }), phrase('hears', { r: 'hears', dir: 'L', reply: undefined }), phrase('his', { r: 'his', dir: 'S', reply: undefined })]
+    const round = deal(notes, met(idsOf(notes)))
+    expect(names(round)).toEqual(['reply:open', 'listen:rests', 'listen:comes', 'listen:same-words', 'listen:hears', 'say:his'])
+    // That answer isn't shown to him on the way either.
+    expect(round.filter((s) => s.keepsAnswer).map((s) => s.note.id)).toEqual(['comes', 'same-words'])
+    expect(names(deal([q('open')], met([])))).toEqual(['look:open', 'listen:open'])
+    // What they answer him is no answer of his.
+    expect(names(deal([phrase('h', { dir: 'LS', reply: { ...reply, by: 'them' } })], met(['h']), { more: { hear: ['h'] } }))).toEqual(['listen:h'])
+  })
+
+  it('the conversation is last: his part where he has met it, otherwise to listen to', () => {
+    const notes = [conversation('dlg-role'), phrase('a', { reply: undefined, practice: undefined, dir: 'S' })]
+    expect(names(deal(notes, met(['a', 'dlg-role'])))).toEqual(['say:a', 'part:dlg-role'])
+    expect(names(deal(notes, met(['a'])))).toEqual(['say:a', 'listen:dlg-role'])
+    expect(names(deal([conversation('dlg-listen', false), notes[1]], met(['a', 'dlg-listen'])))).toEqual(['say:a', 'listen:dlg-listen'])
+    expect(names(deal(notes, { ...met(['a']), hidden: new Set(['dlg-role']) }))).toEqual(['say:a'])
   })
 })
 
@@ -186,26 +227,51 @@ describe('the built sets', () => {
     expect(texts.filter(isDialogue)).toEqual([])
   })
 
-  it.runIf(deck?.packs)('every set can be warmed up once he has met it, and each has both sides', () => {
-    const all = met(deck!.notes.map((n) => n.id))
-    for (const pack of deck!.packs!.filter((p) => !p.send)) {
-      const notes = warmUpNotes(deck!, pack, all)
-      expect(notes, pack.id).toHaveLength(pack.notes.length)
-      expect(new Set(notes.map((n) => saidToHim(pack, n))).size, pack.id).toBe(2)
+  // Every set of both apps, for a newcomer, for somebody in the middle of it and for whoever has met all of it, three rounds each.
+  it.runIf(deck?.packs && deckEn?.packs)('every round of every set keeps the rules', () => {
+    for (const d of [deck!, deckEn!]) {
+      for (const pack of d.packs!.filter((p) => !p.send)) {
+        const inSet = pack.notes.map((id) => d.notes.find((n) => n.id === id)!)
+        for (const m of [met([]), met(pack.notes.filter((_, i) => i % 3 === 0)), met(pack.notes)]) {
+          const asked: string[] = []
+          const shown: string[] = []
+          const askedYet = new Set<string>()
+          for (const seed of [1, 2, 3]) {
+            const at = `${pack.id}, round ${seed}`
+            const round = dealWarmUp(d, pack, m, { asked, shown }, seeded(seed))
+            const looks = round.filter((s) => s.as === 'look')
+            const asks = round.filter((s) => s.as !== 'look' && !isDialogue(s.note))
+            const isNew = new Set(looks.map((s) => s.note.id))
+            expect(asks.length, at).toBeLessThanOrEqual(WARM_UP)
+            expect(looks.length, at).toBeLessThanOrEqual(NEW_MAX)
+            expect(new Set(asks.map((s) => s.note.id)).size, at).toBe(asks.length)
+            // As each comes up for the first time.
+            const places = [...new Set(round.map((s) => s.note))].map((n) => inSet.indexOf(n))
+            expect(places, at).toEqual([...places].sort((a, b) => a - b))
+            const last = asks.at(-1)
+            for (const s of looks) {
+              const from = round.indexOf(s)
+              const to = round.findIndex((x) => x.as !== 'look' && x.note === s.note)
+              expect(to - from >= ASKED_AFTER || (to > from && round.slice(to).every((x) => x === last || isNew.has(x.note.id) || isDialogue(x.note))), `${at}: ${s.note.id}`).toBe(true)
+            }
+            round.forEach((s, i) => {
+              if (isDialogue(s.note)) return expect(i, at).toBe(round.length - 1)
+              // The set alone says whose line it is.
+              expect(s.kind === 'say' ? 'say' : 'listen', at).toBe(sideOf(pack, s.note))
+              if (s.as === 'reply') expect(m.seen.has(s.note.id) && !s.note.reply!.rest, at).toBe(true)
+              if (!s.keepsAnswer && s.note.reply) expect(round.slice(i + 1).map((x) => x.note.r), `${at}: ${s.note.id}`).not.toContain(s.note.reply.r)
+            })
+            // What this set hasn't asked comes before anything a second time.
+            const second = asks.filter((s) => askedYet.has(s.note.id))
+            if (second.length && asks.length === WARM_UP) {
+              const left = inSet.filter((n) => !isDialogue(n) && !askedYet.has(n.id) && !asks.some((s) => s.note === n))
+              expect(left.length === 0 || looks.length === NEW_MAX, at).toBe(true)
+            }
+            for (const s of asks) askedYet.add(s.note.id), asked.push(askedIn(pack, s.note))
+            shown.push(...isNew)
+          }
+        }
+      }
     }
-  })
-
-  it.runIf(deck?.packs)('no answer shown is one he’s still going to be asked for', () => {
-    const all = met(deck!.notes.map((n) => n.id))
-    let shown = 0
-    for (const pack of deck!.packs!.filter((p) => !p.send)) {
-      const notes = warmUpNotes(deck!, pack, all)
-      notes.forEach((n, i) => {
-        if (!showsReply(pack, n, notes.slice(i + 1))) return
-        shown++
-        expect(notes.slice(i + 1).map((l) => l.km), `${pack.id}: ${n.id}`).not.toContain(n.reply!.km)
-      })
-    }
-    expect(shown).toBeGreaterThan(0)
   })
 })

@@ -1,13 +1,11 @@
 // Heading out: the sets of phrases for one occasion.
-import { dialogueAudio, isDialogue, noteAudio, phrasebookSide, type Deck, type Note, type Pack } from '@shared/content'
+import { dialogueAudio, isDialogue, noteAudio, phrasebookSide, type CardKind, type Deck, type Note, type Pack } from '@shared/content'
 import { getNote } from '../content'
 import type { DrillSet } from '../drill'
 import type { Met } from './met'
 import { hasPart } from './part'
+import { freshFirst, type Rng } from './round'
 import { pickedTopics } from '../topics'
-
-/** A warm-up has at least this many phrases, if the set does: where he has met fewer, the next ones are shown to him first. */
-export const WARM_UP = 10
 
 export const findPack = (deck: Deck, id: string | undefined): Pack | undefined => deck.packs?.find((p) => p.id === id)
 
@@ -20,19 +18,8 @@ export function packProgress(deck: Deck, pack: Pack, met: Met): { met: number; t
   return { met: notes.filter((n) => met.seen.has(n.id)).length, total: notes.length }
 }
 
-/**
- * What Warm up goes through, in the set's order: what he has met, and where that's little, its next phrases too, so that
- * a set helps on the first evening. Hidden phrases stay out, conversations he hasn't met or without a role for him too.
- */
-export function warmUpNotes(deck: Deck, pack: Pack, met: Met): Note[] {
-  const notes = packNotes(deck, pack).filter((n) => !met.hidden.has(n.id))
-  const known = notes.filter((n) => met.notes.has(n.id) && (!isDialogue(n) || hasPart(n)))
-  const more = notes.filter((n) => !met.seen.has(n.id) && !isDialogue(n)).slice(0, Math.max(0, WARM_UP - known.length))
-  return notes.filter((n) => known.includes(n) || more.includes(n))
-}
-
 /** Lines to send are picked and copied, not warmed up. */
-export const canWarmUp = (pack: Pack, warm: readonly Note[]): boolean => !pack.send && warm.length > 0
+export const canWarmUp = (deck: Deck, pack: Pack, met: Met): boolean => !pack.send && packNotes(deck, pack).some((n) => !isDialogue(n) && !met.hidden.has(n.id))
 
 /** What `remember` keeps of a set he has warmed up (beside the lines of a set to send). */
 export const warmedUp = (pack: Pack): string => `pack:${pack.id}`
@@ -79,14 +66,74 @@ export function nextSet(deck: Deck, topics: readonly string[] | undefined, met: 
 export const saidToHim = (pack: Pack, n: Note): boolean =>
   !pack.say?.includes(n.id) && (!n.dir.includes('S') || n.practice?.reply !== undefined || !!pack.hear?.includes(n.id))
 
-/**
- * Whether a line said to him shows an answer of his ("You could say"). Not when that is a phrase still
- * to come in this round: he'd read the answer right before being asked for it.
- */
-export const showsReply = (pack: Pack, n: Note, later: readonly Note[]): boolean =>
-  saidToHim(pack, n) && !!n.reply && n.reply.by !== 'them' && !later.some((l) => l.id === n.reply!.noteId)
+/** Whose turn that makes it, and so whose voice. */
+export const sideOf = (pack: Pack, n: Note): 'listen' | 'say' => (saidToHim(pack, n) ? 'listen' : 'say')
 
-/** What its page and its warm-up play, at normal speed: about 30 small clips, saved when he opens it (routes/Pack.tsx). */
+/** Whether he can be asked to answer it: it is said to him here, and daily study asks for its answer too. */
+export const asksAnswer = (pack: Pack, n: Note): boolean => saidToHim(pack, n) && n.practice?.reply !== undefined && !!n.reply && n.reply.by !== 'them' && !n.reply.rest
+
+// ---------------------------------------------------------------- a warm-up
+
+/** A round has at most this many phrases, a few minutes before he heads out... */
+export const WARM_UP = 10
+/** ...and at most this many he has never seen. */
+export const NEW_MAX = 5
+/** So many cards on, a new phrase he was shown is asked. */
+export const ASKED_AFTER = 3
+
+/** One card of a round. */
+export interface WarmUpStep {
+  note: Note
+  /** `look`: a phrase he has never seen. `part`: the conversation with him in his role. The others are the daily cards. */
+  as: 'look' | 'listen' | 'say' | 'reply' | 'part'
+  /** The card it is, for its faces and its sound. */
+  kind: CardKind
+  /** What it's answered with is still to come in this round: showing it here would be half of that card. */
+  keepsAnswer?: true
+}
+
+/** What `remember` keeps of a phrase this set has asked: another set may still ask it. */
+export const askedIn = (pack: Pack, n: Note): string => `${pack.id}:${n.id}`
+
+/**
+ * A round of Warm up. First what this set hasn't asked lately, then what it asked longest ago, all in the set's own order: the way
+ * the evening goes. So whoever closes it in the middle goes on with the others next time. New phrases come as they do in study, and
+ * are asked a few cards later. What he says he is to say; what is said to him he answers, or understands where his answer is still
+ * to come or nobody could tell what it is. A conversation comes last. `asked` and `shown`: what this phone remembers, the latest last.
+ */
+export function dealWarmUp(deck: Deck, pack: Pack, met: Met, { asked, shown }: { asked: readonly string[]; shown: readonly string[] }, rng: Rng): WarmUpStep[] {
+  const notes = packNotes(deck, pack).filter((n) => !met.hidden.has(n.id))
+  const phrases = notes.filter((n) => !isDialogue(n))
+  const here = `${pack.id}:`
+  const used = asked.flatMap((x) => (x.startsWith(here) ? [x.slice(here.length)] : []))
+  const isNew = (n: Note) => !met.seen.has(n.id) && !shown.includes(n.id) && !used.includes(n.id)
+  const known = freshFirst(phrases.filter((n) => !isNew(n)), used, rng)
+  const waiting = known.filter((n) => !used.includes(n.id))
+  const picked = new Set([...waiting, ...phrases.filter(isNew).slice(0, NEW_MAX), ...known.slice(waiting.length)].slice(0, WARM_UP))
+
+  const order: { note: Note; look?: true }[] = []
+  const toAsk: { note: Note; from: number }[] = []
+  for (const note of phrases.filter((n) => picked.has(n))) {
+    if (toAsk.length && order.length >= toAsk[0].from) order.push({ note: toAsk.shift()!.note })
+    if (isNew(note)) toAsk.push({ note, from: order.length + ASKED_AFTER })
+    order.push({ note, ...(isNew(note) && { look: true }) })
+  }
+  order.push(...toAsk.map(({ note }) => ({ note })))
+
+  const steps = order.map(({ note, look }, i): WarmUpStep => {
+    const { reply } = note
+    const comes = !!reply && order.slice(i + 1).some(({ note: n }) => n.id === reply.noteId || n.r === reply.r)
+    const side = sideOf(pack, note)
+    const as = look ? 'look' : asksAnswer(pack, note) && met.seen.has(note.id) && !comes ? 'reply' : side
+    return { note, as, kind: as === 'look' ? side : as, ...(comes && { keepsAnswer: true }) }
+  })
+  const talk = notes.find(isDialogue)
+  if (!talk) return steps
+  const his = met.seen.has(talk.id) && hasPart(talk)
+  return [...steps, { note: talk, as: his ? 'part' : 'listen', kind: his ? 'turn' : 'listen' }]
+}
+
+/** What its page and its warm-up play by themselves, at normal speed: about 30 small clips. Once he opens it, all the rest too (components/play/packClips.ts). */
 export const packSounds = (deck: Deck, pack: Pack): string[] =>
   packNotes(deck, pack).flatMap((n) =>
     isDialogue(n) ? dialogueAudio(n) : [noteAudio(n, phrasebookSide(n)).audio, ...(saidToHim(pack, n) ? [noteAudio(n, 'listen').audio] : [])],

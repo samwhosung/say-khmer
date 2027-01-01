@@ -1,37 +1,39 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Navigate, useParams } from 'react-router'
-import { cueFor, dialogueAudio, isDialogue, noteAudio, type Deck, type Note, type Pack } from '@shared/content'
-import { BOX, BoxText } from '../../components/BoxRow'
-import { DialogueBack } from '../../components/Dialogue'
+import { cardId, cueFor, isDialogue, noteAudio, type Deck, type Pack } from '@shared/content'
+import { DialogueFront } from '../../components/Dialogue'
 import { HearRow } from '../../components/HearRow'
-import { InTheBox } from '../../components/NoteBack'
-import { PhraseTop } from '../../components/PhraseTop'
 import { ConversationFront } from '../../components/play/ConversationFront'
+import { soundsOf } from '../../components/play/packClips'
 import { PlayGate } from '../../components/play/PlayGate'
 import { Round, useTwoAnswers } from '../../components/play/Round'
 import { RoundEnd } from '../../components/play/RoundEnd'
+import { useEndActions, useProgress, useRounds } from '../../components/play/useRounds'
 import { useRoundSound } from '../../components/play/useRoundSound'
 import { CardCue } from '../../components/study/CardCue'
-import { ListenFront, SayFront } from '../../components/study/CardFaces'
-import { endPhrase, type EndPhrase } from '../../components/study/endPicks'
+import { CardBack, ListenFront, SayFront } from '../../components/study/CardFaces'
+import { endPhrase } from '../../components/study/endPicks'
+import { ReplyFront } from '../../components/study/PracticeFaces'
 import { SaidBack, SaidFront, SideHeading } from '../../components/study/SideHeading'
-import { SoundTrouble } from '../../components/study/SoundTrouble'
 import { taskOf } from '../../components/study/TaskHead'
 import type { FrontAction } from '../../components/study/TurnFront'
+import { FirstTime } from '../../components/study/YourLine'
 import { useLeave } from '../../components/ui/useLeave'
-import { playAudio, stopAudio } from '../../lib/audio'
+import { dialoguePlaying, playAudio, playDialogue, stopAudio } from '../../lib/audio'
+import { cn } from '../../lib/cn'
 import { getNote } from '../../lib/content'
 import { useFace } from '../../lib/course'
 import { useT } from '../../lib/i18n'
-import { canWarmUp, findPack, saidToHim, showsReply, warmedUp, warmUpNotes } from '../../lib/play/packs'
+import type { Met } from '../../lib/play/met'
+import { askedIn, canWarmUp, dealWarmUp, findPack, warmedUp, type WarmUpStep } from '../../lib/play/packs'
 import { lately, remember } from '../../lib/play/round'
+import { useStudyData, type CardState } from '../../lib/scheduler'
 import { useSettings } from '../../lib/settings'
 import type { TurnStep } from '../../lib/studySession'
 
 /**
- * Warm up: what he knows of a set, in the order the evening goes, before he heads out. Phrases he hasn't met yet
- * (a set he has hardly begun) are shown to him, to hear and repeat: the first half. The second asks him for all of it,
- * right after or whenever he comes back: which ones he has been shown is remembered on this phone.
+ * Warm up: a few minutes with a set before he heads out, in the order the evening goes. The cards are those of study, and which one a
+ * phrase gets is dealt in lib/play/packs.ts. Nothing of it is a review.
  */
 export default function WarmUp() {
   const { id } = useParams()
@@ -39,101 +41,102 @@ export default function WarmUp() {
     <PlayGate game="packs">
       {({ deck, met }) => {
         const pack = findPack(deck, id)
-        const notes = pack && warmUpNotes(deck, pack, met)
-        return notes && canWarmUp(pack, notes) ? <Play key={pack.id} deck={deck} pack={pack} notes={notes} met={met.seen} /> : <Navigate to={pack ? `/packs/${pack.id}` : '/packs'} replace />
+        return pack && canWarmUp(deck, pack, met) ? <Rounds key={pack.id} deck={deck} pack={pack} met={met} /> : <Navigate to={pack ? `/packs/${pack.id}` : '/packs'} replace />
       }}
     </PlayGate>
   )
 }
 
-/** The side of the phrase this is about: hers (or whoever says it to him), or his own. */
-const sideOf = (pack: Pack, note: Note) => (saidToHim(pack, note) ? 'listen' : 'say')
-const voiceOf = (pack: Pack, note: Note) => noteAudio(note, sideOf(pack, note))
-/** What he could say to the round's `at`th line, if it shows that. */
-const answerTo = (pack: Pack, notes: Note[], at: number) => (showsReply(pack, notes[at], notes.slice(at + 1)) ? endPhrase(notes[at], 'reply') : null)
-const clipsOf = (pack: Pack, notes: Note[]): string[] =>
-  notes.flatMap((note, i) => {
-    if (isDialogue(note)) return dialogueAudio(note)
-    const reply = answerTo(pack, notes, i)
-    return reply ? [voiceOf(pack, note).audio, reply.audio] : [voiceOf(pack, note).audio]
-  })
+function Rounds({ deck, pack, met }: { deck: Deck; pack: Pack; met: Met }) {
+  const { items, n, again, only } = useRounds('asked', (asked, rng) => dealWarmUp(deck, pack, met, { asked, shown: lately('shown') }, rng))
+  return <Play key={n} deck={deck} pack={pack} steps={items} onAgain={again} onOnly={only} />
+}
 
-function Play({ deck, pack, notes: dealt, met }: { deck: Deck; pack: Pack; notes: Note[]; met: ReadonlySet<string> }) {
-  const [notes] = useState(dealt)
-  const leave = useLeave(`/packs/${pack.id}`)
+/** What a side plays by itself, and on r and s. Null on the front of a line he is to say: it would give it away. */
+function clipOf({ note, as, kind }: WarmUpStep, back: boolean): { audio: string; slow?: string } | null {
+  if (back && kind === 'reply' && note.reply?.audio) return { audio: note.reply.audio, slow: note.reply.audioSlow }
+  return !back && as === 'say' ? null : noteAudio(note, kind)
+}
+
+function playSide(step: WarmUpStep, back: boolean, slow = false): void {
+  if (isDialogue(step.note)) {
+    // His part in one has its own sound, line by line (TurnFront).
+    if (back || step.as !== 'part') void playDialogue(step.note, slow)
+    return
+  }
+  const clip = clipOf(step, back)
+  if (clip) void playAudio((slow && clip.slow) || clip.audio)
+}
+
+interface PlayProps {
+  deck: Deck
+  pack: Pack
+  steps: WarmUpStep[]
+  onAgain: () => void
+  onOnly: (steps: WarmUpStep[]) => void
+}
+
+function Play({ deck, pack, steps, onAgain, onOnly }: PlayProps) {
   const t = useT('play')
-  const labels = useT('cards').show
-  const c = useT('common')
+  const { show } = useT('cards')
   const { firstLook } = useT('study')
-  const [settings] = useSettings()
-  const [at, setAt] = useState(0)
-  const [turned, setTurned] = useState(false)
-  /** Not the first round: he has seen them all. */
-  const [again, setAgain] = useState(false)
-  const [missed, setMissed] = useState<Note[]>([])
-  /** What the big button does in a conversation, which goes line by line. */
+  const { face } = useFace()
+  const [{ autoplay }] = useSettings()
+  // As they were when it opened, like all of a round: what he keeps missing in study has its help here too.
+  const [states] = useState(useStudyData()?.states)
+  const leave = useLeave(`/packs/${pack.id}`)
+  const { at, item: step, right, asked, had, missed, answer, pass, undo } = useProgress('asked', steps, (s) => (s.as === 'look' || isDialogue(s.note) ? null : askedIn(pack, s.note)))
+  /** The one whose answer shows. */
+  const [turned, setTurned] = useState<number | null>(null)
+  /** Where he looked at a help. It was a help also after Undo. */
+  const [helped, setHelped] = useState<readonly number[]>([])
+  /** What the big button does in a conversation with a part for him, which goes line by line, and how far it is. */
   const [turn, setTurn] = useState<FrontAction | null>(null)
-  /** ...and how far it is. */
-  const [step, setStep] = useState<TurnStep | null>(null)
-  const note: Note | undefined = notes[at]
-  const [shownBefore] = useState(() => new Set(lately('shown')))
-  const isNew = (n: Note) => !again && !met.has(n.id) && !shownBefore.has(n.id)
-  const look = !!note && isNew(note)
-  const shown = turned || look
+  const [turnStep, setTurnStep] = useState<TurnStep | null>(null)
+  const look = step?.as === 'look'
+  const shown = turned === at
+  const back = shown || look
 
-  useRoundSound(useMemo(() => clipsOf(pack, notes), [pack, notes]))
-  // A line said to him plays as it comes up, unless he turned that off. A conversation does it itself.
+  useRoundSound(useMemo(() => soundsOf(deck, steps), [deck, steps]))
+  // What is said to him plays as it comes up, and a new phrase too, unless he turned that off.
   useEffect(() => {
-    if (!note || isDialogue(note)) return
-    if (settings.autoplay && (look || saidToHim(pack, note))) void playAudio(voiceOf(pack, note).audio)
+    if (step?.as === 'part') return
+    if (step && autoplay && (step.as !== 'say' || isDialogue(step.note))) playSide(step, step.as === 'look')
     else stopAudio()
-  }, [pack, note, look, settings.autoplay])
-  // A round that only showed him phrases was the first half: Today goes on offering this set until he has been asked.
-  const beenThrough = !note && !notes.some(isNew)
-  useEffect(() => void (beenThrough && remember('packs', warmedUp(pack))), [beenThrough, pack])
+    // Only when the card changes.
+  }, [step])
+  // Today goes on offering this set until he has been through a round of it.
+  const over = !step
+  useEffect(() => void (over && remember('packs', warmedUp(pack))), [over, pack])
 
-  const show = useCallback(() => setTurned(true), [])
-  const next = () => {
-    stopAudio()
-    if (look) remember('shown', note.id)
-    setTurned(false)
-    setStep(null)
-    setAt(at + 1)
-  }
-  const heard = !!note && saidToHim(pack, note)
   const answers = useTwoAnswers(
-    (had) => {
-      if (!had) setMissed([...missed, note])
-      next()
+    (ok) => {
+      setTurned(null)
+      answer(ok)
     },
-    heard ? t.round.hadMeaning : undefined,
-    heard ? t.round.notYetMeaning : undefined,
+    { own: step?.kind === 'reply', helped: helped.includes(at) },
   )
+  const takeBack =
+    undo &&
+    (() => {
+      setTurned(null)
+      setTurn(null)
+      setTurnStep(null)
+      undo()
+    })
+  const end = useEndActions(onAgain, { missed: missed.length, only: () => onOnly(missed), up: `/packs/${pack.id}` })
 
-  const askAll = () => {
-    setMissed([])
-    setAgain(true)
-    setAt(0)
-  }
-
-  if (!note) {
-    const fresh = notes.filter(isNew).length
-    if (fresh) return <RoundEnd title={t.packs.seen(fresh)} actions={[{ label: t.packs.sayThem, run: askAll }, { label: c.done, run: leave }]} />
-    // A conversation isn't one thing he had or didn't.
-    const asked = notes.filter((n) => !isDialogue(n)).length
+  if (!step) {
     // "Go use one": lines of his own that he had, the last two, still in his ear.
-    const his = notes.filter((n) => !saidToHim(pack, n) && !missed.includes(n)).flatMap((n) => endPhrase(n, 'say') ?? [])
+    const his = had.filter((s) => s.as === 'say').flatMap(({ note }) => endPhrase(note, 'say') ?? [])
+    const score = t.round.score(right, asked)
     return (
       <RoundEnd
-        title={t.packs.useOne}
-        sub={asked ? t.round.score(asked - missed.length, asked) : undefined}
-        missed={missed.flatMap((n) => endPhrase(n, sideOf(pack, n)) ?? [])}
-        max={3}
-        // He's on his way out: being done is the big button here.
-        actions={[
-          { label: c.done, run: leave },
-          { label: t.round.again, run: askAll },
-        ]}
+        title={his.length ? t.packs.useOne : score}
+        sub={his.length ? score : undefined}
+        missed={missed.flatMap(({ note, kind }) => endPhrase(note, kind) ?? endPhrase(note, 'listen') ?? [])}
+        actions={end}
+        onUndo={takeBack}
       >
         {his.length > 0 && (
           <div className="mt-4 w-full short:mt-2">
@@ -146,75 +149,102 @@ function Play({ deck, pack, notes: dealt, met }: { deck: Deck; pack: Pack; notes
     )
   }
 
+  const { note, as, kind } = step
   const talk = isDialogue(note)
   const reveal = () => {
-    show()
-    if (settings.autoplay && !saidToHim(pack, note)) void playAudio(voiceOf(pack, note).audio)
+    setTurned(at)
+    // A conversation already playing carries on, now with its lines to read.
+    if (autoplay && !(talk && dialoguePlaying(note))) playSide(step, true)
   }
+  const next = () => {
+    if (look) remember('shown', note.id)
+    setTurned(null)
+    pass({ undo: look })
+  }
+  // A conversation isn't one thing he had or didn't: after it nothing is asked.
+  const task = look ? 'look' : talk && shown ? null : taskOf(note, kind, turnStep)
+  const front = task && task in show ? show[task as keyof typeof show] : ''
   return (
     <Round
       name={t.packs.warmUp}
       step={at}
       done={at}
-      of={notes.length}
+      of={steps.length}
       onClose={leave}
-      // After a conversation there's nothing to rate, so nothing is asked.
-      task={look ? 'look' : !talk ? sideOf(pack, note) : shown ? null : taskOf(note, 'turn', step)}
-      answered={turned}
-      big={look ? { label: firstLook.next, run: next } : !talk ? { label: labels[sideOf(pack, note)], run: reveal } : shown ? { label: t.round.next, run: next } : turn}
-      answers={shown && !talk && !look ? answers : null}
+      onUndo={takeBack}
+      onPlay={(slow) => playSide(step, back, slow)}
+      task={task}
+      tone="theirs"
+      heard={look && note.dir === 'L'}
+      answered={shown}
+      big={look ? { label: firstLook.next, run: next } : talk && shown ? { label: t.round.next, run: next } : as === 'part' ? turn : { label: front, run: reveal }}
+      onTap={back || as === 'part' ? undefined : reveal}
+      answers={shown && !talk ? answers : null}
+      flag={back ? { id: note.id, kind } : null}
     >
       <SideHeading key={shown ? 'back' : 'front'}>
-        {shown ? <SaidBack note={note} kind={sideOf(pack, note)} look={look && 'look'} /> : <SaidFront note={note} kind={talk ? 'turn' : sideOf(pack, note)} />}
+        {/* After a conversation nothing is asked, so its heading only says what it was. */}
+        {talk && shown ? face(note).meaning : back ? <SaidBack note={note} kind={kind} look={look && 'look'} /> : <SaidFront note={note} kind={kind} />}
       </SideHeading>
-      {talk ? (
-        shown ? (
-          <DialogueBack note={note} className="w-full animate-fade" />
-        ) : (
-          <ConversationFront deck={deck} note={note} onStep={setStep} onAction={setTurn} onDone={show} />
-        )
-      ) : shown ? (
-        <Answer deck={deck} pack={pack} note={note} reply={answerTo(pack, notes, at)} look={look} showKhmer={settings.showKhmerScript} />
+      {as === 'part' && talk && !shown ? (
+        <ConversationFront deck={deck} note={note} onStep={setTurnStep} onAction={setTurn} onDone={() => setTurned(at)} />
       ) : (
-        <Question deck={deck} pack={pack} note={note} />
+        <Card deck={deck} step={step} back={back} state={states?.get(cardId(note.id, kind))} onHint={() => setHelped([...helped, at])} />
       )}
     </Round>
   )
 }
 
-/** The study screen's own fronts: a line said to him to understand (never with its drawing), or one of his to say. */
-function Question({ deck, pack, note }: { deck: Deck; pack: Pack; note: Note }) {
-  const side = sideOf(pack, note)
-  const cue = cueFor(note, side, (id) => getNote(deck, id))
+/** Never answered. */
+const NO_STATE = { history: [], introducedAt: null } as unknown as CardState
+
+interface SideProps {
+  deck: Deck
+  step: WarmUpStep
+  state?: CardState
+}
+
+/** One side of a card, laid out as on the study screen (routes/Study.tsx): who and where on top, then its face. */
+function Card({ back, onHint, ...side }: SideProps & { back: boolean; onHint: () => void }) {
+  return back ? <Answer {...side} /> : <Question {...side} onHint={onHint} />
+}
+
+function Question({ deck, step: { note, kind }, state, onHint }: SideProps & { onHint: () => void }) {
+  const [{ showRomanizationOnListen }] = useSettings()
+  const cue = cueFor(note, kind, (id) => getNote(deck, id))
+  const reply = kind === 'reply'
   return (
     <>
-      {cue && <CardCue cue={cue} className="mb-6" />}
-      {side === 'listen' ? <ListenFront note={note} spellingShown={false} /> : <SayFront note={note} />}
+      {reply && <FirstTime kind="reply" className="mb-2" />}
+      <div className={cn('flex w-full flex-1 flex-col items-center pb-4 low:landscape:pb-0', reply ? 'pt-[10vh] tiny:pt-2' : 'justify-center pt-2 low:landscape:pt-0')}>
+        {isDialogue(note) ? (
+          <DialogueFront note={note} line={cue?.line} />
+        ) : reply ? (
+          <ReplyFront note={note} line={cue?.line} onHint={onHint} />
+        ) : kind === 'listen' ? (
+          <ListenFront note={note} line={cue?.line} spellingShown={showRomanizationOnListen} steady />
+        ) : (
+          <>
+            {cue && <CardCue cue={cue} className="mb-6 tiny:mb-4 low:mb-2" />}
+            <SayFront note={note} state={state} asked={!!cue?.said} />
+          </>
+        )}
+      </div>
     </>
   )
 }
 
-/** Shorter than a card's answer side: the phrase, and what he says back. The rest is on the phrase's page. */
-function Answer({ deck, pack, note, reply, look, showKhmer }: { deck: Deck; pack: Pack; note: Note; reply: EndPhrase | null; look: boolean; showKhmer: boolean }) {
-  const voice = voiceOf(pack, note)
-  const { face, targetLang } = useFace()
-  const { meaning, script } = face(note)
-  const t = useT('phrases').note
-  const heard = sideOf(pack, note) === 'listen'
-  // On a line of his own the question stays on top, as on a study card.
-  const cue = !heard && !look && cueFor(note, 'say', (id) => getNote(deck, id))
+function Answer({ deck, step: { note, as, kind, keepsAnswer }, state = NO_STATE }: SideProps) {
+  const [{ showKhmerScript }] = useSettings()
+  const look = as === 'look'
+  const reply = kind === 'reply'
+  // A conversation's stands with its title, and a new phrase's with the rest about it.
+  const line = !look && !isDialogue(note) && cueFor(note, kind, (id) => getNote(deck, id))?.line
   return (
-    <div className="flex w-full flex-col items-center gap-4 animate-fade tiny:gap-2.5">
-      {cue && <CardCue cue={cue} compact />}
-      <PhraseTop drawing={note.id} r={note.r} meaning={meaning} script={showKhmer && script} meaningFirst={look || heard} audio={voice.audio} slow={voice.slow} theirs={heard && !look} />
-      <SoundTrouble files={[voice.audio, voice.slow, ...(reply ? [reply.audio] : [])]} />
-      {reply && (
-        <section aria-label={t.reply} className={BOX}>
-          <BoxText label={t.reply}>
-            <InTheBox r={reply.r} audio={reply.audio} meaning={face(reply).meaning} lang={targetLang} />
-          </BoxText>
-        </section>
-      )}
+    <div className="w-full">
+      {line && <CardCue cue={{ line }} compact left={reply} className={reply ? 'mb-2 low:hidden' : 'mb-4 low:mb-2'} />}
+      {/* What he is about to be asked for isn't read out to him a minute before. */}
+      <CardBack note={keepsAnswer ? { ...note, reply: undefined } : note} kind={kind} look={look} state={state} showKhmer={showKhmerScript} />
     </div>
   )
 }

@@ -6,16 +6,20 @@ import { NumberDrillLink } from '../components/phrases/NumberDrillLink'
 import { phrasebookMemory } from '../components/phrases/memory'
 import { PhraseList } from '../components/phrases/PhraseList'
 import { useListPlace } from '../components/phrases/useListPlace'
+import { setSounds } from '../components/play/packClips'
 import { PackPicture } from '../components/play/PackPicture'
 import { PlayGate } from '../components/play/PlayGate'
 import { SendOne } from '../components/play/SendOne'
 import { BackScreen } from '../components/ui/BackScreen'
 import { Button } from '../components/ui/Button'
+import { useSheetParam } from '../components/word/useSheetParam'
+import { WordInAddress } from '../components/word/WordHost'
+import { WordSheet } from '../components/word/WordSheet'
 import { prefetch, stopAudio } from '../lib/audio'
 import { useT } from '../lib/i18n'
 import { mayKeepSounds } from '../lib/nextSounds'
 import type { PlayData } from '../lib/play/data'
-import { canWarmUp, findPack, PACK_DRILL, packNotes, packProgress, packSounds, saidToHim, warmUpNotes } from '../lib/play/packs'
+import { canWarmUp, findPack, PACK_DRILL, packNotes, packProgress, saidToHim } from '../lib/play/packs'
 
 /** One set: its phrases, and Warm up. */
 export default function Pack() {
@@ -36,11 +40,13 @@ function Page({ deck, met, pack }: PlayData & { pack: PackSet }) {
   const t = useT('play').packs
   const notes = useMemo(() => packNotes(deck, pack), [deck, pack])
   const { met: count, total } = packProgress(deck, pack, met)
-  const ready = canWarmUp(pack, warmUpNotes(deck, pack, met))
+  const ready = canWarmUp(deck, pack, met)
+  // A word of a line to send: its sheet is part of the address, as on the other pages.
+  const [word, openWord, closeWord] = useSheetParam('word')
   // The order a phrase page opened from here swipes through.
   useEffect(() => void (phrasebookMemory.list = notes.map((n) => n.id)), [notes])
-  // He opens it at home and needs it where there may be no signal.
-  useEffect(() => void (mayKeepSounds() && prefetch(packSounds(deck, pack))), [deck, pack])
+  // He opens it at home and needs it where there may be no signal: normal and slow, for the page and for Warm up.
+  useEffect(() => void (mayKeepSounds() && prefetch(setSounds(deck, pack))), [deck, pack])
   useEffect(() => stopAudio, [])
   return (
     <BackScreen title={pack.title} back="/packs" backLabel={useT('common').back}>
@@ -49,7 +55,10 @@ function Page({ deck, met, pack }: PlayData & { pack: PackSet }) {
         <p className="mt-2 text-[17px] leading-snug text-balance">{pack.blurb}</p>
         <p className="mb-4 mt-1 text-[13px] text-muted tabular-nums">{t.met(count, total)}</p>
         {pack.send ? (
-          <SendOne notes={notes} />
+          <WordInAddress open={openWord}>
+            <SendOne notes={notes} />
+            <WordSheet km={word} onClose={closeWord} />
+          </WordInAddress>
         ) : (
           ready && (
             <Button size="lg" block onClick={() => navigate(`/packs/${pack.id}/warm-up`)}>

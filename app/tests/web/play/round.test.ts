@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { freshFirst, lately, LATELY_MAX, remember, seeded, shuffle } from '@web/lib/play/round'
+import { freshFirst, lately, LATELY_MAX, mostKept, remember, seeded, shuffle } from '@web/lib/play/round'
 
 const ids = (n: number, from = 0) => Array.from({ length: n }, (_, i) => ({ id: `p${i + from}` }))
 const names = (xs: { id: string }[]) => xs.map((x) => x.id)
@@ -25,13 +25,22 @@ describe('seeded chance', () => {
 
 describe('not lately', () => {
   it('each game remembers its own last 60, the latest last, each once', () => {
-    remember('part', 'a', 'b')
-    remember('part', 'a')
+    remember('prices', 'a', 'b')
+    remember('prices', 'a')
     remember('packs', 'z')
-    expect(lately('part')).toEqual(['b', 'a'])
+    expect(lately('prices')).toEqual(['b', 'a'])
     expect(lately('packs')).toEqual(['z'])
-    remember('part', ...names(ids(LATELY_MAX)))
-    expect(lately('part')).toEqual(names(ids(LATELY_MAX)))
+    remember('prices', ...names(ids(LATELY_MAX)))
+    expect(lately('prices')).toEqual(names(ids(LATELY_MAX)))
+  })
+
+  it('what he has played in Your part keeps its mark far longer, and so does what the sets have asked', () => {
+    const played = names(ids(61))
+    for (const id of played) remember('part', id)
+    expect(lately('part')).toEqual(played)
+    remember('part', ...names(ids(mostKept('part'), 100)))
+    expect(lately('part')).toHaveLength(200)
+    expect(mostKept('asked')).toBeGreaterThan(62 * 5)
   })
 
   it('works without storage, or with something else in it', () => {
