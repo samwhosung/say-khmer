@@ -759,7 +759,16 @@ export function buildQueue(
   for (const c of [...learningNow, ...learningSoon]) touched.add(c.card.noteId)
   const ready = due.flatMap((s) => {
     const notes = notesOf(deck, s)
-    const had = notes.flatMap((n) => (answersTo.get(n) ?? []).flatMap((answers) => answers.flatMap((h) => (h.at < today ? h.at : []))))
+    // Only since it was due, and the last one before: older ones change nothing.
+    const since = dayStart(s.due!, settings)
+    const had: number[] = []
+    for (const n of notes)
+      for (const answers of answersTo.get(n) ?? [])
+        for (let i = answers.length - 1; i >= 0; i--) {
+          if (answers[i].at >= today) continue
+          had.push(answers[i].at)
+          if (answers[i].at < since) break
+        }
     return readyBy(tomorrow, s, notes, had, settings) ?? []
   })
   const wholeDay = new Set(touched)
