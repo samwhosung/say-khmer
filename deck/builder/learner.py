@@ -26,6 +26,7 @@ def has_alt(v):
 
 
 FLIP = {"L": "S", "S": "L", "LS": "LS"}
+REPLY_KEYS = {"reply_card", "reply_ctx", "reply_also"}  # only beside a reply
 SAY_KEYS = {"scene", "also", "same", "chunks", "cue", "answers"}  # only on something the learner says
 
 
@@ -63,7 +64,7 @@ def for_learner(E, where, it, who):
     if who == "man":
         if w is not None and w not in ("same", "skip", "flip") and not isinstance(w, dict):
             E.err(where, f"woman: must be same, skip, flip or a mapping of fields, got {w!r}")
-        return pick(it, who)
+        return for_an_answer(pick(it, who), own_reply=isinstance(w, dict) and w.get("reply"))
     # Hers from here on.
     own = dict(w) if isinstance(w, dict) else {}
     flips = w == "flip" or own.pop("flip", False) is True
@@ -100,7 +101,13 @@ def for_learner(E, where, it, who):
             ln["spk"] = OWN_VOICE[who]
             if isinstance(ln.get("km"), str):
                 ln["km"] = her_yes(ln["km"])
-    return {k: v for k, v in out.items() if v is not None}  # `scene: null` in woman: drops the scene
+    out = {k: v for k, v in out.items() if v is not None}  # `scene: null` in woman: drops the scene
+    return for_an_answer(out, own_reply=it.get("reply"))
+
+
+def for_an_answer(it, own_reply):
+    """Without what it says about its answer, where only the other learner's version has one (`own_reply`)."""
+    return {k: v for k, v in it.items() if k not in REPLY_KEYS} if own_reply and not it.get("reply") else it
 
 
 def her_yes(km):

@@ -371,6 +371,7 @@ class Answers(Course):
         phrase("no", "អត់ ទេ", "No", gloss={"ទេ": "(not)"}, note="Louder: {អត់ ទេ}. Asking: {ខ្ញុំ អត់}. Or only {អត់}."),
         phrase("price-q", "ថ្លៃ ទេ?", "Is it expensive?", reply="អត់ ថ្លៃ | It isn't expensive", reply_ctx="🛒 a friend, you paid one dollar", reply_also=["no"],
                note="Or {ថ្លៃ ប៉ុន្មាន?}."),
+        phrase("so-pretty", "ស្អាត ណាស់", "So pretty!", ctx="❤️ to her", dir="S", reply_card=False, woman={"flip": True, "reply": "អត់ ទេ | No"}),
         phrase("miss-you", "នឹក បង", "I miss you", dir="L", ctx="❤️ her, on the phone", reply="អត់ ទេ | No", reply_ctx="❤️ her, before a trip", woman="flip"),
     ]
     TALK = {**TALK, "gist": "You ask for a price. It's one dollar."}
@@ -402,6 +403,10 @@ class Answers(Course):
             self.assertIn("reply", n["practice"])
             self.assertIs(n["reply"]["rest"], True)
             self.assertNotIn("rest", self.note("price-q", who)["reply"])
+
+    def test_an_answer_only_she_has_can_rest(self):
+        self.assertNotIn("reply", self.note("so-pretty"))
+        self.assertIs(self.note("so-pretty", "her")["reply"]["rest"], True)
 
     def test_resting_needs_no_line_in_any_list(self):
         self.addCleanup(self.write, SHIPPED, "")
