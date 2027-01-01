@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Deck, Note } from '@shared/content'
-import { otherAnswers, otherWays } from '@web/components/study/OtherWays'
+import { otherAnswers, otherWays } from '@web/lib/otherWays'
 
 // "Also works" on an answer card: who picked it decides.
 const note = (id: string, r: string, more: Partial<Note> = {}) => ({ id, r, km: r, words: [], ...more }) as unknown as Note

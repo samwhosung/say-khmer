@@ -12,6 +12,7 @@ import { nextDayStart } from './day'
 import { emergencyAudio } from './emergency'
 import { eventLog } from './events'
 import { firstRunDue, firstRunOpen } from './intro'
+import { otherAnswers, otherWays } from './otherWays'
 import { findPack, packSounds } from './play/packs'
 import { lately } from './play/round'
 import { buildQueue, computeStates, useStudyData, type StudyData } from './scheduler'
@@ -32,18 +33,19 @@ const FIRST_PHRASES = 40
 /** Everything one card can play: its front, its back, and what the back offers to hear. `slow`: the slow ones too. */
 export function cardSounds(deck: Deck, note: Note, kind: CardKind, { slow = true } = {}): string[] {
   const a = noteAudio(note, kind)
-  // A reply card's front may use the male voice; a scene's back plays the phrases that also work.
-  const also = kind === 'scene' ? (note.also ?? []).map((id) => getNote(deck, id)?.sayAudio) : []
-  // What the back offers to hear besides the phrase: "Also right" and the build-up pieces.
-  const same = kind === 'say' ? (note.same ?? []).map((id) => getNote(deck, id)?.sayAudio) : []
+  // What the back offers to hear besides the phrase: others that are right too, the question it answers, the pieces to build it up.
+  const also = otherWays(deck, kind === 'reply' ? otherAnswers(deck, note) : kind === 'say' ? (note.same ?? []) : [], kind === 'reply' ? note.reply?.r : note.r)
+  const question = kind === 'say' && note.lead?.answers ? getNote(deck, note.lead.answers) : undefined
+  // An answer card is about the answer: its pieces, and its own note if it has one.
+  const own = kind === 'reply' ? note.reply?.noteId && getNote(deck, note.reply.noteId) : note
   const extras = [
     note.reply?.audio,
     slow && note.reply?.audioSlow,
-    ...(kind === 'reply' ? [note.sayAudio, slow && note.sayAudioSlow] : []),
-    ...also,
-    ...same,
-    ...(kind === 'say' || kind === 'scene' ? (note.chunks ?? []).map((x) => x.audio) : []),
-    ...(note.note ?? []).map((s) => ('km' in s || 'en' in s ? s.audio : undefined)),
+    ...also.flatMap((n) => [noteAudio(n, 'say').audio, slow && noteAudio(n, 'say').slow]),
+    question?.audio,
+    slow && question?.audioSlow,
+    ...(own && kind !== 'listen' ? (own.chunks ?? []).map((x) => x.audio) : []),
+    ...((own && own.note) || note.note || []).map((s) => ('km' in s || 'en' in s ? s.audio : undefined)),
   ]
   // A dialogue plays every line, at either speed.
   const lines = (note.lines ?? []).flatMap((l) => [l.audio, slow && l.audioSlow])
@@ -53,8 +55,7 @@ export function cardSounds(deck: Deck, note: Note, kind: CardKind, { slow = true
 /** Only what a card plays by itself, front and back: a third of the bytes. */
 export function ownSounds(note: Note, kind: CardKind): string[] {
   if (isDialogue(note)) return dialogueAudio(note)
-  // A reply card's front has their voice one time and the other one the next.
-  const files = kind === 'reply' ? [note.audio, note.sayAudio, note.reply?.audio] : [noteAudio(note, kind).audio]
+  const files = [noteAudio(note, kind).audio, kind === 'reply' && note.reply?.audio]
   return files.filter((f): f is string => !!f)
 }
 
@@ -79,14 +80,13 @@ export function soundsForTomorrow({ deck, log, settings }: Pick<StudyData, 'deck
   const queue = (s: Settings) => buildQueue(deck, states, log.events, s, later).cards
   const next = queue(settings)
   if (next.length < cards) next.push(...queue({ ...settings, minutesPerDay: 0, newPerDay: cards }).filter((c) => !next.includes(c)))
-  return [
-    ...new Set(
-      next.slice(0, cards).flatMap((c) => {
-        const note = getNote(deck, c.card.noteId)
-        return note ? cardSounds(deck, note, c.card.kind, { slow: false }) : []
-      }),
-    ),
-  ].slice(0, MOST_AHEAD)
+  const all = (of: (note: Note, kind: CardKind) => string[]) =>
+    next.slice(0, cards).flatMap((c) => {
+      const note = getNote(deck, c.card.noteId)
+      return note ? of(note, c.card.kind) : []
+    })
+  // First what every card plays by itself: what else there is to tap on the first ones must not leave the last ones silent.
+  return [...new Set([...all(ownSounds), ...all((note, kind) => cardSounds(deck, note, kind, { slow: false }))])].slice(0, MOST_AHEAD)
 }
 
 /**

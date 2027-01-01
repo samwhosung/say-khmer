@@ -40,8 +40,29 @@ it('never more than about a day of cards, however much is due', () => {
   expect(files).toHaveLength(CARDS_AHEAD)
 })
 
+it('however much there is to tap on the first cards, the last one has its own sound', () => {
+  const full = { ...long, notes: long.notes.map((x, i) => ({ ...x, note: Array.from({ length: 5 }, (_, j) => ({ km: 'x', r: 'x', audio: `bit${i}-${j}.mp3` })) })) }
+  const files = soundsForTomorrow({ deck: full, log: log([]), settings }, at(10, 10))
+  expect(files).toEqual(expect.arrayContaining(['a0.mp3', 'a29.mp3', 'bit0-4.mp3']))
+  expect(files).toHaveLength(90)
+})
+
 it('a conversation brings every line, at both speeds', () => {
   expect(cardSounds(deck, dialogue, 'listen')).toEqual(expect.arrayContaining(dialogue.lines!.flatMap((l) => [l.audio, l.audioSlow])))
+})
+
+it('a card brings what its answer side can play: the question it answers, what would be right too, the pieces and the note of the answer', () => {
+  const sounds = (id: string) => ({ audio: `${id}.mp3`, audioSlow: `${id}-slow.mp3` })
+  const piece = (id: string) => ({ chunks: [{ km: id, r: id, audio: `${id}-piece.mp3` }], note: [{ km: id, r: id, audio: `${id}-bit.mp3` }] })
+  const plain = { ...deck.notes[1], sayAudio: undefined, sayAudioSlow: undefined, note: undefined, reply: undefined, same: undefined, chunks: undefined }
+  const question = { ...plain, ...sounds('question'), ...piece('question'), id: 'question', r: 'question', reply: { km: '', r: 'answer', en: '', ...sounds('answer'), noteId: 'answer', also: ['other'] } }
+  const answer = { ...plain, ...sounds('answer'), ...piece('answer'), id: 'answer', r: 'answer', lead: { answers: 'question' }, same: ['twin'] }
+  const notes = [question, answer, { ...plain, ...sounds('other'), id: 'other', r: 'other' }, { ...plain, ...sounds('twin'), id: 'twin', r: 'twin' }]
+  const d = { ...deck, notes } as unknown as Deck
+  const both = (...ids: string[]) => ids.flatMap((id) => [`${id}.mp3`, `${id}-slow.mp3`])
+  expect(cardSounds(d, d.notes[1], 'say').sort()).toEqual([...both('answer', 'question', 'twin'), 'answer-bit.mp3', 'answer-piece.mp3'].sort())
+  expect(cardSounds(d, d.notes[0], 'reply').sort()).toEqual([...both('question', 'answer', 'other'), 'answer-bit.mp3', 'answer-piece.mp3'].sort())
+  expect(cardSounds(d, d.notes[0], 'reply', { slow: false }).filter((f) => f.includes('slow'))).toEqual([])
 })
 
 it('on Today: only what today’s cards play by themselves', () => {
@@ -55,7 +76,7 @@ it('what a card plays by itself: his own voice where he says it, both sides of a
   const note = { ...deck.notes[1], audio: 'hers.mp3', sayAudio: 'his.mp3', sayAudioSlow: 'his-slow.mp3', reply: { km: 'បាទ', r: 'baat', en: 'Yes.', audio: 'reply.mp3' } }
   expect(ownSounds(note, 'listen')).toEqual(['hers.mp3'])
   expect(ownSounds(note, 'say')).toEqual(['his.mp3'])
-  expect(ownSounds(note, 'reply')).toEqual(['hers.mp3', 'his.mp3', 'reply.mp3'])
+  expect(ownSounds(note, 'reply')).toEqual(['hers.mp3', 'reply.mp3'])
   expect(ownSounds(dialogue, 'listen')).toEqual(dialogue.lines!.map((l) => l.audio))
 })
 

@@ -15,7 +15,7 @@ import {
   type StudyMode,
 } from '@web/lib/scheduler'
 import { answerOf, pickPractice, type PracticeCandidate, type PracticePlan } from '@web/lib/practice'
-import { otherAnswers, otherWays } from '@web/components/study/OtherWays'
+import { otherAnswers, otherWays } from '@web/lib/otherWays'
 import { deck as base, dialogue } from './fixtures/deck'
 
 const at = (day: number, h: number, m = 0) => new Date(2026, 0, day, h, m).getTime()
