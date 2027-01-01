@@ -76,7 +76,7 @@ test('english: a session runs on English cards, and the answer stays after a rel
   // The back: the English being learned (marked English) and its Khmer meaning.
   const main = page.getByRole('main')
   await expect(main.getByText(note.r, { exact: true })).toHaveAttribute('lang', 'en')
-  await expect(main.getByText(note.km, { exact: true })).toBeVisible()
+  await expect(main.getByText(note.km, { exact: true }).first()).toBeVisible() // its one word says the same
   await page.keyboard.press('2')
   await expect.poll(() => savedEvents(page)).toBeGreaterThan(0)
 

@@ -105,7 +105,7 @@ test('phrase → word chip → word sheet → another phrase; Back keeps search 
   // A word chip opens the word sheet, which lists other phrases with that word.
   const word = first.words.find((w) => deck.notes.some((n) => n.id !== first.id && n.words.some((x) => x.km === w.km)))
   test.skip(!word, `${first.id} has no shared words`)
-  await page.getByRole('button', { name: new RegExp(`^${escapeRe(word!.r)}\\s`) }).first().click()
+  await page.getByRole('group', { name: 'Words' }).getByRole('button', { name: new RegExp(`^${escapeRe(word!.r)}\\s`) }).first().click()
   const sheet = page.getByRole('dialog', { name: `Word: ${deck.lexicon[word!.km]?.r ?? word!.r}` })
   await expect(sheet).toBeVisible()
   const other = sheet.locator(`a[href^="/phrases/"]:not([href="${href}"])`).first()
@@ -154,7 +154,7 @@ test('Khmer in replies and notes plays on tap', async ({ page }) => {
   await page.goto(`/phrases/${note.id}`)
 
   const reply = page.waitForRequest((r) => r.url().endsWith(`/content/audio/${note.reply!.audio}`))
-  await page.getByRole('button', { name: `Hear “${note.reply!.r}”` }).first().click()
+  await page.getByRole('button', { name: note.reply!.r, exact: true }).first().click()
   await reply
 
   const snippet = page.waitForRequest((r) => r.url().endsWith(`/content/audio/${bit.audio}`))
@@ -537,7 +537,7 @@ test('the right voice: his by default for what he says, hers one tap away', asyn
   const heard = (file: string) => page.waitForRequest((r) => r.resourceType() === 'media' && r.url().endsWith(`/content/audio/${file}`))
   await page.goto(`/phrases/${note.id}`)
   let clip = heard(note.sayAudio!)
-  await page.getByRole('button', { name: 'Play audio' }).click()
+  await page.getByRole('button', { name: /^Play “/ }).first().click()
   await clip
   clip = heard(note.audio)
   await page.getByRole('radio', { name: 'Her' }).click()
@@ -547,7 +547,7 @@ test('the right voice: his by default for what he says, hers one tap away', asyn
   await clip
   // A phrase he only hears has one voice, and no switch.
   await page.goto(`/phrases/${deck.notes.find((n) => n.dir === 'L' && !n.lines)!.id}`)
-  await expect(page.getByRole('button', { name: 'Play audio' })).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Play “/ }).first()).toBeVisible()
   await expect(page.getByRole('radiogroup', { name: 'Voice' })).toHaveCount(0)
 })
 
@@ -583,7 +583,7 @@ test('the word sheet: a few phrases first, then all of them, each with its sound
   // The phrase whose page this is isn't in the list.
   const others = count(word.km) - 1
   await page.goto(`/phrases/${note.id}`)
-  await page.getByRole('button', { name: new RegExp(`^${escapeRe(word.r)}\\s`) }).first().click()
+  await page.getByRole('group', { name: 'Words' }).getByRole('button', { name: new RegExp(`^${escapeRe(word.r)}\\s`) }).first().click()
   const sheet = page.getByRole('dialog', { name: /^Word:/ })
   const items = sheet.getByRole('listitem').filter({ has: page.locator('a[href^="/phrases/"]') })
   await expect(items).toHaveCount(8)

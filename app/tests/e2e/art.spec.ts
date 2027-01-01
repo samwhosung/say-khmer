@@ -83,7 +83,7 @@ test('the sound of a phrase is always in sight: where there’s little room its 
   await start(page)
   await page.goto('/study')
   const task = page.locator('[data-task]').first()
-  const sound = page.getByRole('main').getByRole('button', { name: 'Play audio', exact: true }).first()
+  const sound = page.getByRole('main').getByRole('button', { name: /^Play “/ }).first()
   const drawing = page.getByRole('main').locator('[data-art]:visible')
   const next = page.locator('footer').getByRole('button').last()
   // What's below the footer's edge can't be tapped.
