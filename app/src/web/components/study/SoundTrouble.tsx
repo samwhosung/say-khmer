@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ComponentProps } from 'react'
 import { Link } from 'react-router'
 import { useAudioTrouble, wontLoad } from '../../lib/audio'
 import { cn } from '../../lib/cn'
@@ -8,14 +8,12 @@ import { firstRunDue, firstRunOpen } from '../../lib/intro'
 import { useStudyData } from '../../lib/scheduler'
 import { setWith } from '../../lib/soundSets'
 import { soundNotice } from '../../lib/trouble'
+import { Phrase } from '../Phrase'
 
 const link = 'inline-flex min-h-11 items-center px-2 font-semibold text-accent underline-offset-2 hover:underline'
 
-/**
- * Under a front's play button, only while one of its clips won't load: say so, and offer another try.
- * `onRetry` is for a front that waits for the end of its clip (Comebacks): it plays it itself.
- */
-export function SoundTrouble({ files, onRetry, className }: { files: string[]; onRetry?: () => void; className?: string }) {
+/** Right under a play button, only while one of its clips won't load: say so, and offer another try. */
+export function SoundTrouble({ files, className }: { files: string[]; className?: string }) {
   const retry = useAudioTrouble(files)
   const t = useT('study').faces
   const c = useT('common')
@@ -31,7 +29,7 @@ export function SoundTrouble({ files, onRetry, className }: { files: string[]; o
           type="button"
           onClick={(e) => {
             e.stopPropagation()
-            ;(onRetry ?? retry)()
+            retry()
           }}
           className={link}
         >
@@ -41,6 +39,17 @@ export function SoundTrouble({ files, onRetry, className }: { files: string[]; o
       {/* Offline and it didn't play, so it isn't saved on this phone. Not in the first run or its quick check: it would lead him out of there. */}
       {!navigator.onLine && !IN_APP && !firstRunOpen.get() && !firstRunDue() && <SaveSounds file={files.find((f) => wontLoad([f]))} />}
     </div>
+  )
+}
+
+/** A phrase that stands on a card (Phrase), which says under itself when its sound won't load: a line at the top would lie over the head. */
+export function CardPhrase(props: ComponentProps<typeof Phrase>) {
+  const { audio, audioSlow } = props.of
+  return (
+    <>
+      <Phrase {...props} />
+      <SoundTrouble files={[audio, audioSlow].filter((f) => !!f) as string[]} />
+    </>
   )
 }
 

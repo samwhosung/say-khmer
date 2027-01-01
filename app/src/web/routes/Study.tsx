@@ -3,14 +3,15 @@ import { Navigate, useNavigate, useSearchParams } from 'react-router'
 import { Undo2 } from 'lucide-react'
 import { courseOf, cueFor, isDialogue, isPracticeKind, noteAudio, parseCardId, type CardKind, type CardRef, type Note } from '@shared/content'
 import { Button, Spinner } from '../components/ui/Button'
-import { WordSheet } from '../components/word/WordSheet'
+import { WordHost } from '../components/word/WordHost'
 import { IntroSheet } from '../components/intro/IntroSheet'
 import { DeckError } from '../components/DeckError'
 import { Unsaved } from '../components/trust/Unsaved'
 import { DialogueFront } from '../components/Dialogue'
-import { CardBack, ListenFront, SayFront, TrickyChip } from '../components/study/CardFaces'
+import { CardBack, ListenFront, SayFront } from '../components/study/CardFaces'
 import { CardCue } from '../components/study/CardCue'
-import { FirstTime, ReplyFront, replyVoice } from '../components/study/PracticeFaces'
+import { ReplyFront } from '../components/study/PracticeFaces'
+import { FirstTime } from '../components/study/YourLine'
 import { useSettled } from '../components/ui/ActionBar'
 import { isKeyboardControl, isTyping } from '../components/ui/keys'
 import { IconButton } from '../components/ui/IconButton'
@@ -25,9 +26,9 @@ import { SessionBar, StudyTopBar } from '../components/study/StudyTopBar'
 import { TaskHead, taskOf } from '../components/study/TaskHead'
 import { StudyToast } from '../components/study/StudyToast'
 import { useStudySession } from '../components/study/useStudySession'
+import { cn } from '../lib/cn'
 import { dialoguePlaying, playAudio, playDialogue, stopAudio, stopSequence } from '../lib/audio'
 import { getNote, useDeck } from '../lib/content'
-import { lookedBefore } from '../lib/firstLooks'
 import { firstRunDue, introStore } from '../lib/intro'
 import { activityOf, practiceMs } from '../lib/day'
 import { buildQueue, dayStart, tomorrowsQueue, type StudyMode } from '../lib/scheduler'
@@ -42,18 +43,18 @@ type SessionMode = Extract<StudyMode, 'normal' | 'extra'>
 const parseMode = (m: string | null): SessionMode => (m === 'extra' ? 'extra' : 'normal')
 
 /** The flag and ⋯ sheets are about the card they were opened for. */
-type OpenSheet = { kind: 'word'; km: string } | { kind: 'flag' | 'more'; card: CardRef } | null
+type OpenSheet = { kind: 'flag' | 'more'; card: CardRef } | null
 
 /**
  * What a card's front plays by itself (and on r / s): a listen card its clip (a dialogue every
  * line), a reply card what they say to him. Nothing on a say front: it would give the answer away.
  */
-function playFront(note: Note, kind: CardKind, reps: number, slow = false) {
+function playFront(note: Note, kind: CardKind, slow = false) {
   if (kind === 'listen') {
     if (isDialogue(note)) void playDialogue(note, slow)
     else void playAudio(slow ? note.audioSlow : note.audio)
   } else if (kind === 'reply') {
-    const voice = replyVoice(note, reps)
+    const voice = noteAudio(note, 'reply')
     void playAudio(slow ? voice.slow : voice.audio)
   }
 }
@@ -73,11 +74,23 @@ function playBack(note: Note, kind: CardKind, slow = false) {
  */
 export default function Study() {
   const [isNew] = useState(firstRunDue)
-  return isNew ? <Navigate to="/" replace /> : <StudyScreen />
+  // A word's sheet lies over the whole of it, the end of the session too. Nothing in it leads away from here.
+  const [wordOpen, setWordOpen] = useState(false)
+  const onWord = useCallback((open: boolean) => {
+    setWordOpen(open)
+    // A conversation stops there: nobody can read about a word and follow it. (The word itself may be playing already.)
+    if (open) stopSequence()
+  }, [])
+  if (isNew) return <Navigate to="/" replace />
+  return (
+    <WordHost leaves={false} onOpen={onWord}>
+      <StudyScreen wordOpen={wordOpen} />
+    </WordHost>
+  )
 }
 
-/** Full-screen study session. `?mode=extra`: a batch of new cards beyond today's. */
-function StudyScreen() {
+/** Full-screen study session. `?mode=extra`: a batch of new cards beyond today's. `wordOpen`: the keys are the word's sheet's, and the card stays. */
+function StudyScreen({ wordOpen }: { wordOpen: boolean }) {
   const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
   const mode = parseMode(params.get('mode'))
@@ -89,7 +102,7 @@ function StudyScreen() {
   const reading = useStore(introStore).step !== null
   // Back out of the session with the guide open (a swipe on an iPhone): it doesn't come along to Today.
   useEffect(() => () => introStore.set({ step: null }), [])
-  const s = useStudySession(mode, { paused: sheet !== null || reading })
+  const s = useStudySession(mode, { paused: sheet !== null || reading || wordOpen })
   const { session } = s
   useScrollToTop(session?.startedAt)
   const card = session?.shown
@@ -99,16 +112,13 @@ function StudyScreen() {
   /** The answer side is on screen. */
   const back = revealed || look
   const kind = card?.state.card.kind
-  /** The first line of the question. A first look asks nothing: who says a phrase stands with the rest about it, only a conversation's line sets the scene. */
+  /** The first line of the question. A first look asks nothing: who says it stands with the rest about it. */
   const cue = useMemo(() => (card && kind && deck && !look ? cueFor(card.note, kind, (id) => getNote(deck, id)) : null), [card, kind, deck, look])
   const exit = useCallback(() => navigate('/'), [navigate])
   /** From the end screen: another batch of new phrases. */
   const learnMore = () => (mode === 'extra' ? openSession(mode, { fresh: true }) : setParams({ mode: 'extra' }))
   const closeSheet = useCallback(() => setSheet(null), [])
-  /** Closed after the first look, before the question, it comes up as a first look once more. */
-  const again = useMemo(() => !!card?.look && lookedBefore(card.note.id), [card])
-  const lookTask = look && (again ? 'lookAgain' : 'look')
-  const task = lookTask ? lookTask : card && kind ? taskOf(card.note, kind) : null
+  const task = look ? 'look' : card && kind ? taskOf(card.note, kind) : null
   const cards = useT('cards')
   /** A first look asks nothing: the big button goes on. */
   const action = look ? { label: t.firstLook.next, run: s.goOn } : null
@@ -119,7 +129,7 @@ function StudyScreen() {
     stopSequence()
     if (!card || !settings.autoplay) return
     if (card.look) playBack(card.note, card.state.card.kind)
-    else if (!revealed) playFront(card.note, card.state.card.kind, card.state.reps)
+    else if (!revealed) playFront(card.note, card.state.card.kind)
     // Only when the card changes, not when settings do or when it's revealed.
   }, [card])
 
@@ -150,7 +160,7 @@ function StudyScreen() {
     (slow: boolean) => {
       if (!card) return
       if (back) playBack(card.note, kind!, slow)
-      else playFront(card.note, kind!, card.state.reps, slow)
+      else playFront(card.note, kind!, slow)
     },
     [card, kind, back],
   )
@@ -159,7 +169,7 @@ function StudyScreen() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (sheet || reading || e.metaKey || e.ctrlKey || e.altKey || e.repeat || isTyping(e.target)) return
+      if (sheet || reading || wordOpen || e.metaKey || e.ctrlKey || e.altKey || e.repeat || isTyping(e.target)) return
       const k = e.key.toLowerCase()
       if (k === 'u') return void s.undo() // also from the summary, to take back the last card
       if (!card) return
@@ -174,7 +184,7 @@ function StudyScreen() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [sheet, reading, card, s, revealed, primary, play, suggest])
+  }, [sheet, reading, wordOpen, card, s, revealed, primary, play, suggest])
 
   const forecast = useMemo(() => {
     const d = s.data
@@ -272,25 +282,26 @@ function StudyScreen() {
         {card ? (
           <div key={card.shownAt} className="relative mx-auto flex min-h-full max-w-xl flex-col items-center px-5 pb-8 pt-6 tiny:pt-4">
             <SideHeading key={back ? 'back' : 'front'}>
-              {back ? <SaidBack note={card.note} kind={kind!} look={lookTask} /> : <SaidFront note={card.note} kind={kind!} />}
+              {back ? <SaidBack note={card.note} kind={kind!} look={look && 'look'} /> : <SaidFront note={card.note} kind={kind!} />}
             </SideHeading>
-            {kind && !isPracticeKind(kind) && !back && <TrickyChip state={card.state} />}
             {kind === 'reply' && !back && <FirstTime kind="reply" className="mb-2" />}
-            <div className={back ? 'w-full' : 'flex w-full flex-1 flex-col items-center justify-center pb-4 pt-2 animate-fade'}>
-              {/* The cue is the first line of the question, right above the prompt (decisions/0010). */}
-              {/* On an answer card it belongs to their bubble (ReplyFront). A listen card has it under the answer (NoteBack, DialogueBack). */}
-              {cue && (back ? kind === 'say' || kind === 'reply' : kind !== 'reply') && <CardCue cue={cue} compact={back} left={back && kind === 'reply'} className={!back ? 'mb-6 tiny:mb-4 low:mb-2' : kind === 'reply' ? 'mb-2 low:hidden' : 'mb-4 low:mb-2'} />}
+            {/* An answer card starts higher, not in the middle: what comes up in its bubbles makes them longer, and only what's below may move. */}
+            <div key={back ? 'answer' : 'question'} className={back ? 'w-full' : cn('flex w-full flex-1 flex-col items-center pb-4 animate-fade low:landscape:pb-0', kind === 'reply' ? 'pt-[10vh] tiny:pt-2' : 'justify-center pt-2 low:landscape:pt-0')}>
+              {/* The line is the start of the question, right above it (decisions/0010), and stays on top of the answer. A conversation's stands with its title. */}
+              {cue && (back ? cue.line && !isDialogue(card.note) : kind === 'say') && (
+                <CardCue cue={back ? { line: cue.line } : cue} compact={back} left={back && kind === 'reply'} className={!back ? 'mb-6 tiny:mb-4 low:mb-2' : kind === 'reply' ? 'mb-2 low:hidden' : 'mb-4 low:mb-2'} />
+              )}
               {!back ? (
                 kind === 'listen' ? (
                   isDialogue(card.note) ? (
-                    <DialogueFront note={card.note} />
+                    <DialogueFront note={card.note} line={cue?.line} />
                   ) : (
-                    <ListenFront note={card.note} spellingShown={settings.showRomanizationOnListen} />
+                    <ListenFront note={card.note} line={cue?.line} spellingShown={settings.showRomanizationOnListen} steady />
                   )
                 ) : kind === 'reply' ? (
-                  <ReplyFront note={card.note} line={cue?.line} reps={card.state.reps} onHint={markHinted} />
+                  <ReplyFront note={card.note} line={cue?.line} onHint={markHinted} />
                 ) : (
-                  <SayFront note={card.note} state={card.state} />
+                  <SayFront note={card.note} state={card.state} asked={!!cue?.said} />
                 )
               ) : (
                 <CardBack
@@ -299,7 +310,6 @@ function StudyScreen() {
                   look={look}
                   state={card.state}
                   showKhmer={settings.showKhmerScript}
-                  onWord={(km) => setSheet({ kind: 'word', km })}
                 />
               )}
             </div>
@@ -321,14 +331,14 @@ function StudyScreen() {
         onRate={(r) => void s.answer(r)}
         action={revealed ? null : action}
         suggest={suggest}
-        own={kind && isPracticeKind(kind) ? cards.tasks[kind].back : undefined}
+        own={!!kind && isPracticeKind(kind)}
+        question={task ? cards.tasks[task].back : undefined}
       >
         {/* A second card hidden right after the first: the same words, but a message of its own, with its full time. */}
         <StudyToast key={session?.steps.length} text={s.toast} onUndo={undoToast} onDismiss={s.dismissToast} />
       </RatingBar>
 
       <IntroSheet />
-      <WordSheet km={sheet?.kind === 'word' ? sheet.km : null} onClose={closeSheet} />
       <FlagSheet noteId={flagged?.noteId ?? null} cardKind={flagged?.kind} onClose={closeSheet} />
       <MoreSheet
         noteId={more?.noteId ?? null}

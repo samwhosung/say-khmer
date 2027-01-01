@@ -40,7 +40,7 @@ const withNotes = (context: BrowserContext, change: (n: Note) => Note) =>
 const sayNote = [...deck.notes].sort((a, b) => a.pos - b.pos).find((n) => n.dir.includes('S') && !n.lines && !n.adult && n.r.split(' ').length === 4)!
 const other = deck.notes.find((n) => n.dir.includes('S') && !n.lines && n.id !== sayNote.id && n.r.split(' ').length > 1)!
 
-test('a tricky phrase: a chip, its first word for free, and the phrase built up from its end', async ({ page, context }) => {
+test('a tricky phrase: its first word for free, and the phrase built up from its end', async ({ page, context }) => {
   const words = sayNote.r.split(' ')
   const kms = sayNote.km.split(' ')
   const chunks = [3, 1].map((i) => ({ km: kms.slice(i).join(' '), r: words.slice(i).join(' '), audio: other.audio }))
@@ -48,7 +48,6 @@ test('a tricky phrase: a chip, its first word for free, and the phrase built up 
   await studyWith(page, context, tricky(`${sayNote.id}:say`))
   const main = page.getByRole('main')
 
-  await expect(main.getByText('Tricky one')).toBeVisible()
   await page.getByRole('button', { name: 'First word' }).click()
   await expect(main.getByText(`${words[0]} …`)).toBeVisible()
   await expect(main.getByText(sayNote.r, { exact: true })).toHaveCount(0)
@@ -56,11 +55,11 @@ test('a tricky phrase: a chip, its first word for free, and the phrase built up 
   await button(page, SHOW).click()
   // .last(): the hidden heading for screen readers reads the same when the phrase ends in its own “?”.
   await expect(main.getByText(sayNote.r, { exact: true }).last()).toBeVisible()
-  await expect(main.getByText('Also right:')).toBeVisible()
-  await expect(main.getByRole('button', { name: `Hear “${other.r}”`, exact: true })).toBeVisible()
+  await expect(main.getByText('Also works', { exact: true })).toBeVisible()
+  await expect(main.getByRole('button', { name: other.r, exact: true })).toHaveAttribute('aria-expanded', 'false')
 
   // One tap a piece, each heard, up to the whole phrase; then it closes. The phrase stays, only the piece he's at is orange, and the play button plays it: nothing moves.
-  const places = async () => Promise.all([main.getByText(sayNote.en, { exact: true }).last(), main.getByText('Also right:')].map(async (x) => Math.round((await x.boundingBox())!.y)))
+  const places = async () => Promise.all([main.getByText(sayNote.en, { exact: true }).last(), main.getByText('Also works', { exact: true })].map(async (x) => Math.round((await x.boundingBox())!.y)))
   // It rises into its place first. A tap on something that still moves makes Playwright scroll the page itself.
   await main.evaluate((m) => Promise.all(m.getAnimations({ subtree: true }).filter((a) => a.effect?.getComputedTiming().endTime !== Infinity).map((a) => a.finished)))
   const before = await places()
@@ -93,7 +92,10 @@ test('a sound that won’t load says so, can be tried again, and offline points 
 
   const trouble = main.getByRole('status').filter({ hasText: 'Can’t load the sound' })
   await expect(trouble).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Show spelling' })).toBeVisible()
+  // What can't be heard can be read, without asking for it. Its help is used up then, and nobody lost anything by it.
+  const spelling = main.getByRole('button', { name: note.r, exact: true })
+  await expect(spelling).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Show spelling' })).toBeHidden()
   await expect(trouble.getByRole('link')).toHaveCount(0) // online: nothing to download first
 
   broken = false
@@ -123,13 +125,14 @@ test('your turn on a small phone: no sound shows their line, and his turn stays 
   const begin = page.locator('footer').getByRole('button', { name: 'Start the conversation' })
   await expect(async () => {
     if (await begin.isVisible()) await begin.click({ timeout: 500 })
-    await expect(page.locator('[data-task]').getByText('Your turn', { exact: true })).toBeVisible({ timeout: 1000 })
+    await expect(page.locator('[data-task]').getByText(turn.lines.find((l) => l.you)!.cue ? 'Your turn' : 'Say this', { exact: true })).toBeVisible({ timeout: 1000 })
   }).toPass()
 
   const mine = turn.lines.map((l, i) => (l.you ? i : -1)).filter((i) => i >= 0)
   const bar = page.locator('footer')
   for (const at of mine) {
     const line = turn.lines[at]
+    await expect(page.locator('[data-task]')).toHaveAttribute('data-tone', line.cue ? 'own' : 'given')
     const goal = main.getByText(line.cue ?? `“${line.en}”`, { exact: true })
     await expect(goal).toBeInViewport()
     if (!turn.lines[at - 1].you) await expect(main.getByText(turn.lines[at - 1].en, { exact: true })).toBeVisible()

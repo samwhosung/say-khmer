@@ -36,7 +36,7 @@ test('a conversation’s page: the whole transcript, and play all goes line by l
     await expect(row.getByText(l.who, { exact: true })).toBeVisible()
     await expect(row.getByText(l.r, { exact: true })).toBeVisible()
     await expect(row.getByText(l.en, { exact: true })).toBeVisible()
-    await expect(row.getByText(l.km, { exact: true })).toBeVisible()
+    await expect(row.getByText(l.km, { exact: true })).toHaveCount(0) // with its words, when it's open
   }
   await expect(page.getByRole('button', { name: 'Flag a problem with this conversation' })).toBeVisible()
 
@@ -92,6 +92,7 @@ test('a line opens to its words, like a phrase of its own; one line at a time', 
   await expect(chips(0, first).first()).toBeHidden()
 
   await rows.nth(0).getByRole('button', { expanded: false }).click()
+  await expect(rows.nth(0).getByText(first.km, { exact: true })).toBeVisible()
   for (const w of first.words!) await expect(rows.nth(0).getByRole('button', { name: `${w.r} ${w.g}`, exact: true }).first()).toBeVisible()
   const slow = page.waitForRequest((r) => r.url().endsWith(`/content/audio/${first.audioSlow}`))
   await rows.nth(0).getByRole('button', { name: 'slow' }).click()
@@ -110,6 +111,14 @@ test('a line opens to its words, like a phrase of its own; one line at a time', 
   await expect(rows.nth(0).getByRole('button', { expanded: false })).toBeVisible()
   await rows.nth(1).getByRole('button', { expanded: true }).click()
   await expect(chips(1, second).first()).toBeHidden()
+
+  // While the whole conversation plays, a line opens to read along, and it plays on.
+  const all = page.getByRole('button', { name: 'Play the conversation' })
+  await all.click()
+  await expect(all).toHaveClass(/animate-pulse-ring/)
+  await rows.nth(1).getByRole('button', { expanded: false }).click()
+  await expect(chips(1, second).first()).toBeVisible()
+  await expect(all).toHaveClass(/animate-pulse-ring/)
 })
 
 test('a conversation in study: the front plays it by itself, the back shows the transcript', async ({ page, context }) => {
@@ -150,8 +159,9 @@ test('a conversation in study: the front plays it by itself, the back shows the 
   await expect(transcript.getByRole('listitem')).toHaveCount(dialogue.lines.length)
   for (const l of dialogue.lines) await expect(transcript.getByText(l.r, { exact: true })).toBeVisible()
 
-  // A line opens to its words here too, and a word to its sheet; the card waits underneath.
+  // A line opens to its words while it all plays on, and a word to its sheet; the card waits underneath.
   const { r, g, km } = dialogue.lines[0].words![0]
+  await expect(transcript.getByText('Tap a line', { exact: false })).toHaveCount(0)
   await transcript.getByRole('button', { expanded: false }).first().click()
   await transcript.getByRole('button', { name: `${r} ${g}`, exact: true }).first().click()
   await expect(page.getByRole('dialog').getByText(km, { exact: true })).toBeVisible()

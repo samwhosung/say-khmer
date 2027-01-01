@@ -9,8 +9,7 @@ import { useT } from '../../lib/i18n'
 import type { Strings } from '../../lib/i18n'
 import type { TurnStep } from '../../lib/studySession'
 
-/** `scene` is gone from daily study; only its words are still there (i18n/cards.ts). */
-export type Task = Exclude<keyof Strings<'cards'>['tasks'], 'scene'>
+export type Task = keyof Strings<'cards'>['tasks']
 export type Tone = 'theirs' | 'given' | 'own'
 
 const TONE: Record<Task, Tone> = {
@@ -21,10 +20,9 @@ const TONE: Record<Task, Tone> = {
   theirTurn: 'theirs',
   turnEnd: 'theirs',
   turn: 'own',
-  turnSay: 'own',
+  turnSay: 'given',
   turnShown: 'given',
   look: 'given',
-  lookAgain: 'given',
 }
 
 /** What a card asks. In a conversation with a part for him it follows `step`: they talk, his turn, his line, how they end it. */
@@ -64,18 +62,20 @@ const Lines = () => (
 /** A star. */
 const New = () => <path d="M28 7l5.5 15.5L49 28l-15.5 5.5L28 49l-5.5-15.5L7 28l15.5-5.5z" fill="var(--kd-mark)" stroke="var(--kd-mark)" strokeWidth="4" />
 
+/** Quotation marks in his bubble: exactly these words. */
+const Given = () => (
+  <>
+    <Yours />
+    <path d="M19 30V23.5c0-3.5 1.6-5.5 4.5-6.5M31.5 30V23.5c0-3.5 1.600-5.5 4.5-6.5M19 28.5h3.5M31.5 28.5H35" stroke="var(--kd-field)" strokeWidth="4.5" />
+  </>
+)
+
 const SIGN: Record<Task, () => ReactNode> = {
   listen: Heard,
   talk: Heard,
   theirTurn: Heard,
   turnEnd: Heard,
-  /** Quotation marks in his bubble: exactly these words. */
-  say: () => (
-    <>
-      <Yours />
-      <path d="M19 30V23.5c0-3.5 1.6-5.5 4.5-6.5M31.5 30V23.5c0-3.5 1.600-5.5 4.5-6.5M19 28.5h3.5M31.5 28.5H35" stroke="var(--kd-field)" strokeWidth="4.5" />
-    </>
-  ),
+  say: Given,
   /** Theirs, and his after it. */
   reply: () => (
     <>
@@ -88,10 +88,9 @@ const SIGN: Record<Task, () => ReactNode> = {
     </>
   ),
   turn: Lines,
-  turnSay: Lines,
+  turnSay: Given,
   turnShown: Lines,
   look: New,
-  lookAgain: New,
 }
 
 export function TaskSign({ task, className }: { task: Task; className?: string }) {
@@ -126,7 +125,7 @@ export function TaskHead({ task, tone: rowTone, answered = false, words, childre
   const { verb, line, back } = { ...tasks[task], ...words }
   const tone = answered && TONE[task] === 'own' ? 'given' : TONE[task]
   // A first look shows everything at once: it's the answer side with a front's head, small where there's little room.
-  const look = task === 'look' || task === 'lookAgain'
+  const look = task === 'look'
   const oneRow = answered || look
   return (
     <div data-task={task} data-tone={tone} data-one-row={oneRow || undefined} className="group/head task-head relative z-10 shrink-0">
@@ -167,13 +166,13 @@ export function TaskHead({ task, tone: rowTone, answered = false, words, childre
   )
 }
 
-/** The same sign and question in one line, for a screen with a title of its own (the first run). */
-export function TaskLine({ task, className }: { task: Task; className?: string }) {
-  const { back } = useT('cards').tasks[task]
+/** The same sign and what to do in one line, for a screen with a title of its own (the first run). */
+export function TaskLine({ task, className }: { task: Extract<Task, 'listen' | 'say' | 'look'>; className?: string }) {
+  const { tasks } = useT('cards')
   return (
     <p data-task={task} data-tone={TONE[task]} className={cn('task-head flex items-center gap-2 rounded-full py-1.5 pl-3 pr-4 text-[16px] font-semibold leading-tight', className)}>
       <TaskSign task={task} className="size-6" />
-      {back}
+      {task === 'say' ? tasks.say.ask : task === 'look' ? tasks.look.verb : tasks.listen.line}
     </p>
   )
 }

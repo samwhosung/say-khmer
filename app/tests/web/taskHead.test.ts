@@ -32,9 +32,12 @@ describe('taskOf', () => {
 
   it('no two kinds read alike, in both languages', () => {
     for (const { tasks } of [cards.en, cards.km]) {
-      const heads = [tasks.listen, tasks.talk, tasks.say, tasks.reply, tasks.theirTurn, tasks.turnEnd, tasks.turn, tasks.turnSay].map((t) => `${t.verb} ${t.line}`)
+      const read = (t: { verb: string; line: string }) => `${t.verb} ${t.line}`
+      const heads = [tasks.listen, tasks.talk, tasks.say, tasks.reply, tasks.theirTurn, tasks.turnEnd, tasks.turn].map(read)
       expect(new Set(heads).size).toBe(heads.length)
       expect(new Set([tasks.listen, tasks.say, tasks.reply, tasks.turn].map((t) => t.verb)).size).toBe(4)
+      // A line given word for word is the same task in a conversation as on a card of its own.
+      expect(read(tasks.turnSay)).toBe(read(tasks.say))
     }
   })
 })

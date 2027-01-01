@@ -1,7 +1,9 @@
+import { asideOf } from '../../src/web/lib/aside'
 import cards from '../../src/web/lib/i18n/cards'
 import common from '../../src/web/lib/i18n/common'
 import intro from '../../src/web/lib/i18n/intro'
 import people from '../../src/web/lib/i18n/people'
+import phrases from '../../src/web/lib/i18n/phrases'
 import settings from '../../src/web/lib/i18n/settings'
 import study from '../../src/web/lib/i18n/study'
 import { deck, deckEn, expect, firstCards, firstToSay, ORIGIN, pastTopics, seedAnswers, start, test, toLevel } from './helpers'
@@ -9,8 +11,8 @@ import { deck, deckEn, expect, firstCards, firstToSay, ORIGIN, pastTopics, seedA
 // The phone's text at 130 and 150 %: Chrome on Android shows a 360 px wide page as one of 277 or 240 px. Nothing
 // may stick out at the side: the whole page would then slide about, and the tab bar with it.
 const APPS = [
-  { app: 'Say Khmer', origin: ORIGIN, deck, t: intro.en, play: common.en.playAudio, lang: 'en' },
-  { app: 'Say English', origin: ORIGIN.replace('//', '//en.'), deck: deckEn, t: intro.km, play: common.km.playAudio, lang: 'km' },
+  { app: 'Say Khmer', origin: ORIGIN, deck, t: intro.en, play: phrases.en.list.play(''), lang: 'en' },
+  { app: 'Say English', origin: ORIGIN.replace('//', '//en.'), deck: deckEn, t: intro.km, play: phrases.km.list.play(''), lang: 'km' },
 ] as const
 for (const { app, origin, deck, t } of APPS)
   test(`big phone text, ${app}: no page is wider than the screen`, async ({ page }) => {
@@ -43,7 +45,7 @@ for (const { app, origin, t, play } of APPS)
     await page.goto(`${origin}/study`)
     await expect(page.locator('[data-task="look"]')).toBeVisible()
     await expect(page.locator('main .text-accent').first()).toBeInViewport({ ratio: 1 })
-    await expect(page.locator('main').getByRole('button', { name: play, exact: true }).first()).toBeInViewport({ ratio: 1 })
+    await expect(page.locator('main').getByRole('button', { name: play.replace(/[“”]+$/, '') }).first()).toBeInViewport({ ratio: 1 })
     // The whole of "New phrase", also at 320 px and 150 %.
     for (const width of [240, 213]) {
       await page.setViewportSize({ width, height: 379 })
@@ -97,7 +99,7 @@ test('big phone text: the first phrase of the first run is there with what it me
   await expect(run.locator('[data-task="look"]')).toBeInViewport({ ratio: 1 })
   const first = firstToSay(deck)
   for (const text of [first.r, first.en]) await expect(run.getByText(text, { exact: true })).toBeInViewport({ ratio: 1 })
-  await expect(run.getByRole('button', { name: common.en.playAudio, exact: true })).toBeInViewport({ ratio: 1 })
+  await expect(run.getByRole('button', { name: phrases.en.list.play(first.r), exact: true })).toBeInViewport({ ratio: 1 })
 })
 
 for (const { app, origin, deck, t, lang } of APPS)
@@ -124,7 +126,7 @@ for (const { app, origin, deck, t, lang } of APPS)
     await tap(new RegExp(`^${study[lang].rating[3]}`))
     await expect(run.getByRole('heading', { name: t.first.say })).toBeVisible()
     const first = deck.notes.filter((n) => n.dir === 'LS' && !n.adult).sort((a, b) => a.pos - b.pos)[0]
-    const say = run.getByText(lang === 'en' ? first.en : first.km, { exact: true })
+    const say = run.getByText(asideOf(lang === 'en' ? first.en : first.km).say, { exact: true })
     for (const [width, height] of [[568, 320], [640, 300], [640, 360], [844, 340], [240, 427]]) {
       await page.setViewportSize({ width, height })
       await expect(say, `${width}x${height}`).toBeInViewport({ ratio: 1 })

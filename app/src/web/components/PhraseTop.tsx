@@ -1,17 +1,23 @@
-// How a phrase looks wherever it's shown whole (decisions/0024): its drawing on top, its words, its sound. A card's answer side, a
-// first look, its page, the first run, the warm-up of a set and the games all draw it with this, so it's the same everywhere.
-import { useLayoutEffect, useRef, type ReactNode, type RefObject } from 'react'
+// How a phrase looks wherever it's shown whole (decisions/0024): its drawing on top, the phrase, its sound, and then every word of it.
+// A card's answer side, a first look, its page, the first run, the warm-up of a set and the games all draw it with this, so it's the
+// same everywhere.
+import { useId, useLayoutEffect, useRef, type ReactNode, type RefObject } from 'react'
+import type { WordChip } from '@shared/content'
 import { useArt, useDrawingsSettled } from '../lib/art'
+import { playAudio } from '../lib/audio'
 import { cn } from '../lib/cn'
 import { useFace } from '../lib/course'
 import { useT } from '../lib/i18n'
 import { Art, ART_ON_TOP } from './Art'
 import { Roman } from './RomanText'
 import type { Piece } from './study/BuildUp'
-import { PlayButton, SlowButton } from './ui/PlayButton'
+import { SoundTrouble } from './study/SoundTrouble'
+import { PlayButton, SequenceSlowButton } from './ui/PlayButton'
+import { endsSelection } from './word/tap'
+import { WordChips } from './WordChips'
 
 /** A drawing lower than this says nothing any more. */
-const LEAST = 40
+const LEAST = 56
 
 /** The phrase's letters, and what they are where it would take three lines. */
 export const PHRASE_SIZE = { size: 'text-[28px] low:text-[24px]', small: 'text-[24px] low:text-[21px]' }
@@ -31,40 +37,71 @@ function notThrough(y: number, words: HTMLElement, page: HTMLElement): number {
   return Math.max(y, ...above.filter(([from, to]) => from < y && y < to).map(([, to]) => to))
 }
 
-/**
- * Its words and its sound have to be in sight, on every phone and with every size of text. Where the words are long, or a question
- * stands above them, the drawing gets lower, and leaves when there's nothing left of it. If that isn't enough, the page starts a
- * little lower: what's above his answer he has just read. Before paint, so nothing is seen to move. On a page that isn't a card's
- * (its `main` is as high as what's in it) there's always room.
- */
-function useInSight(art: RefObject<SVGSVGElement | null>, words: RefObject<HTMLDivElement | null>, sound: RefObject<HTMLDivElement | null>, svg: unknown) {
+/** How much is missing until an element is in sight, with the page at its top. What lies under the fade at the lower edge (MoreBelow) can hardly be seen. */
+function missing(el: HTMLElement, page: HTMLElement): number {
+  const fade = page.querySelector<HTMLElement>('[data-fade]')?.offsetHeight ?? 0
+  return topOf(el, page) + el.offsetHeight - (page.clientHeight - fade)
+}
+
+/** The drawing gets lower by what `need` says is missing, and leaves when there's nothing left of it. */
+function makeRoom(drawing: HTMLElement | SVGSVGElement, need: () => number): void {
+  drawing.style.height = drawing.style.display = ''
+  const more = need()
+  const left = drawing.getBoundingClientRect().height - more
+  if (more > 0 && left < LEAST) drawing.style.display = 'none'
+  else if (more > 0) drawing.style.height = `${left}px`
+}
+
+/** Calls `fit` before paint, and again when the page or `words` gets another size. */
+function useFit(words: RefObject<HTMLElement | null>, fit: (page: HTMLElement) => void, deps: unknown[]) {
   useLayoutEffect(() => {
     const page = words.current?.closest('main')
     if (!page) return
-    const fit = () => {
-      const [w, s] = [words.current, sound.current ?? words.current]
-      if (!w || !s) return
-      // What lies under the fade at the page's lower edge (MoreBelow) can hardly be seen.
-      const fade = page.querySelector<HTMLElement>('[data-fade]')?.offsetHeight ?? 0
-      const missing = () => Math.max(topOf(w, page) + w.offsetHeight, topOf(s, page) + s.offsetHeight) - (page.clientHeight - fade)
-      const drawing = art.current
-      if (drawing) {
-        drawing.style.height = drawing.style.display = ''
-        const more = missing()
-        const left = drawing.getBoundingClientRect().height - more
-        if (more > 0 && left < LEAST) drawing.style.display = 'none'
-        else if (more > 0) drawing.style.height = `${left}px`
-      }
-      const lower = missing()
-      if (lower > page.scrollTop) page.scrollTop = Math.min(notThrough(lower, w, page), topOf(w, page) - 8)
-    }
-    fit()
+    fit(page)
     // Also right after this, still before paint: when the screen has put a new card at its top.
-    const seen = new ResizeObserver(fit)
+    const seen = new ResizeObserver(() => fit(page))
     seen.observe(page)
     seen.observe(words.current!)
     return () => seen.disconnect()
-  }, [art, words, sound, svg])
+  }, deps)
+}
+
+/** On a front: what he is to say has to be in sight, whatever stands above it. */
+export function useRoomFor(art: RefObject<SVGSVGElement | null>, words: RefObject<HTMLElement | null>, svg: unknown) {
+  useFit(words, (page) => void (art.current && words.current && makeRoom(art.current, () => missing(words.current!, page))), [svg])
+}
+
+/**
+ * The phrase and its sound have to be in sight, on every phone and with every size of text, and the first row of its words if the
+ * drawing can make room for it. Where the phrase is long, or a question stands above it, the drawing gets lower, and leaves when
+ * there's nothing left of it. If that isn't enough for the phrase and its sound, the page starts a little lower: what's above his
+ * answer he has just read. Before paint, so nothing is seen to move. On a page that isn't a card's (its `main` is as high as what's
+ * in it) there's always room.
+ */
+function useInSight(art: () => HTMLElement | SVGSVGElement | null, words: RefObject<HTMLDivElement | null>, sound: RefObject<HTMLDivElement | null>, chips: RefObject<HTMLDivElement | null>, svg: unknown) {
+  const put = useRef(0)
+  useFit(
+    words,
+    (page) => {
+      const w = words.current
+      if (!w) return
+      const need = () => Math.max(missing(w, page), missing(sound.current ?? w, page))
+      const drawing = art()
+      if (drawing)
+        makeRoom(drawing, () => {
+          const row = chips.current?.querySelector('button')
+          const more = row ? missing(row, page) : 0
+          // Not for words that stay out of sight even without it.
+          return more <= drawing.getBoundingClientRect().height ? Math.max(need(), more) : need()
+        })
+      const lower = need()
+      // Where he has scrolled himself it only ever goes on. Where this put it, it's worked out anew: he may have turned the phone.
+      if (page.scrollTop !== put.current && lower <= page.scrollTop) return
+      page.scrollTop = lower > 0 ? Math.min(notThrough(lower, w, page), topOf(w, page) - 8) : 0
+      put.current = page.scrollTop
+    },
+    [svg],
+  )
 }
 
 export function PhraseTop({
@@ -78,6 +115,11 @@ export function PhraseTop({
   audio,
   slow,
   theirs,
+  trouble,
+  label,
+  words: chips,
+  spk,
+  from,
   under,
   piece,
 }: {
@@ -97,34 +139,65 @@ export function PhraseTop({
   slow?: string
   /** Somebody else has just said it: their voice is ink, orange is his. */
   theirs?: boolean
-  /** Under the sound, on a row of its own: the play button has the same place with and without it. */
+  /** The id of what stands over it ("You could say"), part of its name for a screen reader: the same words may stand in a note under it. */
+  label?: string
+  /** Right under the play button it says so when its sound won't load, or one of these. Without it the screen has a place of its own for that. */
+  trouble?: string[]
+  /** Every word of it with its meaning, always open. Each opens its sheet, in the voice of `spk`; `from` is the phrase's note. */
+  words?: WordChip[]
+  spk?: 'f' | 'm'
+  from?: string
+  /** Under all of it, on a row of its own: nothing above moves with and without it. */
   under?: ReactNode
   /** While he builds it up: only the piece he's at is in orange, and the play button plays that. null: he could, but isn't. */
   piece?: Piece | null
 }) {
   const { targetLang } = useFace()
-  const { hear } = useT('phrases').note
+  const { note: t, list } = useT('phrases')
+  const c = useT('common')
   const { svg } = useArt(drawing ?? '')
   const settled = useDrawingsSettled()
   const art = useRef<SVGSVGElement>(null)
+  const place = useRef<HTMLSpanElement>(null)
   const words = useRef<HTMLDivElement>(null)
   const sound = useRef<HTMLDivElement>(null)
-  useInSight(art, words, sound, svg)
+  const row = useRef<HTMLDivElement>(null)
+  const id = useId()
+  useInSight(() => art.current ?? place.current, words, sound, row, svg)
   const means = (
     <div className={cn('text-balance', meaningFirst ? 'text-[24px] font-semibold leading-snug low:text-[20px]' : 'py-1 text-[17px] text-muted khmer:py-0.5 khmer:text-[19px] khmer:text-fg low:py-px')}>
       {meaning}
     </div>
   )
   const of = (phrase: string) => phrase.split(' ').length
+  const plays = piece?.audio ?? audio
+  const big = phrase || <Roman r={r} lang={targetLang} accent={piece ? [of(r) - of(piece.r), of(piece.r)] : accent} pale={!!piece} {...PHRASE_SIZE} />
   return (
     <div className="flex w-full flex-col items-center gap-4 text-center tiny:gap-2.5">
-      {/* Its place is kept while the drawings load, or the first phrase would jump. */}
-      {drawing && (svg || settled ? <Art ref={art} noteId={drawing} className={ART_ON_TOP} /> : <span aria-hidden className={ART_ON_TOP} />)}
+      {/* Its place is kept while the drawings load, as high as the drawing will be, or the first phrase would jump. */}
+      {drawing && (svg || settled ? <Art ref={art} noteId={drawing} className={ART_ON_TOP} /> : <span ref={place} aria-hidden className={ART_ON_TOP} />)}
       {/* On a phone held sideways they stand beside each other: it's wide enough, and too low for both. */}
       <div className="flex w-full flex-col items-center gap-4 tiny:gap-2.5 low:landscape:flex-row low:landscape:justify-center low:landscape:gap-6">
         <div ref={words} className="flex flex-col items-center gap-1.5 low:gap-1">
           {meaningFirst && means}
-          {phrase || <Roman r={r} lang={targetLang} accent={piece ? [of(r) - of(piece.r), of(piece.r)] : accent} pale={!!piece} {...PHRASE_SIZE} />}
+          {plays ? (
+            // No dotted line: its words are open already.
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation()
+                if (!endsSelection(e)) void playAudio(plays)
+              }}
+              aria-labelledby={label && `${label} ${id}`}
+              className="select-text text-center"
+            >
+              <span id={id} className="block">
+                {big}
+              </span>
+            </button>
+          ) : (
+            big
+          )}
           {script && (
             <div lang="km" className="text-[20px] text-muted low:text-[17px]">
               {script}
@@ -138,15 +211,21 @@ export function PhraseTop({
             <div ref={sound} className="flex min-h-16 items-center gap-3 low:min-h-12">
               {/* The way to the next piece lies where "slow" is, so nothing moves. */}
               <div className="relative">
-                <PlayButton src={piece?.audio ?? audio} size="lg" variant={theirs && !piece ? 'ink' : 'accent'} label={piece ? hear(piece.r) : undefined} />
+                <PlayButton src={piece?.audio ?? audio} size="lg" variant={theirs && !piece ? 'ink' : 'accent'} label={piece ? t.hear(piece.r) : list.play(r)} />
                 {piece && <div className="absolute inset-y-0 left-full flex w-max items-center pl-3">{piece.next}</div>}
               </div>
-              {slow && <SlowButton src={slow} className={cn(piece && 'invisible')} />}
+              {slow && <SequenceSlowButton files={[slow]} label={`${c.slow} “${r}”`} className={cn(piece && 'invisible')} />}
             </div>
-            {under}
+            {trouble && <SoundTrouble files={[audio, slow, ...trouble].filter((f) => !!f) as string[]} className="-my-1" />}
           </div>
         )}
       </div>
+      {!!chips?.length && (
+        <div ref={row} className="w-full">
+          <WordChips words={chips} spk={spk} from={from} single />
+        </div>
+      )}
+      {under}
     </div>
   )
 }

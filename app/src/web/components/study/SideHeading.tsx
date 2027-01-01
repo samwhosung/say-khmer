@@ -27,18 +27,18 @@ export function SaidFront({ note, kind, step }: { note: Note; kind: CardKind; st
   const { tasks } = useT('cards')
   const { face } = useFace()
   // The words of the head (TaskHead), which is hidden from screen readers.
-  const { verb, line, back } = tasks[taskOf(note, kind, step)]
-  if (kind === 'say') return `${stop(back)} ${face(note).meaning}`
+  const { verb, line } = tasks[taskOf(note, kind, step)]
+  if (kind === 'say') return `${stop(tasks.say.ask)} ${face(note).meaning}`
   // A conversation he opens himself, or comes back to on his turn: what he wants to say there.
   const turn = kind === 'turn' && isDialogue(note) && (!step || step.mode === 'yours' || step.mode === 'idle') ? note.lines[step?.at ?? 0] : null
-  return [verb, line, kind === 'scene' && note.scene, turn?.you && (turn.cue ?? face(turn).meaning)].filter(Boolean).map((s) => stop(s as string)).join(' ')
+  return [verb, line, turn?.you && (turn.cue ?? face(turn).meaning)].filter(Boolean).map((s) => stop(s as string)).join(' ')
 }
 
 /**
  * The answer: the phrase and what it means. On a reply card his reply, for a conversation what it's about, and what
- * "Got it" means there. `look`: he has never answered it, so it says first that it's new, or seen once.
+ * "Got it" means there. `look`: he has never answered it, so it says first that it's new.
  */
-export function SaidBack({ note, kind, look }: { note: Note; kind: CardKind; look?: 'look' | 'lookAgain' | false }) {
+export function SaidBack({ note, kind, look }: { note: Note; kind: CardKind; look?: 'look' | false }) {
   const { tasks } = useT('cards')
   const { face, targetLang } = useFace()
   const said = (kind === 'reply' && note.reply) || note

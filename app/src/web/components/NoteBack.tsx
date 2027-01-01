@@ -1,22 +1,26 @@
 import type { ReactNode } from 'react'
 import { Maximize2 } from 'lucide-react'
-import { noteAudio, situationOf, type CardKind, type Note } from '@shared/content'
+import { situationOf, type CardKind, type Note } from '@shared/content'
 import { cn } from '../lib/cn'
 import { getNote, useDeck } from '../lib/content'
 import { useFace } from '../lib/course'
 import { useT } from '../lib/i18n'
-import { BOX, BoxLabel, BoxText } from './BoxRow'
+import { BOX, BoxText } from './BoxRow'
 import { HowToRead, useNewToSpelling } from './intro/HowToRead'
 import { CopyIcon } from './phrases/CopyButton'
+import { phraseOf, replyOf } from './Phrase'
 import { PhraseTop } from './PhraseTop'
 import { KhmerBit, LINE_44, RomanText } from './RomanText'
 import { buildSteps, useBuildUp } from './study/BuildUp'
-import { SoundTrouble } from './study/SoundTrouble'
+import { AlsoRight, useAlsoRight } from './study/OtherWays'
+import { CardPhrase, SoundTrouble } from './study/SoundTrouble'
+import { TapHint } from './study/YourLine'
+import { chipsOf } from './word/tap'
 import { WordChips } from './WordChips'
 
 /**
  * A phrase with everything about it: the answer side of a card, a first look, its page. Always in the same order, so that nothing
- * on top changes from phrase to phrase: the drawing, its words, its sound (PhraseTop); then its words one by one, and in one box what
+ * on top changes from phrase to phrase: the drawing, the phrase, its sound, its words one by one (PhraseTop); then in one box what
  * else there is to know, each with its label.
  */
 export function NoteBack({
@@ -25,11 +29,11 @@ export function NoteBack({
   showKhmer = true,
   side,
   others,
+  asked = false,
   about,
   build = side !== 'listen',
   buildStrong,
   theirs,
-  onWord,
   onShowKhmer,
   voices,
   copyReply,
@@ -38,15 +42,16 @@ export function NoteBack({
   note: Note
   /** The card this answers, if any. It picks the voice: 'say' uses the male model voice. */
   side?: CardKind
-  /** Other phrases that are right too: they go right under this one. */
+  /** On the phrase page, beside `voices`. */
   others?: ReactNode
+  /** He has just said something for it: the box has what else would be right ("Also works"), and the question this answers. */
+  asked?: boolean
   /**
-   * Also gives its situation. 'heard', on the answer side of a listen card: the one it was just said to him in. true: his own, so a
-   * phrase that answers a question comes with that question and whoever asks it, as on its Say front; its `ctx` is about somebody
-   * else who says it, somewhere else. A function makes that question a way there. Not on the answer side of a Say card, where all
-   * of that is the question and stays on top (CardCue).
+   * Also gives its situation: his own, so a phrase that answers a question comes with that question and whoever asks it, as on its
+   * Say front; its `ctx` is about somebody else who says it, somewhere else. A function makes that question a way there. Not on the
+   * answer side of a card, where that line is the question and stays on top (CardCue).
    */
-  about?: 'heard' | true | ((question: Note, text: string) => ReactNode)
+  about?: true | ((question: Note, text: string) => ReactNode)
   /** Offers "Build it up", for a phrase with steps. That's for saying it, so not on a listen card. */
   build?: boolean
   /** Points at "Build it up": he keeps missing this phrase. */
@@ -56,7 +61,6 @@ export function NoteBack({
   /** For a listen card and a first look, where what it means is the news. On a say card it's how it goes. */
   meaningFirst?: boolean
   showKhmer?: boolean
-  onWord?: (km: string) => void
   /** Makes the Khmer script a button that shows it big, to hand the phone to someone. */
   onShowKhmer?: () => void
   /** The phrase page's him / her switch: under “Show someone”, so that one stays high. */
@@ -65,18 +69,22 @@ export function NoteBack({
   copyReply?: boolean
   className?: string
 }) {
-  const voice = noteAudio(note, side ?? 'listen')
-  const { face, targetLang } = useFace()
+  const phrase = phraseOf(note, side ?? 'listen')
+  const { face } = useFace()
   const { meaning, script } = face(note)
   const t = useT('phrases')
   const { deck } = useDeck()
-  const question = about && about !== 'heard' && deck && note.lead?.answers ? getNote(deck, note.lead.answers) : undefined
+  const question = (about || asked) && deck && note.lead?.answers ? getNote(deck, note.lead.answers) : undefined
   const situation = about && (question ? question.lead?.hear : situationOf(note))
-  const answers = question && `${t.page.answers} “${face(question).meaning}”`
+  const also = useAlsoRight(note, asked)
+  const reply = replyOf(note)
+  const words = chipsOf(deck, note)
   const buildUp = useBuildUp(build ? note : undefined, { strong: buildStrong })
   // On the phrase page he may be holding the phone out to someone: "Show someone" comes right under the play button, building it up after.
   const page = !!onShowKhmer
   const howToRead = useNewToSpelling() && !page
+  const opens = !page && (also.length > 0 || !!question || !!reply)
+  const steps = (build ? buildSteps(note) : []).map((x) => x.audio)
   return (
     <div className={cn('flex flex-col items-center gap-4 text-center tiny:gap-2.5', className)}>
       <PhraseTop
@@ -85,14 +93,16 @@ export function NoteBack({
         meaning={meaning}
         script={showKhmer && !page && script}
         meaningFirst={meaningFirst}
-        audio={voice.audio}
-        slow={voice.slow}
+        audio={phrase.audio}
+        slow={phrase.audioSlow}
+        trouble={steps}
+        words={page ? undefined : words}
+        spk={phrase.spk}
+        from={note.id}
         theirs={theirs}
         under={!page && buildUp.button}
         piece={buildUp.piece}
       />
-      {/* Here and not as a line at the top (trust/Notices): that would lie on the phrase he now wants to read out. */}
-      {page && <SoundTrouble files={[voice.audio, voice.slow, ...(build ? buildSteps(note) : []).map((s) => s.audio)].filter((f) => !!f)} className="-my-2" />}
       {page && script && (
         <button
           type="button"
@@ -109,23 +119,22 @@ export function NoteBack({
           </span>
         </button>
       )}
-      {page ? (
+      {page && (
         <>
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 empty:hidden">
             {voices}
             {others}
           </div>
           {buildUp.button}
+          {words.length > 0 && (
+            <div className="w-full border-t border-line pt-4">
+              <WordChips words={words} spk={phrase.spk} from={note.id} single />
+            </div>
+          )}
         </>
-      ) : (
-        others
       )}
-      {note.words.length > 1 && (
-        <div className="w-full border-t border-line pt-4">
-          <WordChips words={note.words} onWord={onWord} />
-        </div>
-      )}
-      {(howToRead || situation || answers || note.reply || note.note) && (
+      {opens && <TapHint className="-mb-1.5" />}
+      {(howToRead || situation || question || reply || also.length > 0 || note.note) && (
         <div className={BOX}>
           {howToRead && <HowToRead />}
           {situation && (
@@ -133,24 +142,47 @@ export function NoteBack({
               <p data-cue>{situation}</p>
             </BoxText>
           )}
-          {answers && (typeof about === 'function' ? about(question, answers) : <BoxText>{answers}</BoxText>)}
-          {note.reply && (
-            <div className="flex items-center gap-1 py-3 pl-4 pr-1.5">
-              <div className="min-w-0 flex-1 pr-2.5">
-                <BoxLabel>{note.reply.by === 'them' ? t.note.theirReply : t.note.reply}</BoxLabel>
-                <InTheBox r={note.reply.r} audio={note.reply.audio} meaning={face(note.reply).meaning} lang={targetLang} />
+          {also.length > 0 && <AlsoRight notes={also} />}
+          {question &&
+            (typeof about === 'function' ? (
+              about(question, `${t.page.answers} “${face(question).meaning}”`)
+            ) : (
+              <BoxText label={t.page.answers}>
+                {/* Somebody else's line: in ink here too. */}
+                <div className="their-bubble">
+                  <CardPhrase of={phraseOf(question, 'listen')} whose="theirs" />
+                </div>
+              </BoxText>
+            ))}
+          {reply && (
+            <BoxText label={note.reply!.by === 'them' ? t.note.theirReply : t.note.reply}>
+              <div className={cn('flex items-start gap-1', note.reply!.by === 'them' && 'their-bubble')}>
+                <div className="min-w-0 flex-1">
+                  <CardPhrase of={reply} whose={note.reply!.by === 'them' ? 'theirs' : 'his'} />
+                </div>
+                {copyReply && note.reply!.by !== 'them' && <CopyIcon text={reply.r} />}
               </div>
-              {copyReply && note.reply.by !== 'them' && <CopyIcon text={note.reply.r} />}
-            </div>
+            </BoxText>
           )}
           {note.note && (
             <BoxText>
-              <RomanText segments={note.note} />
+              <NoteText note={note} />
             </BoxText>
           )}
         </div>
       )}
     </div>
+  )
+}
+
+/** What a phrase's note says. A bit of it whose sound won't load says so under the text. */
+export function NoteText({ note }: { note: Note }) {
+  const segments = note.note ?? []
+  return (
+    <>
+      <RomanText segments={segments} from={note.id} />
+      <SoundTrouble files={segments.flatMap((s) => ('audio' in s && s.audio ? [s.audio] : []))} />
+    </>
   )
 }
 

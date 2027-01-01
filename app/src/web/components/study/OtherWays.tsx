@@ -1,14 +1,15 @@
-// Other phrases that are right too, on the answer side of a say, reply or scene card. Tap one to hear it.
+// "Also works": other phrases that are right too, on the answer side of a say and a reply card.
 import { useMemo } from 'react'
-import { noteAudio, type Deck, type Note } from '@shared/content'
+import { type Deck, type Note } from '@shared/content'
 import { getNote, useDeck } from '../../lib/content'
-import { useFace } from '../../lib/course'
 import { useT } from '../../lib/i18n'
-import { Art } from '../Art'
+import { BoxText } from '../BoxRow'
 import { Bubble, BubbleLabel } from '../Bubble'
-import { KhmerBit, LINE_44 } from '../RomanText'
+import { phraseOf } from '../Phrase'
+import { CardPhrase } from './SoundTrouble'
 
-const MAX = 3
+/** More than two would be a list to read, and he has just said one of them or something else. */
+const MAX = 2
 
 /** Two notes can have the same words ("How many people?" at the hotel and at the table): those are never another way to say it. */
 export function otherWays(deck: Deck, ids: string[], shown?: string): Note[] {
@@ -19,54 +20,42 @@ export function otherWays(deck: Deck, ids: string[], shown?: string): Note[] {
     .slice(0, MAX)
 }
 
-function useNotes(ids?: string[] | null, shown?: string): Note[] {
+/** Say card: phrases with the same English, equally right (`note.same`), as a row of its box. */
+export function useAlsoRight(note: Note, asked: boolean): Note[] {
   const { deck } = useDeck()
-  return deck && ids ? otherWays(deck, ids, shown) : []
+  return asked && deck && note.same ? otherWays(deck, note.same, note.r) : []
 }
 
-/** Say card: phrases with the same English, equally right (`note.same`). One line, no meaning to repeat. */
-export function AlsoRight({ ids, shown }: { ids?: string[]; shown: string }) {
-  const notes = useNotes(ids, shown)
-  const { targetLang } = useFace()
+export function AlsoRight({ notes }: { notes: Note[] }) {
   const t = useT('study').faces
-  if (!notes.length) return null
   return (
-    <div className="-my-1 flex flex-wrap items-center justify-center gap-x-3 text-[16px]">
-      <span className="text-[15px] text-muted">{t.alsoRight}</span>
+    <BoxText label={t.alsoWorks}>
       {notes.map((n) => (
-        <KhmerBit key={n.id} r={n.r} audio={noteAudio(n, 'say').audio} lang={targetLang} className="min-h-11" />
+        <CardPhrase key={n.id} of={phraseOf(n, 'say')} whose="his" />
       ))}
-    </div>
+    </BoxText>
   )
 }
 
 /**
- * Reply card: the deck's other answers to it, "Not yet" beside "Yes". Not the ones that are only a part of the answer shown,
- * nor one from a topic of its own ("I'm off to teach"), which he may not have picked.
+ * Reply card: other answers to it, "Not yet" beside "Yes". First the ones picked by hand, whatever topic they're from; then the
+ * deck's own answers to this question, but not the ones that are only a part of the answer shown, nor one from a topic of its own
+ * ("I'm off to teach"), which he may not have picked.
  */
 export function otherAnswers(deck: Deck, note: Note): string[] {
   const shown = note.reply?.r.toLowerCase() ?? ''
-  return deck.notes.filter((n) => n.lead?.answers === note.id && (!n.topic || n.topic === note.topic) && !shown.includes(n.r.toLowerCase())).map((n) => n.id)
+  const found = deck.notes.filter((n) => n.lead?.answers === note.id && (!n.topic || n.topic === note.topic) && !shown.includes(n.r.toLowerCase()))
+  return [...new Set([...(note.reply?.also ?? []), ...found.map((n) => n.id)])]
 }
 
+/** Under his answer, as more bubbles of his, only outlined: always as wide, so that opening one doesn't push its words aside. */
 export function AlsoAnswers({ note }: { note: Note }) {
   const { deck } = useDeck()
-  return <AlsoWorks ids={useMemo(() => deck && otherAnswers(deck, note), [deck, note])} />
-}
-
-/** Scene card: other phrases that fit the moment (`note.also`), each with what it means: more bubbles of his, only outlined. */
-export function AlsoWorks({ ids, shown }: { ids?: string[] | null; shown?: string }) {
-  const notes = useNotes(ids, shown)
-  const { face, targetLang } = useFace()
   const t = useT('study').faces
+  const notes = useMemo(() => (deck ? otherWays(deck, otherAnswers(deck, note), note.reply?.r) : []), [deck, note])
   return notes.map((n, i) => (
-    <Bubble key={n.id} by="also" className="flex items-center gap-3 px-3.5 py-2">
-      <Art noteId={n.id} className="size-10" />
-      <div className="min-w-0 flex-1 text-[15px] leading-snug">
-        {i === 0 && <BubbleLabel>{t.alsoWorks}</BubbleLabel>}
-        <KhmerBit r={n.r} audio={noteAudio(n, 'say').audio} lang={targetLang} className={`${LINE_44} py-0.5`} />
-        <div className="text-muted khmer:text-[17px] khmer:text-fg">{face(n).meaning}</div>
-      </div>
+    <Bubble key={n.id} by="also" className="w-[calc(100%-24px)] px-3 py-1.5 low:w-full">
+      <CardPhrase of={phraseOf(n, 'say')} whose="his" lead={i === 0 && <BubbleLabel>{t.alsoWorks}</BubbleLabel>} />
     </Bubble>
   ))
 }

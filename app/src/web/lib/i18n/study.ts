@@ -14,16 +14,16 @@ const en = {
     showSpelling: 'Show spelling',
     /** Helps are orders to the app: a question read like the task itself. */
     showTheirs: 'Show what they said',
-    /** The bubble above an answer's Say prompt: what was said to him (decisions/0010). */
-    theySay: 'They say',
+    /** Above an answer's Say prompt: what was said to him (decisions/0010). */
+    theySay: (line: string) => `They say: ${line}`,
     anIdea: 'Give me an idea',
     youCouldSay: 'You could say',
     theySaid: 'They said',
+    /** Over the other phrases that are right too. */
     alsoWorks: 'Also works',
-    /** Before phrases that mean the same (note.same). */
-    alsoRight: 'Also right:',
-    /** The chip on the front of a phrase he keeps missing (isTricky), and its free help on a say card. */
-    tricky: 'Tricky one',
+    /** Under what to say, small: another way to put it (“Hi”, or hello). */
+    or: (other: string) => `or ${other}`,
+    /** The free help on a say card, for a phrase he keeps missing (isTricky). */
     firstWord: 'First word',
     /** "Build it up": the phrase in growing pieces, and the button for the next one. */
     buildUp: 'Build it up',
@@ -93,13 +93,10 @@ const en = {
     tomorrow: 'Tomorrow',
     /** New phrases, and some to say for the first time: each is another phrase. */
     learnMore: (n: number) => `Learn ${n} more`,
-    practiceMore: (n: number) => `Practice ${n} more ${n === 1 ? 'situation' : 'situations'}`,
   },
   dialogue: {
     playAll: 'Play the conversation',
     transcript: 'Transcript',
-    playLine: (line: string) => `Play “${line}”`,
-    tapLine: 'Tap a line to see its words',
     openPhrase: 'Open this phrase',
     // The your-turn card.
     showMyLine: 'Show my line',
@@ -125,13 +122,12 @@ const km: typeof en = {
     playAgain: 'ចាក់ម្តងទៀត',
     showSpelling: 'បង្ហាញអក្សរ',
     showTheirs: 'បង្ហាញអ្វីដែលគេនិយាយ',
-    theySay: 'គេថា',
+    theySay: (line) => `គេថា៖ ${line}`,
     anIdea: 'សុំគំនិតមួយ',
     youCouldSay: 'អាចនិយាយថា',
     theySaid: 'គេនិយាយថា',
     alsoWorks: 'និយាយបែបនេះក៏បាន',
-    alsoRight: 'បែបនេះក៏ត្រូវ៖',
-    tricky: 'ឃ្លាពិបាកចាំ',
+    or: (other) => `ឬ ${other}`,
     firstWord: 'ពាក្យដំបូង',
     buildUp: 'ហាត់ម្តងបន្តិចៗ',
     nextPiece: 'ផ្នែកបន្ទាប់',
@@ -189,13 +185,10 @@ const km: typeof en = {
     comeBack: 'ស្អែកមករៀនទៀតណា កុំឲ្យដាច់។',
     tomorrow: 'ថ្ងៃស្អែក',
     learnMore: (n) => `រៀន ${n} ឃ្លាទៀត`,
-    practiceMore: (n) => `ហាត់ឆ្លើយ ${n} ស្ថានការណ៍ទៀត`,
   },
   dialogue: {
     playAll: 'ចាក់ការសន្ទនា',
     transcript: 'អត្ថបទសន្ទនា',
-    playLine: (line) => `ចាក់ “${line}”`,
-    tapLine: 'ចុចលើឃ្លាណាមួយ ដើម្បីមើលន័យពាក្យនីមួយៗ',
     openPhrase: 'បើកឃ្លានេះ',
     showMyLine: 'បង្ហាញចម្លើយ',
     skip: 'រំលងទៅវេនខ្ញុំ',

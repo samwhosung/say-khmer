@@ -1,10 +1,11 @@
 import { randomUUID } from 'node:crypto'
 import { DEFAULT_SETTINGS, type StudyEvent } from '../../src/shared/api'
 import { face, type Note } from '../../src/shared/content'
+import { asideOf } from '../../src/web/lib/aside'
 import { deck, deckEn, expect, noteById, ORIGIN, signUp, test, todayCounts } from './helpers'
 
 // Card cues (decisions/0010): the line is part of the question, right above the prompt, and a
-// Say front only gets one where it decides the Khmer. An answer shows what was said to him.
+// Say front only gets one where it decides the Khmer. An answer shows what was said to him, as plain text (decisions/0026).
 
 const DAY = 86_400_000
 const sayNotes = deck.notes.filter((n) => n.dir.includes('S') && !n.lines)
@@ -35,26 +36,33 @@ test('Say fronts: an answer shows what was said to him, right above the English;
   const seen = new Set<string>()
   for (let i = 0; i < 2; i++) {
     await expect(page.getByRole('button', { name: /^Show (the meaning|the Khmer|one answer)/ })).toBeVisible()
-    if (await main.getByText(answer.en, { exact: true }).isVisible()) {
+    if (await main.getByText(asideOf(answer.en).say, { exact: true }).isVisible()) {
       seen.add('answer')
-      const bubble = main.locator('blockquote').getByText(question.en, { exact: true })
-      await expect(bubble).toBeVisible()
+      await expect(main.getByText(`They say: ${question.en}`, { exact: true })).toBeVisible()
+      await expect(main.locator('.their-bubble')).toHaveCount(0)
       if (answer.lead!.say) await expect(main.getByText(answer.lead!.say, { exact: true })).toBeVisible()
       // Part of the question: the cue ends just above the prompt (its drawing, then the English), not at the top of the screen.
-      const cue = (await main.locator('[data-cue], blockquote').last().boundingBox())!
-      const prompt = (await main.locator('[data-art]:visible').or(main.getByText(answer.en, { exact: true })).first().boundingBox())!
+      const cue = (await main.locator('[data-cue], [data-said]').last().boundingBox())!
+      const prompt = (await main.locator('[data-art]:visible').or(main.getByText(asideOf(answer.en).say, { exact: true })).first().boundingBox())!
       expect(prompt.y - (cue.y + cue.height)).toBeGreaterThanOrEqual(0)
       expect(prompt.y - (cue.y + cue.height)).toBeLessThan(48)
     } else {
-      await expect(main.getByText(plain.en, { exact: true })).toBeVisible()
+      await expect(main.getByText(asideOf(plain.en).say, { exact: true })).toBeVisible()
       seen.add('plain')
       await expect(main.locator('[data-cue]')).toHaveCount(0)
-      await expect(main.locator('blockquote')).toHaveCount(0)
+      await expect(main.locator('[data-said]')).toHaveCount(0)
     }
     await page.keyboard.press('Space')
+    await expect(page.getByRole('button', { name: /^Got it/ })).toBeVisible()
+    // The line stays on top. The question is in the box now, with its Khmer, its sound and its words.
+    if (await main.getByRole('button', { name: question.r, exact: true }).isVisible()) {
+      await expect(main.getByText('Answers', { exact: true })).toBeVisible()
+      if (answer.lead!.say) await expect(main.locator('[data-cue]').first()).toHaveText(answer.lead!.say)
+      seen.add('answered')
+    }
     await page.getByRole('button', { name: /^Got it/ }).click()
   }
-  expect([...seen].sort()).toEqual(['answer', 'plain'])
+  expect([...seen].sort()).toEqual(['answer', 'answered', 'plain'])
 
   // The phrase page says which question it answers, and links to it.
   await page.goto(`/phrases/${answer.id}`)
