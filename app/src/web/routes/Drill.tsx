@@ -238,7 +238,7 @@ function Heard({ price, kind, first }: { price: DrillPrice; kind: DrillSet; firs
       {!price.ctx.includes(t.short[kind]) && <CueLine className={cn('mb-6 short:mb-4 low:mb-2', first && 'low:landscape:hidden')}>{price.ctx}</CueLine>}
       {/* Side by side on a short phone, so that the four amounts are in sight. */}
       <div className="flex flex-col items-center gap-4 short:flex-row">
-        <PlayButton src={price.audio} size="xl" variant="ink" label={t.playAgain[kind]} className="short:size-20 tiny:size-16" />
+        <PlayButton src={price.audio} size="xl" variant="ink" label={t.playAgain[kind]} className="short:size-20 tiny:size-16 low:max-[230px]:size-12" />
         <SlowButton src={price.audioSlow} />
       </div>
       <SoundTrouble files={files} className="mt-2" />

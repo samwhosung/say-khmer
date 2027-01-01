@@ -221,9 +221,9 @@ test('whether he was right is in sight on small phones and with big text, howeve
 
 test('the first question can be played again with very big text, where the choice of numbers takes two rows', async ({ page }) => {
   await start(page)
-  // 360 and 320 px wide at 150 %. On the narrowest, riel and phone numbers take two lines each, and half of the play button is still behind them.
+  // 360 and 320 px wide at 150 %.
   for (const [width, height] of [[240, 493], [240, 430], [213, 378]])
-    for (const drill of width > 213 ? ['prices', 'times', 'phones'] : ['times']) {
+    for (const drill of ['prices', 'times', 'phones']) {
       await page.setViewportSize({ width, height })
       await page.goto(`${ORIGIN.replace('//', '//en.')}/drill/${drill}`)
       const buttons = page.locator('[data-price]').getByRole('button')

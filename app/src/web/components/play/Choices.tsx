@@ -60,6 +60,8 @@ export function Choices({ step, choices, answer, picked, onPick, stays, aside, c
               aria-label={c.name}
               className={cn(
                 'relative flex min-h-16 flex-col items-center justify-center rounded-2xl px-3 py-2 text-center text-[17px] font-semibold leading-tight text-balance tabular-nums transition-[background-color,opacity,box-shadow] duration-200 select-none tiny:min-h-13',
+                // A 320 px phone at 150 %: a phone number takes two lines instead of three, and the play button above stays free.
+                'max-[230px]:min-h-13 max-[230px]:px-1 max-[230px]:py-1',
                 aside && answered && !mark && !stays && 'low:hidden',
                 aside && answered && !stays && picked === answer && 'low:col-span-2',
                 !answered && 'bg-surface ring-1 ring-line hover:bg-surface-2 active:scale-[0.98]',
