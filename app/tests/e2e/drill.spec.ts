@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 import type { DrillPrice } from '../../src/shared/content'
-import { deck, expect, firstNumbers, seedAnswers, start, storedEvents, test } from './helpers'
+import { deck, escapeRe, expect, firstNumbers, seedAnswers, start, storedEvents, test } from './helpers'
 
 const prices = new Map((deck.drill?.prices ?? []).map((p) => [p.id, p]))
 const answers = (page: Page) => page.getByRole('group', { name: 'Answers' })
@@ -122,6 +122,14 @@ test('a price that sounds off can be flagged once answered (before, the flag wou
 })
 
 test('saying a price: the amount alone, then how it’s said; ten of them, the missed one again, nothing logged', async ({ page }) => {
+  // What the player starts, not what it fetches: the price he has just heard can be the first one to say, and that clip is there already.
+  await page.addInitScript(() => {
+    const play = HTMLMediaElement.prototype.play
+    HTMLMediaElement.prototype.play = function () {
+      document.documentElement.dataset.played = this.src
+      return play.call(this)
+    }
+  })
   await start(page)
   await seedAnswers(page, firstNumbers)
   const before = await storedEvents(page)
@@ -143,9 +151,9 @@ test('saying a price: the amount alone, then how it’s said; ten of them, the m
   expect(price.display).toMatch(/^(\$[1-5]|[1-5],000 riel)$/)
 
   // The answer, with its sound; a double tap on the button doesn't answer too.
-  const sound = page.waitForRequest((r) => r.resourceType() === 'media' && r.url().endsWith(price.audio))
+  await page.evaluate(() => delete document.documentElement.dataset.played)
   await round.getByRole('button', { name: 'Show the Khmer' }).dblclick()
-  await sound
+  await expect(page.locator('html')).toHaveAttribute('data-played', new RegExp(`/${escapeRe(price.audio)}$`))
   await expect(round.locator('[data-price] .text-accent').first()).toHaveText(price.r)
   await expect(round.getByRole('button', { name: 'I had it' })).toBeVisible()
   await expect(round.getByText(price.km, { exact: true })).toBeVisible()
