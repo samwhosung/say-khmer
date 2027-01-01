@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router'
 import { ownVoice, type Deck, type Note } from '@shared/content'
 import { amountClips, amountWordClips, type SpokenAmount } from '../../lib/amounts'
 import { joinClips } from '../../lib/joinClips'
 import { useT } from '../../lib/i18n'
+import { Phrase, type PhraseOf } from '../Phrase'
 import { Button } from '../ui/Button'
 import { Card } from '../ui/Card'
-import { PlayButton, SequencePlayButton } from '../ui/PlayButton'
+import { SequencePlayButton } from '../ui/PlayButton'
 import { useSheetParam } from '../word/useSheetParam'
 import { ShowThem } from './ShowThem'
 
@@ -37,38 +37,37 @@ function useAmountSound(deck: Deck, said: SpokenAmount): { audio: string; slow: 
   return ready ?? (joined?.said === said ? joined : null)
 }
 
-/** "15000" in the search box: how to say it, to hear or to show. `phrase`: the deck's own one for it, which a tap opens. */
+/** "15000" in the search box: how to say it, to hear, word by word, or to show. `phrase`: the deck's own one for it, with a page to open. */
 export function AmountCard({ deck, said, phrase }: { deck: Deck; said: SpokenAmount; phrase?: Note }) {
   const t = useT('phrases')
   const sound = useAmountSound(deck, said)
   // In the address, so Back closes the big screen and stays in the search. The amount itself, so that one left
   // there by a reload doesn't open it for the next number he types.
   const [showing, show, close] = useSheetParam('amount')
-  const label = t.list.play(said.r)
   const slow = sound?.slow ?? ''
   const audio = sound?.audio ?? ''
   // "Show someone" takes a phrase.
   const note: Note = { id: 'amount', pos: 0, theme: 'numbers', band: 1, dir: 'S', km: said.km, r: said.r, en: said.display, ctx: '', spk: ownVoice(deck), words: [], audio, audioSlow: slow, sayAudio: audio, sayAudioSlow: slow } // prettier-ignore
-  const text = (
-    <>
-      <div className="text-[15px] text-muted">{said.about ? t.search.about(said.display) : said.display}</div>
-      <div className="text-[22px] font-bold leading-tight tracking-tight text-accent">{said.r}</div>
-      <div lang="km" className="mt-1 text-[26px] font-semibold leading-snug">
-        {said.km}
-      </div>
-    </>
-  )
+  // Without its Khmer letters: here they stand under it big, to show, whatever the settings say.
+  const of: PhraseOf = {
+    km: '',
+    r: said.r,
+    en: said.about ? t.search.about(said.display) : said.display,
+    audio: sound?.audio,
+    audioSlow: sound?.slow,
+    words: phrase?.words.length ? phrase.words : said.words,
+    noteId: phrase?.id,
+  }
   return (
-    <Card className="mt-1 p-4">
-      <div className="flex items-center gap-3">
-        {phrase ? (
-          <Link to={`/phrases/${phrase.id}`} className="-m-2 min-w-0 flex-1 rounded-xl p-2 transition-colors hover:bg-surface-2">
-            {text}
-          </Link>
-        ) : (
-          <div className="min-w-0 flex-1">{text}</div>
-        )}
-        {sound ? <PlayButton src={sound.audio} size="lg" label={label} /> : <SequencePlayButton files={amountWordClips(deck, said)} size="lg" label={label} />}
+    <Card className="group mt-1 p-4">
+      <div className="flex items-start gap-3">
+        {/* Until its words are joined to one clip they play one by one, from the same place. */}
+        {!sound && <SequencePlayButton files={amountWordClips(deck, said)} size="sm" label={t.list.play(said.r)} className="my-2" />}
+        <Phrase of={of} whose="his" size="md" />
+      </div>
+      {/* In line with the phrase, and with its words once they are open. */}
+      <div lang="km" className="ml-12 mt-1 text-[26px] font-semibold leading-snug group-has-[[aria-expanded=true]]:ml-0">
+        {said.km}
       </div>
       <Button variant="secondary" block className="mt-3" onClick={() => show(said.display)}>
         {t.search.showThem}

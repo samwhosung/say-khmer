@@ -1,14 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Volume2 } from 'lucide-react'
-import { noteAudio, type Note } from '@shared/content'
-import { useAudio } from '../../lib/audio'
+import type { Note } from '@shared/content'
+import { playAudio } from '../../lib/audio'
 import { cn } from '../../lib/cn'
 import { useCourse, useFace } from '../../lib/course'
 import { useT } from '../../lib/i18n'
 import { openerFor } from '../../lib/openers'
 import { useStudyData } from '../../lib/scheduler'
 import { useSyncStatus } from '../../lib/sync'
+import { Phrase, phraseOf, replyOf } from '../Phrase'
 import { formatDate } from '../ui/format'
+import { WordHost } from '../word/WordHost'
 import { SyncBadge } from './SyncBadge'
 
 export type DayState = 'first' | 'todo' | 'done' | 'clear'
@@ -40,62 +41,48 @@ export function Greeting({ name, state, waiting }: { name?: string; state: DaySt
 }
 
 /**
- * The opener and its meaning. Tap to hear it; "Answer" says what to say back and shows it in the
- * same line, so the Start button below doesn't move.
+ * The opener with its meaning, and "Answer" under it: that says what to say back and shows it in the same place, so the Start button
+ * below doesn't move. Both open their words on a tap.
  */
 function Opener({ note }: { note: Note }) {
   const t = useT('today').greeting
-  const { face, targetLang } = useFace()
+  const { targetLang } = useFace()
   const [answered, setAnswered] = useState(false)
-  const { reply } = note
-  const answer = useAudio(reply?.audio ?? '')
+  const reply = replyOf(note)
   const line = useRef<HTMLDivElement>(null)
   // The Answer button is gone: its focus moves on to the answer.
   useEffect(() => {
-    if (answered) line.current?.querySelector('button')?.focus({ preventScroll: true })
+    if (answered) line.current?.querySelector<HTMLElement>('[aria-labelledby]')?.focus({ preventScroll: true })
   }, [answered])
   return (
-    <>
-      <h1 className="text-[28px] font-bold leading-tight tracking-tight">
-        <Said text={note.r} lang={targetLang} file={noteAudio(note, 'listen').audio} className="text-accent" />
+    <WordHost leaves>
+      {/* The page's heading, for screen readers: a button with its words under it can't be one. */}
+      <h1 lang={targetLang} className="sr-only">
+        {note.r}
       </h1>
-      <div ref={line} className="-mt-2 flex min-h-11 items-center gap-1 text-[15px] text-muted">
-        {reply && answered ? (
-          <>
-            <Said text={reply.r} lang={targetLang} file={reply.audio} className="font-semibold text-fg animate-fade" />
-            <p className="animate-fade khmer:text-[16px] khmer:text-fg">{face(reply).meaning}</p>
-          </>
-        ) : (
-          <>
-            <p className="khmer:text-[16px] khmer:text-fg">{face(note).meaning}</p>
-            {reply && (
-              <button
-                type="button"
-                onClick={() => {
-                  setAnswered(true)
-                  if (reply.audio) void answer.play()
-                }}
-                className="inline-flex h-11 shrink-0 items-center rounded-full px-2.5 font-semibold text-accent transition-colors hover:bg-accent-soft"
-              >
-                {t.answer}
-              </button>
-            )}
-          </>
-        )}
-      </div>
-    </>
-  )
-}
-
-/** What's said (Khmer romanized), playing on tap. */
-function Said({ text, lang, file, className }: { text: string; lang?: string; file?: string; className: string }) {
-  const { playing, play } = useAudio(file ?? '')
-  if (!file) return <span lang={lang} className={className}>{text}</span>
-  return (
-    <button type="button" lang={lang} onClick={() => void play()} className={`-mx-1 inline-flex min-h-11 items-center gap-2 rounded-xl px-1 text-left ${className}`}>
-      {text}
-      <Volume2 size={18} aria-hidden className={playing ? 'shrink-0 text-accent' : 'shrink-0 text-faint'} />
-    </button>
+      <Phrase of={phraseOf(note, 'listen')} whose="theirs" size="md" />
+      {reply && (
+        <div ref={line} className="mt-1 min-h-11 khmer:min-h-12">
+          {answered ? (
+            <div className="animate-fade">
+              <Phrase of={reply} whose="his" />
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                setAnswered(true)
+                if (reply.audio) void playAudio(reply.audio)
+              }}
+              // Under the words, not under the play button.
+              className="ml-9.5 inline-flex h-11 items-center rounded-full px-2.5 text-[15px] font-semibold text-accent transition-colors hover:bg-accent-soft"
+            >
+              {t.answer}
+            </button>
+          )}
+        </div>
+      )}
+    </WordHost>
   )
 }
 

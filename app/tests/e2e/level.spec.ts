@@ -114,7 +114,7 @@ test('level: when a sound won’t load, the check says so and offers another try
   await expect(page.getByRole('main').getByRole('button', { name: 'Try again' })).toBeVisible()
   // The two answers side by side, as on every card: neither looks like the way on.
   await page.getByRole('button', { name: 'Show the meaning' }).click()
-  const answers = page.getByRole('group', { name: 'What does it mean?' })
+  const answers = page.getByRole('group', { name: 'Did you understand it?' })
   await expect(answers.getByRole('button')).toHaveText([/^Didn’t know/, /^Knew it/])
   await answers.getByRole('button', { name: 'Knew it' }).click()
   await expect(page.getByText('2 / 12')).toBeVisible()
@@ -125,6 +125,28 @@ test('level: when a sound won’t load, the check says so and offers another try
   await answers.getByRole('button', { name: 'Didn’t know' }).click()
   await expect(page.getByText('3 / 12')).toBeVisible()
   expect(await page.locator('main').evaluate((m) => m.scrollTop)).toBe(0)
+})
+
+test('level: what a phrase of the check meant opens its words, and the keys wait while a word is open', async ({ page }) => {
+  await start(page)
+  await changeLevel(page, /I know the basics/)
+  await page.getByRole('link', { name: /Quick check/ }).click()
+  const main = page.getByRole('main')
+  // The phrase isn't there before he asks for it.
+  await expect(main.locator('button[aria-expanded]')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Show the meaning' }).click()
+  await main.locator('button[aria-expanded=false]').click()
+  await main.getByRole('group', { name: 'Words' }).getByRole('button').first().click()
+  const sheet = page.getByRole('dialog', { name: /^Word: / })
+  await expect(sheet).toBeVisible()
+  await expect(sheet.getByRole('link')).toHaveCount(0) // nothing leads out of the check
+  await page.keyboard.press('2')
+  await page.keyboard.press('Escape')
+  await expect(sheet).toBeHidden()
+  await expect(page.getByText('1 / 12')).toBeVisible()
+  await page.keyboard.press('2')
+  await expect(page.getByText('2 / 12')).toBeVisible()
+  await expect(main.getByRole('group', { name: 'Words' })).toHaveCount(0)
 })
 
 test('level: ending the check of the next level keeps the one he had', async ({ page }) => {

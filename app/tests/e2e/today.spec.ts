@@ -117,18 +117,31 @@ test('the greeting is an opener he knows for this hour: hear it, and what to ans
   await expect(hello).toHaveText(note.r)
   await expect(page.getByText(note.en, { exact: true })).toBeVisible()
   const audio = page.waitForRequest((r) => r.url().endsWith(`/content/audio/${note.audio}`))
-  await hello.getByRole('button').click()
+  // A tap plays it and opens its words, and a word its sheet.
+  const question = page.getByRole('button', { name: note.r, exact: true })
+  const words = page.getByRole('group', { name: 'Words' })
+  await question.click()
   await audio
+  await expect(words.getByRole('button')).toHaveCount(note.words.length)
+  await words.getByRole('button').first().click()
+  await expect(page.getByRole('dialog', { name: `Word: ${note.words[0].r}` })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await question.click()
+  await expect(words).toHaveCount(0)
   await expect(page.getByText(note.reply!.r, { exact: true })).toHaveCount(0)
   const reply = page.waitForRequest((r) => r.url().endsWith(`/content/audio/${note.reply!.audio}`))
   const button = session(page).getByRole('button', { name: 'Start' })
   const top = (await button.boundingBox())!.y
   await page.getByRole('button', { name: 'Answer', exact: true }).click()
   await reply
-  await expect(page.getByRole('button', { name: note.reply!.r, exact: true })).toBeFocused()
+  const answer = page.getByRole('button', { name: note.reply!.r, exact: true })
+  await expect(answer).toBeFocused()
   await expect(page.getByText(note.reply!.en, { exact: true })).toBeVisible()
   // It takes the place of the question: nothing below moves.
   expect((await button.boundingBox())!.y).toBe(top)
+  // What to say back opens its words too.
+  await answer.click()
+  await expect(words.getByRole('button')).toHaveCount(note.reply!.words!.length)
 })
 
 test('a newcomer who comes back after a few days: what he has, no zeros and no one-day run', async ({ page }) => {

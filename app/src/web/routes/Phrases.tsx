@@ -17,6 +17,7 @@ import { useDebounced } from '../components/phrases/useDebounced'
 import { useListPlace } from '../components/phrases/useListPlace'
 import { useBackCloses } from '../components/ui/useModal'
 import { useSheetParam } from '../components/word/useSheetParam'
+import { WordInAddress } from '../components/word/WordHost'
 import { WordSheet } from '../components/word/WordSheet'
 import { readView, useGoToView, viewUrl } from '../components/phrases/view'
 import { useT } from '../lib/i18n'
@@ -141,7 +142,13 @@ export default function Phrases() {
 
       {deck && (
         <div onMouseDownCapture={ignoreSecondTap} onClickCapture={ignoreSecondTap} onTouchMove={found ? closeKeyboard : undefined}>
-          {found ? <SearchResults deck={deck} query={q} theme={theme} result={found} onWord={openWord} onList={openList} /> : <Browse deck={deck} view={view} />}
+          {found ? (
+            <WordInAddress open={openWord}>
+              <SearchResults deck={deck} query={q} theme={theme} result={found} onList={openList} />
+            </WordInAddress>
+          ) : (
+            <Browse deck={deck} view={view} />
+          )}
         </div>
       )}
       <WordSheet km={word} onClose={closeWord} />

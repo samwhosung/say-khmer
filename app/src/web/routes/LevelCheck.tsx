@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import { X } from 'lucide-react'
 import { cardId, courseOf, cueFor, levelSkips, type Course, type Note } from '@shared/content'
@@ -11,8 +11,11 @@ import { useT } from '../lib/i18n'
 import { beginning, checkAdvice, checkSample, hasCheck, levelOf, levelOptions, levelsOf, roughly, setLevel, skipCount, unknownAmong } from '../lib/level'
 import { firstRunStore } from '../lib/intro'
 import { useSettings } from '../lib/settings'
+import { useDeck } from '../lib/content'
 import { useStudyData, type StudyData } from '../lib/scheduler'
 import { DeckError } from '../components/DeckError'
+import { phraseOf } from '../components/Phrase'
+import { Roman } from '../components/RomanText'
 import { Button, Spinner } from '../components/ui/Button'
 import { IconButton } from '../components/ui/IconButton'
 import { CueLine } from '../components/study/CardCue'
@@ -24,6 +27,9 @@ import { isKeyboardControl } from '../components/ui/keys'
 import { PlayButton, SlowButton } from '../components/ui/PlayButton'
 import { useFocusFirst } from '../components/ui/useFocusFirst'
 import { useSettled } from '../components/ui/useSettled'
+import { chipsOf, useOpens } from '../components/word/tap'
+import { WordHost } from '../components/word/WordHost'
+import { WordChips } from '../components/WordChips'
 
 /**
  * The starting level's quick check: about a dozen phrases from what the level skips. "Didn't
@@ -134,7 +140,8 @@ function Check({ notes, askedAt, onLeave, ...end }: CheckProps) {
   const [at, setAt] = useState(0)
   const [shown, setShown] = useState(false)
   const [knew, setKnew] = useState<Note[]>([])
-  const { face, targetLang } = useFace()
+  // The sheet of a word he tapped: the keys are its own while it's open.
+  const [wordOpen, setWordOpen] = useState(false)
   const t = useT('today').check
   const cards = useT('cards')
   const note = notes[at] as Note | undefined
@@ -163,7 +170,7 @@ function Check({ notes, askedAt, onLeave, ...end }: CheckProps) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return
+      if (wordOpen || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return
       if (e.key === ' ' && !shown) {
         if (isKeyboardControl(e.target)) return // Play again, slow, End check
         e.preventDefault()
@@ -173,7 +180,7 @@ function Check({ notes, askedAt, onLeave, ...end }: CheckProps) {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [shown, answer])
+  }, [shown, answer, wordOpen])
 
   if (!note) return <CheckEnd knew={knew} total={notes.length} {...end} />
   const hear = cueFor(note, 'listen', () => undefined)?.line
@@ -212,10 +219,9 @@ function Check({ notes, askedAt, onLeave, ...end }: CheckProps) {
           <SoundTrouble files={[note.audio, note.audioSlow]} className="-mb-4 mt-2" />
           {shown && (
             <div ref={meaning} role="status" className="mt-8 flex flex-col items-center text-center animate-rise low:mt-3">
-              <div lang={targetLang} className="text-[26px] font-bold leading-tight tracking-tight text-accent low:text-[22px]">
-                {note.r}
-              </div>
-              <div className="mt-1 text-[18px] khmer:text-[20px]">{face(note).meaning}</div>
+              <WordHost leaves={false} onOpen={setWordOpen}>
+                <Shown note={note} />
+              </WordHost>
             </div>
           )}
         </div>
@@ -235,6 +241,34 @@ function Check({ notes, askedAt, onLeave, ...end }: CheckProps) {
         answersLabel={cards.tasks.listen.back}
       />
     </div>
+  )
+}
+
+/** What it was, and what it means. Like Phrase, a tap plays it and opens its words; its play button is the big one above. */
+function Shown({ note }: { note: Note }) {
+  const { deck } = useDeck()
+  const { face, targetLang } = useFace()
+  const { audio, spk } = phraseOf(note, 'listen')
+  const words = chipsOf(deck, note)
+  const id = useId()
+  const { open, tap } = useOpens(words.length ? id : null, () => void (audio && playAudio(audio)))
+  const box = useRef<HTMLDivElement>(null)
+  // They would open below a small screen.
+  useEffect(() => {
+    if (open) box.current?.scrollIntoView({ block: 'nearest' })
+  }, [open])
+  return (
+    <>
+      <button type="button" lang={targetLang} aria-expanded={words.length ? open : undefined} onClick={tap} className="flex min-h-11 select-text items-center text-center">
+        <Roman r={note.r} size="text-[26px] low:text-[22px]" small="text-[22px] low:text-[20px]" dotted={words.length > 0} />
+      </button>
+      <div className="text-[18px] khmer:text-[20px]">{face(note).meaning}</div>
+      {open && (
+        <div ref={box} className="scroll-my-4 pt-4 animate-fade low:pt-2">
+          <WordChips words={words} spk={spk} from={note.id} single />
+        </div>
+      )}
+    </>
   )
 }
 

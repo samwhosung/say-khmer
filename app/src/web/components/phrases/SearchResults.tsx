@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react'
-import { Link } from 'react-router'
 import { ownWord, type Deck, type Lexeme, type Reply } from '@shared/content'
 import type { MessagePart } from '../../lib/khmerText'
 import { useFace } from '../../lib/course'
@@ -9,7 +8,9 @@ import { isForHim, splitThemes } from '../../lib/topics'
 import type { Place } from '../../lib/places'
 import type { SearchResult, Section } from '../../lib/search'
 import { useSettings } from '../../lib/settings'
+import { Phrase } from '../Phrase'
 import { PlayButton } from '../ui/PlayButton'
+import { useWord } from '../word/WordHost'
 import { AmountCard } from './AmountCard'
 import { EmergencyNumbers } from './EmergencyNumbers'
 import { PhraseList } from './PhraseList'
@@ -28,8 +29,9 @@ function shortMeanings(words: Lexeme[]): (word: Lexeme) => string {
 }
 
 /** Words that match a one-word search: tap to hear, or open the word. */
-function FoundWords({ deck, words, onWord }: { deck: Deck; words: Lexeme[]; onWord: (km: string) => void }) {
+function FoundWords({ deck, words }: { deck: Deck; words: Lexeme[] }) {
   const t = useT('phrases')
+  const openWord = useWord()
   const { targetLang } = useFace()
   const meaning = shortMeanings(words)
   return (
@@ -38,7 +40,7 @@ function FoundWords({ deck, words, onWord }: { deck: Deck; words: Lexeme[]; onWo
         const audio = ownWord(deck, w)
         return (
           <li key={w.km} className="flex shrink-0 items-center rounded-full border border-line bg-surface pr-1">
-            <button type="button" onClick={() => onWord(w.km)} className="flex min-h-12 items-center rounded-full pl-4 pr-2 text-left">
+            <button type="button" onClick={() => openWord({ km: w.km })} className="flex min-h-12 items-center rounded-full pl-4 pr-2 text-left">
               <span>
                 <span lang={targetLang} className="mr-1 text-[17px] font-semibold text-accent">{w.r}</span>{' '}
                 <span className="text-[15px] text-muted khmer:text-[17px] khmer:text-fg">{meaning(w)}</span>
@@ -53,8 +55,9 @@ function FoundWords({ deck, words, onWord }: { deck: Deck; words: Lexeme[]; onWo
 }
 
 /** A message someone sent him, word by word. What the deck doesn't know stays as written. */
-function MessageWords({ parts, deck, onWord }: { parts: MessagePart[]; deck: Deck; onWord: (km: string) => void }) {
+function MessageWords({ parts, deck }: { parts: MessagePart[]; deck: Deck }) {
   const t = useT('phrases').search
+  const openWord = useWord()
   const meaning = shortMeanings(parts.flatMap(({ km }) => (km && deck.lexicon[km]) || []))
   return (
     <section aria-label={t.message} className="flex flex-wrap gap-1.5 pb-2 pt-1">
@@ -64,7 +67,7 @@ function MessageWords({ parts, deck, onWord }: { parts: MessagePart[]; deck: Dec
           <button
             key={i}
             type="button"
-            onClick={() => onWord(word.km)}
+            onClick={() => openWord({ km: word.km })}
             className="flex min-h-12 min-w-12 flex-col items-center justify-center rounded-xl bg-surface-2 px-2.5 leading-tight transition-colors hover:bg-line"
           >
             <span className="text-[15px] font-semibold text-accent">{word.r}</span>
@@ -80,47 +83,28 @@ function MessageWords({ parts, deck, onWord }: { parts: MessagePart[]; deck: Dec
   )
 }
 
-/** What he could say back; the ones that are phrases of their own open them. */
-function Replies({ replies }: { replies: Reply[] }) {
-  const t = useT('phrases').list
-  return (
-    <ul>
-      {replies.map((reply) => {
-        const text = (
-          <>
-            <div className="text-[17px] font-semibold leading-snug text-accent">{reply.r}</div>
-            <div className="mt-0.5 text-[15px] leading-snug text-muted">{reply.en}</div>
-          </>
-        )
-        return (
-          <li key={reply.km} className="flex items-center gap-2 border-b border-line">
-            {reply.noteId ? (
-              <Link to={`/phrases/${reply.noteId}`} className="-ml-2 min-w-0 flex-1 rounded-xl px-2 py-3 transition-colors hover:bg-surface-2">
-                {text}
-              </Link>
-            ) : (
-              <div className="min-w-0 flex-1 py-3">{text}</div>
-            )}
-            {reply.audio && <PlayButton src={reply.audio} variant="soft" label={t.play(reply.r)} />}
-          </li>
-        )
-      })}
-    </ul>
-  )
-}
+/** What he could say back. */
+const Replies = ({ replies }: { replies: Reply[] }) => (
+  <ul>
+    {replies.map((reply) => (
+      <li key={reply.km} className="border-b border-line py-2.5">
+        <Phrase of={reply} whose="his" />
+      </li>
+    ))}
+  </ul>
+)
 
 interface Props {
   deck: Deck
   query: string
   theme: string | null
   result: SearchResult
-  onWord: (km: string) => void
   /** The row on top opens a list on this same screen. */
   onList: () => void
 }
 
 /** Everything found for what's in the search box, best first (lib/search.ts). */
-export function SearchResults({ deck, query, theme, result, onWord, onList }: Props) {
+export function SearchResults({ deck, query, theme, result, onList }: Props) {
   const t = useT('phrases')
   const { sections, words, meant, message, found, amount, places = [], missing } = result
   const [{ topics }] = useSettings()
@@ -144,8 +128,8 @@ export function SearchResults({ deck, query, theme, result, onWord, onList }: Pr
           {t.search.didYouMean(meant, words[0].km)}
         </p>
       )}
-      {words.length > 0 && <FoundWords deck={deck} words={words} onWord={onWord} />}
-      {message && <MessageWords parts={message.parts} deck={deck} onWord={onWord} />}
+      {words.length > 0 && <FoundWords deck={deck} words={words} />}
+      {message && <MessageWords parts={message.parts} deck={deck} />}
 
       {missing && !empty && (
         <p aria-live="polite" className="px-1 pb-1 pt-2 text-[15px] font-semibold">

@@ -137,6 +137,16 @@ test('a price: how to say it, a sound for any amount, and big Khmer to show', as
   await main.getByRole('button', { name: 'Play “muoy meun bei poan”' }).click()
   await expect.poll(() => main.getByRole('button', { name: 'Play “muoy meun bei poan”' }).getAttribute('class')).toContain('animate-pulse-ring')
 
+  // A tap opens its words, each with its value, and a word its sheet.
+  await main.getByRole('button', { name: 'muoy meun bei poan', exact: true }).click()
+  const words = main.getByRole('group', { name: 'Words' })
+  await expect(words.getByRole('button')).toHaveText([/one/, /ten thousand/, /three/, /thousand/])
+  await words.getByRole('button').nth(1).click()
+  await expect(page.getByRole('dialog', { name: 'Word: meun' })).toBeVisible()
+  await page.goBack()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(box(page)).toHaveValue('13000')
+
   await page.getByRole('button', { name: 'Show someone' }).click()
   const big = page.getByRole('dialog', { name: 'Show someone' })
   await expect(big.getByText('មួយម៉ឺនបីពាន់', { exact: true })).toBeVisible()
@@ -148,11 +158,12 @@ test('a price: how to say it, a sound for any amount, and big Khmer to show', as
   await expect(main.getByText('About $20', { exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: 'I need this phrase' })).toBeHidden()
 
-  // A phrase of its own isn't listed again below the card: the card opens it.
+  // A phrase of its own isn't listed again below the card: the card has the way to it.
   await box(page).fill('15000')
   await expect(main.getByText('15,000 riel', { exact: true })).toBeVisible()
   await expect(main.locator('li[data-note-id]')).toHaveCount(0)
-  await main.getByRole('link', { name: /15,000 riel/ }).click()
+  await main.getByRole('button', { name: noteById('price-15000').r, exact: true }).click()
+  await main.getByRole('link', { name: 'Open this phrase' }).click()
   await expect(page).toHaveURL('/phrases/price-15000')
 })
 
@@ -184,6 +195,12 @@ test('the big price plays before its clip is joined, word by word', async ({ pag
   // On a slow connection, or when a word's clip can't be fetched to join it.
   await page.route('**/content/audio/**', (r) => (r.request().resourceType() === 'fetch' ? r.abort() : r.continue()))
   await box(page).fill('$17.75')
+  // On the card itself too, and its words open all the same.
+  const first = page.waitForRequest((r) => r.resourceType() === 'media')
+  await page.getByRole('main').getByRole('button', { name: /^Play “/ }).click()
+  await first
+  await page.getByRole('main').locator('button[aria-expanded=false]').click()
+  await expect(page.getByRole('main').getByRole('group', { name: 'Words' })).toBeVisible()
   await page.getByRole('button', { name: 'Show someone' }).click()
   const big = page.getByRole('dialog', { name: 'Show someone' })
   const clip = page.waitForRequest((r) => r.resourceType() === 'media')
@@ -196,7 +213,13 @@ test('a message she sent: its words, phrases like it, and what he could answer',
   const words = page.getByRole('region', { name: 'Word by word' })
   await expect(words.getByRole('button')).toHaveCount(4)
   await expect(rowsUnder(page, 'Close matches').first()).toContainText('Where are you?')
-  await expect(rowsUnder(page, 'You could answer')).toContainText(["I'm at home"])
+  const answer = rowsUnder(page, 'You could answer').first()
+  await expect(answer).toContainText("I'm at home")
+  await answer.locator('button[aria-expanded]').click()
+  await expect(answer.getByRole('group', { name: 'Words' }).getByRole('button')).not.toHaveCount(0)
+  await answer.getByRole('group').getByRole('button').first().click()
+  await expect(page.getByRole('dialog', { name: /^Word: / })).toBeVisible()
+  await page.keyboard.press('Escape')
   await words.getByRole('button').nth(1).click()
   await expect(page.getByRole('dialog', { name: /^Word: / })).toBeVisible()
   await page.keyboard.press('Escape')
