@@ -42,15 +42,10 @@ export function SoundTrouble({ files, className }: { files: string[]; className?
   )
 }
 
-/** A phrase that stands on a card (Phrase), which says under itself when its sound won't load: a line at the top would lie over the head. */
+/** A phrase that stands on a card (Phrase), which says under its play button when its sound won't load: a line at the top would lie over the head. */
 export function CardPhrase(props: ComponentProps<typeof Phrase>) {
   const { audio, audioSlow } = props.of
-  return (
-    <>
-      <Phrase {...props} />
-      <SoundTrouble files={[audio, audioSlow].filter((f) => !!f) as string[]} />
-    </>
-  )
+  return <Phrase {...props} trouble={<SoundTrouble files={[audio, audioSlow].filter((f) => !!f) as string[]} />} />
 }
 
 /** To the downloads in Settings, with the name of the one that has this sound: he may have saved another. */

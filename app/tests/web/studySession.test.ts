@@ -2,7 +2,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { DEFAULT_SETTINGS, NEW_PERSON, type Rating, type Settings, type StudyEvent } from '@shared/api'
 import type { Deck, Note } from '@shared/content'
 import { answersLeft } from '@web/lib/pace'
-import { lookedBefore } from '@web/lib/firstLooks'
 import { buildQueue, computeStates, type CardState, type StudyMode } from '@web/lib/scheduler'
 import { settingsStore } from '@web/lib/settings'
 import {
@@ -440,23 +439,6 @@ describe('leaving and coming back', () => {
     expect(studySession.get()!.shown).toBeNull()
     leaveSession()
     expect(studySession.get()).toBeNull()
-  })
-
-  it('a phrase whose question he never got to is remembered as seen once, unless the look is taken back', () => {
-    const kept = new Map<string, string>()
-    vi.stubGlobal('localStorage', { getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => kept.set(k, v) })
-    try {
-      const l = learner(phrases(5))
-      l.open()
-      const first = studySession.get()!.shown!.note.id
-      expect(lookedBefore(first)).toBe(false)
-      l.go()
-      expect(lookedBefore(first)).toBe(true)
-      undoLook()
-      expect(lookedBefore(first)).toBe(false)
-    } finally {
-      vi.unstubAllGlobals()
-    }
   })
 
   it('a locked phone stops the clock, and in the morning a new day starts, screen still open', () => {

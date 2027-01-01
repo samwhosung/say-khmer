@@ -236,7 +236,7 @@ export default function Phrase() {
             <div className="flex flex-col items-center gap-5 pt-2">
               {isDialogue(note) ? (
                 <>
-                  <DialogueBack note={note} onWord={openWord} link className="w-full" />
+                  <DialogueBack note={note} link className="w-full" />
                   {hasPart(note) && (
                     <Button variant="secondary" size="lg" block onClick={() => navigate(`/play/part/${note.id}`)}>
                       {play.play}

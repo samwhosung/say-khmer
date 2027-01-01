@@ -58,12 +58,24 @@ function speaker(note: Note, audio: string): 'f' | 'm' | undefined {
 /** `sm`: under or beside something bigger. `md`: a line of a talk. With the size a long one gets instead. */
 const SIZE = { sm: ['text-[17px]', 'text-[16px]'], md: ['text-[19px]', 'text-[17px]'] } as const
 
+interface PhraseProps {
+  of: PhraseOf
+  whose: Whose
+  size?: 'sm' | 'md'
+  lead?: ReactNode
+  after?: string
+  quiet?: () => boolean
+  button?: boolean
+  trouble?: ReactNode
+}
+
 /**
  * A phrase that stands with its meaning, the same everywhere (decisions/0026): a tap plays it, and its words open right under it; a tap
  * on a word opens that word (WordHost). A second tap closes it again. `lead`: what stands over it, in its bubble. `after`: a clip heard
- * right before it, the line it answers. `quiet`: asked at the tap, whether something else is playing that it mustn't cut off.
+ * right before it, the line it answers. `quiet`: asked at the tap, whether something else is playing that it mustn't cut off. `button`:
+ * false where a bigger play button of its own stands over it. `trouble`: right under that button, when its sound won't load.
  */
-export function Phrase({ of, whose, size = 'sm', lead, after, quiet }: { of: PhraseOf; whose: Whose; size?: 'sm' | 'md'; lead?: ReactNode; after?: string; quiet?: () => boolean }) {
+export function Phrase({ of, whose, size = 'sm', lead, after, quiet, button = true, trouble }: PhraseProps) {
   const { deck } = useDeck()
   const { face, course, targetLang } = useFace()
   const [settings] = useSettings()
@@ -88,7 +100,7 @@ export function Phrase({ of, whose, size = 'sm', lead, after, quiet }: { of: Phr
   return (
     <div ref={box} className="w-full scroll-my-4 text-left">
       <div className="flex items-center gap-3">
-        {audio && (after ? <SequencePlayButton files={[after, audio]} {...play} /> : <PlayButton src={audio} {...play} />)}
+        {button && audio && (after ? <SequencePlayButton files={[after, audio]} {...play} /> : <PlayButton src={audio} {...play} />)}
         <div className="min-w-0 flex-1">
           {lead}
           <button
@@ -110,6 +122,7 @@ export function Phrase({ of, whose, size = 'sm', lead, after, quiet }: { of: Phr
           </button>
         </div>
       </div>
+      {trouble}
       {open && (
         <div className={cn(ON_GRAY, 'flex flex-col items-start gap-2.5 pb-1 pt-2 animate-fade')}>
           {settings.showKhmerScript && script && (

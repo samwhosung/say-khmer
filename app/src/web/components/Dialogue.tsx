@@ -77,9 +77,6 @@ export function DialogueBack({
   /** On the phrase page, where the button under it has to stay close. */
   link?: boolean
   className?: string
-  /** Each line takes what it shows from Settings, and opens its words through the screen's WordHost: these two do nothing any more. */
-  showKhmer?: boolean
-  onWord?: (word: string) => void
 }) {
   const playing = useDialogueLine(note)
   const { face } = useFace()

@@ -468,4 +468,17 @@ test('no sound: the same line in the same place on every card, what was said com
     await expect(page.locator('footer .ring-2')).toHaveCount(0)
   }
   for (const places of [fronts, backs]) expect(Math.max(...places) - Math.min(...places)).toBeLessThanOrEqual(4)
+
+  // A phrase in the box: under its own play button too, and above its words.
+  const answer = byPos(deck).find(CARDS[3].pick)!
+  const question = deck.notes.find((n) => n.id === answer.lead!.answers)!
+  await open(page, 'km', due(deck, answer, 'say'), { hints: false })
+  await answerSide(page, 'km')
+  await main.getByRole('button', { name: question.r, exact: true }).click()
+  const box = main.locator('.their-bubble')
+  await expect(box.locator('[data-sound-trouble]')).toBeVisible()
+  await page.waitForTimeout(300)
+  const [play, said, words] = [(await box.getByRole('button', { name: phrases.en.list.play(question.r) }).boundingBox())!, (await box.locator('[data-sound-trouble]').boundingBox())!, (await box.getByRole('group', { name: phrases.en.search.words }).boundingBox())!]
+  expect(said.y).toBeGreaterThanOrEqual(play.y + play.height)
+  expect(words.y).toBeGreaterThanOrEqual(said.y + said.height)
 })

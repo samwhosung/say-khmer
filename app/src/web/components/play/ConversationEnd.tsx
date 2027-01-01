@@ -1,7 +1,6 @@
 import { X } from 'lucide-react'
 import type { Dialogue } from '@shared/content'
 import { useT } from '../../lib/i18n'
-import { useSettings } from '../../lib/settings'
 import { DialogueBack } from '../Dialogue'
 import { useTapGuard, type Action } from '../ui/ActionBar'
 import { Button } from '../ui/Button'
@@ -16,7 +15,6 @@ import { useBarKeys } from './useBarKeys'
 export function ConversationEnd({ note, actions, onClose }: { note: Dialogue; actions: readonly [Action, ...Action[]]; onClose: () => void }) {
   const t = useT('play')
   const c = useT('common')
-  const [settings] = useSettings()
   useBarKeys(actions[0])
   const tap = useTapGuard('end')
   return (
@@ -31,7 +29,7 @@ export function ConversationEnd({ note, actions, onClose }: { note: Dialogue; ac
       </header>
       <main className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
         <div className="mx-auto max-w-xl px-5 pb-6 pt-5 animate-rise">
-          <DialogueBack note={note} showKhmer={settings.showKhmerScript} />
+          <DialogueBack note={note} />
           <p className="mt-6 text-center text-[13px] text-muted text-balance">{t.round.justForFun}</p>
         </div>
       </main>

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router'
 import type { Rating } from '@shared/api'
@@ -22,8 +22,7 @@ import { useStore } from '../../lib/store'
 import { topicsOf } from '../../lib/topics'
 import { DeckError } from '../DeckError'
 import { phraseOf } from '../Phrase'
-import { PHRASE_SIZE, PhraseTop } from '../PhraseTop'
-import { Roman } from '../RomanText'
+import { PhraseTop } from '../PhraseTop'
 import { LeaveLine } from '../leave/LeaveLine'
 import { LevelPicker } from '../level/LevelPicker'
 import { CardCue } from '../study/CardCue'
@@ -33,7 +32,7 @@ import { SaidBack, SideHeading } from '../study/SideHeading'
 import { TaskLine } from '../study/TaskHead'
 import { Button, Spinner } from '../ui/Button'
 import { useSettled } from '../ui/useSettled'
-import { chipsOf, endsSelection } from '../word/tap'
+import { chipsOf } from '../word/tap'
 import { WordHost } from '../word/WordHost'
 import { TopicsStep, YesStep } from './AboutYou'
 import { Frame, type Place } from './Frame'
@@ -347,31 +346,18 @@ function CardStep({
 /** The answer, bare: the phrase as on every card. Its words wait for a tap on it, and notes for a real session. */
 function Answer({ note, kind, look, script }: { note: Note; kind: 'listen' | 'say'; look: boolean; script: boolean }) {
   const { deck } = useDeck()
-  const { face, targetLang } = useFace()
+  const { face } = useFace()
   const f = face(note)
   const voice = noteAudio(note, kind)
   const heard = kind === 'listen'
-  const words = chipsOf(deck, note)
-  const [open, setOpen] = useState(false)
-  // PhraseTop plays the phrase on a tap. Here the same tap opens its words, and the next one closes them, which is silent.
-  const tap = (e: MouseEvent) => {
-    if (!words.length || !(e.target as Element).closest('button')?.querySelector('[data-opens]') || endsSelection(e)) return
-    if (open) e.stopPropagation()
-    setOpen(!open)
-  }
   return (
-    <div className="relative w-full animate-rise" onClickCapture={tap}>
+    <div className="relative w-full animate-rise">
       <SideHeading>
         <SaidBack note={note} kind={kind} look={look && 'look'} />
       </SideHeading>
       <PhraseTop
         drawing={note.id}
         r={note.r}
-        phrase={
-          <span data-opens className="block">
-            <Roman r={note.r} lang={targetLang} dotted={words.length > 0} {...PHRASE_SIZE} />
-          </span>
-        }
         meaning={f.meaning}
         script={script && f.script}
         meaningFirst={heard || look}
@@ -379,7 +365,8 @@ function Answer({ note, kind, look, script }: { note: Note; kind: 'listen' | 'sa
         slow={voice.slow}
         theirs={heard && !look}
         trouble={[]}
-        words={open ? words : undefined}
+        words={chipsOf(deck, note)}
+        closed
         spk={phraseOf(note, kind).spk}
         from={note.id}
       />

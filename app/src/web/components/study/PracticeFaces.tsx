@@ -42,8 +42,8 @@ export function ReplyFront({ note, line, onHint }: { note: Note; line?: string; 
   }, [silent])
   const theirs = (
     // Its words can be looked up here too. The big buttons above it are its sound.
-    <div onClick={(e) => e.stopPropagation()} className="[&_.size-9]:hidden">
-      <Phrase of={{ ...phraseOf(note, 'reply'), audioSlow: undefined }} whose="theirs" size="md" />
+    <div onClick={(e) => e.stopPropagation()}>
+      <Phrase of={{ ...phraseOf(note, 'reply'), audioSlow: undefined }} whose="theirs" size="md" button={false} />
     </div>
   )
   return (

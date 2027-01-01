@@ -169,7 +169,7 @@ function Play({ deck, pack, notes: dealt, met }: { deck: Deck; pack: Pack; notes
       </SideHeading>
       {talk ? (
         shown ? (
-          <DialogueBack note={note} showKhmer={settings.showKhmerScript} className="w-full animate-fade" />
+          <DialogueBack note={note} className="w-full animate-fade" />
         ) : (
           <ConversationFront deck={deck} note={note} onStep={setStep} onAction={setTurn} onDone={show} />
         )

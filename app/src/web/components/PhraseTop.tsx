@@ -13,7 +13,7 @@ import { Roman } from './RomanText'
 import type { Piece } from './study/BuildUp'
 import { SoundTrouble } from './study/SoundTrouble'
 import { PlayButton, SequenceSlowButton } from './ui/PlayButton'
-import { endsSelection } from './word/tap'
+import { useOpens } from './word/tap'
 import { WordChips } from './WordChips'
 
 /** A drawing lower than this says nothing any more. */
@@ -118,6 +118,7 @@ export function PhraseTop({
   trouble,
   label,
   words: chips,
+  closed = false,
   spk,
   from,
   under,
@@ -145,6 +146,8 @@ export function PhraseTop({
   trouble?: string[]
   /** Every word of it with its meaning, always open. Each opens its sheet, in the voice of `spk`; `from` is the phrase's note. */
   words?: WordChip[]
+  /** They wait for a tap on the phrase, as they do under every smaller one (Phrase): the very first phrase somebody sees. */
+  closed?: boolean
   spk?: 'f' | 'm'
   from?: string
   /** Under all of it, on a row of its own: nothing above moves with and without it. */
@@ -171,7 +174,9 @@ export function PhraseTop({
   )
   const of = (phrase: string) => phrase.split(' ').length
   const plays = piece?.audio ?? audio
-  const big = phrase || <Roman r={r} lang={targetLang} accent={piece ? [of(r) - of(piece.r), of(piece.r)] : accent} pale={!!piece} {...PHRASE_SIZE} />
+  const waits = closed && !!chips?.length
+  const { open, tap } = useOpens(waits ? id : null, () => void (plays && playAudio(plays)))
+  const big = phrase || <Roman r={r} lang={targetLang} dotted={waits} accent={piece ? [of(r) - of(piece.r), of(piece.r)] : accent} pale={!!piece} {...PHRASE_SIZE} />
   return (
     <div className="flex w-full flex-col items-center gap-4 text-center tiny:gap-2.5">
       {/* Its place is kept while the drawings load, as high as the drawing will be, or the first phrase would jump. */}
@@ -181,13 +186,11 @@ export function PhraseTop({
         <div ref={words} className="flex flex-col items-center gap-1.5 low:gap-1">
           {meaningFirst && means}
           {plays ? (
-            // No dotted line: its words are open already.
+            // No dotted line where its words are open already.
             <button
               type="button"
-              onClick={(e) => {
-                e.stopPropagation()
-                if (!endsSelection(e)) void playAudio(plays)
-              }}
+              onClick={tap}
+              aria-expanded={waits ? open : undefined}
               aria-labelledby={label && `${label} ${id}`}
               className="select-text text-center"
             >
@@ -220,7 +223,7 @@ export function PhraseTop({
           </div>
         )}
       </div>
-      {!!chips?.length && (
+      {!!chips?.length && (!closed || open) && (
         <div ref={row} className="w-full">
           <WordChips words={chips} spk={spk} from={from} single />
         </div>

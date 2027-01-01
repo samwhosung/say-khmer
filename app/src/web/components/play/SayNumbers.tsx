@@ -107,7 +107,7 @@ function Front({ price, words }: { price: DrillPrice; words?: string }) {
   return (
     <div data-price={price.id} className="text-center">
       <SideHeading>
-        {stop(words ?? tasks.say.back)} {price.display}
+        {stop(words ?? tasks.say.ask)} {price.display}
       </SideHeading>
       {/* A phone number is long: with big phone text its last digits would be out of sight. */}
       <div className={cn('font-bold leading-tight tracking-tight text-balance tabular-nums', price.kind === 'phone' ? 'text-[34px]' : 'text-[44px]')}>{price.display}</div>
