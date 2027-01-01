@@ -43,7 +43,6 @@ test('a screen reader is told each question and answer in the games, and each qu
   await seedAnswers(page, firstCards(450))
   for (const [path, show, next] of [
     [`/packs/${deck.packs![0].id}/warm-up`, /^Show/, /^Not yet/],
-    ['/drill/prices/say', /^Show/, /^Not yet/],
   ] as const) {
     await page.goto(path)
     await expect.poll(() => onHeading(page)).toBeTruthy()
@@ -59,22 +58,20 @@ test('a screen reader is told each question and answer in the games, and each qu
   // Small text on the orange head is as white as the big one.
   const mine = deck.notes.find((n) => n.practice?.turn !== undefined && n.lines?.[0].you && n.lines[0].cue)!
   await page.goto(`/play/part/${mine.id}`)
-  await expect(page.locator('[data-tone=own]').getByText('Your part', { exact: true })).toHaveCSS('color', 'rgb(255, 255, 255)')
+  await expect(page.locator('[data-tone=own]').getByText('Keep it going in Khmer', { exact: true })).toHaveCSS('color', 'rgb(255, 255, 255)')
   await page.goto('/drill/prices')
   await expect.poll(() => onHeading(page)).toBe('What price did you hear?')
   await page.keyboard.press('1') // the keys still work from there
-  await expect(page.getByRole('status')).toBeVisible()
+  await expect.poll(() => onHeading(page)).toMatch(/^(Right!|It was )/)
   await page.keyboard.press('Enter')
-  await expect(page.getByText('Price drill · 2 / 10')).toBeVisible()
+  await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuetext', '1 / 10')
   await expect.poll(() => onHeading(page)).toBe('What price did you hear?')
-  // An answer chosen with the Tab key keeps the focus, and Enter goes on from there.
-  const answer = page.getByRole('group', { name: 'Answers' }).getByRole('button').first()
-  await answer.focus()
+  // An answer chosen with the Tab key is read out too, and Enter goes on from there.
+  await page.getByRole('group', { name: 'Answers' }).getByRole('button').first().focus()
   await page.keyboard.press('Enter')
-  await expect(page.getByRole('status')).toBeVisible()
-  await expect(answer).toBeFocused()
+  await expect.poll(() => onHeading(page)).toMatch(/^(Right!|It was )/)
   await page.keyboard.press('Enter')
-  await expect(page.getByText('Price drill · 3 / 10')).toBeVisible()
+  await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuetext', '2 / 10')
 })
 
 test('a drill says how it’s said where he sees it, also on a phone turned sideways and with big text', async ({ page }) => {
@@ -84,7 +81,7 @@ test('a drill says how it’s said where he sees it, also on a phone turned side
       await page.setViewportSize(size)
       await page.goto(drill)
       await page.getByRole('group').getByRole('button').first().click()
-      await expect(page.getByRole('status').locator('div').first()).toBeInViewport({ ratio: 1 })
+      await expect(page.locator('[data-price] .text-accent, [data-pair] p').first()).toBeInViewport({ ratio: 1 })
     }
 })
 
@@ -94,7 +91,7 @@ test('with automatic sound off, the drill and the level check wait for a tap; Sp
   await start(page)
   await noAutoplay(page)
   await page.goto('/drill/prices')
-  await expect(page.getByText('Price drill · 1 / 10')).toBeVisible()
+  await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuetext', '0 / 10')
   await page.waitForTimeout(500)
   expect(played).toEqual([])
   await page.goto('/level-check')
@@ -124,20 +121,20 @@ test('a double tap: Back from a phrase stays in its theme, and the score isn’t
   await secondTap(page, 'Next')
   await page.getByRole('group', { name: 'Answers' }).getByRole('button').first().click()
   await page.waitForTimeout(500)
-  await expect(page.getByText('Price drill · 1 / 10')).toBeVisible()
-  await expect(page.getByRole('status')).toBeVisible()
+  await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuetext', '0 / 10')
+  await expect(page.locator('footer').getByRole('button', { name: /^Next/ })).toBeVisible()
 
   await page.goto('/drill/prices')
-  for (let round = 1; round <= 10; round++) {
-    await expect(page.getByText(`Price drill · ${round} / 10`)).toBeVisible()
-    await page.keyboard.press('1')
-    if (round < 10) await page.keyboard.press('Enter')
+  for (let done = 0; done < 10; done++) {
+    await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuetext', `${done} / 10`)
+    await page.keyboard.press(done < 5 ? '1' : 'Space')
+    if (done < 9) await page.keyboard.press('Enter')
   }
   await secondTap(page, 'Done')
-  await page.getByRole('button', { name: 'See your score' }).click()
+  await page.locator('footer').getByRole('button', { name: /^Got it/ }).click()
   await page.waitForTimeout(500)
-  await expect(page.getByLabel(/out of 10$/)).toBeVisible()
-  expect(await onHeading(page)).toBe('Price drill') // and a screen reader goes on from there
+  await expect(page.getByRole('heading', { name: /of 10$/ })).toBeVisible()
+  expect(await onHeading(page)).toMatch(/of 10$/) // and a screen reader goes on from there
 })
 
 test('a double tap on the X of a session doesn’t also press what lies under it on Today', async ({ page }) => {
@@ -204,7 +201,7 @@ test('on a phone turned sideways all four answers of the drill are in sight', as
   await answers.last().click()
   await page.waitForTimeout(500)
   await expect(page.locator('footer').getByRole('button', { name: /^Next/ })).toBeVisible()
-  await expect(page.getByRole('status').filter({ hasText: /\w/ }).first()).toBeInViewport({ ratio: 0.9 }) // what it was, above the button
+  await expect(page.locator('[data-price] .text-accent').first()).toBeInViewport({ ratio: 1 }) // what it was, above the button
   // The next answers come up where Next was: its second tap doesn't pick one.
   await page.locator('footer').getByRole('button', { name: /^Next/ }).dblclick()
   await page.waitForTimeout(500)
@@ -215,8 +212,12 @@ test('on a phone turned sideways all four answers of the drill are in sight', as
   const prices = page.getByRole('group', { name: enapp.km.drill.answers }).getByRole('button')
   await expect(prices).toHaveCount(4)
   for (const a of await prices.all()) await expect(a).toBeInViewport({ ratio: 1 })
-  // The other way round, the amount he has to say.
-  await page.getByRole('radio', { name: enapp.km.numbers.way.say, exact: true }).click()
+  // After the five to hear, the amount he has to say.
+  for (let i = 0; i < 5; i++) {
+    await prices.first().click()
+    await page.locator('footer').getByRole('button').click()
+  }
+  await expect(page.locator('[data-task=say]')).toBeVisible()
   await expect(page.locator('[data-price] > div').last()).toBeInViewport({ ratio: 1 })
 })
 

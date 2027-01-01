@@ -99,7 +99,7 @@ test('each tile opens its game; going back asks nothing, and nothing is logged',
   for (const [name, path, out] of [
     ['Heading out', '/packs', 'Back'],
     ['Your part', '/play/part', 'Back'],
-    ['Prices', '/drill/prices', 'End drill'],
+    ['Prices', '/drill/prices', 'Close'],
   ]) {
     await strip(page).getByRole('link', { name, exact: true }).click()
     await expect(page).toHaveURL(`${ORIGIN}${path}`)

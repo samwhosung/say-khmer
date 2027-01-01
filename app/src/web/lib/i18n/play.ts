@@ -22,11 +22,6 @@ const en = {
     /** What the two answers answer, for screen readers, where no card's head says it. */
     howDidItGo: 'How did it go?',
     next: 'Next',
-    /** These four: only in the browser tests of the old number drill. They go with it. */
-    notYet: 'Not yet',
-    hadIt: 'I had it',
-    notYetMeaning: 'Not yet',
-    hadMeaning: 'I had it',
     score: (right: number, total: number) => `${right} of ${total}`,
     /** Above everything he missed, each to hear and to open. (The Khmer says "listen once more", as after a session.) */
     missed: 'Missed',
@@ -47,7 +42,6 @@ const en = {
     /** The end: hear it all once more. */
     whole: 'The whole conversation',
     again: 'Again',
-    next: 'Next conversation',
   },
   packs: {
     where: 'Where are you headed?',
@@ -74,10 +68,6 @@ const km: typeof en = {
     progress: 'ហាត់ដល់ណាហើយ',
     howDidItGo: 'ម៉េចដែរ?',
     next: 'បន្ទាប់',
-    notYet: 'មិនទាន់បាន',
-    hadIt: 'និយាយបាន',
-    notYetMeaning: 'មិនទាន់ចាំ',
-    hadMeaning: 'ចាំបាន',
     // No-break spaces: a number stays with its words when the line wraps.
     score: (right, total) => `បាន\u00a0${right} ក្នុងចំណោម\u00a0${total}`,
     missed: 'ស្តាប់ម្តងទៀត',
@@ -92,7 +82,6 @@ const km: typeof en = {
     played: 'ហាត់រួចហើយ',
     whole: 'ការសន្ទនាទាំងមូល',
     again: 'ម្តងទៀត',
-    next: 'ការសន្ទនាបន្ទាប់',
   },
   packs: {
     where: 'ត្រៀមខ្លួនសម្រាប់អី?',

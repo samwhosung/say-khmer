@@ -448,7 +448,7 @@ test('the number drill opened from a set leads back to it, also after another ki
   await expect(page).toHaveURL(`${EN}/drill/phones`)
   await page.getByRole('radio', { name: enapp.km.numbers.short.times, exact: true }).click()
   await expect(page).toHaveURL(`${EN}/drill/times`)
-  await page.getByRole('button', { name: enapp.km.drill.end }).click()
+  await page.getByRole('button', { name: common.km.close }).click()
   await expect(page).toHaveURL(`${EN}/packs/phone-at-work`)
 })
 
@@ -550,7 +550,7 @@ test('Sweet texts: one line at a time, to copy into a chat', async ({ page, cont
   expect((await sound(page)).playing).toBe(false)
 })
 
-test('Your part: his role in a conversation, then all of it, and the next one', async ({ page }) => {
+test('Your part: his role in a conversation, then all of it, and the next one on top of the list', async ({ page }) => {
   await start(page)
   await seedAnswers(page, firstCards(450))
   const mine = [...deck.notes].filter((n): n is Dialogue => isDialogue(n) && firstCards(450).includes(`${n.id}:listen`) && n.practice?.turn !== undefined)
@@ -574,9 +574,7 @@ test('Your part: his role in a conversation, then all of it, and the next one', 
   await page.getByRole('button', { name: 'Again', exact: true }).click()
   await expect(page.getByRole('region', { name: 'Your part' })).toBeVisible()
   await playThrough(page)
-  await page.getByRole('button', { name: 'Next conversation' }).click()
-  await expect(page).toHaveURL(`${ORIGIN}/play/part/${mine[1].id}`)
-  await page.getByRole('button', { name: 'Close' }).click()
+  await page.getByRole('button', { name: 'Done', exact: true }).click()
   await expect(page).toHaveURL(`${ORIGIN}/play/part`)
   // The one he has played is at the end now.
   await expect(rows.first()).toContainText(mine[1].en)
@@ -591,8 +589,6 @@ test('a conversation’s page offers his part, met or not; closing returns there
   // The page he came from has the transcript too: wait until it's gone.
   await expect(page.getByRole('region', { name: 'Your part' })).toBeVisible()
   await playThrough(page)
-  // Nothing met yet, so no other to go on to.
-  await expect(page.getByRole('button', { name: 'Next conversation' })).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Again', exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Close' }).click()
   await expect(page).toHaveURL(`${ORIGIN}/phrases/${talk.id}`)

@@ -34,7 +34,6 @@ export function Round({
   answersLabel,
   covered,
   flag,
-  corner,
   task,
   tone,
   words,
@@ -66,8 +65,6 @@ export function Round({
   covered?: boolean
   /** What the flag is about, once its answer shows: before, its sheet would give it away. `label`: what it's called where it isn't a card. */
   flag?: { id: string; kind?: CardKind; label?: string } | null
-  /** In place of the flag. Only for the old number drill. */
-  corner?: ReactNode
   /** What's asked, where it's something a study card asks too: the same head as there (decisions/0024). `answered`: on its answer side. */
   task?: Task | null
   /** Where the game has a question of its own: whose words count (TaskHead). */
@@ -104,7 +101,7 @@ export function Round({
         <TaskHead task={task ?? null} tone={tone} answered={answered} words={words} heard={heard}>
           <StudyTopBar
             bar={of ? done / of : 0}
-            round={{ steps: [done, of], flagLabel: flag?.label, corner }}
+            round={{ steps: [done, of], flagLabel: flag?.label }}
             onExit={onClose}
             onUndo={onUndo}
             onFlag={flag ? () => setFlagging(flag) : undefined}

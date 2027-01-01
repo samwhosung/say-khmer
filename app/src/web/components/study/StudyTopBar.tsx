@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react'
 import { Flag, MoreHorizontal, Undo2, X } from 'lucide-react'
 import type { QueueCounts } from '../../lib/scheduler'
 import { cn } from '../../lib/cn'
@@ -28,8 +27,8 @@ export function StudyTopBar({
   onUndo?: () => void
   onFlag?: () => void
   onMore?: () => void
-  /** A round of a game: its bar counts `steps`, and its flag may be called something else, or be a button of the game's own (`corner`). */
-  round?: { steps: Steps; flagLabel?: string; corner?: ReactNode }
+  /** A round of a game: its bar counts `steps`, and its flag may be called something else. */
+  round?: { steps: Steps; flagLabel?: string }
 }) {
   const t = useT('study').topBar
   const c = useT('common')
@@ -44,11 +43,9 @@ export function StudyTopBar({
           <Undo2 size={20} />
         </IconButton>
         <SessionBar bar={bar} steps={round?.steps} label={round ? progress : t.progress} counts={counts} className={HEAD_MIDDLE} />
-        {round?.corner ?? (
-          <IconButton label={round?.flagLabel ?? t.flag} onClick={onFlag} disabled={!onFlag}>
-            <Flag size={19} />
-          </IconButton>
-        )}
+        <IconButton label={round?.flagLabel ?? t.flag} onClick={onFlag} disabled={!onFlag}>
+          <Flag size={19} />
+        </IconButton>
         {!round && (
           <IconButton label={t.more} onClick={onMore} disabled={!onMore}>
             <MoreHorizontal size={22} />

@@ -19,7 +19,7 @@ interface Tile {
 }
 
 const PACKS: Tile = { key: 'packs', to: '/packs', art: ['on-my-way', 'en-phone-on-my-way'], emoji: '🛵', ready: isReady.packs }
-const NUMBERS: Tile = { key: 'prices', to: '/drill/prices', art: ['price-5000', 'en-bar-owe'], emoji: '🔢', ready: isReady.prices }
+const NUMBERS: Tile = { key: 'prices', to: '/drill/numbers', art: ['price-5000', 'en-bar-owe'], emoji: '🔢', ready: isReady.prices }
 const PART: Tile = { key: 'part', to: '/play/part', art: ['sitting-chatting', 'en-lets-talk'], emoji: '🎭', ready: isReady.part }
 const SOUNDS: Tile[] = SOUNDS_ON ? [{ key: 'sounds', to: '/sounds', art: ['sing-a-song', 'en-bar-another-song'], emoji: '👄', ready: (d) => !!d.deck.sounds?.length }] : []
 

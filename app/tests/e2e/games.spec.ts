@@ -13,7 +13,7 @@ test('closing a game goes back, so the back gesture doesn’t open it again', as
   await tile.click()
   await expect(page).toHaveURL(`${ORIGIN}/drill/prices`)
   // Both taps of a double tap at once: only one of them goes back.
-  await page.getByRole('button', { name: 'End drill' }).evaluate((x: HTMLElement) => (x.click(), x.click()))
+  await page.getByRole('button', { name: 'Close' }).evaluate((x: HTMLElement) => (x.click(), x.click()))
   await expect(tile).toBeVisible()
   await page.waitForTimeout(300)
   await expect(page).toHaveURL(`${ORIGIN}/`)

@@ -78,11 +78,8 @@ export function WholeWords({ r, end, dotted }: { r: string; end?: ReactNode; dot
   ))
 }
 
-/** For a KhmerBit with a line to itself: one line of text, but it takes taps like a button. */
-export const LINE_44 = 'relative before:absolute before:inset-x-0 before:-inset-y-2.5'
-
 /** The language being learned inside running text, where its words aren't known: Khmer as its romanization; tap to hear it. */
-export function KhmerBit({ r, audio, lang, className }: { r: string; audio?: string; lang?: string; className?: string }) {
+export function KhmerBit({ r, audio, lang }: { r: string; audio?: string; lang?: string }) {
   const { playing, play } = useAudio(audio ?? '')
   const t = useT('phrases').note
   if (!audio)
@@ -97,11 +94,7 @@ export function KhmerBit({ r, audio, lang, className }: { r: string; audio?: str
       lang={lang}
       onClick={() => void play()}
       aria-label={t.hear(r)}
-      className={cn(
-        BIT,
-        playing && 'bg-accent-soft',
-        className,
-      )}
+      className={cn(BIT, playing && 'bg-accent-soft')}
     >
       <WholeWords r={r} end={<Volume2 aria-hidden size={14} strokeWidth={2.25} className={cn('ml-1 inline-block align-[-0.1em]', !playing && 'opacity-60')} />} />
     </button>

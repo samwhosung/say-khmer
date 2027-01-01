@@ -10,7 +10,7 @@ import { HowToRead, useNewToSpelling } from './intro/HowToRead'
 import { CopyIcon } from './phrases/CopyButton'
 import { phraseOf, replyOf } from './Phrase'
 import { PhraseTop } from './PhraseTop'
-import { KhmerBit, LINE_44, RomanText } from './RomanText'
+import { RomanText } from './RomanText'
 import { buildSteps, useBuildUp } from './study/BuildUp'
 import { AlsoRight, useAlsoRight } from './study/OtherWays'
 import { CardPhrase, SoundTrouble } from './study/SoundTrouble'
@@ -185,16 +185,6 @@ export function NoteText({ note }: { note: Note }) {
     <>
       <RomanText segments={segments} from={note.id} />
       <SoundTrouble files={segments.flatMap((s) => ('audio' in s && s.audio ? [s.audio] : []))} />
-    </>
-  )
-}
-
-/** Another phrase in the box, such as what one answers: tap it to hear it. */
-export function InTheBox({ r, audio, meaning, lang }: { r: string; audio?: string; meaning: string; lang?: string }) {
-  return (
-    <>
-      <KhmerBit r={r} audio={audio} lang={lang} className={LINE_44} />
-      <span className="text-muted khmer:text-[16px] khmer:text-fg"> — {meaning}</span>
     </>
   )
 }

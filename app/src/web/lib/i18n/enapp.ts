@@ -8,8 +8,6 @@ type PerKind = Record<DrillSet, string>
 const en = {
   /** What every drill shares. */
   drill: {
-    /** Only in a browser test of the sets (packs.spec.ts). It goes with it. */
-    end: 'End drill',
     answers: 'Answers',
     rightAnswer: '(right answer)',
     yourAnswer: '(your answer)',
@@ -19,8 +17,6 @@ const en = {
   numbers: {
     /** The choice between the drills, where a deck has more than prices. */
     pick: 'What to practice',
-    /** Only in the browser test of phones held sideways (hands.spec.ts). It goes with it. */
-    way: { label: 'How to practice', hear: 'Hear it', say: 'Say it' },
     /**
      * Over a number to say, in place of a card's own words: "Say this" says it all in English, in Khmer it says what (a price isn't a
      * phrase). `ask`: both for a screen reader.
@@ -106,7 +102,6 @@ const en = {
 
 const km: typeof en = {
   drill: {
-    end: 'ឈប់ហាត់',
     answers: 'ចម្លើយ',
     rightAnswer: '(ចម្លើយត្រូវ)',
     yourAnswer: '(ចម្លើយរបស់អ្នក)',
@@ -115,7 +110,6 @@ const km: typeof en = {
   },
   numbers: {
     pick: 'ចង់ហាត់អី',
-    way: { label: 'ចង់ហាត់បែបណា', hear: 'ស្តាប់', say: 'និយាយ' },
     sayHead: {
       prices: { verb: 'និយាយតម្លៃនេះ', back: 'អ្នកនិយាយស្រដៀងទេ?', ask: 'និយាយតម្លៃនេះជាភាសាអង់គ្លេស' },
       times: { verb: 'និយាយម៉ោងនេះ', back: 'អ្នកនិយាយស្រដៀងទេ?', ask: 'និយាយម៉ោងនេះជាភាសាអង់គ្លេស' },

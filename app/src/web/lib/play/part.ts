@@ -18,13 +18,6 @@ export function partList(deck: Deck, met: Met, used: readonly string[]): { notPl
   return { notPlayed: all.filter((n) => !once.has(n.id)), played: all.filter((n) => once.has(n.id)) }
 }
 
-/** What "Next conversation" plays: the one after this in the list that hasn't come up lately, else the one longest ago. */
-export function nextConversation(deck: Deck, met: Met, id: string, used: readonly string[]): Dialogue | undefined {
-  const all = conversations(deck, met)
-  const at = all.findIndex((n) => n.id === id)
-  return freshest([...all.slice(at + 1), ...all.slice(0, Math.max(at, 0))], used)[0]
-}
-
 /** One conversation is a full round. */
 export const readyPart = (deck: Deck, met: Met): boolean => conversations(deck, met).length > 0
 
