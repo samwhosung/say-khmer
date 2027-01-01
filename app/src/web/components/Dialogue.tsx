@@ -71,17 +71,20 @@ function Line({ note, line, playing }: { note: Dialogue; line: DialogueLine; pla
 export function DialogueBack({
   note,
   link = false,
+  played = false,
   className,
 }: {
   note: Dialogue
   /** On the phrase page, where the button under it has to stay close. */
   link?: boolean
+  /** He has just been in it: who, where and what it's called stood over it all the time, so the talk itself comes into sight sooner. */
+  played?: boolean
   className?: string
 }) {
   const playing = useDialogueLine(note)
   const { face } = useFace()
   const t = useT('study').dialogue
-  const situation = situationOf(note)
+  const situation = !played && situationOf(note)
   return (
     <div className={cn('flex flex-col items-center gap-4 tiny:gap-2.5', link && 'low:gap-2.5', className)}>
       {situation && (
@@ -90,15 +93,17 @@ export function DialogueBack({
         </p>
       )}
       {/* With very big phone text its first line has to be in sight. */}
-      <Art noteId={note.id} className="-mb-1 size-16 low:hidden" />
-      <div className="flex flex-col items-center gap-1 text-center text-balance">
-        {/* What happened is what the front asked. Its title only gives it a name. */}
-        <div className={note.gist ? 'text-[15px] leading-snug text-muted' : 'text-[24px] font-semibold leading-snug low:text-[20px]'}>{face(note).meaning}</div>
-        {note.gist && <p className="text-[19px] font-semibold leading-snug low:text-[17px]">{note.gist}</p>}
-      </div>
-      <div className="flex flex-wrap items-center justify-center gap-3">
-        <SequencePlayButton files={dialogueAudio(note)} seqKey={dialogueKey(note)} size="lg" variant="ink" label={t.playAll} />
-        <SequenceSlowButton files={dialogueAudio(note, true)} seqKey={dialogueKey(note, true)} />
+      <Art noteId={note.id} className={cn('-mb-1 size-16 low:hidden', played && 'short:hidden')} />
+      <div className={cn('flex flex-col items-center gap-4 tiny:gap-2.5', link && 'low:gap-2.5', played && 'low:landscape:flex-row low:landscape:gap-6')}>
+        <div className="flex flex-col items-center gap-1 text-center text-balance">
+          {/* What happened is what the front asked. Its title only gives it a name. */}
+          {!(played && note.gist) && <div className={note.gist ? 'text-[15px] leading-snug text-muted' : 'text-[24px] font-semibold leading-snug low:text-[20px]'}>{face(note).meaning}</div>}
+          {note.gist && <p className="text-[19px] font-semibold leading-snug low:text-[17px]">{note.gist}</p>}
+        </div>
+        <div className={cn('flex flex-wrap items-center justify-center gap-3', played && 'low:landscape:shrink-0 low:landscape:flex-nowrap')}>
+          <SequencePlayButton files={dialogueAudio(note)} seqKey={dialogueKey(note)} size="lg" variant="ink" label={t.playAll} />
+          <SequenceSlowButton files={dialogueAudio(note, true)} seqKey={dialogueKey(note, true)} />
+        </div>
       </div>
       <TapHint className="-mb-1.5" />
       <ol aria-label={t.transcript} className="flex w-full flex-col gap-2.5 text-left">

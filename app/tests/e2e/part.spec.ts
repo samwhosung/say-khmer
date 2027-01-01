@@ -26,7 +26,8 @@ async function toTurn(page: Page, note: Dialogue, at: number, t = study.en.dialo
   const on = page.locator('footer').getByRole('button', { name: new RegExp(`^(${[t.start, t.skip, t.goOn, t.showMyLine].join('|')})`) })
   await expect(async () => {
     const there = (await bar(page, t.showMyLine).isVisible()) && (await through(page).getAttribute('aria-valuenow')) === String(said)
-    if (!there) await on.click({ timeout: 500 })
+    // By the name it has now: it may just turn into the one that shows his line, and a tap on that would go too far.
+    if (!there) await bar(page, ((await on.textContent({ timeout: 500 })) ?? '').replace(/Space$/, '')).click({ timeout: 500 })
     await expect(through(page)).toHaveAttribute('aria-valuenow', String(said), { timeout: 100 })
     await expect(bar(page, t.showMyLine)).toBeVisible({ timeout: 300 })
   }).toPass({ timeout: 20_000 })
@@ -35,7 +36,7 @@ async function toTurn(page: Page, note: Dialogue, at: number, t = study.en.dialo
 /** ...and from his last turn to the end. */
 async function toEnd(page: Page, note: Dialogue, ui: typeof study.en = study.en) {
   const t = ui.dialogue
-  await toTurn(page, note, note.lines.findLastIndex((l) => l.you), t)
+  if ((await through(page).getAttribute('aria-valuenow')) !== String(his(note).length)) await toTurn(page, note, note.lines.findLastIndex((l) => l.you), t)
   const transcript = page.getByRole('list', { name: t.transcript })
   await expect(async () => {
     if (!(await transcript.isVisible())) await page.locator('footer').getByRole('button').click({ timeout: 500 })
@@ -258,4 +259,86 @@ test('once a talk is open, all its sounds are there without a signal, slow ones 
   const saved = () => page.evaluate(async () => (await (await caches.open('kd-audio')).keys()).map((r) => r.url.split('/').at(-1)!))
   await expect.poll(async () => { const has = await saved(); return needs.filter((f) => !has.includes(f)) }, { timeout: 20_000 }).toEqual([])
   await expect.poll(async () => (await saved()).length, { timeout: 20_000 }).toBeGreaterThan(new Set(needs).size)
+})
+
+test('what they said can be shown on his turn, as on an answer card, and no help moves his bubble', async ({ page }) => {
+  await start(page)
+  const note = withPart(deck).find((n) => !n.lines[0].you && n.lines[1].you && !n.lines[1].cue && n.lines[1].r.includes(' '))!
+  await page.goto(`/play/part/${note.id}`)
+  await toTurn(page, note, 1)
+  await expect(page.getByRole('main').getByText(note.lines[0].r, { exact: true })).toHaveCount(0)
+  await page.getByRole('button', { name: study.en.faces.showTheirs }).click()
+  const theirs = bubbles(page).first()
+  await expect(theirs.getByRole('button', { name: note.lines[0].r, exact: true })).toBeVisible()
+  await expect(theirs).toContainText(note.lines[0].en)
+  await expect(head(page)).toHaveAttribute('data-task', 'turnSay')
+  // A word's sheet lists no phrases yet: his line may be one of them.
+  await theirs.getByRole('button', { name: note.lines[0].r, exact: true }).click()
+  await theirs.getByRole('group').getByRole('button').first().click()
+  await expect(page.getByRole('dialog')).toBeVisible()
+  await expect(page.getByRole('dialog').getByText(/^In \d+ phrases?$/)).toHaveCount(0)
+  await page.keyboard.press('Escape')
+
+  const told = withPart(deck).find((n) => n.lines[0].you && n.lines[0].cue && n.lines[0].r.split(' ')[0].length < 5 && n.lines[0].r.includes(' '))!
+  for (const [width, height] of [[390, 844], [320, 568], [277, 492]]) {
+    await page.setViewportSize({ width, height })
+    await page.goto(`/play/part/${told.id}`)
+    const bubble = page.getByRole('main').locator('.border-accent')
+    const before = await bubble.boundingBox()
+    await page.getByRole('button', { name: study.en.faces.firstWord }).click()
+    await expect(page.getByRole('main').getByText(`${told.lines[0].r.split(' ')[0]} …`)).toBeVisible()
+    expect(await bubble.boundingBox()).toEqual(before)
+  }
+})
+
+test('after his line he is told to compare, and on small screens no line is cut in half under the head', async ({ page }) => {
+  await start(page)
+  const note = withPart(deck).find((n) => !n.lines[0].you && his(n).length >= 2)!
+  for (const [width, height] of [[740, 360], [277, 492], [320, 568]]) {
+    await page.setViewportSize({ width, height })
+    await page.goto(`/play/part/${note.id}`)
+    for (const [at, line] of note.lines.entries()) {
+      if (!line.you) continue
+      await toTurn(page, note, at)
+      await bar(page, study.en.dialogue.showMyLine).click()
+      await expect(head(page).getByText('Compare', { exact: true })).toBeInViewport({ ratio: 1 })
+      await page.waitForTimeout(300)
+      if (width > height) expect((await head(page).boundingBox())!.height).toBeLessThan(60)
+      const cut = await page.evaluate(() => {
+        const top = document.querySelector('[data-task]')!.getBoundingClientRect().bottom
+        return [...document.querySelectorAll('main ol > li')].filter((li) => li.getBoundingClientRect().top < top - 1 && li.getBoundingClientRect().bottom > top + 1).length
+      })
+      expect(cut, `${width}x${height}, line ${at}`).toBe(0)
+    }
+    await toEnd(page, note)
+    // The whole conversation begins in sight.
+    const first = bubbles(page).first().getByRole('button', { name: note.lines[0].r, exact: true })
+    const bottom = (await page.locator('.fixed footer').boundingBox())!.y
+    const box = (await first.boundingBox())!
+    expect(box.y + box.height, `${width}x${height}`).toBeLessThanOrEqual(bottom)
+  }
+})
+
+test('a key pressed in the moment a talk ends does no harm', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await start(page)
+  // They have the last word, so it ends by itself.
+  const note = withPart(deck).find((n) => !n.lines.at(-1)!.you && n.lines.at(-2)!.you)!
+  await page.goto(`/play/part/${note.id}`)
+  await toTurn(page, note, note.lines.length - 2)
+  await bar(page, study.en.dialogue.showMyLine).click()
+  await page.evaluate(() => {
+    const talk = document.querySelector('[data-talk]')!
+    new MutationObserver((_, o) => {
+      if (talk.isConnected) return
+      o.disconnect()
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: ' ' }))
+      document.documentElement.dataset.pressed = ''
+    }).observe(document.body, { childList: true, subtree: true })
+  })
+  await page.waitForTimeout(400)
+  await bar(page, study.en.dialogue.goOn).click()
+  await expect(page.locator('html')).toHaveAttribute('data-pressed', '', { timeout: 20_000 })
+  expect(errors).toEqual([])
 })

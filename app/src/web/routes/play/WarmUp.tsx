@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Navigate, useParams } from 'react-router'
-import { cardId, cueFor, isDialogue, noteAudio, type Deck, type Pack } from '@shared/content'
-import { DialogueFront } from '../../components/Dialogue'
+import { cardId, cueFor, isDialogue, noteAudio, type Deck, type Dialogue, type Pack } from '@shared/content'
+import { DialogueBack, DialogueFront } from '../../components/Dialogue'
 import { HearRow } from '../../components/HearRow'
 import { ConversationFront } from '../../components/play/ConversationFront'
 import { soundsOf } from '../../components/play/packClips'
@@ -26,6 +26,7 @@ import { useFace } from '../../lib/course'
 import { useT } from '../../lib/i18n'
 import type { Met } from '../../lib/play/met'
 import { askedIn, canWarmUp, dealWarmUp, findPack, warmedUp, type WarmUpStep } from '../../lib/play/packs'
+import { saidLines } from '../../lib/play/part'
 import { lately, remember } from '../../lib/play/round'
 import { useStudyData, type CardState } from '../../lib/scheduler'
 import { useSettings } from '../../lib/settings'
@@ -93,8 +94,12 @@ function Play({ deck, pack, steps, onAgain, onOnly }: PlayProps) {
   /** What the big button does in a conversation with a part for him, which goes line by line, and how far it is. */
   const [turn, setTurn] = useState<FrontAction | null>(null)
   const [turnStep, setTurnStep] = useState<TurnStep | null>(null)
+  /** The line of his that the talk opens at: he came back from its end. */
+  const [from, setFrom] = useState<number>()
   const look = step?.as === 'look'
   const shown = turned === at
+  /** In a talk Undo, the keys and the flag go line by line, as in Your part. */
+  const inTalk = step?.as === 'part' && !shown
   const back = shown || look
 
   useRoundSound(useMemo(() => soundsOf(deck, steps), [deck, steps]))
@@ -122,8 +127,15 @@ function Play({ deck, pack, steps, onAgain, onOnly }: PlayProps) {
       setTurned(null)
       setTurn(null)
       setTurnStep(null)
+      setFrom(undefined)
       undo()
     })
+  /** From the end of a talk: his last turn again. */
+  const backInTalk = () => {
+    setFrom(saidLines(step!.note as Dialogue, { mode: 'done' }).at(-1))
+    setTurnStep(null)
+    setTurned(null)
+  }
   const end = useEndActions(onAgain, { missed: missed.length, only: () => onOnly(missed), up: `/packs/${pack.id}` })
 
   if (!step) {
@@ -171,8 +183,8 @@ function Play({ deck, pack, steps, onAgain, onOnly }: PlayProps) {
       done={at}
       of={steps.length}
       onClose={leave}
-      onUndo={takeBack}
-      onPlay={(slow) => playSide(step, back, slow)}
+      onUndo={step.as === 'part' ? (shown ? backInTalk : (turn?.undo ?? takeBack)) : takeBack}
+      onPlay={inTalk ? turn?.play : (slow) => playSide(step, back, slow)}
       task={task}
       tone="theirs"
       heard={look && note.dir === 'L'}
@@ -180,14 +192,15 @@ function Play({ deck, pack, steps, onAgain, onOnly }: PlayProps) {
       big={look ? { label: firstLook.next, run: next } : talk && shown ? { label: t.round.next, run: next } : as === 'part' ? turn : { label: front, run: reveal }}
       onTap={back || as === 'part' ? undefined : reveal}
       answers={shown && !talk ? answers : null}
-      flag={back ? { id: note.id, kind } : null}
+      flag={back || (inTalk && turnStep?.mode === 'model') ? { id: note.id, kind } : null}
+      top={inTalk}
     >
       <SideHeading key={shown ? 'back' : 'front'}>
         {/* After a conversation nothing is asked, so its heading only says what it was. */}
         {talk && shown ? face(note).meaning : back ? <SaidBack note={note} kind={kind} look={look && 'look'} /> : <SaidFront note={note} kind={kind} />}
       </SideHeading>
       {as === 'part' && talk && !shown ? (
-        <ConversationFront deck={deck} note={note} onStep={setTurnStep} onAction={setTurn} onDone={() => setTurned(at)} />
+        <ConversationFront key={from} deck={deck} note={note} from={from} onStep={setTurnStep} onAction={setTurn} onDone={() => setTurned(at)} />
       ) : (
         <Card deck={deck} step={step} back={back} state={states?.get(cardId(note.id, kind))} onHint={() => setHelped([...helped, at])} />
       )}
@@ -238,6 +251,12 @@ function Answer({ deck, step: { note, as, kind, keepsAnswer }, state = NO_STATE 
   const [{ showKhmerScript }] = useSettings()
   const look = as === 'look'
   const reply = kind === 'reply'
+  if (as === 'part' && isDialogue(note))
+    return (
+      <div className="w-full animate-rise">
+        <DialogueBack note={note} played />
+      </div>
+    )
   // A conversation's stands with its title, and a new phrase's with the rest about it.
   const line = !look && !isDialogue(note) && cueFor(note, kind, (id) => getNote(deck, id))?.line
   return (

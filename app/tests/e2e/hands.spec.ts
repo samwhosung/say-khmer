@@ -58,7 +58,7 @@ test('a screen reader is told each question and answer in the games, and each qu
   // Small text on the orange head is as white as the big one.
   const mine = deck.notes.find((n) => n.practice?.turn !== undefined && n.lines?.[0].you && n.lines[0].cue)!
   await page.goto(`/play/part/${mine.id}`)
-  await expect(page.locator('[data-tone=own]').getByText('Keep it going in Khmer', { exact: true })).toHaveCSS('color', 'rgb(255, 255, 255)')
+  await expect(page.locator('[data-tone=own]').getByText('Say it in Khmer, in your own words', { exact: true })).toHaveCSS('color', 'rgb(255, 255, 255)')
   await page.goto('/drill/prices')
   await expect.poll(() => onHeading(page)).toBe('What price did you hear?')
   await page.keyboard.press('1') // the keys still work from there
@@ -133,8 +133,8 @@ test('a double tap: Back from a phrase stays in its theme, and the score isn’t
   await secondTap(page, 'Done')
   await page.locator('footer').getByRole('button', { name: /^Got it/ }).click()
   await page.waitForTimeout(500)
-  await expect(page.getByRole('heading', { name: /of 10$/ })).toBeVisible()
-  expect(await onHeading(page)).toMatch(/of 10$/) // and a screen reader goes on from there
+  await expect(page.getByRole('heading', { name: /of 5$/ })).toBeVisible()
+  expect(await onHeading(page)).toMatch(/of 5$/) // and a screen reader goes on from there
 })
 
 test('a double tap on the X of a session doesn’t also press what lies under it on Today', async ({ page }) => {

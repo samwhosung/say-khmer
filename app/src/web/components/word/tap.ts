@@ -1,5 +1,5 @@
 // What a tap does wherever a phrase stands with its meaning: on the phrase, its words open under it; on a word, its sheet opens.
-import { createContext, useContext, useEffect, type MouseEvent, type RefObject } from 'react'
+import { createContext, useContext, useEffect, useMemo, type MouseEvent, type RefObject } from 'react'
 import { courseOf, ownWord, type Deck, type WordChip } from '@shared/content'
 import { playAudio } from '../../lib/audio'
 import { useDeck } from '../../lib/content'
@@ -23,6 +23,12 @@ export interface TappedWord {
 
 /** Where a word's sheet opens, and whether anything in it may lead to another page. Null: nowhere (WordHost). */
 export const WordPlace = createContext<{ open: (word: TappedWord) => void; leaves: boolean } | null>(null)
+
+/** The same place for words on a front, before the answer is out: their sheets list no phrases, as one of them is often the answer. */
+export function useAlone() {
+  const place = useContext(WordPlace)
+  return useMemo(() => place && { ...place, open: (word: TappedWord) => place.open({ ...word, alone: true }) }, [place])
+}
 
 /** The words tapped on each page. The address of a page (?word=…) says which word is open, but not what it means there or who says it. */
 const tappedOn = new Map<string, TappedWord>()

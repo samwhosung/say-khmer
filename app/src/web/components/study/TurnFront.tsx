@@ -12,9 +12,10 @@ import { saidLines } from '../../lib/play/part'
 import { useSettings } from '../../lib/settings'
 import type { TurnStep } from '../../lib/studySession'
 import { Bubble, BubbleLabel } from '../Bubble'
+import { topOf } from '../PhraseTop'
 import { Roman } from '../RomanText'
 import { PlayButton, RoundPlay, SequencePlayButton, SequenceSlowButton } from '../ui/PlayButton'
-import { chipsOf, OpenPhrase } from '../word/tap'
+import { chipsOf, OpenPhrase, useAlone, WordPlace } from '../word/tap'
 import { WordChips } from '../WordChips'
 import { FrontButton } from './FrontButton'
 import { Hint } from './Hint'
@@ -63,6 +64,7 @@ export function TurnFront({
   const { tasks } = useT('cards')
   const { face, targetLang } = useFace()
   const opened = useContext(OpenPhrase)
+  const place = useContext(WordPlace)
   const lines = note.lines
   const nextYou = useCallback((i: number) => {
     let j = i
@@ -71,8 +73,9 @@ export function TurnFront({
   }, [lines])
   const first = nextYou(0)
   const [step, setStep] = useState<TurnStep>(() => (from !== undefined ? { mode: 'yours', at: from } : first === 0 ? { mode: 'yours', at: 0 } : { mode: 'idle', at: 0 }))
-  /** His lines whose hint he opened, and their lines whose sound wouldn't load. */
+  /** His turns where he opened the hint, and where he asked what they said. Their lines whose sound wouldn't load. */
   const [hinted, setHinted] = useState<Set<number>>(() => new Set())
+  const [asked, setAsked] = useState<Set<number>>(() => new Set())
   const [unheard, setUnheard] = useState<Set<number>>(() => new Set())
   /** The first tap folds the explanation away: from then on the room is for the conversation. */
   const [touched, setTouched] = useState(from !== undefined)
@@ -151,20 +154,37 @@ export function TurnFront({
     if (step.mode === 'playing') endRun(step.to)
   }, [noSound])
 
-  // Whatever the length of the conversation so far, what he has to do now is on screen. Until there is a talk to look back on it stands at its top.
   const talk = useRef<HTMLDivElement>(null)
   const now = useRef<HTMLDivElement>(null)
   const mine = useRef<HTMLLIElement>(null)
   useEffect(() => {
-    if (step.mode === 'model') mine.current?.scrollIntoView({ block: 'nearest' })
-    else if (at > 0) now.current?.scrollIntoView({ block: 'nearest' })
-    else talk.current!.closest('main')?.scrollTo(0, 0)
+    const page = talk.current!.closest('main')
+    const it = step.mode === 'model' ? mine.current : at > 0 ? now.current : null
+    if (!page || !it) return void page?.scrollTo(0, 0)
+    const { scrollTop } = page
+    const { minHeight } = talk.current!.style
+    const bring = () => {
+      if (!talk.current) return
+      talk.current.style.minHeight = minHeight
+      bringUp(it, page, talk.current, scrollTop)
+    }
+    bring()
+    // The head over it changes right after this, and may leave more room or less.
+    const seen = new ResizeObserver(bring)
+    seen.observe(page)
+    const timer = setTimeout(() => seen.disconnect(), 250)
+    return () => {
+      clearTimeout(timer)
+      seen.disconnect()
+    }
   }, [step])
 
   /** His line gets small again as he goes on. Where the talk is longer than the screen it keeps its height then, or all of it would slide down and up again. */
   const keepHeight = (on: boolean) => {
-    const { style, offsetHeight } = talk.current!
-    style.minHeight = on && talk.current!.closest('main')?.scrollTop ? `${offsetHeight}px` : ''
+    // The talk is over and its end is coming up: a key can still arrive here.
+    if (!talk.current) return
+    const { style, offsetHeight } = talk.current
+    style.minHeight = on && talk.current.closest('main')?.scrollTop ? `${offsetHeight}px` : ''
   }
 
   /** When the step last changed by itself: a tap meant for the button before it does nothing. */
@@ -235,44 +255,66 @@ export function TurnFront({
   /** The talk so far, up to the line that is said, or the one of his that is shown. */
   const said = step.mode === 'playing' ? speaking + 1 : step.mode === 'model' ? at + 1 : at
 
+  // Until he has answered, their words can be looked up as on an answer card.
+  const alone = useAlone()
+
   const [firstWord, ...rest] = yours?.r.split(' ') ?? []
-  // One word would be the whole answer.
-  const hint = rest.length === 0 ? null : hinted.has(yourAt) ? (
-    <Hint>
-      <Roman r={`${firstWord} …`} lang={targetLang} size="text-[20px]" />
-    </Hint>
-  ) : (
-    <FrontButton onClick={() => setHinted((h) => new Set(h).add(yourAt))} icon={<Lightbulb size={15} />}>
-      {faces.firstWord}
-    </FrontButton>
+  // One word would be the whole answer. The button keeps its place under the word, so that the bubble beside it stays as it is.
+  const hint = rest.length === 0 ? null : (
+    <div className={cn('grid items-center *:col-start-1 *:row-start-1', !yours?.cue && 'justify-items-end')}>
+      {hinted.has(yourAt) && (
+        <Hint>
+          <Roman r={`${firstWord} …`} lang={targetLang} size="text-[20px]" />
+        </Hint>
+      )}
+      <div className={cn(hinted.has(yourAt) && 'invisible')}>
+        <FrontButton onClick={() => setHinted((h) => new Set(h).add(yourAt))} icon={<Lightbulb size={15} />}>
+          {faces.firstWord}
+        </FrontButton>
+      </div>
+    </div>
   )
   return (
     <div ref={talk} className="flex w-full max-w-md flex-col">
-      {/* The talk so far. Theirs are only to hear until he has answered them, unless they couldn't be heard. */}
+      {/* The talk so far. Theirs are only to hear until he has answered them, unless they couldn't be heard or he asks. */}
       <ol className="flex w-full flex-col gap-2" onClickCapture={() => (lookedBack.current = true)}>
         {lines.slice(0, said).map((l, i) => {
           if (step.mode === 'model' && i === at) return <MyLine key={`mine ${i}`} line={l} ref={mine} />
-          if (l.you || unheard.has(i) || i < readable)
+          const turn = nextYou(i)
+          const shown = !l.you && i >= readable && asked.has(turn)
+          if (l.you || unheard.has(i) || i < readable || shown) {
+            // While they talk he can read along: the words open, and it goes on.
+            const line = <CardPhrase of={l} whose={l.you ? 'his' : 'theirs'} quiet={() => step.mode === 'playing'} />
             return (
               <li key={i} className="flex flex-col">
                 <Bubble by={l.you ? 'you' : 'them'} faint={i < at - 1} className="min-w-3/5 px-2.5 py-1">
                   <span className="sr-only">{l.you ? t.you : l.who}</span>
-                  {/* While they talk he can read along: the words open, and it goes on. */}
-                  <CardPhrase of={l} whose={l.you ? 'his' : 'theirs'} quiet={() => step.mode === 'playing'} />
+                  <WordPlace.Provider value={i < readable ? place : alone}>{shown && i === before(turn).from ? <Hint>{line}</Hint> : line}</WordPlace.Provider>
                 </Bubble>
               </li>
             )
-          // The last thing they said before his line, however many lines: here he can hear it again.
+          }
+          // The last thing they said before his line, however many lines: here he can hear it again, or see what it was.
           const last = prev !== null && i === at - 1
           return (
             <li key={i} className="flex flex-col">
-              <Bubble by="them" faint={!last && i !== speaking} className={cn('flex items-center gap-2.5', last ? 'p-1.5' : 'px-3.5 py-1')}>
-                {last && <SequencePlayButton files={prev.files.map((x) => x.audio)} seqKey={turnKey(note, prev.from)} variant="ink" label={t.replay} />}
+              <Bubble by="them" faint={!last && i !== speaking} className={cn('flex items-center', last ? 'flex-col items-start gap-1 p-1.5 pr-3 low:landscape:flex-row low:landscape:items-center' : 'px-3.5 py-1')}>
                 <span className="sr-only">{l.who}</span>
-                <span aria-hidden className={cn('text-[17px] leading-6 tracking-[2px]', i === speaking ? 'animate-pulse' : !last && 'text-muted')}>
-                  •••
-                </span>
-                {last && <SequenceSlowButton files={prev.files.map((x) => x.audioSlow)} seqKey={turnKey(note, prev.from, true)} />}
+                {last ? (
+                  <>
+                    <div className="flex items-center gap-2.5">
+                      <SequencePlayButton files={prev.files.map((x) => x.audio)} seqKey={turnKey(note, prev.from)} variant="ink" label={t.replay} />
+                      <SequenceSlowButton files={prev.files.map((x) => x.audioSlow)} seqKey={turnKey(note, prev.from, true)} />
+                    </div>
+                    <FrontButton onClick={() => setAsked((a) => new Set(a).add(at))} icon={<Lightbulb size={15} />}>
+                      {faces.showTheirs}
+                    </FrontButton>
+                  </>
+                ) : (
+                  <span aria-hidden className={cn('text-[17px] leading-6 tracking-[2px]', i === speaking ? 'animate-pulse' : 'text-muted')}>
+                    •••
+                  </span>
+                )}
               </Bubble>
             </li>
           )
@@ -284,7 +326,7 @@ export function TurnFront({
         {step.mode === 'playing' || yours ? `${asks.verb}. ${stop(asks.line)}` : ''}
         {yours && ` ${yours.cue ?? face(yours).meaning}`}
       </span>
-      <div ref={now} className="scroll-mb-8 scroll-mt-3">
+      <div ref={now}>
         {step.mode === 'idle' && (
           <div className="flex justify-center py-4">
             <RoundPlay
@@ -322,6 +364,26 @@ export function TurnFront({
   )
 }
 
+/**
+ * Whatever the length of the talk so far, what he has to do now is in sight, and the page moves no further than that takes. Where it
+ * would begin in the middle of a line, that line goes too: cut in half it looks broken. `from`: where the page was.
+ */
+function bringUp(it: HTMLElement, page: HTMLElement, talk: HTMLElement, from: number) {
+  const fade = page.querySelector<HTMLElement>('[data-fade]')?.offsetHeight ?? 0
+  const top = topOf(it, page)
+  const low = top + it.offsetHeight + fade - page.clientHeight
+  const high = top - 4
+  // Nothing to do, or something too high for the screen: then its beginning.
+  const to = Math.min(Math.max(from, low), high)
+  if (to <= 0) return void page.scrollTo(0, 0)
+  const above = [...page.querySelectorAll<HTMLElement>('[data-talk] > *, ol > li')].filter((e) => e !== it)
+  const ends = above.map((e) => [topOf(e, page), topOf(e, page) + e.offsetHeight]).filter(([start, end]) => start < to && to < end)
+  const y = Math.min(high, Math.max(to, ...ends.map(([, end]) => end + 4)))
+  const most = page.scrollHeight - page.clientHeight
+  if (y > most) talk.style.minHeight = `${talk.offsetHeight + y - most}px`
+  page.scrollTo(0, y)
+}
+
 /** His line as it's shown, to compare with what he said: a phrase that is open, with its words and both its sounds. */
 function MyLine({ line, ref }: { line: DialogueLine; ref: React.Ref<HTMLLIElement> }) {
   const { deck } = useDeck()
@@ -332,10 +394,10 @@ function MyLine({ line, ref }: { line: DialogueLine; ref: React.Ref<HTMLLIElemen
   const c = useT('common')
   const { target, meaning, script } = face(line)
   return (
-    <li ref={ref} className="flex scroll-mb-8 scroll-mt-3 flex-col">
-      <Bubble by="you" className="flex min-w-3/5 flex-col gap-2.5 px-3 py-2.5 animate-fade low:gap-1.5 low:py-1.5">
+    <li ref={ref} className="flex flex-col">
+      <Bubble by="you" className="flex min-w-3/5 flex-col gap-2.5 px-3 py-2.5 animate-fade tiny:gap-1.5 tiny:py-1.5">
         {/* Slow stands on a row of its own, and beside the phrase on a phone held sideways. */}
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5 tiny:gap-y-1.5">
           <PlayButton src={line.audio} label={play(target)} />
           <div className="min-w-0 flex-1 basis-0">
             <span className="sr-only">{you}</span>
@@ -353,7 +415,7 @@ function MyLine({ line, ref }: { line: DialogueLine; ref: React.Ref<HTMLLIElemen
             <SequenceSlowButton files={[line.audioSlow]} label={`${c.slow} “${target}”`} />
           </div>
         </div>
-        <SoundTrouble files={[line.audio, line.audioSlow]} className="-my-1.5" />
+        <SoundTrouble start files={[line.audio, line.audioSlow]} className="-my-1.5" />
         <WordChips words={chipsOf(deck, line)} spk={line.spk} from={line.noteId} single start />
       </Bubble>
     </li>

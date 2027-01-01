@@ -12,8 +12,8 @@ import { Phrase } from '../Phrase'
 
 const link = 'inline-flex min-h-11 items-center px-2 font-semibold text-accent underline-offset-2 hover:underline'
 
-/** Right under a play button, only while one of its clips won't load: say so, and offer another try. */
-export function SoundTrouble({ files, className }: { files: string[]; className?: string }) {
+/** Right under a play button, only while one of its clips won't load: say so, and offer another try. `start`: from the left, as what stands around it. */
+export function SoundTrouble({ files, start, className }: { files: string[]; start?: boolean; className?: string }) {
   const retry = useAudioTrouble(files)
   const t = useT('study').faces
   const c = useT('common')
@@ -22,9 +22,9 @@ export function SoundTrouble({ files, className }: { files: string[]; className?
   if (!retry) return null
   return (
     // Beside "Try again" is meant for it, and doesn't show the answer.
-    <div role="status" data-sound-trouble onClick={(e) => e.stopPropagation()} className={cn('flex flex-col items-center text-[14px] text-muted animate-fade', className)}>
+    <div role="status" data-sound-trouble onClick={(e) => e.stopPropagation()} className={cn('flex flex-col text-[14px] text-muted animate-fade', start ? 'items-start' : 'items-center', className)}>
       {/* With big phone text "Try again" goes under it, in one piece. */}
-      <div className="flex flex-wrap items-center justify-center text-center">
+      <div className={cn('flex flex-wrap items-center', !start && 'justify-center text-center')}>
         {navigator.onLine ? t.noSound : t.noSoundOffline}
         <button
           type="button"
@@ -46,7 +46,7 @@ export function SoundTrouble({ files, className }: { files: string[]; className?
 /** A phrase that stands on a card (Phrase), which says under its play button when its sound won't load: a line at the top would lie over the head. */
 export function CardPhrase(props: ComponentProps<typeof Phrase>) {
   const { audio, audioSlow } = props.of
-  return <Phrase {...props} trouble={<SoundTrouble files={[audio, audioSlow].filter((f) => !!f) as string[]} />} />
+  return <Phrase {...props} trouble={<SoundTrouble start files={[audio, audioSlow].filter((f) => !!f) as string[]} />} />
 }
 
 /** To the downloads in Settings, with the name of the one that has this sound: he may have saved another. */

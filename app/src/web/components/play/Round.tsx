@@ -110,11 +110,11 @@ export function Round({
         <main ref={main} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain" onClick={onTap && settled ? onTap : undefined}>
           <div
             key={step}
-            className={cn('relative mx-auto flex min-h-full max-w-xl flex-col items-center px-5 pb-8 pt-6 animate-fade tiny:pt-4', !top && !answered && task !== 'look' && 'justify-center')}
+            className={cn('relative mx-auto flex min-h-full max-w-xl flex-col items-center px-5 pt-6 animate-fade', top ? 'pb-4 tiny:pt-2' : 'pb-8 tiny:pt-4', !top && !answered && task !== 'look' && 'justify-center')}
           >
             {children}
           </div>
-          <MoreBelow />
+          <MoreBelow low={top} />
         </main>
         <ActionBar step={step} big={big} answers={answers} answersLabel={answersLabel ?? words?.back ?? (task ? tasks[task].back : t.howDidItGo)} />
       </div>

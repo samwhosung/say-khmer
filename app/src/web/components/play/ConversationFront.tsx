@@ -31,7 +31,7 @@ export function ConversationFront({
   const line = cueFor(note, 'turn', (id) => getNote(deck, id))?.line
   return (
     <div className="flex w-full flex-1 flex-col items-center">
-      <div data-talk className="mb-4 flex flex-col items-center gap-1 text-center text-balance low:mb-2 low:gap-0">
+      <div data-talk className="mb-4 flex flex-col items-center gap-1 text-center text-balance tiny:mb-2 tiny:gap-0">
         {line && <CueLine compact>{line}</CueLine>}
         <p className="text-[19px] font-semibold leading-snug low:text-[16px]">{face(note).meaning}</p>
       </div>

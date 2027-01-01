@@ -22,10 +22,12 @@ const en = {
     theirTurn: { verb: 'Listen', line: 'Then it’s your turn', back: 'Could you have kept it going?' },
     /** After his last line. */
     turnEnd: { verb: 'Listen', line: 'It’s almost over', back: 'Could you have kept it going?' },
-    turn: { verb: 'Your turn', line: 'Keep it going in Khmer', back: 'Could you have kept it going?' },
+    /** Also where he speaks first, so nothing about what was said. */
+    turn: { verb: 'Your turn', line: 'Say it in Khmer, in your own words', back: 'Could you have kept it going?' },
     /** His line is given, word for word: the same as on a say card. */
     turnSay: { verb: 'Say this', line: 'in Khmer, out loud', back: 'Could you have kept it going?' },
-    turnShown: { verb: 'Your line', line: 'Was yours close?', back: 'Could you have kept it going?' },
+    /** No question: there are no two buttons here that would answer it. */
+    turnShown: { verb: 'Compare', line: 'with what you just said', back: 'Could you have kept it going?' },
     look: { verb: 'New phrase', line: 'Listen, then say it out loud', back: 'New phrase' },
   } satisfies Record<string, TaskText>,
   /** The line of a new phrase that only others say. */
@@ -54,9 +56,9 @@ const km: typeof en = {
     reply: { verb: 'ឆ្លើយគេវិញ', line: 'ឆ្លើយជាភាសាអង់គ្លេស បែបណាក៏បាន', back: 'ចម្លើយរបស់អ្នកប្រើបានទេ?' },
     theirTurn: { verb: 'ស្តាប់', line: 'បន្ទាប់មកដល់វេនអ្នក', back: 'អ្នកអាចនិយាយបន្តបានទេ?' },
     turnEnd: { verb: 'ស្តាប់', line: 'ជិតចប់ហើយ', back: 'អ្នកអាចនិយាយបន្តបានទេ?' },
-    turn: { verb: 'ដល់វេនអ្នក', line: 'និយាយបន្តជាភាសាអង់គ្លេស', back: 'អ្នកអាចនិយាយបន្តបានទេ?' },
+    turn: { verb: 'ដល់វេនអ្នក', line: 'និយាយជាភាសាអង់គ្លេស បែបណាក៏បាន', back: 'អ្នកអាចនិយាយបន្តបានទេ?' },
     turnSay: { verb: 'និយាយឃ្លានេះ', line: 'ជាភាសាអង់គ្លេសឲ្យឮៗ', back: 'អ្នកអាចនិយាយបន្តបានទេ?' },
-    turnShown: { verb: 'ឃ្លារបស់អ្នក', line: 'អ្នកនិយាយស្រដៀងទេ?', back: 'អ្នកអាចនិយាយបន្តបានទេ?' },
+    turnShown: { verb: 'ប្រៀបធៀប', line: 'នឹងឃ្លាដែលអ្នកទើបនិយាយ', back: 'អ្នកអាចនិយាយបន្តបានទេ?' },
     look: { verb: 'ឃ្លាថ្មី', line: 'ស្តាប់ រួចនិយាយតាមឲ្យឮៗ', back: 'ឃ្លាថ្មី' },
   },
   heard: 'គេនិយាយមកកាន់អ្នក',

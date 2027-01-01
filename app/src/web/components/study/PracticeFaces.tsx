@@ -1,6 +1,6 @@
 // "Answer them" (decisions/0009): someone says the note to him, and he answers. The cue is the real situation, not the English
 // sentence.
-import { useContext, useEffect, useId, useMemo, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { Lightbulb } from 'lucide-react'
 import { noteAudio, type Note, type Reply } from '@shared/content'
 import { useAudioTrouble } from '../../lib/audio'
@@ -14,7 +14,7 @@ import { NoteText } from '../NoteBack'
 import { Phrase, phraseOf, replyOf } from '../Phrase'
 import { PhraseTop } from '../PhraseTop'
 import { PlayButton, SlowButton } from '../ui/PlayButton'
-import { chipsOf, WordPlace, type TappedWord } from '../word/tap'
+import { chipsOf, useAlone, WordPlace } from '../word/tap'
 import { buildSteps, useBuildUp } from './BuildUp'
 import { CueLine } from './CardCue'
 import { FrontButton } from './FrontButton'
@@ -40,8 +40,7 @@ export function ReplyFront({ note, line, onHint }: { note: Note; line?: string; 
     if (silent) setSaid((s) => s ?? 'itself')
   }, [silent])
   // Its words can be looked up here too, but not in which phrases they are: the answer is often one of them.
-  const place = useContext(WordPlace)
-  const alone = useMemo(() => place && { ...place, open: (word: TappedWord) => place.open({ ...word, alone: true }) }, [place])
+  const alone = useAlone()
   const theirs = (
     <WordPlace.Provider value={alone}>
       {/* The big buttons above it are its sound. */}
@@ -59,7 +58,7 @@ export function ReplyFront({ note, line, onHint }: { note: Note; line?: string; 
             <PlayButton src={voice.audio} size="lg" variant="ink" label={t.playAgain} />
             <SlowButton src={voice.slow} />
           </div>
-          <SoundTrouble files={files} className="-mb-1.5 mt-2 low:mt-0" />
+          <SoundTrouble start files={files} className="-mb-1.5 mt-2 low:mt-0" />
           {/* Reserved height, and the button's width stays when its words have come: the bubble only ever grows. */}
           <div className="mt-1.5 grid min-h-13 items-center low:mt-0.5 low:min-h-9 *:col-start-1 *:row-start-1">
             {said === 'asked' ? <Hint className="px-1">{theirs}</Hint> : said && <div className="px-1">{theirs}</div>}

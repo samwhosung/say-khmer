@@ -50,11 +50,11 @@ export function ConversationEnd({
           <StudyTopBar bar={1} round={{ steps }} onExit={onClose} onUndo={onUndo} onFlag={() => setFlagging(true)} />
         </TaskHead>
         <main className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain">
-          <div className="mx-auto max-w-xl px-5 pb-8 pt-4 animate-rise">
+          <div className="mx-auto max-w-xl px-5 pb-8 pt-4 animate-rise tiny:pt-2.5">
             <h1 ref={useFocusFirst()} tabIndex={-1} className="mb-3 text-center text-[17px] font-semibold leading-tight text-balance outline-none low:mb-1.5">
               {t.part.whole}
             </h1>
-            <DialogueBack note={note} />
+            <DialogueBack note={note} played />
             <p className="mt-6 text-center text-[13px] text-muted text-balance">{t.round.justForFun}</p>
           </div>
           <MoreBelow />

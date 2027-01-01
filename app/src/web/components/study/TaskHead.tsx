@@ -126,7 +126,9 @@ export function TaskHead({ task, tone: rowTone, answered = false, heard = false,
   const tone = heard ? 'theirs' : answered && TONE[task] === 'own' ? 'given' : TONE[task]
   // A first look shows everything at once: it's the answer side with a front's head, small where there's little room.
   const look = task === 'look'
-  const oneRow = answered || look
+  // His line in a talk, to compare: turned sideways it needs the room as much as an answer side does. Elsewhere the head stays as high as
+  // on his turn, or the whole talk would move.
+  const oneRow = answered || look || task === 'turnShown'
   return (
     <div data-task={task} data-tone={tone} data-one-row={oneRow || undefined} className="group/head task-head relative z-10 shrink-0">
       {children}
@@ -144,7 +146,8 @@ export function TaskHead({ task, tone: rowTone, answered = false, heard = false,
           <div
             className={cn(
               'flex min-h-19 items-center gap-3.5 px-5 pb-2.5 short:min-h-17 tiny:gap-3 tiny:px-4 tiny:pb-2 max-[239px]:gap-2 max-[239px]:px-3',
-              look ? 'tiny:min-h-10 low:landscape:h-12 low:landscape:justify-center low:landscape:pb-0' : 'tiny:min-h-15 low:min-h-12',
+              oneRow && 'low:landscape:h-12 low:landscape:justify-center low:landscape:pb-0',
+              look ? 'tiny:min-h-10' : 'tiny:min-h-15 low:min-h-12',
             )}
           >
             <TaskSign task={task} className={cn('size-12', look ? 'tiny:size-6' : 'tiny:size-10 low:size-9')} />

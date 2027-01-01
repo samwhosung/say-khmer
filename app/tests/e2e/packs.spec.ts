@@ -204,6 +204,43 @@ test('Undo takes back the last answer, in the middle and from the end', async ({
   await taskIs(page, steps[asks - 1])
 })
 
+test('in the conversation at the end Undo, the flag and the keys go line by line, as in Your part', async ({ page }) => {
+  await start(page)
+  await seedAnswers(page, listen(tenIds))
+  await page.goto(`/packs/${pack.id}/warm-up`)
+  const asks = dealt(tenIds).filter((s) => s.as !== 'part').length
+  for (let i = 0; i < asks; i++) {
+    await bar(page, SHOW).click()
+    await bar(page, 'Got it').click()
+  }
+  const t = study.en.dialogue
+  const show = bar(page, t.showMyLine)
+  const on = page.locator('footer').getByRole('button', { name: new RegExp(`^(${[t.start, t.skip, t.goOn].join('|')})`) })
+  await expect(async () => {
+    if (!(await show.isVisible())) await on.click({ timeout: 500 })
+    await expect(show).toBeVisible({ timeout: 300 })
+  }).toPass()
+  const flag = page.getByRole('button', { name: study.en.topBar.flag })
+  await expect(flag).toBeDisabled()
+  await show.click()
+  await expect(flag).toBeEnabled()
+  // The line, not the card before the talk.
+  await undo(page).click()
+  await expect(show).toBeVisible()
+  await expect(through(page)).toHaveAttribute('aria-valuenow', String(asks))
+  // Also from its end.
+  await playThrough(page)
+  await undo(page).click()
+  await expect(show).toBeVisible()
+  await expect(through(page)).toHaveAttribute('aria-valuenow', String(asks))
+  // Before his first line there's none to take back: then it is the last answer.
+  for (const _ of (talk as Dialogue).lines.filter((l) => l.you)) {
+    await page.keyboard.press('u')
+    await page.waitForTimeout(300)
+  }
+  await expect(through(page)).toHaveAttribute('aria-valuenow', String(asks - 1))
+})
+
 test('a help marks Not yet, also after Undo, and a tap on a word leads nowhere', async ({ page }) => {
   await start(page)
   await seedAnswers(page, listen(tenIds))
@@ -517,6 +554,8 @@ test('Sweet texts: one line at a time, to copy into a chat', async ({ page, cont
       await expect(phrase).toBeVisible()
       // A phrase like any other: its words open, and a word its sheet, which Back closes.
       await phrase.click()
+      // What gets copied stays right under the phrase, above its words.
+      expect((await card.locator('[lang=km]').boundingBox())!.y).toBeLessThan((await card.getByRole('group').boundingBox())!.y)
       await card.getByRole('button', { name: new RegExp(`^${note.words[0].r}\\b`) }).last().click()
       await expect(page.getByRole('dialog')).toBeVisible()
       await page.goBack()
