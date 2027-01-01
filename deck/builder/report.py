@@ -3,14 +3,20 @@
 from collections import Counter
 
 from .base import OUT
+from .answers import asked
 from .words import khmer_of, roman_of
 from .export import DLG_JOIN
 
 
-def report_woman(E, items, dialogues, rows):
-    """How her deck differs."""
+def report_woman(E, items, dialogues, rows, his=()):
+    """How her deck differs. `his`: the warnings of the man's deck, so that only what is new in hers is listed."""
     flipped = sum(bool(it.get("partner")) for it in items)
-    print(f"for women: {len(items)} notes and {len(dialogues)} dialogues ({len(E.elsewhere)} left out, {flipped} change sides)")
+    print(f"for women: {len(items)} notes and {len(dialogues)} dialogues ({len(E.elsewhere)} left out, {flipped} change sides); {asked(items)}")
+    hers = [w for w in E.warnings if w not in set(his)]
+    OUT.mkdir(exist_ok=True)
+    (OUT / "warnings-woman.txt").write_text("".join(w + "\n" for w in hers))
+    if hers:
+        print(f"{len(hers)} warnings only in the deck for women (see out/warnings-woman.txt)")
 
 
 def write_order(rows, lex, practice=None):
@@ -44,7 +50,7 @@ def report(items, ordered, lex, used, warnings=(), rows=(), prices=(), practice=
     say = sum("S" in i["dir"] for i in items)
     print(f"{len(items)} notes → {listen + say} cards ({listen} listen, {say} say)")
     kinds = Counter(k for d in (practice or {}).values() for k in d)
-    print("practice cards: " + ", ".join(f"{kinds[k]} {k}" for k in ("reply", "scene", "turn")))
+    print("practice cards: " + ", ".join(f"{kinds[k]} {k}" for k in ("reply", "scene", "turn")) + f"; {asked(items)}")
     print("bands:", " ".join(f"{b}:{by_band[b]}" for b in range(1, 6)))
     print("themes:", " ".join(f"{t}:{n}" for t, n in by_theme.most_common()))
     dlg = [r for r in rows if r.get("dlg")]

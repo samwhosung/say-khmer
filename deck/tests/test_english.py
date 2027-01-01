@@ -5,8 +5,11 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+from builder import cues
+from builder.answers import check_answer_fields
 from builder.base import Errors
 from builder.english import export, notes, numbers, order, text, words
+from builder.order import practice_orders
 
 
 class Case(unittest.TestCase):
@@ -96,6 +99,44 @@ class Cards(Case):
         self.assertEqual([(lv["level"], lv["pos"]) for lv in order.level_cutoffs(seq, {"0", "1"})], [(1, 4), (2, 5)])
 
 
+class Answers(Case):
+    """What a phrase says about its answer card, and the words of the English inside notes."""
+
+    def deck(self, *items, ranks=None, lex=()):
+        lex = self.lex(("no", "ទេ"), ("thank you", "អរគុណ"), ("more", "ទៀត"), ("rice", "បាយ"), ("how", "យ៉ាងម៉េច"), ("sweet", "ផ្អែម"), *lex)
+        items = [{"pos": n, "topic": None, "ctx": "🍜 ភ្ញៀវសួរ", **i} for n, i in enumerate(items)]
+        words.add_words(self.E, items, [], lex)
+        words.add_note_words(items, [], lex)
+        notes.add_pieces(self.E, items)
+        links = order.reply_links(items)
+        leads = {i["id"]: cues.lead_of(i, {}, {}, lambda _: True) for i in items}
+        out = export.export_notes(items, [], practice_orders(items, links), links, {}, leads, ({}, {}), {}, ranks)
+        self.assertEqual(self.E.errors, [])
+        return {n["id"]: n for n in out}
+
+    def test_a_card_that_rests_stays_in_the_deck(self):
+        out = self.deck(self.item("en-q", "More rice?", reply=["No, thank you", "ទេ អរគុណ"], reply_card=False), self.item("en-no", "No, thank you", gloss="no = អត់ទេ"),
+                        self.item("en-r", "Sweet?", reply=["No", "ទេ"], reply_ctx="🍜 ភ្ញៀវសួរ · $5", reply_also=["en-no"]), ranks={"en-r": 1})
+        self.assertIn("reply", out["en-q"]["practice"])
+        self.assertIs(out["en-q"]["reply"]["rest"], True)
+        self.assertEqual(out["en-q"]["reply"]["words"], out["en-no"]["words"])
+        self.assertEqual([w["g"] for w in out["en-q"]["reply"]["words"]], ["អត់ទេ", "អរគុណ"])
+        self.assertEqual({k: out["en-r"]["reply"].get(k) for k in ("rest", "also", "rank")}, {"rest": None, "also": ["en-no"], "rank": 1})
+        self.assertEqual(out["en-r"]["lead"]["reply"], "🍜 ភ្ញៀវសួរ · $5")
+
+    def test_longer_bits_in_a_note_have_their_words(self):
+        out = self.deck(self.item("en-a", "How sweet", gloss="sweet = ស្រួល", note="ឬ {More rice} ឬ {how sweet} ឬ {sweet rice} ឬ {rice} ឬ {rice pudding}"),
+                        self.item("en-b", "More rice", gloss="more = ថែម"))
+        bits = [[w["g"] for w in s["words"]] if "words" in s else None for s in out["en-a"]["note"] if "en" in s]
+        # A phrase; this phrase; its own meaning of a word; one word; one the lexicon doesn't know.
+        self.assertEqual(bits, [["ថែម", "បាយ"], ["យ៉ាងម៉េច", "ស្រួល"], ["ស្រួល", "បាយ"], None, None])
+
+    def test_what_is_wrong_is_said(self):
+        for field, wrong in ({"reply_ctx": "🍜 a guest"}, "no Khmer"), ({"reply_card": "no"}, "must be false"), ({"reply_also": "en-b"}, "list of note ids"):
+            check_answer_fields(E := Errors(), "x", {"reply": "No | ទេ", **field}, english=False)
+            self.assertEqual([wrong in e for e in E.errors], [True], field)
+
+
 class Headings(Case):
     def test_a_heading_with_a_typo_stops_the_build(self):
         with tempfile.TemporaryDirectory() as d, mock.patch.object(order, "ROOT", Path(d)):
@@ -141,6 +182,21 @@ class Drill(Case):
         self.assertEqual([also[i] for i in ("en-pr-t230-past-f", "en-pr-t430-m", "en-pr-usd1-25-short-f", "en-pr-t513-f", "en-pr-usd15-f")],
                          [["two thirty"], ["half past four"], ["one dollar and twenty-five cents"], None, None])
         self.assertEqual(also["en-pr-tel020415509-oh-f"], ["zero two zero, four one five, five zero nine"])
+
+    def test_a_number_has_its_words(self):
+        """Each with its meaning there: "oh" is a zero, "to" is before, and "forty-five" is taken apart like the Khmer."""
+        lex = self.lex(("oh", "អូ"), ("one", "មួយ"), ("nine", "ប្រាំបួន"), ("to", "ទៅ"), ("six", "ប្រាំមួយ"), ("forty", "សែសិប"), ("five", "ប្រាំ"), ("twenty-five", "ម្ភៃប្រាំ"))
+        said = lambda text: [(c["r"], c["g"]) for c in words.number_chips(text, lex) or []]  # noqa: E731
+        self.assertEqual(said("oh one nine"), [("oh", "សូន្យ"), ("one", "មួយ"), ("nine", "ប្រាំបួន")])
+        self.assertEqual(said("a quarter to six"), [("a quarter", "ដប់ប្រាំនាទី"), ("to", "មុន"), ("six", "ប្រាំមួយ")])
+        self.assertEqual(said("six forty-five"), [("six", "ប្រាំមួយ"), ("forty", "សែសិប"), ("five", "ប្រាំ")])
+        self.assertEqual(said("twenty-five"), [("twenty-five", "ម្ភៃប្រាំ")])
+        self.assertEqual(said("seven"), [])
+
+    def test_enough_phone_numbers_for_a_few_rounds(self):
+        phones = [it for it in numbers.number_drill(self.E) if it["kind"] == "phone"]
+        self.assertGreaterEqual(len({it["value"] for it in phones}), 30)
+        self.assertTrue({"f", "m"} == {it["spk"] for it in phones})
 
     def test_nobodys_own_phone_number(self):
         self.assertTrue(all(p.startswith(("019 ", "020 ")) for p in numbers.DRILL_PHONE))

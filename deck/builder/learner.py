@@ -84,6 +84,8 @@ def for_learner(E, where, it, who):
                 out["reply_by"] = "them"
         if "ctx" not in own:
             own["ctx"] = flip_ctx(it["ctx"]) or pick(it["ctx"], who)
+        if out.get("reply_ctx") and "reply_ctx" not in own:
+            own["reply_ctx"] = flip_ctx(out["reply_ctx"]) or out["reply_ctx"]
         out["partner"] = True
     out.update(pick(own, who))
     if "S" not in str(out.get("dir", "S")):  # these are for something the learner says
@@ -108,7 +110,7 @@ def her_yes(km):
 
 def gendered_text(it):
     """The English a learner reads on a note or conversation, for "she", "her", "girlfriend"…"""
-    out = [it.get(k) for k in ("en", "ctx", "scene", "cue", "title")]
+    out = [it.get(k) for k in ("en", "ctx", "scene", "cue", "title", "gist", "reply_ctx")]
     out.append(BRACE_RE.sub(" ", str(it.get("note") or "")))
     if "|" in str(it.get("reply") or ""):
         out.append(str(it["reply"]).split("|", 1)[1])

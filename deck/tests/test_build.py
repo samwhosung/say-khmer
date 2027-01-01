@@ -17,8 +17,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from builder import around, audio, cues, learner
-from builder.base import Errors
+from builder import answers, around, audio, cues, learner
+from builder.base import Errors, load_yaml
 
 DECK = Path(__file__).resolve().parent.parent
 # Where the course keeps its files.
@@ -361,6 +361,154 @@ class Live(Course):
         code, out = self.build("--release")
         self.assertEqual((code, self.ids()), (1, []))
         self.says(out, "deck.json was built without sounds")
+
+
+class Answers(Course):
+    """The cards where the learner answers: which are asked, in what order, with what beside them (builder/answers.py)."""
+
+    PHRASES = [
+        phrase("hungry-q", "ឃ្លាន ទេ?", "Are you hungry?", reply="អត់ ទេ | No", reply_card=False),
+        phrase("no", "អត់ ទេ", "No", gloss={"ទេ": "(not)"}, note="Louder: {អត់ ទេ}. Asking: {ខ្ញុំ អត់}. Or only {អត់}."),
+        phrase("price-q", "ថ្លៃ ទេ?", "Is it expensive?", reply="អត់ ថ្លៃ | It isn't expensive", reply_ctx="🛒 a friend, you paid one dollar", reply_also=["no"],
+               note="Or {ថ្លៃ ប៉ុន្មាន?}."),
+        phrase("miss-you", "នឹក បង", "I miss you", dir="L", ctx="❤️ her, on the phone", reply="អត់ ទេ | No", reply_ctx="❤️ her, before a trip", woman="flip"),
+    ]
+    TALK = {**TALK, "gist": "You ask for a price. It's one dollar."}
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.lay(cls.PHRASES, "# the best first\nprice-q  # a market question\nmiss-you\n")
+        cls.code, cls.out = cls.build("--no-sound")
+        cls.decks = {who: json.loads((cls.repo / "app/content" / f"{name}.json").read_text()) if cls.code == 0 else {}
+                     for who, name in (("him", "deck"), ("her", "deck-woman"))}
+
+    @classmethod
+    def lay(cls, phrases, answers=""):
+        cls.write(PHRASES, phrases)
+        cls.write(TALKS, [cls.TALK])
+        cls.write("khmer/answers.txt", answers)
+
+    def setUp(self):
+        self.assertEqual(self.code, 0, self.out)
+
+    def note(self, id, who="him"):
+        return next(n for n in self.decks[who]["notes"] if n["id"] == id)
+
+    def test_a_card_that_rests_stays_in_the_deck(self):
+        """Its id, its place and its answer are as before, so nothing anybody answered is lost; it's only never asked."""
+        for who in self.decks:
+            n = self.note("hungry-q", who)
+            self.assertIn("reply", n["practice"])
+            self.assertIs(n["reply"]["rest"], True)
+            self.assertNotIn("rest", self.note("price-q", who)["reply"])
+
+    def test_resting_needs_no_line_in_any_list(self):
+        self.addCleanup(self.write, SHIPPED, "")
+        self.addCleanup(self.lay, self.PHRASES, "")
+        self.write(SHIPPED, "hungry-q:reply\n")
+        self.assertEqual(self.build("--check")[0], 0)
+        self.lay([{k: v for k, v in p.items() if k not in ("reply", "reply_card") or p["id"] != "hungry-q"} for p in self.PHRASES])
+        code, out = self.build("--check")
+        self.assertEqual(code, 1)
+        self.says(out, "hungry-q:reply: card was shipped and is gone", "write reply_card: false, which needs no line in any list")
+
+    def test_an_answer_means_what_it_means_on_its_own_card(self):
+        for who in self.decks:
+            n = self.note("hungry-q", who)
+            self.assertEqual(n["reply"]["noteId"], "no")
+            self.assertEqual(n["reply"]["words"], self.note("no", who)["words"])
+            self.assertEqual(n["reply"]["words"][1]["g"], "(not)")
+
+    def test_its_own_line_other_answers_and_which_come_first(self):
+        n = self.note("price-q")
+        self.assertEqual(n["lead"]["reply"], "🛒 a friend, you paid one dollar")
+        self.assertEqual(n["lead"]["hear"], "👋 a friend")
+        self.assertEqual((n["reply"]["also"], n["reply"]["rank"]), (["no"], 1))
+        self.assertEqual(self.note("miss-you")["reply"]["rank"], 2)
+        self.assertNotIn("rank", self.note("hungry-q")["reply"])
+
+    def test_in_her_deck_a_line_that_changes_sides_has_none_of_it(self):
+        n = self.note("miss-you", "her")
+        self.assertNotIn("reply", n.get("practice", {}))
+        self.assertNotIn("reply", n["lead"])
+        self.assertFalse({"rank", "rest", "also"} & set(n["reply"]))
+
+    def test_longer_bits_in_a_note_have_their_words(self):
+        bits = [s for s in self.note("no")["note"] if "km" in s]
+        self.assertEqual([[w["g"] for w in s.get("words", [])] for s in bits][0], ["not", "(not)"])  # the phrase itself
+        self.assertEqual([len(s.get("words", [])) for s in bits], [2, 2, 0])
+        for who, d in self.decks.items():
+            shown = {w["km"] for n in d["notes"] for s in n.get("note", []) for w in s.get("words", [])} | {w["km"] for p in d["drill"]["prices"] for w in p["words"]}
+            self.assertEqual(shown - set(d["lexicon"]), set(), f"{who}: every word can be looked up")
+
+    def test_a_price_has_its_words(self):
+        price = next(p for p in self.decks["him"]["drill"]["prices"] if p["id"] == "pr-r2000-total-full")
+        self.assertEqual([(w["r"], w["g"]) for w in price["words"]], [("awh", "comes to"), ("pi", "two"), ("poan", "thousand")])
+
+    def test_what_happened_in_a_conversation(self):
+        self.assertEqual(self.note("dlg-price")["gist"], "You ask for a price. It's one dollar.")
+
+    def test_what_is_wrong_is_said(self):
+        self.addCleanup(self.lay, self.PHRASES, "")
+        self.lay([*self.PHRASES,
+                  phrase("naughty", "ថ្លៃ ណាស់", "Very expensive", adult=True),
+                  phrase("one", "មួយ", "One", reply_card=False),
+                  phrase("two", "ពីរ", "Two", reply="អត់ ទេ | No", reply_card="no", reply_also=["naughty", "two", "gone", "no", "miss-you"]),
+                  phrase("three", "បី", "Three", reply="អត់ ទេ | No", reply_ctx="a friend " + "who waits " * 5)],
+                 "gone\nno\nhungry-q\nprice-q\nprice-q\n")
+        code, out = self.build("--check")
+        self.assertEqual(code, 1)
+        self.says(out, ":one: reply_card: ", "the phrase has no reply")
+        self.says(out, ":two: reply_card must be false")
+        for other, wrong in (("naughty", "is for adults"), ("gone", "unknown id"), ("no", "is the reply itself"), ("miss-you", "isn't something the learner says")):
+            self.says(out, ":two: reply_also: ", other, wrong)
+        self.says(out, ":two: reply_also: lists the note itself")
+        self.says(out, ":three: reply_ctx: start with an emoji")
+        self.says(out, ":three: reply_ctx: at most 10 words")
+        for line, wrong in ((1, "no phrase with id gone"), (2, "no has no card"), (3, "hungry-q isn't asked"), (5, "price-q is listed twice")):
+            self.says(out, f"answers.txt:{line}: {wrong}")
+
+
+class WeakAnswers(unittest.TestCase):
+    def warnings(self, *items):
+        E = Errors()
+        leads = {i["id"]: {"hear": i["ctx"]} if i["ctx"] else {} for i in items}
+        answers.warn_answers(E, items, leads, lambda it: it["reply"], lambda it: len(it["reply"].split()))
+        self.assertEqual(E.errors, [], "it never stops a build")
+        return E.warnings
+
+    def q(self, id, reply="Not yet!", **more):
+        return {"id": str(id), "file": "f", "dir": "LS", "ctx": "👋 a friend", "reply": reply, **more}
+
+    def test_a_fifth_question_with_the_same_answer(self):
+        four = [self.q(i, reply) for i, reply in enumerate(("Not yet!", "not yet", "Not yet.", "Not, yet"))]
+        self.assertEqual(self.warnings(*four), [])
+        self.assertEqual(self.warnings(*four, self.q(5, reply_card=False), self.q(6, topic="office"), self.q(7, reply_by="them")), [])
+        [said] = self.warnings(*four, self.q(5))
+        self.assertIn("5 questions for everyone with the same answer 'not yet'", said)
+
+    def test_a_long_one_and_a_line_that_says_nothing(self):
+        self.assertEqual(self.warnings(self.q("fine", "one two three four five six seven")), [])
+        for wrong, item in (("long for an answer (8 words", self.q("x", "one two three four five six seven eight")), ("no line says", self.q("x", ctx=None)),
+                            ("doesn't say who is talking", self.q("x", ctx="💬 either of you")), ("doesn't say who is talking", self.q("x", ctx="📅 making plans"))):
+            [said] = self.warnings(item)
+            self.assertIn(wrong, said)
+            self.assertEqual(self.warnings({**item, "reply_card": False}), [])
+
+
+@unittest.skipUnless(all((DECK.parent / "app/content" / f"deck{x}.json").exists() for x in ("", "-woman", "-en")), "the decks aren't built")
+class YourPart(unittest.TestCase):
+    """The game goes by practice.turn. Nobody is asked those cards any more, so nothing else would miss them."""
+
+    def test_every_conversation_with_a_line_of_the_learner_has_its_part(self):
+        for course, decks in (("khmer", ("deck", "deck-woman")), ("english", ("deck-en",))):
+            out = {d["id"] for f in (DECK / course / "conversations").glob("*.yaml") for d in load_yaml(f.read_text(encoding="utf-8")) if d.get("turn") is False}
+            for name in decks:
+                talks = [n for n in json.loads((DECK.parent / "app/content" / f"{name}.json").read_text(encoding="utf-8"))["notes"] if n.get("lines")]
+                self.assertGreater(len(talks), 100)
+                wrong = [n["id"] for n in talks if (any(ln.get("you") for ln in n["lines"]) and n["id"] not in out) != ("turn" in n.get("practice", {}))]
+                self.assertEqual(wrong, [], name)
 
 
 class Cues(unittest.TestCase):

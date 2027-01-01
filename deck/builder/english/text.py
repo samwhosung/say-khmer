@@ -209,6 +209,14 @@ def build_up(parts):
 
 # ---------------------------------------------------------------- numbers in words
 
+NUMBER_PAIR_RE = re.compile(r"\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)-(one|two|three|four|five|six|seven|eight|nine)\b", re.I)
+
+
+def split_numbers(text, entries):
+    """"six forty-five" → "six forty five", so that its words can be looked up. A number with an entry of its own stays whole."""
+    return NUMBER_PAIR_RE.sub(lambda m: m[0] if key_of(m[0]) in entries else f"{m[1]} {m[2]}", text)
+
+
 ONES = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
         "sixteen seventeen eighteen nineteen").split()
 TENS = "- - twenty thirty forty fifty sixty seventy eighty ninety".split()

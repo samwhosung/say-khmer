@@ -3,14 +3,17 @@
 from collections import defaultdict
 
 from ..around import topic_fields
-from .text import build_up
+from ..answers import reply_fields
+from .text import build_up, words_of
 from .base import DLG_THEME, OTHER
 from .words import export_chips
 from .audio import audio, segments
 
 
-def export_notes(sequence, jobs, practice, links, lines_by, leads, groups, same_as):
+def export_notes(sequence, jobs, practice, links, lines_by, leads, groups, same_as, ranks=None):
     notes = []
+    # One word alone needs no list of words: the app looks it up.
+    bits = lambda it: lambda text: it["note_chips"].get(text) if len(words_of(text)) > 1 else None  # noqa: E731
     for pos, it in enumerate(sequence):
         extra = {**topic_fields(it), **({"find": str(it["find"])} if it.get("find") else {}),
                  **({"group": groups[1][it["id"]]} if it["id"] in groups[1] else {}),
@@ -28,7 +31,9 @@ def export_notes(sequence, jobs, practice, links, lines_by, leads, groups, same_
                  "spk": lines[0]["spk"], "words": [], "audio": lines[0]["audio"], "audioSlow": lines[0]["audioSlow"],
                  "lines": lines}
             if it.get("note"):
-                n["note"] = segments(str(it["note"]), "f", jobs)
+                n["note"] = segments(str(it["note"]), "f", jobs, bits(it))
+            if it.get("gist"):
+                n["gist"] = str(it["gist"]).strip()
             notes.append({**n, **extra})
             continue
         a, s = audio(it["spk"], it["en"], jobs)
@@ -48,7 +53,7 @@ def export_notes(sequence, jobs, practice, links, lines_by, leads, groups, same_
                 if it.get("also"):
                     n["also"] = list(it["also"])
         if it.get("note"):
-            n["note"] = segments(str(it["note"]), it["spk"], jobs)
+            n["note"] = segments(str(it["note"]), it["spk"], jobs, bits(it))
         if it["reply"]:
             en, km = it["reply"]
             ra, rs = audio(OTHER[it["spk"]], en, jobs)
@@ -57,6 +62,7 @@ def export_notes(sequence, jobs, practice, links, lines_by, leads, groups, same_
                 n["reply"]["noteId"] = links[it["id"]]
             if it.get("reply_by"):
                 n["reply"]["by"] = it["reply_by"]
+            n["reply"].update(reply_fields(it, ranks or {}))
         notes.append({**n, **extra})
     return notes
 

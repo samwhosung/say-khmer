@@ -53,6 +53,9 @@ Everything else is optional, and most phrases need none of it:
 | `topic` | `topic: hotel`, `topic: everyone` | whose phrase it is, when its theme doesn't say so |
 | `heading` | `heading: បង់លុយ` | its heading in the phrasebook, see "Headings" |
 | `reply_by` | `them`, `you` | the reply is the other person's; or only the learner can say it ("My name is Sokha"), so a scene's answer leaves it out |
+| `reply_card` | `false` | the learner isn't asked to answer this one, see "reply" |
+| `reply_ctx` | `🍺 ភ្ញៀវសួរ · $5` | the line above the card where they answer, when `ctx` lacks a fact |
+| `reply_also` | `[en-its-free]` | other phrases that answer it just as well |
 | `cue` | `🛍️ អ្នកជាអ្នកទិញ` | the line above the Say side, when `ctx` reads wrong for saying it |
 | `answers` | `en-where-from`, `false` | the question it answers, when the build finds the wrong one |
 | `scene`, `also` | see "Scenes" | a moment that calls for this phrase |
@@ -126,7 +129,8 @@ Everything else is optional, and most phrases need none of it:
   - a politer or more common way to say it
   - a cultural difference
   - what the foreigner probably means
-- Put English in `{braces}`; it renders as a playable bit. No grammar jargon.
+- Put English in `{braces}`; it renders as a playable bit, and one of several words can be opened word by
+  word if the lexicon knows them all. No grammar jargon.
   Don't repeat the card.
 - One way of writing: "not …" is មិនមែន, no ។ at the end of the note, and a sound is named with its Latin letter
   (កុំភ្លេចសំឡេង s ខាងចុង).
@@ -140,6 +144,17 @@ Everything else is optional, and most phrases need none of it:
   answers), add `reply_by: them`: no reply card.
 - A reply card id (`<id>:reply`) is in the ledger once shipped: removing the
   reply or adding `reply_by: them` later means listing it in `english/ids/retired.txt`.
+- **To stop asking an answer, don't remove anything: write `reply_card: false`.** The card and its id stay,
+  so it needs no line in `english/ids/retired.txt`. A question is worth asking if all of this is true:
+  - it calls for an answer, and most people would answer the same kind of thing as the reply
+  - the line says who is talking, and the one fact the learner can't know: what it costs, whether there's a
+    room. Often a figure says it: `reply_ctx: 🍺 ភ្ញៀវសួរ · $5` (the rules of `ctx`, on this card only)
+  - at most four questions for everyone have the same answer, and one topic adds at most two more
+  - a bare OK or Yes only where that is the point of it
+- The build warns about a fifth question with the same answer, an answer of more than seven words, and a reply
+  card without a line. It never stops for these.
+- `reply_also: [en-…]`: other phrases that answer it just as well, picked by hand.
+- `answers.txt` beside the phrases' folder lists the best questions to start with, one id per line.
 
 ## Word meanings
 
@@ -173,6 +188,9 @@ I'm	ខ្ញុំ
 - `out/words-en.tsv` has every phrase word by word after a build: read yours there.
 
 ## Scenes
+
+Nobody is asked these any more in daily study, so **don't write new ones**. The ones there are stay, because people
+have answered them. What follows is for correcting one.
 
 `scene:` describes a moment, and the learner says what fits (decisions/0009). Only for things they say, and only where
 the moment really calls for this phrase:
@@ -271,6 +289,8 @@ written in Khmer for someone who never heard of phonetics.
 Not written by hand: `DRILL_*` in `builder/english/numbers.py` lists the prices, times and phone numbers, the ways each is said and the
 voice (`"full f | short m"`). `also` holds the other right ways ("two thirty" beside "half past two"), for who says it himself. The wrong answers come from what sounds alike, 15 and 50 first. Its phone numbers start with
 019 and 020, which no Cambodian company uses as far as we know: keep it that way, so nobody's own number is in there.
+Each number also has its words with their meanings, from the lexicon; `NUMBER_GLOSS` has the ones that mean something
+else in a number ("oh" is a zero).
 
 ## Drawings
 
@@ -367,13 +387,14 @@ conversation by ear:
       en: How much to the airport?
       km: ទៅព្រលានយន្តហោះប៉ុន្មាន?
   note: optional, Khmer, {English} plays
+  gist: optional, Khmer           # what happened, in one sentence; never more than the lines say
 ```
 
 - Lines follow the card rules: at most 12 words; the learner's lines are short
   and correct.
 - `who: អ្នក` is the learner ("you"). A dialogue with a learner line gets a
-  **your-turn card**: it stops at each of the learner's lines. `turn: false`
-  opts out (a line the learner can't produce from the moment). A learner line
+  **your-turn card**, which the game "Your part" plays: it stops at each of the learner's lines. Once it has one it
+  keeps it. `turn: false`, for a new dialogue, opts out (a line the learner can't produce from the moment). A learner line
   that is word for word a phrase's English is linked (the card waits for it);
   other learner lines show their Khmer meaning, so they're said in context.
 - Each line gets its own audio. The card plays them in a row, and the back

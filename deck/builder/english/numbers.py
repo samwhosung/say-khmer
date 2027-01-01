@@ -34,7 +34,14 @@ DRILL_TIME = {
 # Phone numbers, digit by digit in the groups people write. They start with codes no Cambodian phone company uses,
 # as far as we know, so nobody's own number is in here.
 DRILL_PHONE = {"019 345 678": "full f", "019 552 910": "full m", "020 415 509": "oh f", "020 768 113": "full m", "019 206 640": "oh m",
-               "020 933 852": "full f", "019 880 217": "full m", "020 194 763": "oh f", "019 671 495": "full f", "020 505 159": "oh m"}
+               "020 933 852": "full f", "019 880 217": "full m", "020 194 763": "oh f", "019 671 495": "full f", "020 505 159": "oh m",
+               "019 428 036": "oh f", "020 617 294": "full m", "019 735 185": "full f", "020 359 071": "oh m", "019 963 524": "full m",
+               "020 846 390": "oh f", "019 274 618": "full f", "020 581 947": "full m", "019 157 802": "oh m", "020 472 365": "full f",
+               "019 390 756": "oh f", "020 268 419": "full m", "019 594 183": "full f", "020 703 528": "oh m", "019 816 479": "full m",
+               "020 925 604": "oh f", "019 043 962": "oh m", "020 138 275": "full f", "019 687 340": "oh f", "020 754 981": "full m"}
+# What a word means in a number, where the lexicon has another side of it ("oh!", "go to"). The meanings are the ones of
+# en-hotel-what-room-number and en-quarter-to-five.
+NUMBER_GLOSS = {"oh": "សូន្យ", "a quarter": "ដប់ប្រាំនាទី", "to": "មុន"}
 
 
 def usd_text(v):

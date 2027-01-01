@@ -12,7 +12,7 @@ Sources (see english/STYLE.md):
     english/phrases/*.yaml        the cards: English to learn, its Khmer meaning
     english/conversations/*.yaml  mini-dialogues, one audio clip per line
     english/lexicon.tsv           what each word means
-    english/starter.txt, families.yaml, topics.yaml, groups.yaml, packs.yaml, patterns.yaml, sounds.yaml
+    english/starter.txt, answers.txt, families.yaml, topics.yaml, groups.yaml, packs.yaml, patterns.yaml, sounds.yaml
     english/art/*.mjs             drawings of its own (most are borrowed from Say Khmer: art: on a card)
     builder/english/numbers.py    the listening drill: prices, clock times, phone numbers, from the DRILL_* rules there
 Outputs:

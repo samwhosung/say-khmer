@@ -14,6 +14,7 @@ Sources:
     khmer/homographs.txt        words that spelling writes the same though they sound different
     khmer/phrases/*.yaml        the cards (see khmer/STYLE.md)
     khmer/conversations/*.yaml  mini-dialogues: listen-only notes, one audio clip per line (see khmer/STYLE.md)
+    khmer/answers.txt           which questions to start answering with (builder/answers.py)
     builder/prices.py           the price listening drill: spoken prices made from the DRILL_* rules there (see khmer/STYLE.md)
     khmer/sounds.yaml           the pronunciation coach: one guide per hard sound, with minimal pairs (see khmer/STYLE.md)
     questions.yaml              what we ask the Khmer speakers who check phrases (builder/questions.py)

@@ -5,15 +5,17 @@ from collections import defaultdict
 
 from ..base import BRACE_RE, norm
 from ..cues import cue_problems
-from ..notes import SCENE_MAX
+from ..answers import check_answer_fields
+from ..notes import SCENE_MAX, check_gist
 from .text import Chip, PIECES_FROM, key_of, pieces, words_of
 from .base import BANDS, CONTENT, DIALOGUES, DLG_THEME, KHMER_RE, THEMES, VOICES, check_en, check_find, check_km, check_note, check_text, load_list, norm_en, words
 
 ID_RE = re.compile(r"^en-[a-z0-9]+(-[a-z0-9]+)*$")
 DLG_ID_RE = re.compile(r"^en-dlg-[a-z0-9]+(-[a-z0-9]+)*$")
 ITEM_KEYS = {"id", "en", "km", "ctx", "dir", "band", "spk", "note", "reply", "after", "reply_by", "cue", "answers",
-             "gloss", "scene", "also", "same", "chunks", "find", "since", "topic", "heading", "art"}
-DLG_KEYS = {"id", "title", "title_en", "ctx", "band", "lines", "note", "turn", "topic", "find", "heading", "art"}
+             "gloss", "scene", "also", "same", "chunks", "find", "since", "topic", "heading", "art",
+             "reply_card", "reply_ctx", "reply_also"}
+DLG_KEYS = {"id", "title", "title_en", "ctx", "band", "lines", "note", "turn", "topic", "find", "heading", "art", "gist"}
 DLG_LINE_KEYS = {"who", "spk", "en", "km"}
 DLG_LINES = (2, 5)
 YOU = "អ្នក"  # the learner's role in dialogues ("you"): his lines get the your-turn card (decisions/0009)
@@ -74,6 +76,7 @@ def load_items(E):
                 E.err(where, f"reply_by must be 'them' (the reply is the other person's) or 'you' (only the learner can say it), got {it.get('reply_by')!r}")
             elif it.get("reply_by") and not it.get("reply"):
                 E.err(where, "reply_by without a reply")
+            check_answer_fields(E, where, it, english=False)
             if it.get("cue") is not None:
                 cue = str(it["cue"] or "")
                 check_km(E, where, cue, "cue")
@@ -130,6 +133,7 @@ def load_dialogues(E, item_ids):
             check_en(E, where, str(d.get("title_en") or ""), "title_en")
             check_km(E, where, str(d.get("ctx") or ""), "ctx")
             check_find(E, where, d)
+            check_gist(E, where, d, english=False)
             if isinstance(d.get("band"), bool) or d.get("band") not in BANDS:
                 E.err(where, f"band must be {BANDS[0]}-{BANDS[-1]}, got {d.get('band')!r}")
                 d["band"] = BANDS[-1]

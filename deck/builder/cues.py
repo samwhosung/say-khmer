@@ -4,7 +4,7 @@ import re
 from collections import defaultdict
 
 from .words import content_words
-from .cards import reply_card
+from .cards import reply_card, rests
 
 # Card cues (decisions/0010). ctx says who says it to him, where. One that names nobody (only
 # this after its emoji) tells him nothing, so it's shown nowhere. Say English is for talking with
@@ -35,8 +35,8 @@ def ctx_body(ctx):
     return re.sub(r"^[^\w\"'(“]+", "", str(ctx)).strip()
 
 
-def cue_problems(cue, english):
-    """What's wrong with a cue line (decisions/0010): emoji first, a few words, no arrows; in
+def cue_problems(cue, english, most=CUE_MAX_WORDS):
+    """What's wrong with a cue line (decisions/0010): emoji first, a few words (`most`), no arrows; in
     Say Khmer plain English (he can't read script), in Say English Khmer."""
     out = []
     if re.match(r"[\w\"'(“]", cue.strip()):
@@ -46,8 +46,8 @@ def cue_problems(cue, english):
     if english:
         if re.search(r"[ក-៿{}]", cue):
             out.append(f"plain English, no Khmer or braces: {cue!r}")
-        if len(ctx_body(cue).split()) > CUE_MAX_WORDS:
-            out.append(f"at most {CUE_MAX_WORDS} words: {cue!r}")
+        if len(ctx_body(cue).split()) > most:
+            out.append(f"at most {most} words: {cue!r}")
     return out
 
 
@@ -124,6 +124,8 @@ def lead_of(it, answers, by_id, own_ctx):
     lead = {}
     if "L" in it["dir"] and hear_line(it):
         lead["hear"] = hear_line(it)
+    if it.get("reply_ctx") and reply_card(it):
+        lead["reply"] = str(it["reply_ctx"]).strip()
     say = say_line(it, answers, by_id, own_ctx)
     if say:
         lead["say"] = say
@@ -185,10 +187,11 @@ def check_cues(E, items, answers, leads, by_id, address_words=None, english=True
 def write_cues(path, items, leads, by_id):
     """out/cues.tsv: what each front shows, for review."""
     path.parent.mkdir(exist_ok=True)
-    rows = ["id\tdir\ten\tctx\tsay line\tanswers\tquestion\thear line"]
+    rows = ["id\tdir\ten\tctx\tsay line\tanswers\tquestion\thear line\tanswer line"]
     for it in items:
         lead = leads[it["id"]]
         q = by_id.get(lead.get("answers") or "")
         rows.append("\t".join(str(x or "") for x in (it["id"], it["dir"], it["en"], it["ctx"], lead.get("say"),
-                                                    lead.get("answers"), q and q["en"], lead.get("hear"))))
+                                                    lead.get("answers"), q and q["en"], lead.get("hear"),
+                                                    reply_card(it) and not rests(it) and (lead.get("reply") or lead.get("hear")))))
     path.write_text("\n".join(rows) + "\n")

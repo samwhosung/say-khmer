@@ -6,16 +6,18 @@ from .base import BRACE_RE, CONTENT, DIALOGUES, DLG_THEME, FIND_RE, KHMER_RE, OW
 from .words import check_khmer_words, read_gloss, tokenize
 from .learner import for_learner
 from .cues import cue_problems
+from .answers import check_answer_fields
 
 DLG_ID_RE = re.compile(r"^dlg-[a-z0-9]+(-[a-z0-9]+)*$")
-DLG_KEYS = {"id", "title", "ctx", "band", "lines", "note", "turn", "find", "woman", "only", "topic", "adult"}
+DLG_KEYS = {"id", "title", "ctx", "band", "lines", "note", "turn", "find", "woman", "only", "topic", "adult", "gist"}
 DLG_LINE_KEYS = {"who", "spk", "km", "en", "cue", "gloss"}
 DLG_LINES = (2, 5)
 DLG_MAX_WORDS = 10      # per line
 SCENE_MAX = 220         # characters
+GIST_MAX = 160
 ITEM_KEYS = {"id", "km", "en", "ctx", "dir", "band", "spk", "note", "reply", "gloss", "after", "lv",
              "scene", "also", "reply_by", "cue", "answers", "adult", "same", "chunks", "since", "find",
-             "woman", "only", "topic", "move", "heading"}  # move: shown in another theme than its file's; heading: its place in groups.yaml, said here
+             "woman", "only", "topic", "move", "heading", "reply_card", "reply_ctx", "reply_also"}  # move: shown in another theme than its file's; heading: its place in groups.yaml, said here
 
 
 def load_items(E, lex):
@@ -89,6 +91,7 @@ def load_items(E, lex):
                 E.err(where, f"reply_by must be 'them' (the reply is the other person's) or 'you' (only the learner can say it), got {it.get('reply_by')!r}")
             elif it.get("reply_by") and not it.get("reply"):
                 E.err(where, "reply_by without a reply")
+            check_answer_fields(E, where, it)
             if it.get("scene") is not None:
                 sc = it["scene"]
                 if not isinstance(sc, str) or not sc.strip():
@@ -137,6 +140,21 @@ def load_items(E, lex):
     return items
 
 
+def check_gist(E, where, d, english=True):
+    """gist: what happened in a conversation, in one sentence of the learner's own language."""
+    gist = d.get("gist")
+    if gist is None:
+        return
+    if not isinstance(gist, str) or not gist.strip():
+        E.err(where, f"gist must be non-empty text, got {gist!r}")
+    elif bool(re.search(r"[ក-៿]", gist)) == english or re.search(r"[{}]", gist):
+        E.err(where, f"gist is plain {'English: no Khmer' if english else 'Khmer'} and no {{braces}}")
+    elif len(gist) > GIST_MAX:
+        E.err(where, f"gist is {len(gist)} characters (max {GIST_MAX})")
+    elif gist.strip(" .!?។").lower() == str(d.get("title") or "").strip(" .!?។").lower():
+        E.err(where, "gist: says only what the title says")
+
+
 def load_dialogues(E, lex, phrase_ids):
     """khmer/conversations/*.yaml: a list of {id, title, ctx, band, lines: [{who, spk, km, en}], note?}.
     `phrase_ids` maps every phrase id to its file (dialogue ids must not collide)."""
@@ -180,6 +198,7 @@ def load_dialogues(E, lex, phrase_ids):
                     E.err(where, f"{k} has Khmer (the learner can't read script)")
             if d.get("find") is not None and not FIND_RE.match(str(d["find"])):
                 E.err(where, f"find: is other English words people might search for, \"toilet, loo, wc\", got {d['find']!r}")
+            check_gist(E, where, d)
             band = d.get("band")
             if isinstance(band, bool) or band not in (1, 2, 3, 4, 5):
                 E.err(where, f"band must be 1-5, got {band!r}")
@@ -234,6 +253,7 @@ def load_dialogues(E, lex, phrase_ids):
                 E.err(where, f"turn can only be false (no your-turn card), got {d.get('turn')!r}")
             dlgs.append({"id": did, "title": str(d.get("title") or "").strip(), "turn": d.get("turn", True), "find": d.get("find"),
                          "ctx": str(d.get("ctx") or "").strip(), "band": band, "note": note, "topic": d.get("topic"), "adult": d.get("adult") is True,
+                         "gist": str(d.get("gist") or "").strip(),
                          "lines": out, "file": name, "theme": DLG_THEME, "dlg": True,
                          "toks": [t for ln in out for t in ln["toks"]]})
     return dlgs

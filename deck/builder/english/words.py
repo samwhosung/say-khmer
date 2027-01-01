@@ -2,9 +2,9 @@
 
 from collections import Counter, defaultdict
 
-from .numbers import price_in_words
-from .text import NUMBER_RE, key_of, match, number_gloss, read_gloss, words_of
-from .base import KHMER_RE, ROOT, check_km, norm_en
+from .numbers import NUMBER_GLOSS, price_in_words
+from .text import NUMBER_RE, key_of, match, number_gloss, read_gloss, split_numbers, words_of
+from .base import BRACE_RE, KHMER_RE, ROOT, check_km, norm_en
 
 
 def load_lexicon(E):
@@ -113,6 +113,43 @@ def add_words(E, items, dialogues, lex):
             ln["chips"] = same["chips"] if same and not ln.get("gloss") else chips_of(E, where, ln["en"], lex, own)
             own.check(E, where)
         d["toks"] = [(w.key, "") for ln in d["lines"] for w in words_of(ln["en"])]
+
+
+def chips_or_none(text, lex, own=None):
+    """The words of a text that nobody gives meanings to (a note's bit, a spoken number), or None when the lexicon doesn't
+    know one of them: then the text only plays. `own`: {key: meaning} that goes before the lexicon's."""
+    own = own or {}
+    ws = words_of(split_numbers(text, entries_of(lex)))
+    chips, missing = match(ws, entries_of(lex), own)
+    if missing or not chips:
+        return None
+    out = []
+    for c in chips:
+        g = own.get(c.key) or number_gloss(c.key) or lex[c.key]["gloss"]
+        if c.key not in lex:  # as in chips_of: every word that is shown has its sound
+            lex[c.key] = {"roman": " ".join(w.text for w in ws[c.at:c.at + c.n]), "gloss": g, "where": "a note", "own": True}
+        said = price_in_words(c.key)
+        out.append({"km": c.key, "r": lex[c.key]["roman"], "g": f"{said} ({g})" if said else g})
+    return out
+
+
+def add_note_words(items, dialogues, lex):
+    """note_chips: the words of each bit inside a note, {the bit: its chips}. A bit that is word for word a phrase has
+    that phrase's meanings, and a meaning its own phrase gives a word (gloss:) holds in the note too."""
+    by_en = {}
+    for it in items:
+        by_en.setdefault(norm_en(it["en"]), it["chips"])
+    for it in items + dialogues:
+        own = {k: v[0] for k, v in it["own"].of.items() if len(v) == 1} if it.get("own") else {}
+        it["note_chips"] = {}
+        for bit in BRACE_RE.findall(str(it.get("note") or "")):
+            if chips := by_en.get(norm_en(bit)) or chips_or_none(bit, lex, own):
+                it["note_chips"][bit] = export_chips(chips)
+
+
+def number_chips(text, lex):
+    """A price, a time or a phone number as it's said, word by word (NUMBER_GLOSS: what some of them mean there)."""
+    return chips_or_none(text, lex, NUMBER_GLOSS)
 
 
 def export_chips(chips):

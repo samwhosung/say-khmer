@@ -137,14 +137,16 @@ def line_voice(d, ln):
     return voice + ("@-25Hz" if who == adults[0 if taken else 1] else "@-45Hz")
 
 
-def segments_of(text, lex, snips):
-    """Note text with {Khmer} spans -> [{t}, {km, r, audio}] for the web app."""
+def segments_of(text, lex, snips, chips=None):
+    """Note text with {Khmer} spans -> [{t}, {km, r, audio}] for the web app. `chips`: the words of a bit of
+    several, or None; one word alone needs none, the app looks it up."""
     segs, last = [], 0
     for m in BRACE_RE.finditer(text):
         if m.start() > last:
             segs.append({"t": text[last:m.start()]})
         toks = tokenize(m.group(1))
-        segs.append({"km": khmer_of(toks), "r": roman_of(toks, lex), "audio": snips[tts_text(toks)]})
+        words = chips(toks) if chips and len(toks) > 1 else None
+        segs.append({"km": khmer_of(toks), "r": roman_of(toks, lex), "audio": snips[tts_text(toks)], **({"words": words} if words else {})})
         last = m.end()
     if last < len(text):
         segs.append({"t": text[last:]})

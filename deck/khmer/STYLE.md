@@ -172,9 +172,11 @@ One YAML list item per card-note in `khmer/phrases/<theme>.yaml`:
 - **note**: optional, one short sentence, only if it adds something real:
   culture, a trap, a funny bit, the natural reply. No grammar jargon, no
   repeating the card. Put Khmer in `{braces}` — it renders as romanization
-  (he can't read script).
+  (he can't read script). A bit of several words can be opened word by word: one that is
+  a phrase, or a piece of this phrase, has the meanings from there, any other the lexicon's.
 - **reply**: optional, for things people ask him: the most natural short
-  answer, `Khmer words | English`.
+  answer, `Khmer words | English`. It makes a card of its own, and `reply_card`,
+  `reply_ctx` and `reply_also` say more about that one: see "reply" under "Practice cards".
 - **adult**: optional, `true` for bedroom talk and strong swearing: hidden when
   he turns those off in Settings, and kept out of a recorder's normal batches.
   The bedroom theme is adult by default (`adult: false` opts a mild one out).
@@ -267,6 +269,7 @@ the vendor and him, her mom and him, a driver and him. They live in
       en: How much is a kilo of mangoes?
       gloss: {គីឡូ: a kilo}    # optional, as on cards
   note: optional, one short sentence; Khmer in {braces}
+  gist: optional, what happened  # one plain English sentence for the back; never more than the lines say
 ```
 
 - Every word must be in the lexicon, as on cards. Lines follow the same
@@ -307,11 +310,17 @@ itself, or something a Khmer person just said, so some notes get extra
 On any of them, **anything that works counts**: the back is one good answer,
 the standard he compares himself to.
 
+**Of these three, daily study only asks the reply cards**, and not the ones that rest (below). Scenes and turns
+stay in the deck and in everyone's log: what people answered counts in their Stats, and the game
+"Your part" plays the turns.
+
 **Practice card ids go in the ledger like any other** (`khmer/ids/shipped.txt`).
 Removing a reply, marking it `reply_by: them`, removing a scene or setting
 `turn: false` after it went live fails the build: list `<id>:reply` (etc.) in
 `khmer/ids/retired.txt` with a reason (the woman's deck has its own `khmer/ids/retired-woman.txt`; the
-error names the file).
+error names the file). **To stop asking an answer, don't remove anything: write
+`reply_card: false`.** The card and its id stay, so it needs no line in
+`retired.txt`. Turns may never go: "Your part" needs them.
 
 ### reply
 
@@ -320,7 +329,10 @@ error names the file).
   back, short (1–5 words), and right whatever the situation.
 - **Reuse Khmer that's already in the deck.** Best: the exact `km` of another
   phrase (the build links it as `reply.noteId`; the reply card waits until he
-  can say that phrase, and its English must match that phrase's English).
+  can say that phrase, and the app shows that phrase's word meanings). Its English is that
+  phrase's too, unless the same words mean something else as an answer here: អត់ អី ទេ is "That's OK / it's nothing"
+  after thanks, "Nothing" after "What's wrong?" and "I'm fine" after "Are you hurt?". The build warns
+  about the difference, so that it's never by accident.
   Otherwise Khmer already in this note's own `note:` braces. Don't write new
   Khmer just for a reply.
 - **`reply_by: them`** when the reply is the other person's answer (he asks
@@ -332,8 +344,35 @@ error names the file).
 - Questions with a personal answer (where he lives, how long he's been here)
   are fine: the reply is one true-sounding answer and the card says any answer
   that works counts.
+- **`reply_ctx: "…"`** is the line above the reply card where the listen line is wrong for it or
+  lacks a fact he needs for an answer: "🛺 a driver, your hotel is close". Same rules as `ctx`, up to 10
+  words. It isn't shown on the listen card.
+- **`reply_also: [ids]`** are other phrases that answer it just as well, picked by hand (at most two are
+  shown). Not the reply itself, and nothing for adults on a phrase that isn't.
+
+#### Which ones are asked
+
+A question is worth asking if all of this is true. If not, `reply_card: false`: the phrase keeps its
+reply, and the card rests.
+
+- It calls for an answer. Not "You're so funny!", where nobody knows what to say.
+- Most people would answer the same kind of thing, and the reply does.
+- The line says who is talking, and the one fact he can't know (is the hotel far? is it his bag?).
+  "Either of you" or "making plans" says neither.
+- It isn't one more of the same. At most four questions for everyone have the same answer, and one topic adds
+  at most two more.
+- A bare OK or Yes only where that is the point of it.
+
+The build warns about a fifth question with the same answer, an answer of more than seven words, a reply
+card without a line, and a line that says "either of you" or "making plans". It never stops for these.
+
+`answers.txt` beside the phrases' folder lists the best questions to start with, one id per line: they come
+first as soon as he knows both phrases (`reply.rank` in the deck).
 
 ### scene
+
+Nobody is asked these any more in daily study, so **don't write new ones**. The ones there are stay: people
+have answered them. What follows is for correcting one.
 
 ```yaml
   scene: The driver has dropped you at the wrong guesthouse.   # plain English, ≤ 220 characters
@@ -364,8 +403,8 @@ error names the file).
 
 ### Dialogues: turn and cue
 
-- Every dialogue with a `who: you` line gets a your-turn card. `turn: false`
-  opts out where his lines can't be produced from the moment: a punchline he
+- Every dialogue with a `who: you` line gets a your-turn card, which the game "Your part" plays. Once it
+  has one it keeps it. `turn: false`, for a new dialogue, opts out where his lines can't be produced from the moment: a punchline he
   can't predict, a deliberate mistake, a line only the joke explains.
 - A line of his that is word for word a phrase (its `km`) is linked: the card
   waits for that phrase, and its meaning hides behind the hint. Any other line
@@ -585,6 +624,8 @@ and `DRILL_MIXED` (amount → ways of saying it), and the build exports it as
   (`display`: "2,500 riel", "$2.50", "$3 + 2,000 riel") must match
   `formatPrice` in `app/src/web/lib/drill.ts`; a unit test checks the built
   deck.
+- Every price also has its words, each with its value (bei = three). They come from the lexicon;
+  `DRILL_GLOSS` has the two that mean something else in a price.
 - **Left out on purpose:** 50¢ (people mostly say ពីរ ពាន់), 12,000 as មួយ ម៉ឺន
   ពីរ, 45 as សែប្រាំ, cents, and prices over $50.
 - **Not confirmed by a Khmer speaker yet:** the short form of 3,500, 4,500,

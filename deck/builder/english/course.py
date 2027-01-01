@@ -5,6 +5,7 @@ import json
 from collections import Counter
 from datetime import datetime, timezone
 
+from ..answers import asked, check_also, load_ranks, warn_answers
 from ..around import check_topic_talks, load_families, load_packs, load_topics, topics_export
 from ..audio import make_sounds, sync_audio
 from ..base import Errors, OUT, SAY_DELAY, WEB, stop_on
@@ -13,7 +14,8 @@ from ..ledger import RETIRED, SHIPPED, read_ids
 from ..order import check_after, order_items, place_dialogues, practice_orders
 from ..questions import write_questions
 from .base import ART_FILE, BANDS, DECK_FILE, ROOT, THEMES
-from .words import add_words, load_lexicon
+from .text import words_of
+from .words import add_note_words, add_words, load_lexicon, number_chips
 from .notes import add_pieces, check_links, check_same_texts, load_dialogues, load_items
 from .order import check_khmer_titles, check_pack_topics, cue_leads, level_cutoffs, line_links, load_groups, load_starter, reply_links
 from .audio import audio
@@ -34,7 +36,10 @@ def compose(E):
     check_same_texts(E, items)
     same_as = check_links(E, items, by_id)
     add_words(E, items, dialogues, lex)
+    add_note_words(items, dialogues, lex)
     add_pieces(E, items)
+    check_also(E, items, by_id, reply_links(items))
+    ranks = load_ranks(E, ROOT / "answers.txt", by_id)
     topics = load_topics(E, items, dialogues, ROOT / "topics.yaml", THEMES)
     check_khmer_titles(E, "topics.yaml", topics, ("title", "blurb"))
     check_topic_talks(E, items, dialogues)
@@ -46,7 +51,7 @@ def compose(E):
     check_pack_topics(E, packs, items + dialogues)
     patterns = load_patterns(E, items, by_id, lex)
     sounds = load_sounds(E, lex)
-    prices = number_drill(E)
+    prices = [{**p, **({"words": words} if (words := number_chips(p["r"], lex)) else {})} for p in number_drill(E)]
     art = load_art(E, items, dialogues)
     cards = card_ids(items, dialogues)
     for cid in sorted(cards & read_ids(RETIRED["en"])):
@@ -54,7 +59,8 @@ def compose(E):
     for cid in sorted(read_ids(SHIPPED["en"]) - cards - read_ids(RETIRED["en"])):
         E.err(cid, "card was shipped and is gone: learners' progress is keyed on it. Restore it (a reply card goes with its "
                    "reply, reply_by: them or L; a scene card with scene: or S; a turn card with turn: false), or list it in "
-                   "english/ids/retired.txt with a reason")
+                   "english/ids/retired.txt with a reason. To stop asking an answer write reply_card: false: the card stays, "
+                   "and no list needs a line")
     stop_on(E)
 
     ordered = order_items(items, families, starter=starter)
@@ -62,14 +68,16 @@ def compose(E):
     sequence = place_dialogues(ordered, dialogues, len(starter), {w: {"roman": w} for it in items + dialogues for w, _ in it["toks"]}, E)
     levels = level_cutoffs(sequence, {i["id"] for i in starter})
     leads = cue_leads(E, items, dialogues, sequence)
+    warn_answers(E, items, leads, lambda it: it["reply"][0], lambda it: len(words_of(it["reply"][0])))
     stop_on(E)
 
     links, lines_by = reply_links(items), line_links(items, dialogues)
     practice = practice_orders(sequence, links, lines_by)
     jobs = []
-    notes = export_notes(sequence, jobs, practice, links, lines_by, leads, groups, same_as)
+    notes = export_notes(sequence, jobs, practice, links, lines_by, leads, groups, same_as, ranks)
     used = {c["km"] for n in notes for w in (n["words"], n.get("reply", {}).get("words", []), *(ln["words"] for ln in n.get("lines", []))) for c in w}
     used |= {w["km"] for p in patterns for s in p["items"] for w in s["words"]} | {w for g in sounds for w in g["examples"]}
+    used |= {w["km"] for it in items + dialogues for chips in it["note_chips"].values() for w in chips} | {w["km"] for p in prices for w in p.get("words", [])}
     themes = [{"id": t, "label": THEMES[t][0], "emoji": THEMES[t][1], **({"groups": groups[0][t]} if groups[0].get(t) else {})}
               for t in THEMES if any(n["theme"] == t for n in notes)]
     # A topic is a choice in the first run: it's offered once it has phrases.
@@ -97,7 +105,7 @@ def report(E, items, dialogues, sequence, body, empty, entries, art):
     print("topics: " + listed(Counter(i["topic"] for i in items)) + (f"; not offered yet, no phrases: {' '.join(empty)}" if empty else ""))
     print(f"dialogues: {len(dialogues)}")
     kinds = Counter(k for n in notes for k in n.get("practice", {}))
-    print("practice cards: " + ", ".join(f"{kinds[k]} {k}" for k in ("reply", "scene", "turn")))
+    print("practice cards: " + ", ".join(f"{kinds[k]} {k}" for k in ("reply", "scene", "turn")) + f"; {asked(items)}")
     print("levels: " + ", ".join(f"{l['level']} skips the first {l['pos']} of {len(sequence)}" for l in body["levels"]))
     print(f"words: {len(body['lexicon'])} in use, {len(entries - set(body['lexicon']))} in the lexicon that no phrase uses; "
           f"build it up: {sum('chunks' in n for n in notes)}; search words: {sum('find' in n for n in notes)}; "

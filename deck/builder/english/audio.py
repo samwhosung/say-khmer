@@ -16,13 +16,14 @@ def audio(voice_key, text, jobs, slow=True):
     return name, sname
 
 
-def segments(text, voice_key, jobs):
-    """Note text with {English} spans -> [{t}, {en, audio}]."""
+def segments(text, voice_key, jobs, chips=None):
+    """Note text with {English} spans -> [{t}, {en, audio}]. `chips`: the words of a bit of several, or None."""
     segs, last = [], 0
     for m in BRACE_RE.finditer(text):
         if m.start() > last:
             segs.append({"t": text[last:m.start()]})
-        segs.append({"en": m.group(1), "audio": audio(voice_key, m.group(1), jobs, slow=False)})
+        words = chips(m.group(1)) if chips else None
+        segs.append({"en": m.group(1), "audio": audio(voice_key, m.group(1), jobs, slow=False), **({"words": words} if words else {})})
         last = m.end()
     if last < len(text):
         segs.append({"t": text[last:]})

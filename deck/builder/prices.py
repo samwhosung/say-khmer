@@ -1,7 +1,7 @@
 """The price listening drill: spoken prices made from rules (khmer/STYLE.md "Price drill")."""
 
 from .base import SLOW_RATE, VOICES
-from .words import check_khmer_words, tokenize, tts_text
+from .words import check_khmer_words, tokenize, tts_text, word_chips
 from .audio import audio_name
 
 # A fixed set of spoken prices for the app's listening drill (deck.json `drill.prices`):
@@ -13,6 +13,8 @@ DRILL_CTX = {"f": "🛒 vendor", "m": "🛺 driver"}
 DIGIT = {1: "មួយ", 2: "ពីរ", 3: "បី", 4: "បួន", 5: "ប្រាំ", 6: "ប្រាំមួយ", 7: "ប្រាំពីរ", 8: "ប្រាំបី", 9: "ប្រាំបួន"}
 DOLLAR_NUM = {**DIGIT, 10: "ដប់", 12: "ដប់ពីរ", 15: "ដប់ប្រាំ", 20: "ម្ភៃ", 25: "ម្ភៃប្រាំ", 30: "សាមសិប",
               35: "សាមសិបប្រាំ", 40: "សែសិប", 45: "សែសិបប្រាំ", 50: "ហាសិប"}
+# What a word means in a price, where the lexicon has another side of it.
+DRILL_GLOSS = {"អស់": "comes to", "បង": "you"}
 RIEL_UNITS = ((10000, "ម៉ឺន"), (1000, "ពាន់"), (100, "រយ"))
 # What's said, per amount. Ways: full = every unit said (ពីរ ពាន់ ប្រាំ រយ); col = the colloquial
 # drop of the unit after a final ប្រាំ (ពីរ ពាន់ ប្រាំ = 2,500; only for X,500 and X5,000);
@@ -194,6 +196,11 @@ def price_drill(E, lex):
     if not DRILL_COUNT[0] <= len(items) <= DRILL_COUNT[1]:
         E.err("price drill", f"{len(items)} items (want {DRILL_COUNT[0]}-{DRILL_COUNT[1]})")
     return items
+
+
+def price_chips(it, lex):
+    """A price word by word, each with its value: bei = three, poan = thousand."""
+    return word_chips({"toks": it["toks"], "gloss": {w: [g] for w, g in DRILL_GLOSS.items()}}, lex)
 
 
 def drill_jobs(items, jobs):

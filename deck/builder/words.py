@@ -117,6 +117,21 @@ def word_chips(it, lex):
     return [{"km": w, "r": lex[w]["roman"], "g": g} for (w, _), g in zip(it["toks"], chip_glosses(it, lex))]
 
 
+def bit_chips(toks, near, phrases, lex):
+    """The words of a longer bit inside a note, each with its meaning there. A bit that is a phrase of the deck has
+    that phrase's meanings, a piece of the phrase it stands under (`near`: that phrase, or a conversation's lines)
+    the ones it has in there, and everything else the lexicon's."""
+    if same := phrases.get(khmer_of(toks)):
+        return word_chips(same, lex)
+    words = [w for w, _ in toks]
+    for it in near:
+        own = [w for w, _ in it["toks"]]
+        for i in range(len(own) - len(words) + 1):
+            if own[i:i + len(words)] == words:
+                return word_chips(it, lex)[i:i + len(words)]
+    return word_chips({"toks": toks, "gloss": {}}, lex)
+
+
 STOPWORDS = set("""the a an and or but you your yours i me my we our he she it they them his her its this that
 these those is are was were be been am do does did have has had to of in on at for with from up down out
 can could will would should just not no yes please what when where who why how there here then than so

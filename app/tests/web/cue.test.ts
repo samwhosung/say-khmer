@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cueFor, situationOf, type Note } from '@shared/content'
+import { cueFor, isDaily, situationOf, type Note } from '@shared/content'
 
 // decisions/0010: each side of a card shows its own line above the prompt.
 const base: Note = {
@@ -23,6 +23,14 @@ describe('cueFor', () => {
     expect(cueFor(n, 'reply', get)).toEqual({ line: base.ctx })
   })
 
+  it('an Answer them card can have a line of its own, and no other side shows it', () => {
+    const n = { ...base, lead: { hear: base.ctx, reply: '🙂 a driver, your hotel is close' } }
+    expect(cueFor(n, 'reply', get)).toEqual({ line: '🙂 a driver, your hotel is close' })
+    expect(cueFor(n, 'listen', get)).toEqual({ line: base.ctx })
+    expect(cueFor({ ...base, lead: { reply: '🙂 a driver' } }, 'listen', get)).toBeNull()
+    expect(cueFor({ ...base, lead: { reply: '🙂 a driver' } }, 'say', get)).toBeNull()
+  })
+
   it('a plain Say front shows nothing; a blank listen line shows nothing', () => {
     const n = { ...base, lead: {} }
     expect(cueFor(n, 'say', get)).toBeNull()
@@ -40,5 +48,15 @@ describe('situationOf', () => {
     expect(situationOf({ ...base, ctx: '🍽️ you, ordering', lead: {} })).toBe('🍽️ you, ordering')
     expect(situationOf({ ...base, ctx: '💬 anyone', lead: { bare: true } })).toBeUndefined()
     expect(situationOf(base), 'an older deck').toBe(base.ctx)
+  })
+})
+
+describe('isDaily', () => {
+  it('daily study asks Listen, Say this and the answers that don’t rest', () => {
+    const answer = { km: '', r: '', en: '', audio: '', audioSlow: '', words: [] }
+    const asked = (n: Note | undefined) => (['listen', 'say', 'reply', 'scene', 'turn'] as const).filter((k) => isDaily(n, k))
+    expect(asked({ ...base, reply: answer })).toEqual(['listen', 'say', 'reply'])
+    expect(asked({ ...base, reply: { ...answer, rest: true } })).toEqual(['listen', 'say'])
+    expect(asked(undefined), 'a card whose phrase is gone').toEqual(['listen', 'say', 'reply'])
   })
 })

@@ -25,7 +25,7 @@ From [khmer/phrases/03-food.yaml](khmer/phrases/03-food.yaml):
 
 Its spelling in English letters isn't here. It's put together from [khmer/lexicon.tsv](khmer/lexicon.tsv), so that a word looks the same everywhere. **Change a spelling there, never on a phrase.**
 
-There are more fields, for a note, a natural answer, a woman's version. All of them, and how a phrase should sound: [khmer/STYLE.md](khmer/STYLE.md), [english/STYLE.md](english/STYLE.md).
+There are more fields, for a note, a natural answer, a woman's version. A question that is no good to answer gets `reply_card: false`: nobody is asked it any more, its card stays, and no list needs a line. All of them, and how a phrase should sound: [khmer/STYLE.md](khmer/STYLE.md), [english/STYLE.md](english/STYLE.md).
 
 ## Add a phrase
 

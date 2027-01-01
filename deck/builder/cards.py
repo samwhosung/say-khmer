@@ -6,6 +6,11 @@ def reply_card(it):
     return bool(it.get("reply")) and it.get("reply_by") != "them" and "L" in str(it.get("dir"))
 
 
+def rests(it):
+    """`reply_card: false`: the reply card stays in the deck and in everyone's log, but is never asked (`reply.rest`)."""
+    return it.get("reply_card") is False
+
+
 def scene_card(it):
     return bool(it.get("scene")) and "S" in str(it.get("dir"))
 

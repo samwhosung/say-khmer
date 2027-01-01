@@ -3,12 +3,13 @@
 import re
 from collections import Counter, defaultdict
 
-from .base import BRACE_RE, Errors, LEARNERS, OTHER_VOICE, OUT, OWN_VOICE, SLOW_RATE, VOICES, WEB, stop_on
-from .words import content_words, khmer_of, load_homographs, load_lexicon, reply_parts, tokenize, tts_text
+from .base import BRACE_RE, COURSE, Errors, LEARNERS, OTHER_VOICE, OUT, OWN_VOICE, SLOW_RATE, VOICES, WEB, stop_on
+from .words import content_words, khmer_of, load_homographs, load_lexicon, reply_parts, roman_of, tokenize, tts_text
 from .learner import present
 from .cards import card_ids
 from .cues import ADDRESS_WORDS, answer_links, check_cues, lead_of, own_line, talk_line, write_cues
-from .notes import build_up, load_dialogues, load_items
+from .notes import build_up, is_adult, load_dialogues, load_items
+from .answers import asked, check_also, load_ranks, warn_answers
 from .around import check_topic_talks, load_emergency, load_families, load_groups, load_packs, load_topics
 from .order import DLG_STARTER, check_after, level_cutoffs, load_starter, order_items, place_dialogues, practice_orders
 from .recordings import REC_HITS, load_recordings, write_recorded
@@ -30,7 +31,7 @@ def build(args):
     recs = load_recordings(E, convert=not (args.check or args.no_sound))
     lex = load_lexicon(E)
     # The man's deck first: what's wrong for everyone is reported once, by him.
-    decks = [compose(E if who == "man" else Errors(who), lex) for who in LEARNERS]
+    decks = [compose(E if who == "man" else Errors(who), lex, E.warnings) for who in LEARNERS]
     if args.check:
         if recs:
             print(f"recorded: {len({k for k in REC_HITS})} of {len(recs)} recordings match a text and voice the deck plays")
@@ -47,8 +48,8 @@ def build(args):
     write_questions()
 
 
-def compose(E, lex):
-    """One learner's deck, checked and in order: its rows, its audio jobs, its card ids."""
+def compose(E, lex, his=()):
+    """One learner's deck, checked and in order: its rows, its audio jobs, its card ids. `his`: the warnings of the man's deck."""
     who = E.who
     mine, theirs = VOICES[OWN_VOICE[who]], VOICES[OTHER_VOICE[who]]
     items = load_items(E, lex)
@@ -81,7 +82,7 @@ def compose(E, lex):
     for it in items:
         if it.get("after") and it["after"] not in by_id:
             E.err(f"{it['file']}:{it['id']}", f"after: unknown id {it['after']}")
-        for k in ("also", "same"):
+        for k in ("also", "same", "reply_also"):
             if isinstance(it.get(k), list):
                 it[k] = present(E, it[k], by_id, "S")
         if isinstance(it.get("answers"), str) and not present(E, [it["answers"]], by_id, "L"):
@@ -98,7 +99,9 @@ def compose(E, lex):
             reply_links[it["id"]] = same[0]["id"]
             if en_core(same[0]["en"]) != en_core(en):
                 E.warn(f"{it['file']}:{it['id']}", f"reply is the phrase {same[0]['id']} but its English differs: "
-                       f"{en!r} vs {same[0]['en']!r} (same Khmer, same English)")
+                       f"{en!r} vs {same[0]['en']!r} (same Khmer, same English, unless it means something else as an answer here)")
+    check_also(E, items, by_id, reply_links, is_adult)
+    ranks = load_ranks(E, COURSE / "answers.txt", by_id)
     # Turn links: one of his dialogue lines that is word for word a phrase. The your-turn card
     # waits for that phrase, and hides the line's meaning behind the hint (he has learned it);
     # a line no phrase teaches shows its meaning (say it in context).
@@ -151,7 +154,7 @@ def compose(E, lex):
     cards = card_ids(items, dialogues)
     shipped, retired = read_ids(SHIPPED[who]), read_ids(RETIRED[who])
     why = {"listen": "its dir lost L", "say": "its dir lost S",
-           "reply": "its reply was removed, marked reply_by: them, or its dir lost L",
+           "reply": "its reply was removed, marked reply_by: them, or its dir lost L; to stop asking it write reply_card: false, which needs no line in any list",
            "scene": "its scene was removed or its dir lost S", "turn": "turn: false, or no line is the learner's any more"}
     for cid in sorted(cards & retired):
         E.err(cid, f"is a living card: take it out of {RETIRED[who].name}, or nobody would notice it going missing")
@@ -178,6 +181,7 @@ def compose(E, lex):
     leads = {it["id"]: lead_of(it, answers, by_id, lambda it: it["dir"] == "S" and not own_line(it)) for it in items}
     leads.update({d["id"]: ({"hear": talk_line(d["ctx"])} if talk_line(d["ctx"]) else {}) for d in dialogues})
     check_cues(E, items, answers, leads, by_id, address_words=ADDRESS_WORDS)
+    warn_answers(E, items, leads, lambda it: roman_of(reply_parts(it)[0], lex), lambda it: len(reply_parts(it)[0]))
     stop_on(E)
     write_cues(OUT / ("cues.tsv" if who == "man" else "cues-woman.tsv"), items, leads, by_id)
 
@@ -234,14 +238,17 @@ def compose(E, lex):
                 t = tts_text(tokenize(m.group(1)))
                 sound_snips.setdefault(t, audio_name(VOICES["f"], t, "+0%"))
     jobs += [(name, VOICES["f"], t, "+0%") for t, name in sound_snips.items()]
-    words = sorted(set(used) | sound_words(sounds))
+    # So that a tap on a word in a note or in a price finds it. Not from an adult note: a word only that one has would
+    # still be there when those are off.
+    noted = {w for it in items + dialogues if not is_adult(it) for c in BRACE_RE.findall(str(it.get("note") or "")) for w, _ in tokenize(c)}
+    words = sorted(set(used) | sound_words(sounds) | noted | {w for p in prices for w, _ in p["toks"]})
     if who == "man":
         report(items, ordered, lex, used, E.warnings, rows, prices, practice)
         write_sounds_report(lex, sounds, words)
         print("levels: " + ", ".join(f"{l['level']} skips the first {l['pos']} of {len(sequence)}" for l in levels))
         write_order(rows, lex, practice)
     else:
-        report_woman(E, items, dialogues, rows)
+        report_woman(E, items, dialogues, rows, his)
 
     word_audio = {w: audio_name(VOICES["f"], w, "+0%") for w in words}
     said_m = lambda w: SILENT_FOR_HIM.get(w, w)  # noqa: E731
@@ -253,7 +260,7 @@ def compose(E, lex):
         reply_links=reply_links, line_links=line_links, leads=leads, word_audio_m=word_audio_m, packs=packs,
         patterns=patterns_export(patterns, lex), groups=groups,
         sounds=sounds_export(sounds, lex, word_audio, word_audio_m, sound_snips), sound_order=[g["id"] for g in sounds],
-        topics=topics, emergency=emergency, who=who)}
+        topics=topics, emergency=emergency, who=who, ranks=ranks)}
 
 
 def dialogue_row(d, p, jobs):

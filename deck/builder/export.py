@@ -5,8 +5,10 @@ import json
 from datetime import datetime, timezone
 
 from .base import SAY_DELAY, WEB
-from .words import khmer_of, reply_parts, roman_of, tts_text, word_chips
+from .words import bit_chips, khmer_of, reply_parts, roman_of, tts_text, word_chips
 from .notes import is_adult
+from .answers import reply_fields
+from .prices import price_chips
 from .around import THEMES, topic_fields, topics_export
 from .audio import segments_of
 from .recordings import recorded_dir
@@ -15,7 +17,7 @@ from .sounds import word_sounds
 DLG_JOIN = " · "
 
 
-def dialogue_note(r, lex, practice=None, links=None):
+def dialogue_note(r, lex, practice=None, links=None, chips=None):
     """A dialogue as a web Note: listen-only, so the scheduler treats it like any listen
     card. km/r join the lines and audio is line 1's, for code that only knows phrases;
     `lines` carries the real content."""
@@ -34,7 +36,9 @@ def dialogue_note(r, lex, practice=None, links=None):
     if d["adult"]:
         n["adult"] = True
     if d["note"]:
-        n["note"] = segments_of(d["note"], lex, r["snips"])
+        n["note"] = segments_of(d["note"], lex, r["snips"], chips)
+    if d.get("gist"):
+        n["gist"] = d["gist"]
     if d.get("find"):
         n["find"] = str(d["find"])
     if practice:
@@ -43,14 +47,22 @@ def dialogue_note(r, lex, practice=None, links=None):
 
 
 def write_web(rows, lex, used, word_audio, alike=None, prices=(), levels=(), practice=None, reply_links=None, line_links=None, leads=None,
-              word_audio_m=None, sounds=None, sound_order=(), packs=(), patterns=(), groups=({}, {}), topics=(), emergency=(), who="man", no_sound=False):
+              word_audio_m=None, sounds=None, sound_order=(), packs=(), patterns=(), groups=({}, {}), topics=(), emergency=(), who="man", ranks=None, no_sound=False):
     """Export a deck for the web app (app/content/deck.json, deck-woman.json). Returns the audio files it plays."""
     WEB.mkdir(parents=True, exist_ok=True)
     notes, files = [], set()
+    by_id = {r["it"]["id"]: r["it"] for r in rows}
+    phrases = {khmer_of(r["it"]["toks"]): r["it"] for r in rows if not r.get("dlg")}
+    known = set(used)
+
+    def bits(*near):
+        """The words of a note's bit, if all of them can be looked up."""
+        return lambda toks: bit_chips(toks, near, phrases, lex) if all(w in known for w, _ in toks) else None
+
     for r in rows:
         it = r["it"]
         if r.get("dlg"):
-            notes.append({**dialogue_note(r, lex, (practice or {}).get(it["id"]), (line_links or {}).get(it["id"])),
+            notes.append({**dialogue_note(r, lex, (practice or {}).get(it["id"]), (line_links or {}).get(it["id"]), bits(*it["lines"])),
                           "lead": (leads or {}).get(it["id"], {}), **topic_fields(it),
                           **({"group": groups[1][it["id"]]} if it["id"] in groups[1] else {})})
             files |= {f for ln in r["lines"] for f in (ln["audio"], ln["slow"])} | set(r["snips"].values())
@@ -66,16 +78,20 @@ def write_web(rows, lex, used, word_audio, alike=None, prices=(), levels=(), pra
             n["sayAudio"], n["sayAudioSlow"] = r["say_audio"], r["say_slow"]
             files |= {r["say_audio"], r["say_slow"]}
         if it.get("note"):
-            n["note"] = segments_of(str(it["note"]), lex, r["snips"])
+            n["note"] = segments_of(str(it["note"]), lex, r["snips"], bits(it))
         if it.get("reply"):
             toks, en = reply_parts(it)
+            link = (reply_links or {}).get(it["id"])
+            # An answer that is a phrase of its own means there what it means on its own card.
+            own = by_id[link] if link else {"toks": toks, "gloss": {}}
             n["reply"] = {"km": khmer_of(toks), "r": roman_of(toks, lex), "en": en, "audio": r["snips"][tts_text(toks)],
                           "audioSlow": r["reply_slow"],
-                          "words": [{"km": w, "r": lex[w]["roman"], "g": lex[w]["gloss"]} for w, _ in toks] if len(toks) > 1 else []}
-            if (reply_links or {}).get(it["id"]):
-                n["reply"]["noteId"] = reply_links[it["id"]]
+                          "words": word_chips(own, lex) if len(toks) > 1 else []}
+            if link:
+                n["reply"]["noteId"] = link
             if it.get("reply_by"):
                 n["reply"]["by"] = it["reply_by"]
+            n["reply"].update(reply_fields(it, ranks or {}))
             files.add(r["reply_slow"])
         if it.get("scene"):
             n["scene"] = str(it["scene"]).strip()
@@ -109,7 +125,7 @@ def write_web(rows, lex, used, word_audio, alike=None, prices=(), levels=(), pra
             e["alike"] = others
     files |= set(word_audio.values()) | set((word_audio_m or {}).values())
     drill = {"prices": [{"id": p["id"], "value": p["value"], "kind": p["kind"], "display": p["display"],
-                         "km": khmer_of(p["toks"]), "r": roman_of(p["toks"], lex), "spk": p["spk"], "ctx": p["ctx"],
+                         "km": khmer_of(p["toks"]), "r": roman_of(p["toks"], lex), "spk": p["spk"], "ctx": p["ctx"], "words": price_chips(p, lex),
                          "audio": p["audio"], "audioSlow": p["slow"]} for p in prices]}
     files |= {f for p in prices for f in (p["audio"], p["slow"])}
     themes = [{"id": t, "label": THEMES.get(t, (t.title(), "•"))[0], "emoji": THEMES.get(t, (t, "•"))[1],
