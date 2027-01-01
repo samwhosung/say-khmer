@@ -80,6 +80,33 @@ describe('cards that left daily study', () => {
     expect(replies([...begun, review('p0:scene', at(9, 8), 3, 'other')])).toEqual([])
   })
 
+  it.each([['a number of cards', settings({ newPerDay: 7 })], ['minutes', settings({ minutesPerDay: 5 })]])('answered today on an older version, they were work: a catch-up day done there is done here (%s)', (_, s) => {
+    // Small days, then the 30th: far more waits than on a usual day, so it asks for a part of it.
+    const small = inOrder([...log, ...Array.from({ length: 9 }, (_, d) => phrases.slice(0, 10).map((x, i) => review(`${x.id}:say`, at(6 + d, 9, i)))).flat()])
+    const { goal } = queue(deck, small, at(30), s).catchUp!
+    expect(goal).toBeGreaterThan(20)
+    // The older version took its cards from the ones that left.
+    const left = (answered: number) => queue(deck, inOrder([...small, ...gone.slice(0, answered).map((c, i) => review(c.id, at(30, 8, i), 3, 'other'))]), at(30), s)
+    expect([0, 15, goal!].map((n) => left(n).counts.review)).toEqual([goal, goal! - 15, 0])
+    expect(left(goal!).catchUp?.goal).toBe(goal)
+  })
+
+  it('reviewed today on an older version, they count toward the daily maximum', () => {
+    const s = settings({ maxReviewsPerDay: 20 })
+    const done = gone.slice(0, 15).map((c, i) => review(c.id, at(20, 8, i), 3, 'other'))
+    expect(queue(deck, log, at(20), s).counts.review).toBe(20)
+    expect(queue(deck, inOrder([...log, ...done]), at(20), s).counts.review).toBe(5)
+  })
+
+  it('started today on an older version, they take their places among the day’s new answer cards', () => {
+    const asks: Deck = { ...deck, notes: deck.notes.map((x, i) => (x.lines || i < 40 || i >= 80 ? x : { ...x, dir: 'LS', reply: answer(`own ${i}`), practice: { reply: i + 0.1, scene: i + 0.2 } })) }
+    const begun = inOrder([...log.filter((e) => e.at < at(5)), ...phrases.slice(40).flatMap((x) => learned(`${x.id}:listen`)), review('gone:listen', at(4))])
+    const fresh = (...started: string[]) => queue(asks, inOrder([...begun, ...started.map((id, i) => review(id, at(9, 8, i), 3, 'other'))]), at(9, 12)).counts.practice
+    expect(fresh()).toBe(5)
+    expect(fresh('p1:scene', 'p4:reply')).toBe(3)
+    expect(fresh('p1:scene', 'p2:scene', 'p3:scene', 'p4:reply', 'dlg-x:turn')).toBe(0)
+  })
+
   it('a conversation he hid on his turn stays hidden in Your part', () => {
     const s = settings()
     const hid: StudyEvent[] = [...log, { id: 'daily-hide', cardId: 'dlg-x:turn', kind: 'suspend', at: at(6), deviceId: 'a' }]

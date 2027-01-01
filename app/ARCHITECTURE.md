@@ -534,6 +534,9 @@ interface StudyEvent {           // src/shared/api.ts
     today's queue or answered today.
   - No same-day steps (FSRS without learning steps): Got it on a new one comes
     back in 2 days, Not yet tomorrow.
+  - Only replies are asked, and not those that rest (`reply.rest`, `isDaily` in `content.ts`). The others keep their
+    history and are never due. One answered today on an older version still counts as work done today: toward the goal
+    of a catch-up day, the daily maximum and the new answer cards.
   - Not counted as phrases: they are "situations", on Today, at the end and in Stats. The level's
     "started" rule ignores them, so answering one never un-skips a note.
 

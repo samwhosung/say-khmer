@@ -694,12 +694,11 @@ export function buildQueue(
     if (!s) continue
     const phrase = isPhraseCard(card)
     const answeredToday = s.history.length > 0 && s.history[s.history.length - 1].at >= today
-    // Nothing that isn't asked (any more) is ever waiting: counted anywhere below, it would be due for ever. Answered today, on a
-    // phone that still has an older version, it keeps the cards that share its answer away like any other.
-    if (!isDaily(noteOf(deck, card.noteId), card.kind)) {
-      if (answeredToday) for (const n of practiceNotes(deck, s)) touched.add(n)
-      continue
-    }
+    // What isn't asked (any more) is never waiting, or it would be due for ever. But answered today, before the update or on
+    // a phone that still has an older version, it was work like any other: it counts toward the day's reviews and new answer
+    // cards, and keeps the cards that share its answer away.
+    const asked = isDaily(noteOf(deck, card.noteId), card.kind)
+    if (!asked && !answeredToday) continue
     // From after today: the phone's clock was ahead for a while. They don't use up today's new ones.
     const ahead = s.introducedAt !== null && s.introducedAt >= tomorrow
     if (s.introducedAt !== null && s.introducedAt >= today && !ahead) {
@@ -708,12 +707,13 @@ export function buildQueue(
         if (s.history.find((h) => h.at === s.introducedAt)?.rating === 4) knewToday++
       }
       else practiceToday.push(s)
-    } else if (s.introducedAt !== null && !phrase && !ahead) practiceBefore.push(s)
+    } else if (s.introducedAt !== null && !phrase && !ahead && asked) practiceBefore.push(s)
     if (phrase && s.introducedAt !== null && !ahead && opts.sessionStart !== undefined && s.introducedAt >= opts.sessionStart) introducedThisSession++
     for (let i = s.history.length - 1; i >= 0 && s.history[i].at >= today; i--) answersToday.push(s.history[i])
     // A practice card answered today also marks the phrases it shares its answer with.
     if (answeredToday)
       for (const n of phrase ? [card.noteId] : practiceNotes(deck, s)) touched.add(n)
+    if (!asked) continue
 
     // Ones he buried or suspended today count: putting a card away doesn't end a catch-up day.
     if ((!s.suspended || s.suspendedAt! >= today) && s.phase === 'review' && s.due! < tomorrow) stillDue++
@@ -795,7 +795,8 @@ export function buildQueue(
         touched,
         start: levelStart(deck, settings.levels?.[deckCourse(deck)] ?? 0),
         before: answers(practiceBefore.filter((s) => s.introducedAt! >= since).sort((a, b) => a.introducedAt! - b.introducedAt!)),
-        today: answers(practiceToday),
+        // A scene or a turn on an older version: its phrase's reply isn't what he said there.
+        today: answers(practiceToday.filter((s) => s.card.kind === 'reply')),
       },
     )
   }
