@@ -124,7 +124,8 @@ async function studyLoop(page: Page, n: number) {
     const [r1, r2] = await page.evaluate(async () => {
       const { time } = (window as unknown as PerfWindow).__perf
       const press = (key: string) => window.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }))
-      const ratings = () => !!document.querySelector('[aria-label="Did you get it?"]')
+      // Not yet and Got it, whatever the card asks.
+      const ratings = () => document.querySelectorAll('footer [role="group"] button').length === 2
       const offers = (label: string) => [...document.querySelectorAll('footer button')].some((b) => b.textContent?.startsWith(label))
       const front = () => offers('Show ') || offers('Next')
       while (offers('Next')) await time(() => press(' '), front)
