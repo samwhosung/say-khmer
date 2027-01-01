@@ -7,7 +7,7 @@
   spk: f
   note: Literally "comfortable?". It means "was it good?".
   reply: ស្រួល ណាស់ | It feels so good
-  gloss: {ទេ: "?", បង: you (bong)}
+  gloss: {ទេ: "(yes or no?)", បង: you (bong)}
 
 - id: so-comfy
   km: ស្រួល ណាស់
@@ -27,7 +27,7 @@
   band: 1
   spk: f
   reply: ល្មម | Just right
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   note: "The same {ពេក} as in {ថ្លៃ ពេក} (too expensive). If it is too hard, say it back without the {ទេ}: {ខ្លាំង ពេក}."
 
 - id: harder
@@ -60,7 +60,7 @@
   band: 1
   spk: f
   reply: មួយ ម៉ោង ប៉ុន្មាន? | How much for an hour?
-  gloss: {ទេ: "?", បង: you (bong)}
+  gloss: {ទេ: "(yes or no?)", បង: you (bong)}
   note: "Not today? {អត់ ទេ អរគុណ}."
 
 - id: foot-massage
@@ -189,7 +189,7 @@
   band: 2
   spk: f
   reply: អត់ ដាក់ ប្រេង | No oil
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
 
 - id: oil-massage
   km: ម៉ាស្សា ប្រេង
@@ -253,7 +253,7 @@
   band: 2
   spk: f
   reply: ថែម កន្លះ ម៉ោង | Half an hour more
-  gloss: {ថែម: add, ទេ: "?", បង: you (bong), ម៉ោង: time}
+  gloss: {ថែម: add, ទេ: "(yes or no?)", បង: you (bong), ម៉ោង: time}
   find: "another hour, one more hour, some extra time, a bit longer, can i extend the massage"
 
 - id: tip-for-me
@@ -369,7 +369,7 @@
   spk: f
   note: It means sex for money. The reply turns it down politely.
   reply: អត់ ទេ, ម៉ាស្សា ធម្មតា | No, just a normal one
-  gloss: {ទេ: "?", បង: you (bong)}
+  gloss: {ទេ: "(yes or no?)", បង: you (bong)}
   adult: true
   woman: skip
 

@@ -49,7 +49,7 @@
       spk: m
       km: ស្កេន បាន ទេ?
       en: Can I scan to pay?
-      gloss: {បាន: can, ទេ: "?"}
+      gloss: {បាន: can, ទេ: "(yes or no?)"}
       cue: Ask about paying with your phone.
     - who: vendor
       spk: f|m
@@ -91,7 +91,7 @@
       spk: f|m
       km: ខ្លី ប៉ុណ្ណឹង បាន ទេ?
       en: Is this short enough?
-      gloss: {បាន: OK, ទេ: "?"}
+      gloss: {បាន: OK, ទេ: "(yes or no?)"}
     - who: you
       spk: m
       km: អូយ! ខ្លី ពេក!

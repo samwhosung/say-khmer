@@ -340,7 +340,126 @@ for (const course of ['km', 'en'] as const)
     }
   })
 
+// ---------------------------------------------------------------- who says it
+
+test('the answer in the box is theirs after something he said, and his after something said to him', async ({ page }) => {
+  const t = phrases.en.note
+  const main = page.getByRole('main')
+  const both = deck.notes.find((n) => n.id === 'from-where')!
+  for (const [kind, label, other, ink] of [['say', t.theirReply, t.reply, 1], ['listen', t.reply, t.theirReply, 0]] as const) {
+    await open(page, 'km', due(deck, both, kind), { hints: false })
+    await answerSide(page, 'km')
+    await expect(main.getByText(label, { exact: true })).toBeVisible()
+    await expect(main.getByText(other, { exact: true })).toHaveCount(0)
+    await expect(main.locator('.their-bubble').getByRole('button', { name: both.reply!.r, exact: true })).toHaveCount(ink)
+  }
+})
+
+test('a new phrase says whose it is: one only others say is theirs, with nothing to say out loud', async ({ page }) => {
+  const head = page.locator('[data-task=look]')
+  const main = page.getByRole('main')
+  const t = phrases.en.note
+  const say = cards.en.tasks.look.line
+  for (const [id, line, tone, there, not] of [
+    ['tuk-tuk-q', cards.en.heard, 'theirs', [t.heard, t.reply], [t.situation, t.theirReply]],
+    ['eaten-yet', say, 'given', [t.heard, t.reply], [t.situation, t.theirReply]],
+    // Nobody in particular says it: his own line, so the answer is theirs.
+    ['thanks', say, 'given', [t.theirReply], [t.heard, t.situation, t.reply]],
+    ['no-thanks', say, 'given', [t.situation, t.question], [t.heard]],
+  ] as const) {
+    await open(page, 'km', [{ id: randomUUID(), cardId: `${id}:listen`, kind: 'prioritize', at: Date.now() - 1000, deviceId: 'seed' }], { fresh: 1, hints: false })
+    await expect(main.getByText(deck.notes.find((n) => n.id === id)!.r, { exact: true }).last(), id).toBeVisible()
+    await expect(head.getByText(line, { exact: true }), id).toBeVisible()
+    await expect(head, id).toHaveAttribute('data-tone', tone)
+    for (const label of there) await expect(main.getByText(label, { exact: true }), `${id}: ${label}`).toBeVisible()
+    for (const label of not) await expect(main.getByText(label, { exact: true }), `${id}: ${label}`).toHaveCount(0)
+  }
+})
+
+// ---------------------------------------------------------------- a tap that misses, or comes twice
+
+test('a tap beside the help, or a second one on it, never shows the answer', async ({ page }) => {
+  const f = study.en.faces
+  const main = page.getByRole('main')
+  const head = page.locator('[data-task]')
+  const note = deck.notes.find((n) => n.id === 'from-where')!
+  await open(page, 'km', due(deck, note, 'listen'), { hints: false })
+  await page.waitForTimeout(400)
+  await main.getByRole('button', { name: f.showSpelling }).dblclick()
+  await expect(main.getByRole('button', { name: note.r, exact: true })).toBeVisible()
+  await expect(head).not.toHaveAttribute('data-one-row')
+
+  await open(page, 'km', due(deck, note, 'reply'), { hints: false })
+  await page.waitForTimeout(400)
+  const theirs = main.locator('.their-bubble')
+  const right = async () => Math.round((await theirs.boundingBox())!.x + (await theirs.boundingBox())!.width)
+  const edges = [await right()]
+  await main.getByText('•••').click()
+  await theirs.click({ position: { x: (await theirs.boundingBox())!.width - 6, y: 30 } })
+  await main.getByRole('button', { name: f.showTheirs }).dblclick()
+  edges.push(await right())
+  await main.getByRole('button', { name: f.anIdea }).dblclick()
+  await main.getByText(note.reply!.en, { exact: true }).click()
+  await expect(head).not.toHaveAttribute('data-one-row')
+  // Their bubble only ever grows.
+  await main.getByRole('button', { name: note.r, exact: true }).click()
+  await expect(main.getByRole('group', { name: phrases.en.search.words })).toBeVisible()
+  edges.push(await right())
+  expect(edges).toEqual([...edges].sort((a, b) => a - b))
+
+  // A word there says what it means, but not in which phrases it is: the answer may be one of them.
+  await main.getByRole('group', { name: phrases.en.search.words }).getByRole('button').first().click()
+  const sheet = page.getByRole('dialog')
+  await expect(sheet.getByText(note.words[0].r, { exact: true })).toBeVisible()
+  await expect(sheet.getByText(/^In \d+ /)).toHaveCount(0)
+  await expect(sheet.locator('button[aria-expanded]')).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  // Taken back after an answer, the help is still remembered.
+  await page.locator('footer').getByRole('button').click()
+  const marked = page.locator('footer .ring-2')
+  await expect(marked).toHaveText(/Not yet/)
+  await page.waitForTimeout(400)
+  await marked.click()
+  await page.keyboard.press('u')
+  await expect(head).toHaveAttribute('data-task', 'reply')
+  await page.waitForTimeout(400)
+  await page.locator('footer').getByRole('button').click()
+  await expect(marked).toHaveText(/Not yet/)
+})
+
 // ---------------------------------------------------------------- what is in sight
+
+test('the words of a phrase in a note come into sight', async ({ page }) => {
+  for (const [id, kind, width, height] of [['not-yet', 'say', 360, 740], ['eaten-yet', 'listen', 360, 740]] as const) {
+    const note = deck.notes.find((n) => n.id === id)!
+    await page.setViewportSize({ width, height })
+    await open(page, 'km', due(deck, note, kind), { hints: false })
+    await answerSide(page, 'km')
+    const main = page.getByRole('main')
+    const bit = note.note!.flatMap((s) => ('km' in s && (s.words?.length ?? 0) > 1 ? [s] : [])).at(-1)!
+    await main.getByRole('button', { name: bit.r, exact: true }).last().click()
+    const last = main.getByRole('group', { name: phrases.en.search.words }).last().getByRole('button').last()
+    await expect(last).toBeVisible()
+    await expect
+      .poll(async () => {
+        const [b, f] = [(await last.boundingBox())!, (await page.locator('footer').boundingBox())!]
+        return b.y + b.height <= f.y - 24 // the fade
+      }, { message: id })
+      .toBe(true)
+  }
+})
+
+test('the first card of a session has its sounds and its words without a signal', async ({ page }) => {
+  const note = deck.notes.find((n) => n.id === 'from-where')!
+  await open(page, 'km', due(deck, note, 'listen'), { hints: false })
+  await expect(page.locator('[data-task]')).toBeVisible()
+  const wanted = [note.audio, note.audioSlow, note.reply!.audio!, ...note.words.map((w) => deck.lexicon[w.km].audio ?? deck.lexicon[w.km].audioM!)]
+  await expect.poll(() => page.evaluate(async (files) => {
+    const cache = await caches.open('kd-audio')
+    return (await Promise.all(files.map(async (f) => ((await cache.match(`/content/audio/${f}`)) ? [] : [f])))).flat()
+  }, wanted)).toEqual([])
+})
+
 
 test('the words of the answer are in sight without scrolling, and no two buttons have one name', async ({ page }) => {
   test.setTimeout(120_000)

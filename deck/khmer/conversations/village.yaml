@@ -85,7 +85,7 @@
       spk: f|m
       km: ចេះ ធ្វើ ម្ហូប ខ្មែរ ទេ?
       en: Can you cook Khmer food?
-      gloss: {ចេះ: know how to, ធ្វើ: make, ខ្មែរ: Khmer, ទេ: "?"}
+      gloss: {ចេះ: know how to, ធ្វើ: make, ខ្មែរ: Khmer, ទេ: "(yes or no?)"}
     - who: you
       spk: m
       km: ខ្ញុំ ចេះ ចៀន ពងមាន់ តែ ប៉ុណ្ណឹង!
@@ -122,7 +122,7 @@
       spk: f|m
       km: គាត់ ចេះ និយាយ ខ្មែរ ទេ?
       en: Can [he|she] speak Khmer?
-      gloss: {គាត់: "[he|she]", ចេះ: know how to, និយាយ: speak, ខ្មែរ: Khmer, ទេ: "?"}
+      gloss: {គាត់: "[he|she]", ចេះ: know how to, និយាយ: speak, ខ្មែរ: Khmer, ទេ: "(yes or no?)"}
     - who: host [father|mother]
       spk: m|f
       km: គាត់ ទើបតែ មក ដល់
@@ -132,7 +132,7 @@
       spk: f|m
       km: ញ៉ាំ ម្ហូប ខ្មែរ បាន ទេ?
       en: Can [he|she] eat Khmer food?
-      gloss: {ញ៉ាំ: eat, ខ្មែរ: Khmer, បាន: can, ទេ: "?"}
+      gloss: {ញ៉ាំ: eat, ខ្មែរ: Khmer, បាន: can, ទេ: "(yes or no?)"}
     - who: you
       spk: m
       km: បាន! ឆ្ងាញ់ ណាស់!
@@ -159,7 +159,7 @@
       spk: m
       km: ស្អែក ទៅ ស្រែ ជាមួយ ពូ ទេ?
       en: Do you want to come to the rice field with me tomorrow?
-      gloss: {ជាមួយ: with, ពូ: me (uncle), ទេ: "?"}
+      gloss: {ជាមួយ: with, ពូ: me (uncle), ទេ: "(yes or no?)"}
     - who: you
       spk: m
       km: បាទ, ទៅ! ម៉ោង ប៉ុន្មាន?

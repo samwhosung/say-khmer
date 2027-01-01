@@ -199,7 +199,7 @@
   dir: LS
   band: 2
   note: If it isn't, it comes with a glass of ice. Totally normal.
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   scene: Your friends all want an Angkor with dinner, and you can't see a fridge anywhere at this stall.
   chunks: "មាន ស្រាបៀរ | ត្រជាក់ ទេ?"
   find: angkor beer
@@ -211,7 +211,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {អត់: "without", ទេ: "?"}
+  gloss: {អត់: "without", ទេ: "(yes or no?)"}
   note: Most of it is sold sweet here.
   scene: You're at the shop's fridge. Every little white cup in there tastes like candy, and you want a plain one.
   chunks: "មាន យ៉ាអួ | អត់ ស្ករ ទេ?"
@@ -268,7 +268,7 @@
   note: If they say "a little", have water ready.
   reply: ហឹរ បន្តិច | A little
   reply_by: them
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   scene: The soup that just arrived at your table has a layer of red oil floating on top, and you've been burned before.
 
 - id: no-ice
@@ -288,7 +288,7 @@
   band: 2
   spk: f
   reply: អត់ ទេ អរគុណ | No, thanks
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
 
 - id: thats-all
   km: ប៉ុណ្ណឹង បាន ហើយ
@@ -522,7 +522,7 @@
   dir: LS
   band: 3
   since: 2026-12
-  gloss: {មាន: have, សម្ល: soup, ទេ: "?"}
+  gloss: {មាន: have, សម្ល: soup, ទេ: "(yes or no?)"}
   note: "A thick soup with lots of vegetables, green fruit, fish paste and toasted rice. Many people call it Cambodia's national dish."
   scene: All the pots at the food stall have their lids on. You'd love the thick green soup with everything from the garden in it.
   chunks: "មាន | សម្ល កកូរ ទេ?"
@@ -833,7 +833,7 @@
   dir: L
   band: 2
   spk: f
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   reply: យក មួយ | I'll take one
 
 - id: can-scan
@@ -843,7 +843,7 @@
   dir: LS
   band: 1
   note: Almost every stall has a QR code taped up somewhere, and besides Cambodian banks' apps, some foreign ones work now too.
-  gloss: {ទេ: "?", បាន: can}
+  gloss: {ទេ: "(yes or no?)", បាន: can}
   scene: You've only got a few riel in your wallet, but there's a QR code taped to the cart.
   find: "qr, qr code, aba, khqr, bank transfer, pay by phone, card, credit card, debit card"
 
@@ -855,7 +855,7 @@
   band: 2
   spk: f
   reply: ឆ្ងាញ់ ណាស់ | Delicious!
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   note: "Ends with the tongue flat, like 'canyon'. {ឆ្ងាយ ទេ?}, with a long 'eye', asks if it's far."
   find: "is it good, how does it taste, hows the food"
 
@@ -1158,7 +1158,7 @@
   band: 3
   since: 2026-12
   note: "{បួស} is also the word for becoming a monk."
-  gloss: {បួស: vegetarian, ទេ: "?"}
+  gloss: {បួស: vegetarian, ទេ: "(yes or no?)"}
   scene: You sit down with your sister, who eats nothing that ever had a face. Every picture on the menu is meat.
   also: [no-meat-please]
   woman: same
@@ -1171,7 +1171,7 @@
   dir: LS
   band: 4
   since: 2026-12
-  gloss: {នេះ: this, ជ្រូក: pig, មែន: right, ទេ: "?"}
+  gloss: {នេះ: this, ជ្រូក: pig, មែន: right, ទេ: "(yes or no?)"}
   scene: Your friend is Muslim, and the vendor is already handing him a skewer.
   also: [what-meat-is-this-q]
   find: "is this pork, does this have pork in it, halal"
@@ -1233,7 +1233,7 @@
   dir: LS
   band: 4
   since: 2026-12
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   scene: You bought a whole watermelon at the market, and all you have in the room is a spoon.
   find: "something to cut with, cutlery"
 
@@ -1327,7 +1327,7 @@
   spk: f
   reply: អត់ ដែល ទេ | Never (not once)
   reply_ctx: 🍚 your host, offering a dish
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
 
 - id: ever-eaten-balut-q
   km: ធ្លាប់ ញ៉ាំ ពងទាកូន ទេ?
@@ -1337,7 +1337,7 @@
   band: 3
   spk: m
   note: Say no and they'll order you one. Say yes and they'll order you two.
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   reply: អត់ ដែល ទេ | Never (not once)
 
 - id: meal-hungry-yet
@@ -1574,7 +1574,7 @@
   ctx: 🍽️ you, at a busy place
   dir: LS
   band: 2
-  gloss: {ទេ: "?", បាន: can, នៅ: at}
+  gloss: {ទេ: "(yes or no?)", បាន: can, នៅ: at}
   chunks: "អង្គុយ នៅ នេះ | បាន ទេ?"
   find: "is this seat taken, is anyone sitting here, free table"
 
@@ -1770,7 +1770,7 @@
   ctx: 🍽️ you, asking a friend
   dir: LS
   band: 5
-  gloss: {ហាង: place, ទេ: "?"}
+  gloss: {ហាង: place, ទេ: "(yes or no?)"}
   find: "good restaurant"
 
 - id: didnt-order-this
@@ -1806,7 +1806,7 @@
   ctx: 🍽️ you, on the phone
   dir: LS
   band: 3
-  gloss: {មក: to, ទេ: "?", បាន: can}
+  gloss: {មក: to, ទេ: "(yes or no?)", បាន: can}
   chunks: "ដឹក មក ផ្ទះ | បាន ទេ?"
   find: "delivery"
 
@@ -1818,7 +1818,7 @@
   band: 2
   spk: f
   reply: ទឹកកក តិច | Not much ice
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
 
 - id: more-veg
   km: ដាក់ បន្លែ ច្រើន
@@ -2303,7 +2303,7 @@
   band: 2
   since: 2026-12
   spk: f
-  gloss: {ដាក់: put in, ទេ: "?"}
+  gloss: {ដាក់: put in, ទេ: "(yes or no?)"}
   reply: កុំ ដាក់ ម្ទេស | No chili, please
   find: "spicy, hot, chilli, chile"
 
@@ -2418,7 +2418,7 @@
   band: 3
   since: 2026-12
   after: fried-rice
-  gloss: {ធ្វើ: make, បាយ: rice, ឆា: fried, បាន: can, ទេ: "?"}
+  gloss: {ធ្វើ: make, បាយ: rice, ឆា: fried, បាន: can, ទេ: "(yes or no?)"}
   note: Put any dish you know in the middle. If there's a wok, the answer is usually yes.
   scene: There's no menu, and the cook is waiting. On the counter you can see eggs, a wok and a basket of onions.
   also: [ill-have-fried-rice]
@@ -2432,7 +2432,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {នៅ: still, អី: anything, ទេ: "?"}
+  gloss: {នៅ: still, អី: anything, ទេ: "(yes or no?)"}
   reply: អស់ ហើយ | Sold out / all gone
   reply_by: them
   scene: It's nine at night in a small town. One stall has its light on, and the owner is stacking the chairs.
@@ -2560,7 +2560,7 @@
   band: 2
   since: 2026-12
   note: A yes can just mean the family drinks it, sometimes straight from the rain jar. Boiled or sealed is the safer choice.
-  gloss: {បាន: can, ទេ: "?"}
+  gloss: {បាន: can, ទេ: "(yes or no?)"}
   scene: There's a full jug on the counter at your guesthouse, and you can't tell if somebody filled it from the tap.
   chunks: "ទឹក នេះ | ផឹក បាន ទេ?"
   find: "tap water, drinking water, is it safe"
@@ -2574,7 +2574,7 @@
   since: 2026-12
   spk: m
   reply: ឲ្យ ខ្ញុំ សាក មើល | Let me try
-  gloss: {អា: (this) one, នេះ: this, បាន: can, ទេ: "?"}
+  gloss: {អា: (this) one, នេះ: this, បាន: can, ទេ: "(yes or no?)"}
 
 - id: sorry-i-cant-eat-this
   km: សុំ ទោស, ខ្ញុំ ញ៉ាំ មួយ នេះ អត់ បាន ទេ
@@ -2622,7 +2622,7 @@
   since: 2026-12
   spk: m
   reply: ខ្ញុំ ចេះ ចៀន ពងមាន់ តែ ប៉ុណ្ណឹង! | I can only fry eggs!
-  gloss: {ធ្វើ: make, ម្ហូប: food, ទេ: "?"}
+  gloss: {ធ្វើ: make, ម្ហូប: food, ទេ: "(yes or no?)"}
 
 - id: i-can-only-fry-eggs
   km: ខ្ញុំ ចេះ ចៀន ពងមាន់ តែ ប៉ុណ្ណឹង!
@@ -2705,7 +2705,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {អា: (this) one, ទេ: "?"}
+  gloss: {អា: (this) one, ទេ: "(yes or no?)"}
   scene: The spring rolls come with a brown sauce with crunchy bits in it, and you're allergic to one kind of nut.
   also: [whats-in-it, cant-eat-peanuts-allergic]
   chunks: "អា នេះ | មាន សណ្តែកដី ទេ?"
@@ -2744,7 +2744,7 @@
   dir: LS
   band: 2
   since: 2026-12
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   scene: Your noodles are good but a little boring, and all you can see on the table is sugar and fish sauce.
   find: "chilli, chili sauce, spicier, hot sauce"
 
@@ -2755,7 +2755,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {មាន: (is there), ដាក់: put in, ទេ: "?"}
+  gloss: {មាន: (is there), ដាក់: put in, ទេ: "(yes or no?)"}
   note: Swap in {ស្ករ} or {ប៊ីចេង} to ask about sugar or MSG.
   reply: ដាក់ បន្តិច | Just a little
   reply_by: them
@@ -2937,7 +2937,7 @@
   dir: S
   band: 4
   since: 2026-12
-  gloss: {អា: (this) one, នេះ: this, បាន: can, ទេ: "?"}
+  gloss: {អា: (this) one, នេះ: this, បាន: can, ទេ: "(yes or no?)"}
   reply: ញ៉ាំ បាន | Yes, you can
   reply_by: them
   scene: You're holding a bunch of leaves you've never seen before. Is it for salad, or does it have to go in a soup?
@@ -2951,7 +2951,7 @@
   dir: S
   band: 4
   since: 2026-12
-  gloss: {ប៉ុណ្ណឹង: this much, នាក់: people, គ្រប់: enough, ទេ: "?"}
+  gloss: {ប៉ុណ្ណឹង: this much, នាក់: people, គ្រប់: enough, ទេ: "(yes or no?)"}
   reply: គ្រប់ ហើយ | Yes, it's enough
   reply_by: them
   scene: You and three friends are having dinner tonight. The seller has put some pork on the scale and is waiting.
@@ -3175,7 +3175,7 @@
   dir: LS
   band: 3
   since: 2026-12
-  gloss: {ហិត: smell, មើល: and see, នៅ: still, បាន: can, ទេ: "?"}
+  gloss: {ហិត: smell, មើល: and see, នៅ: still, បាន: can, ទេ: "(yes or no?)"}
   reply: បោះ ចោល ទៅ | Throw it out
   scene: You found a box of curry at the back of the fridge, and nobody remembers making it. You hold it out to your roommate.
   chunks: "ហិត មើល, | នៅ ញ៉ាំ | បាន ទេ?"
@@ -3286,7 +3286,7 @@
   band: 4
   spk: f
   since: 2026-12
-  gloss: {ពេទ្យ: doctor, ឲ្យ: tell (to), ហ្អេ: "?"}
+  gloss: {ពេទ្យ: doctor, ឲ្យ: tell (to), ហ្អេ: "right?"}
   reply: ខ្ញុំ កើត ទឹក នោម ផ្អែម | I have diabetes
   reply_card: false
   find: "diet, doctor's orders, forbidden food, diabetic"
@@ -3340,7 +3340,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {សុំ: may I, មើល: (and) look, បាន: can, ទេ: "?"}
+  gloss: {សុំ: may I, មើល: (and) look, បាន: can, ទេ: "(yes or no?)"}
   note: At a stall with a row of pots, the pots are the menu. Lifting the lids is what everybody does.
   scene: The cook rattles off everything she has today, and you don't catch a single name. The lids are all still on.
   also: [what-have-you-got]
@@ -3355,7 +3355,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {សម្ល: soup, នេះ: this, មាន: is there, ទេ: "?"}
+  gloss: {សម្ល: soup, នេះ: this, មាន: is there, ទេ: "(yes or no?)"}
   note: "The broth itself is often made with pork bones, so ask about that too: {ឆ្អឹង} is bone."
   scene: You're a vegetarian, and the cook is about to ladle something green out of a big pot for you.
   also: [whats-in-it, dont-eat-meat, no-meat-please]
@@ -3369,7 +3369,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ឆា: stir-fry, តែ: only, បាន: can, ទេ: "?"}
+  gloss: {ឆា: stir-fry, តែ: only, បាន: can, ទេ: "(yes or no?)"}
   reply: បាន | OK, sure
   reply_by: them
   scene: Everything the cook has ready has pork in it. But there's a basket of cabbage and carrots beside her pan.
@@ -3400,7 +3400,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {សុំ: may I have, ដាក់: (to) put in, នេះ: this, បាន: can, ទេ: "?"}
+  gloss: {សុំ: may I have, ដាក់: (to) put in, នេះ: this, បាន: can, ទេ: "(yes or no?)"}
   note: Many cafés and guesthouses fill it for free or for very little.
   scene: You're leaving the café, with a long hot ride ahead. You hold up your empty flask and look at the big blue jug.
   chunks: "សុំ ទឹក | ដាក់ ដប នេះ | បាន ទេ?"

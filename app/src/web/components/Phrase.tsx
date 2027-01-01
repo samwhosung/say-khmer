@@ -1,4 +1,4 @@
-import { useContext, useEffect, useId, useRef, type ReactNode } from 'react'
+import { useContext, useId, useRef, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { noteAudio, ownVoice, type CardKind, type Note, type WordChip } from '@shared/content'
 import { APP_COURSE } from '../lib/app'
@@ -10,7 +10,7 @@ import { useT } from '../lib/i18n'
 import { useSettings } from '../lib/settings'
 import { Roman } from './RomanText'
 import { PlayButton, SequencePlayButton, SlowButton, TAP_44 } from './ui/PlayButton'
-import { chipsOf, useOpens, WordPlace } from './word/tap'
+import { chipsOf, useOpens, useScrollTo, WordPlace } from './word/tap'
 import { ON_GRAY, WordChips } from './WordChips'
 
 /** A phrase to hear and to open, wherever it comes from: a note, an answer, a line of a conversation, a price. */
@@ -56,7 +56,7 @@ function speaker(note: Note, audio: string): 'f' | 'm' | undefined {
 }
 
 /** `sm`: under or beside something bigger. `md`: a line of a talk. With the size a long one gets instead. */
-const SIZE = { sm: ['text-[17px]', 'text-[16px]'], md: ['text-[19px]', 'text-[17px]'] } as const
+const SIZE = { sm: ['text-[17px]', 'text-[16px]'], md: ['text-[19px] low:text-[17px]', 'text-[17px]'] } as const
 
 interface PhraseProps {
   of: PhraseOf
@@ -92,13 +92,10 @@ export function Phrase({ of, whose, size = 'sm', lead, after, quiet, button = tr
     void (after ? playSequence([after, audio]) : playAudio(audio))
   })
   const box = useRef<HTMLDivElement>(null)
-  // The words of the last one would open below the screen.
-  useEffect(() => {
-    if (open) box.current?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
-  }, [open])
+  useScrollTo(box, open)
   const play = { size: 'sm', variant: whose === 'theirs' ? 'ink' : 'accent', label: t.play(target) } as const
   return (
-    <div ref={box} className="w-full scroll-my-4 text-left">
+    <div ref={box} className="w-full scroll-my-7 text-left">
       <div className="flex items-center gap-3">
         {button && audio && (after ? <SequencePlayButton files={[after, audio]} {...play} /> : <PlayButton src={audio} {...play} />)}
         <div className="min-w-0 flex-1">

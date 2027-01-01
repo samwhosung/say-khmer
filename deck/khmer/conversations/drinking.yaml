@@ -23,7 +23,7 @@
       spk: m
       km: ហាសិប ភាគរយ បាន ទេ?
       en: Fifty percent, OK?
-      gloss: {បាន: OK, ទេ: "?"}
+      gloss: {បាន: OK, ទេ: "(yes or no?)"}
     - who: friend
       spk: m
       km: អត់ បាន! ប្រុស អី ផឹក តែ ហាសិប?
@@ -162,6 +162,6 @@
       spk: m
       km: យប់ នេះ ផឹក ទៀត អត់?
       en: Do you want to drink again tonight?
-      gloss: {នេះ: this, ទៀត: again, អត់: "?"}
+      gloss: {នេះ: this, ទៀត: again, អត់: "(or not?)"}
   gist: Your head hurt and you couldn't remember singing for three hours, and your friend asked if you want to drink again tonight.
   find: "im hungover, hangover"

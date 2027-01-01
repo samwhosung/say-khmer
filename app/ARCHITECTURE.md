@@ -130,9 +130,10 @@ scenes. `CardCue` renders it as the first line of the question, right above
 the prompt, and smaller above the answer of a Say or reply card. A phrase of his own has
 none where he is to listen or answer. Where a phrase is shown whole (a first look, a listen
 card's answer, its page) there's no cue on top: `situationOf(note)` (its `ctx`, unless that
-says nothing beside the meaning: `lead.bare`) is in the box under it as "Situation", and under
-the title of a conversation. Where the box names the question the phrase answers (not after a
-listen card), the situation is that question's `hear` line.
+says nothing beside the meaning: `lead.bare`) is in the box under it: as "When you hear it" where
+somebody says it to him (`isHeard`), as "Situation" where it's his own line. Where the box names the question
+the phrase answers ("They say"; not after a listen card), the situation is that question's `hear` line. The reply in
+the box is his ("You could say") after something said to him, and theirs ("They answer") after something he says.
 
 **Practice cards** (decisions/0009) are extra cards on existing notes whose cue
 is the real situation, not the English. A note lists the ones it has in
@@ -499,7 +500,8 @@ interface StudyEvent {           // src/shared/api.ts
     screen says how many phrases come back in a few minutes, with a quiet "Check them now" under Done, and Today
     "1 phrase left to review today" ("Almost done" above it when three answers are left at most).
   - **Undo** steps back one thing at a time: an answer or a skip (its event is taken
-    back), or a first look (Next tapped too fast: shown again, nothing was logged).
+    back, and help he had opened on that card is remembered, so Not yet stays marked), or a first look (Next tapped
+    too fast: shown again, nothing was logged).
   - **His place:** the card on screen, the answers so far and Undo stay in memory while
     he's on other screens. The session ends when its end screen is left, at the day
     boundary (left open on the end screen too), or when another mode starts. If the card was answered elsewhere
@@ -957,10 +959,11 @@ rows (`spellings.ts`) say what `deck/khmer/sounds.yaml` and the web pages' and t
   its question: `lookedBefore`, a list in localStorage). First in its ⋯ menu "I know this one": an ordinary answer,
   Easy (4), that takes no place of the day's new ones (20 a day at most, `KNEW_MOST`). Not beside Next, which stands
   where the big button and "Not yet" always are.
+  A phrase only others say (`dir: L`) has the gray field, "Someone says this to you" and an ink play button.
 - **Listen front:** its listen line ("💆 massage lady, at the end"), then a large
   circular play button that autoplays and pulses while playing. Below it a
-  🐢 slow pill and a "show spelling" ghost button that reveals the
-  romanization if the setting is off.
+  "Show spelling" ghost button, which the romanization takes the place of, and the
+  🐢 slow pill. Nothing moves when a spelling of one line comes.
 - **No sound:** a clip that fails, or doesn't start within 2.5 s, is said under
   the button ("Can’t load the sound", Try again; offline also a link to the
   download in Settings, with the name of the row that has this sound). `useAudioTrouble` in `lib/audio.ts`, `SoundTrouble`.

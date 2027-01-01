@@ -59,7 +59,7 @@
   dir: LS
   band: 2
   spk: f
-  gloss: {ទេ: "?", លេង: play}
+  gloss: {ទេ: "(yes or no?)", លេង: play}
   reply: តោះ លេង | Let's play
   scene: The table with the cues is free, and your friend is tired of sitting around.
 
@@ -79,7 +79,7 @@
   dir: L
   band: 2
   spk: f
-  gloss: {នៅ: at, ស្រុក: home country, ទេ: "?"}
+  gloss: {នៅ: at, ស្រុក: home country, ទេ: "(yes or no?)"}
   reply: អត់ ទេ | No
   reply_card: false
 
@@ -162,7 +162,7 @@
   band: 3
   spk: f
   note: Same name as the beef dish.
-  gloss: {ឡុកឡាក់: dice game, ទេ: "?", លេង: play}
+  gloss: {ឡុកឡាក់: dice game, ទេ: "(yes or no?)", លេង: play}
 
 - id: another-one-for-me
   km: មួយ ទៀត ឲ្យ អូន ណា

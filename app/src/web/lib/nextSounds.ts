@@ -30,12 +30,19 @@ const MOST_BASICS = 150
 /** What the course starts with for everyone: the survival phrases, half a megabyte. */
 const FIRST_PHRASES = 40
 
-/** Everything one card can play: its front, its back, and what the back offers to hear. `slow`: the slow ones too. */
+/** The other phrases on a card's answer side: those that are right too, and the question it answers. */
+export function othersOn(deck: Deck, note: Note, kind: CardKind): { also: Note[]; question?: Note } {
+  return {
+    also: otherWays(deck, kind === 'reply' ? otherAnswers(deck, note) : kind === 'say' ? (note.same ?? []) : [], kind === 'reply' ? note.reply?.r : note.r),
+    question: kind === 'say' && note.lead?.answers ? getNote(deck, note.lead.answers) : undefined,
+  }
+}
+
+/** Everything one card can play, but for its words (word/cardWords.ts): its front, its back, and what the back offers to hear. `slow`: the slow ones too. */
 export function cardSounds(deck: Deck, note: Note, kind: CardKind, { slow = true } = {}): string[] {
   const a = noteAudio(note, kind)
   // What the back offers to hear besides the phrase: others that are right too, the question it answers, the pieces to build it up.
-  const also = otherWays(deck, kind === 'reply' ? otherAnswers(deck, note) : kind === 'say' ? (note.same ?? []) : [], kind === 'reply' ? note.reply?.r : note.r)
-  const question = kind === 'say' && note.lead?.answers ? getNote(deck, note.lead.answers) : undefined
+  const { also, question } = othersOn(deck, note, kind)
   // An answer card is about the answer: its pieces, and its own note if it has one.
   const own = kind === 'reply' ? note.reply?.noteId && getNote(deck, note.reply.noteId) : note
   const extras = [

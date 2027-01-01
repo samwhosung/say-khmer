@@ -37,7 +37,7 @@
   ctx: 🧒 you, to a kid
   dir: LS
   band: 3
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   find: "student"
 
 - id: study-hard
@@ -207,7 +207,7 @@
   band: 5
   spk: f
   note: Here {បី} means "carry a baby", not "three".
-  gloss: {បី: hold (a baby), ទេ: "?"}
+  gloss: {បី: hold (a baby), ទេ: "(yes or no?)"}
 
 - id: pregnant
   km: គាត់ ពពោះ ហើយ
@@ -254,7 +254,7 @@
   band: 2
   since: 2026-12
   note: Ask a parent first. Then you're the most popular grown-up on the street.
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   scene: A cart with a jingle stops outside in the afternoon heat. The neighbor's little boy looks at it, then at you.
 
 - id: dont-run-into-road
@@ -386,7 +386,7 @@
   band: 1
   since: 2026-12
   note: "Same sound as \"three\" ({បី}), but here it means holding a child in your arms."
-  gloss: {សុំ: may I, បី: hold (a baby), បន្តិច: a moment, បាន: can, ទេ: "?"}
+  gloss: {សុំ: may I, បី: hold (a baby), បន្តិច: a moment, បាន: can, ទេ: "(yes or no?)"}
   reply: បាន | OK, sure
   find: "carry, pick up"
 
@@ -410,7 +410,7 @@
   dir: LS
   band: 1
   since: 2026-12
-  gloss: {ក្មេង: child, បាន: can, ទេ: "?"}
+  gloss: {ក្មេង: child, បាន: can, ទេ: "(yes or no?)"}
   scene: A vendor is holding out a green jelly you've never seen before, and your toddler already has a hand out.
   find: "safe for children, ok for kids"
 
@@ -447,7 +447,7 @@
   dir: LS
   band: 1
   since: 2026-12
-  gloss: {ឈឺ: need to, ទេ: "?", កូន: (child)}
+  gloss: {ឈឺ: need to, ទេ: "(yes or no?)", កូន: (child)}
   scene: Your son is hopping from one leg to the other and insists that nothing is wrong.
   find: "bathroom, toilet, potty"
 
@@ -681,7 +681,7 @@
   since: 2026-12
   spk: m
   note: It's friendly interest, not criticism. A laugh is a complete answer.
-  gloss: {បាន: have, ទៀត: more, ទេ: "?"}
+  gloss: {បាន: have, ទៀត: more, ទេ: "(yes or no?)"}
   reply: ប៉ុណ្ណឹង បាន ហើយ | That's all (this many is enough)
   find: "more kids, more children, second baby"
 
@@ -752,7 +752,7 @@
   band: 2
   since: 2026-12
   note: Restaurants in the city often have one. At a street stall you'll get a small plastic stool.
-  gloss: {ក្មេង: child, ទេ: "?"}
+  gloss: {ក្មេង: child, ទេ: "(yes or no?)"}
   scene: The restaurant table comes up to your one-year-old's forehead, and your lap is full of bags.
   chunks: "មាន កៅអី | សម្រាប់ ក្មេង ទេ?"
   find: "high chair, booster seat, baby seat"
@@ -963,7 +963,7 @@
   dir: L
   band: 2
   since: 2026-12
-  gloss: {សុំ: ask to, ឈប់: take off, បាន: can, ទេ: "?"}
+  gloss: {សុំ: ask to, ឈប់: take off, បាន: can, ទេ: "(yes or no?)"}
   reply: បាន | OK, sure
   reply_card: false
   find: "day off, leave, time off"
@@ -1074,7 +1074,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {យក: bring, កូន: (my) kids, ទៅ: (along), បាន: can, ទេ: "?"}
+  gloss: {យក: bring, កូន: (my) kids, ទៅ: (along), បាន: can, ទេ: "(yes or no?)"}
   reply: បាន, យក មក! | Sure, bring them!
   reply_by: them
   scene: A colleague has just asked you to dinner at her house on Saturday, and you have no babysitter.
@@ -1117,7 +1117,7 @@
   band: 2
   since: 2026-12
   spk: m
-  gloss: {កូន: (your) child, ចេះ: can, និយាយ: speak, ខ្មែរ: Khmer, ទេ: "?"}
+  gloss: {កូន: (your) child, ចេះ: can, និយាយ: speak, ខ្មែរ: Khmer, ទេ: "(yes or no?)"}
   reply: ចេះ បន្តិចបន្តួច | Just a tiny bit
 
 - id: does-your-mom-know-q
@@ -1127,7 +1127,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {ម៉ាក់: (your) mom, ដឹង: know, ទេ: "?", អូន: (to a child)}
+  gloss: {ម៉ាក់: (your) mom, ដឹង: know, ទេ: "(yes or no?)", អូន: (to a child)}
   note: To a child, plain {ម៉ាក់} is "your mom". If you are much older, end with {កូន} instead of {អូន}.
   scene: The boy from next door is at your gate at dinnertime and says he's eating with you tonight.
   also: [go-ask-your-mom]
@@ -1220,7 +1220,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {នេះ: this, នៅ: stay, ដល់: until, ម៉ោង: "o'clock", បាន: can, ទេ: "?"}
+  gloss: {នេះ: this, នៅ: stay, ដល់: until, ម៉ោង: "o'clock", បាន: can, ទេ: "(yes or no?)"}
   note: Naming the hour is kinder than asking her to stay "late".
   reply: បាន | OK, sure
   reply_by: them
@@ -1325,7 +1325,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {មាន: is there, កូន: the baby, ទេ: "?"}
+  gloss: {មាន: is there, កូន: the baby, ទេ: "(yes or no?)"}
   note: "{បំបៅ} is mostly nursing, but it works for a bottle too. Nursing in public is normal here."
   scene: You're at a clinic with a crying newborn, and you'd like a quiet corner for the next twenty minutes.
   chunks: "មាន កន្លែង | បំបៅ កូន ទេ?"
@@ -1351,7 +1351,7 @@
   band: 2
   since: 2026-12
   lv: m
-  gloss: {វា: he / she, ទេ: "?"}
+  gloss: {វា: he / she, ទេ: "(yes or no?)"}
   note: "{វា} is fine for your own child, but not for someone else's."
   reply: អត់ ទេ | No
   reply_by: them
@@ -1703,7 +1703,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {មាន: is there, ពេទ្យ: doctor, មើល: (who) sees, ក្មេង: children, ទេ: "?"}
+  gloss: {មាន: is there, ពេទ្យ: doctor, មើល: (who) sees, ក្មេង: children, ទេ: "(yes or no?)"}
   note: "{ពេទ្យ មើល ក្មេង} is a doctor who sees kids. {ពេទ្យ កុមារ} usually sounds like the children's hospital."
   scene: Your baby is burning hot at two in the morning. You call a clinic, so that you don't drive there for nothing.
   chunks: "ឥឡូវ មាន ពេទ្យ | មើល ក្មេង ទេ?"
@@ -1716,7 +1716,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ជួយ: help, មើល: watch, កូន: he / she (the child), ម៉ោង: hour, ទៀត: more, បាន: can, ទេ: "?"}
+  gloss: {ជួយ: help, មើល: watch, កូន: he / she (the child), ម៉ោង: hour, ទៀត: more, បាន: can, ទេ: "(yes or no?)"}
   note: Offer to pay for the extra hour. She may not bring it up herself.
   scene: You call the nanny from the hallway at five. She usually leaves at half past, and your meeting is still going.
   woman: same
@@ -2152,7 +2152,7 @@
   band: 3
   since: 2026-12
   spk: m
-  gloss: {ខ្ញុំ: I, សុំ: (may I), លេង: play, ផ្ទះ: (at the) house, មិត្តភក្តិ: "friend's", បាន: can, ទេ: "?"}
+  gloss: {ខ្ញុំ: I, សុំ: (may I), លេង: play, ផ្ទះ: (at the) house, មិត្តភក្តិ: "friend's", បាន: can, ទេ: "(yes or no?)"}
   reply: បាន | OK, sure
   reply_card: false
   find: "go over, visit a friend, playdate"
@@ -2165,7 +2165,7 @@
   dir: LS
   band: 3
   since: 2026-12
-  gloss: {ឲ្យ: let, កូន: child, បង: your (bong), លេង: play, ផ្ទះ: house, ខ្ញុំ: my, បាន: can, ទេ: "?"}
+  gloss: {ឲ្យ: let, កូន: child, បង: your (bong), លេង: play, ផ្ទះ: house, ខ្ញុំ: my, បាន: can, ទេ: "(yes or no?)"}
   reply: បាន | OK, sure
   reply_card: false
   scene: The two girls don't want to let go of each other's hands at the gate. You turn to the other girl's father.
@@ -2221,7 +2221,7 @@
   dir: LS
   band: 3
   since: 2026-12
-  gloss: {នេះ: this, មាន: is there, ទេ: "?"}
+  gloss: {នេះ: this, មាន: is there, ទេ: "(yes or no?)"}
   note: Most public schools are half a day. {រៀនគួរ} is the paid class after it, and many kids go.
   scene: Lunch is over. Some afternoons your son goes back for the paid lesson, never on the days you think.
   chunks: "ថ្ងៃ នេះ | មាន រៀនគួរ ទេ?"
@@ -2429,7 +2429,7 @@
   dir: L
   band: 4
   since: 2026-12
-  gloss: {នេះ: this, សុំ: (may I), "[ប៉ា|ម៉ាក់]": "you ([dad|mom])", បាន: can, ទេ: "?"}
+  gloss: {នេះ: this, សុំ: (may I), "[ប៉ា|ម៉ាក់]": "you ([dad|mom])", បាន: can, ទេ: "(yes or no?)"}
   reply: បាន | OK, sure
   reply_card: false
   note: "The reason may be {យល់សប្តិ អាក្រក់}, a bad dream."
@@ -2545,7 +2545,7 @@
   band: 4
   since: 2026-12
   spk: m
-  gloss: {កូន: child, បង្កើត: your own, ហ្អេ: "?"}
+  gloss: {កូន: child, បង្កើត: your own, ហ្អេ: "right?"}
   note: "Asked without meaning any harm. {កូន បង្កើត} is a child you had yourself."
   reply: កូន ខ្ញុំ | He's my child
   find: "biological, adopted, stepchild, real child"
@@ -2671,7 +2671,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {ថ្នាំ: medicine, ក្តៅ: hot, ខ្លួន: body, ក្មេង: child, ទេ: "?"}
+  gloss: {ថ្នាំ: medicine, ក្តៅ: hot, ខ្លួន: body, ក្មេង: child, ទេ: "(yes or no?)"}
   scene: You're at the pharmacy, and your daughter's forehead is burning. Everything on the counter looks made for grown-ups.
   chunks: "មាន ថ្នាំ ក្តៅ ខ្លួន | សម្រាប់ ក្មេង ទេ?"
   find: "paracetamol, syrup, temperature, pharmacy, baby medicine"

@@ -128,7 +128,7 @@
   dir: LS
   band: 1
   since: 2026-12
-  gloss: {ធ្វើ: do, បាន: can, ទេ: "?"}
+  gloss: {ធ្វើ: do, បាន: can, ទេ: "(yes or no?)"}
   reply: បាន | OK, sure
   reply_card: false
   find: "are you able to, is it possible"
@@ -371,7 +371,7 @@
   dir: LS
   band: 2
   since: 2026-12
-  gloss: {នេះ: this, ធ្វើ: do, រួច: (can) finish, ទេ: "?"}
+  gloss: {នេះ: this, ធ្វើ: do, រួច: (can) finish, ទេ: "(yes or no?)"}
   reply: ប្រហែល ស្អែក | Maybe tomorrow
   chunks: "ថ្ងៃ នេះ | ធ្វើ រួច ទេ?"
   find: "get it done, deadline, urgent"
@@ -472,7 +472,7 @@
   band: 1
   since: 2026-12
   spk: m
-  gloss: {ខ្ញុំ: "I", កុម្ម៉ង់: order, យក: take (one), ដែរ: too, ទេ: "?"}
+  gloss: {ខ្ញុំ: "I", កុម្ម៉ង់: order, យក: take (one), ដែរ: too, ទេ: "(yes or no?)"}
   reply: យក មួយ | I'll take one
 
 - id: can-i-have-tomorrow-off-q
@@ -482,7 +482,7 @@
   dir: LS
   band: 1
   since: 2026-12
-  gloss: {សុំ: ask for, ច្បាប់: time off, បាន: can, ទេ: "?"}
+  gloss: {សុំ: ask for, ច្បាប់: time off, បាន: can, ទេ: "(yes or no?)"}
   note: "{សុំ ច្បាប់} is asking to be excused, from work or from school. {ច្បាប់} by itself is also \"law\"."
   reply: បាន | OK, sure
   scene: Your best friend's plane lands in the morning, and it's a workday. Your boss is at her desk.
@@ -512,7 +512,7 @@
   dir: LS
   band: 1
   since: 2026-12
-  gloss: {នេះ: this, សុំ: ask to, ចេញ: go out, មុន: before (the others), បាន: can, ទេ: "?"}
+  gloss: {នេះ: this, សុំ: ask to, ចេញ: go out, មុន: before (the others), បាន: can, ទេ: "(yes or no?)"}
   note: "{ចេញ មុន} is \"go out before\": before the others, before the end."
   reply: បាន | OK, sure
   reply_card: false
@@ -557,7 +557,7 @@
   dir: LS
   band: 2
   since: 2026-12
-  gloss: {នេះ: this, ខ្ចប់: pack, បាយ: a meal, មក: (along), ទេ: "?"}
+  gloss: {នេះ: this, ខ្ចប់: pack, បាយ: a meal, មក: (along), ទេ: "(yes or no?)"}
   note: "{ខ្ចប់} is to pack or wrap up food, at home or at a food stall."
   scene: You're ordering noodles for the whole office. One colleague usually has rice from home, so you check first.
   chunks: "ថ្ងៃ នេះ | ខ្ចប់ បាយ មក ទេ?"
@@ -570,7 +570,7 @@
   dir: LS
   band: 2
   since: 2026-12
-  gloss: {បាយ: a meal, ផ្ញើ: send (an order), អី: anything, ទេ: "?"}
+  gloss: {បាយ: a meal, ផ្ញើ: send (an order), អី: anything, ទេ: "(yes or no?)"}
   note: "{ផ្ញើ} is also \"send\": here you send your order along with whoever is going."
   scene: You're heading out to the rice place at noon, and your colleague is stuck at her desk with a deadline.
   chunks: "ខ្ញុំ ទៅ ទិញ បាយ, | ផ្ញើ ទិញ អី ទេ?"
@@ -643,7 +643,7 @@
   dir: LS
   band: 3
   since: 2026-12
-  gloss: {អាទិត្យ: Sunday, ធ្វើ: do, បាន: can, ទេ: "?"}
+  gloss: {អាទិត្យ: Sunday, ធ្វើ: do, បាន: can, ទេ: "(yes or no?)"}
   note: Sunday is often the only day off people get. By law, working on the weekly day off pays double.
   scene: A group of thirty has just booked your restaurant for the weekend, on your waiter's only day off.
   chunks: "ថ្ងៃ អាទិត្យ | មក ធ្វើ ការ | បាន ទេ?"
@@ -657,7 +657,7 @@
   band: 2
   since: 2026-12
   lv: m
-  gloss: {នេះ: this, ធ្វើ: do, ថែម: extra, ម៉ោង: hours, បាន: can, ទេ: "?"}
+  gloss: {នេះ: this, ធ្វើ: do, ថែម: extra, ម៉ោង: hours, បាន: can, ទេ: "(yes or no?)"}
   note: "{ថែម ម៉ោង} is \"add hours\". Say what you'll pay for them in the same breath."
   scene: It's five, the restaurant is full, and your waitress is reaching for her bag.
   chunks: "យប់ នេះ | ធ្វើ ថែម ម៉ោង | បាន ទេ?"
@@ -728,7 +728,7 @@
   band: 3
   since: 2026-12
   spk: m
-  gloss: {សុំ: ask to, បើក: get paid, មុន: early, បាន: can, ទេ: "?"}
+  gloss: {សុំ: ask to, បើក: get paid, មុន: early, បាន: can, ទេ: "(yes or no?)"}
   note: It's a common question, usually about a hospital bill, a wedding or a loan.
   find: "advance, salary advance, loan"
 
@@ -740,7 +740,7 @@
   dir: L
   band: 3
   since: 2026-12
-  gloss: {បង: you (bong), ការងារ: work, ឲ្យ: for, ខ្ញុំ: me, ធ្វើ: to do, ទេ: "?"}
+  gloss: {បង: you (bong), ការងារ: work, ឲ្យ: for, ខ្ញុំ: me, ធ្វើ: to do, ទេ: "(yes or no?)"}
   note: "If you're a lot older than they are, you'll hear {ពូ} or {មីង} instead of {បង}."
   find: "looking for a job, are you hiring, need a job"
 
@@ -769,7 +769,7 @@
   band: 3
   since: 2026-12
   lv: m
-  gloss: {ធ្វើ: do, មុន: before, ទេ: "?"}
+  gloss: {ធ្វើ: do, មុន: before, ទេ: "(yes or no?)"}
   scene: A young man wants to work at your coffee bar. You point at the espresso machine.
   chunks: "ធ្លាប់ ធ្វើ | ពី មុន ទេ?"
   find: "experience, do you have experience"
@@ -797,7 +797,7 @@
   band: 3
   since: 2026-12
   after: lets-eat-together-all-of-us
-  gloss: {នេះ: this, ជុំ: gathered, គ្នា: together, ដែរ: too, ទេ: "?"}
+  gloss: {នេះ: this, ជុំ: gathered, គ្នា: together, ដែរ: too, ទេ: "(yes or no?)"}
   scene: Your whole team is going out for barbecue after work, and nobody has told the new driver.
   chunks: "យប់ នេះ | ញ៉ាំ ជុំ គ្នា, | ទៅ ដែរ ទេ?"
   find: "team dinner, staff dinner, office party, join us"
@@ -1345,7 +1345,7 @@
   band: 2
   spk: f
   since: 2026-12
-  gloss: {បង: you (bong), ជា: are, ហ្អេ: "?"}
+  gloss: {បង: you (bong), ជា: are, ហ្អេ: "right?"}
   reply: ខ្ញុំ ជា ម្ចាស់ ហាង | I'm the owner of the shop
   find: "boss, manager, is this your shop"
 
@@ -1563,7 +1563,7 @@
   dir: LS
   band: 3
   since: 2026-12
-  gloss: {មាន: there is, ប្រាក់: money, ឧបត្ថម្ភ: support, ទេ: "?"}
+  gloss: {មាន: there is, ប្រាក់: money, ឧបត្ថម្ភ: support, ទេ: "(yes or no?)"}
   note: "{ប្រាក់ ឧបត្ថម្ភ} is any money that helps you with your costs, so it can also be an allowance."
   scene: You're going to Ratanakiri with the team for three days, and you wonder who pays for your meals.
   chunks: "មាន ប្រាក់ | ឧបត្ថម្ភ ទេ?"
@@ -1589,7 +1589,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {អី: any, ទេ: "?"}
+  gloss: {អី: any, ទេ: "(yes or no?)"}
   note: Silence doesn't mean everything was clear. People often ask afterwards, one by one.
   scene: You've finished explaining, and thirty people are looking at you in silence.
   chunks: "មាន សំណួរ | អី ទេ?"
@@ -1619,7 +1619,7 @@
   since: 2026-12
   topic: everyone
   note: The Monday question here. Even "I stayed home and slept" is a perfectly good answer.
-  gloss: {អាទិត្យ: Sunday, បាន: did, ណា: anywhere, ទេ: "?"}
+  gloss: {អាទិត្យ: Sunday, បាន: did, ណា: anywhere, ទេ: "(yes or no?)"}
   scene: It's Monday morning, and you and a colleague are both waiting for the coffee to drip.
   chunks: "សៅរ៍ អាទិត្យ | បាន ទៅ ណា ទេ?"
   find: "saturday, sunday, how was your weekend, small talk"
@@ -1646,7 +1646,7 @@
   band: 2
   since: 2026-12
   note: "To someone older, start with {បង}: {បង ទំនេរ បន្តិច ទេ}?"
-  gloss: {ទំនេរ: free, ទេ: "?"}
+  gloss: {ទំនេរ: free, ទេ: "(yes or no?)"}
   reply: ចាំ បន្តិច | Wait a moment
   reply_card: false
   scene: The colleague next to you has just put down her phone, and you're stuck on a letter in Khmer.
@@ -1845,7 +1845,7 @@
   dir: LS
   band: 2
   since: 2026-12
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   scene: A colleague wants his money back for the workshop lunches, and you keep the accounts.
   chunks: "មាន | បង្កាន់ដៃ ទេ?"
   woman: same
@@ -1982,7 +1982,7 @@
   dir: LS
   band: 3
   since: 2026-12
-  gloss: {អី: "any", ទេ: "?"}
+  gloss: {អី: "any", ទេ: "(yes or no?)"}
   scene: "You've shown your team the new plan. Nobody says a word, but two of them are making faces."
   find: "opinion, idea, comment, feedback, thoughts"
 
@@ -2020,7 +2020,7 @@
   lv: m
   since: 2026-12
   after: work-i-havent-finished-it-yet
-  gloss: {សុំ: ask for, ទៀត: more, បាន: can, ទេ: "?"}
+  gloss: {សុំ: ask for, ទៀត: more, បាន: can, ទេ: "(yes or no?)"}
   reply: បាន | OK, sure
   reply_card: false
   scene: The report is due tonight, and what you've written so far isn't good enough.
@@ -2547,7 +2547,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {បង: you (bong), បាន: did, កក់: book, ទុក: (ahead), ទេ: "?"}
+  gloss: {បង: you (bong), បាន: did, កក់: book, ទុក: (ahead), ទេ: "(yes or no?)"}
   reply: ខ្ញុំ កក់ បន្ទប់ ហើយ | I already booked a room
   reply_by: them
   scene: Two people with suitcases walk into your guesthouse. You have the list of tonight's names in front of you.
@@ -2754,7 +2754,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {បាន: can, ទេ: "?"}
+  gloss: {បាន: can, ទេ: "(yes or no?)"}
   scene: You always unlock the café at six. But you're leaving for Phnom Penh at five, so you turn to your barista.
   chunks: "ព្រឹក ស្អែក | មក បើក ហាង | បាន ទេ?"
   find: "open up, early shift, unlock, keys, cafe"
@@ -2891,7 +2891,7 @@
   dir: S
   band: 4
   since: 2026-12
-  gloss: {អាទិត្យ: week, ចុះ: lower, ថ្លៃ: price, បាន: can, ទេ: "?"}
+  gloss: {អាទិត្យ: week, ចុះ: lower, ថ្លៃ: price, បាន: can, ទេ: "(yes or no?)"}
   scene: The egg seller wants a bit too much for a tray. Your café goes through ten between one Monday and the next.
   also: [bit-cheaper]
   chunks: "បើ ខ្ញុំ ទិញ | រាល់ អាទិត្យ, | ចុះ ថ្លៃ បាន ទេ?"
@@ -3004,7 +3004,7 @@
   band: 3
   since: 2026-12
   after: id-like-to-quit-my-job
-  gloss: {ធ្វើ: work, ដល់: until, សិន: (for now), បាន: can, ទេ: "?"}
+  gloss: {ធ្វើ: work, ដល់: until, សិន: (for now), បាន: can, ទេ: "(yes or no?)"}
   scene: Your best waiter has found another job and wants to stop on Friday. You'll need at least two weeks to find somebody.
   chunks: "ធ្វើ ដល់ ចុង ខែ | សិន បាន ទេ?"
   find: "stay longer, notice, resign, leaving, replacement"

@@ -8,12 +8,12 @@ import { useT } from '../../lib/i18n'
 import { cardSounds, saveSoundsForTomorrow } from '../../lib/nextSounds'
 import { buildQueue, useStudyData, type StudyMode } from '../../lib/scheduler'
 import { useStore } from '../../lib/store'
+import { cardWords } from '../word/cardWords'
 import {
   addStep,
   advance,
   answerTime,
   checkShown,
-  dropStep,
   endLook,
   leaveSession,
   metToday,
@@ -23,6 +23,7 @@ import {
   resumeClock,
   showNext,
   studySession,
+  undoAnswer,
   undoLook,
   type SessionStep,
 } from '../../lib/studySession'
@@ -78,19 +79,22 @@ export function useStudySession(mode: StudyMode, { paused = false } = {}) {
     if (data && !paused && !busy.current) checkShown(data.states, data.deck.learner)
   }, [shown, data, clock, paused])
 
-  // Warm the cache for the next few cards' audio.
+  // Save what the card on screen can play, then the next few: the first of a session has nobody before it to do that.
   useEffect(() => {
     if (!data || !queue || !shown) return
     const met = metToday()
-    const files = queue.cards
+    const cards = [
+      shown.state,
       // One he met a moment ago has just played.
-      .filter((c) => c.card.id !== shown.state.card.id && !met.has(c.card.noteId))
-      .slice(0, PREFETCH_AHEAD)
-      .flatMap((c) => {
-        const note = getNote(data.deck, c.card.noteId)
-        return note ? cardSounds(data.deck, note, c.card.kind) : []
+      ...queue.cards.filter((c) => c.card.id !== shown.state.card.id && !met.has(c.card.noteId)).slice(0, PREFETCH_AHEAD),
+    ]
+    const all = (of: typeof cardSounds | typeof cardWords) =>
+      cards.flatMap(({ card }) => {
+        const note = getNote(data.deck, card.noteId)
+        return note ? of(data.deck, note, card.kind) : []
       })
-    prefetch(files)
+    // The phrases of all of them before any single word.
+    prefetch([...all(cardSounds), ...all(cardWords)])
   }, [shown, data, queue])
 
   // Done (the end screen is up): tomorrow's sounds, while there's a connection.
@@ -135,9 +139,8 @@ export function useStudySession(mode: StudyMode, { paused = false } = {}) {
     busy.current = true
     try {
       if (!(await undoEvent(last.eventId))) return setToast(t.alreadySynced)
-      dropStep()
       setToast(null)
-      advance(last.cardId)
+      undoAnswer()
     } finally {
       busy.current = false
     }

@@ -8,7 +8,7 @@
       spk: f
       km: ម៉ាស្សា ទេ បង?
       en: Massage?
-      gloss: {ទេ: "?", បង: you}
+      gloss: {ទេ: "(yes or no?)", បង: you}
     - who: you
       spk: m
       km: មួយ ម៉ោង ប៉ុន្មាន?
@@ -28,7 +28,7 @@
       spk: f
       km: ដាក់ ប្រេង ទេ?
       en: Do you want oil?
-      gloss: {ដាក់: put on, ទេ: "?"}
+      gloss: {ដាក់: put on, ទេ: "(yes or no?)"}
   gist: An hour was five dollars for feet and eight for body, you took the body massage, and then they asked if you want oil.
 
 - id: dlg-massage-tight
@@ -41,7 +41,7 @@
       spk: f
       km: ខ្លាំង ពេក ទេ បង?
       en: Is it too hard?
-      gloss: {ខ្លាំង: hard, ទេ: "?", បង: you}
+      gloss: {ខ្លាំង: hard, ទេ: "(yes or no?)", បង: you}
     - who: you
       spk: m
       km: អត់ ទេ, ខ្លាំង បន្តិច ទៀត
@@ -75,7 +75,7 @@
       spk: f
       km: ម៉ាស្សា ស្រួល ទេ បង?
       en: Did the massage feel good?
-      gloss: {ស្រួល: feels good, ទេ: "?", បង: you}
+      gloss: {ស្រួល: feels good, ទេ: "(yes or no?)", បង: you}
     - who: you
       spk: m
       km: ស្រួល ណាស់, ជិត ដេក លក់ ហើយ

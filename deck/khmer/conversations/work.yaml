@@ -82,7 +82,7 @@
       spk: f|m
       km: បង, ស្អែក សុំ ច្បាប់ បាន ទេ?
       en: Can I have tomorrow off?
-      gloss: {បង: "(to you, politely)", សុំ: ask for, ច្បាប់: time off, បាន: can, ទេ: "?"}
+      gloss: {បង: "(to you, politely)", សុំ: ask for, ច្បាប់: time off, បាន: can, ទេ: "(yes or no?)"}
     - who: you
       spk: m
       km: មាន រឿង អី?
@@ -125,7 +125,7 @@
       spk: f|m
       km: អញ្ចេះ ហ្អេ?
       en: Like this?
-      gloss: {ហ្អេ: "?"}
+      gloss: {ហ្អេ: "right?"}
     - who: you
       spk: m
       km: មិន មែន ចឹង ទេ, អញ្ចេះ វិញ!
@@ -181,7 +181,7 @@
       en: Thanks! I'll pay you back on payday!
       gloss: {ចាំ: wait till, បើក: get paid, ខែ: monthly}
   note: Most of a salary has a place to go before it arrives, often to the parents in the village.
-  gist: Your colleague got paid but sent it all to Mom, so you're paying today, and you'll get it back on the next payday.
+  gist: Your colleague got paid but sent it all home to [her|his] mom, so you're paying today, and you'll get it back on the next payday.
   find: "salary, wages, lunch"
 
 - id: dlg-work-unhappy-customer
@@ -314,7 +314,7 @@
       spk: m
       km: ទើបតែ ក្រោក មែន ទេ?
       en: You just got up, didn't you?
-      gloss: {ទើបតែ: just, ក្រោក: get up, មែន: right, ទេ: "?"}
+      gloss: {ទើបតែ: just, ក្រោក: get up, មែន: right, ទេ: "(yes or no?)"}
     - who: you
       spk: m
       km: តោះ ទៅ ញ៉ាំ កាហ្វេ
@@ -352,7 +352,7 @@
       spk: f|m
       km: ឃើញ ទេ? ខឹង មក ពី ឃ្លាន! តោះ ទៅ ញ៉ាំ បាយ!
       en: See? You were angry because you were hungry! Let's go eat!
-      gloss: {ទេ: "?", មក: "(comes)", ពី: from, ទៅ: go, បាយ: a meal}
+      gloss: {ទេ: "(yes or no?)", មក: "(comes)", ពី: from, ទៅ: go, បាយ: a meal}
   note: "{ខឹង} is angry, {ឃ្លាន} is hungry. Some days the second explains the first."
   gist: You said sorry for getting too angry, and your colleague said you were just hungry and is taking you to eat.
   find: "apologize, sorry, shouted, angry at work, lunch together"
@@ -383,7 +383,7 @@
       spk: m
       km: ទៅ ស៊ី ការ ដែរ ហ្អេ?
       en: You're going to the wedding too?
-      gloss: {ទៅ: go, ស៊ី: eat, ការ: wedding, ដែរ: too, ហ្អេ: "?"}
+      gloss: {ទៅ: go, ស៊ី: eat, ការ: wedding, ដែរ: too, ហ្អេ: "right?"}
       cue: Can it be the same wedding? Ask him.
     - who: young colleague
       spk: m
@@ -472,7 +472,7 @@
       spk: f|m
       km: មាន អី ចង់ សួរ ទេ?
       en: Is there anything you want to ask?
-      gloss: {មាន: there is, អី: anything, ចង់: want to, ទេ: "?"}
+      gloss: {មាន: there is, អី: anything, ចង់: want to, ទេ: "(yes or no?)"}
     - who: you
       spk: m
       km: ប្រជុំ លើក ក្រោយ ពេល ណា?

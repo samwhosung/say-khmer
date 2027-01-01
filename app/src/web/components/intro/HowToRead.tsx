@@ -25,11 +25,11 @@ export function useNewToSpelling(): boolean {
   }, [events])
 }
 
-/** A row of the box under a phrase that opens the guide at its spelling. The screen it's on has to have an IntroSheet. */
+/** A row of the box under a phrase that opens the guide's page about it, and from there only leads back here. The screen it's on has to have an IntroSheet. */
 export function HowToRead() {
   const { howToRead } = useT('stumbles')
   return (
-    <button type="button" onClick={() => openIntro(SPELLING_PANEL)} className={BOX_ROW}>
+    <button type="button" onClick={() => openIntro(SPELLING_PANEL, { alone: true })} className={BOX_ROW}>
       <BoxRowText>{howToRead}</BoxRowText>
     </button>
   )

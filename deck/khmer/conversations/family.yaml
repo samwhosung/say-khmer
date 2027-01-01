@@ -42,7 +42,7 @@
       spk: m
       km: ក្មួយ ផឹក ស្រាស បាន អត់?
       en: Can you drink rice wine?
-      gloss: {ក្មួយ: "you ([nephew|niece])", បាន: can, អត់: "?"}
+      gloss: {ក្មួយ: "you ([nephew|niece])", បាន: can, អត់: "(or not?)"}
     - who: you
       spk: m
       km: បាន បន្តិច ពូ
@@ -129,7 +129,7 @@
       en: "[Her|His] mom wants grandkids already, you know."
       gloss: {វា: "[her|his]", បាន: have, ណា: you know}
   note: Older relatives call [her|him] {វា} (it). From them it's family-casual, from you it would be rude.
-  gist: "[Her|His] aunt asked when you two are getting married, you said you'll see, and your [girlfriend's|boyfriend's] mom already wants grandkids."
+  gist: "Your [girlfriend's|boyfriend's] aunt asked when you two are getting married, you didn't really answer, and she said [her|his] mom already wants grandkids."
 
 - id: dlg-family-stay-over
   title: Sleep here tonight

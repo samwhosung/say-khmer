@@ -18,6 +18,10 @@ test('“How to read the spelling” under the first new phrases opens the guide
   const guide = page.getByRole('dialog', { name: 'How this works' })
   await expect(guide.getByRole('heading', { name: 'Reading the spelling' })).toBeVisible()
   await expect(guide.getByRole('link', { name: 'Practice the hard ones' })).toBeVisible()
+  // Only that page of it: the way on from here is back to the phrase.
+  await expect(guide.getByRole('button', { name: /^(Next|Skip|Step)/ })).toHaveCount(0)
+  await expect(guide.getByRole('button', { name: 'Got it', exact: true })).toBeVisible()
+  for (const letters of ['aw', 'ei', 'uo']) await expect(guide.getByRole('button', { name: new RegExp(`^${letters}: `) })).toHaveCount(1)
   // The session's keys are the guide's meanwhile, and he's back at the same phrase.
   await page.keyboard.press('Space')
   await page.keyboard.press('Escape')

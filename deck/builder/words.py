@@ -61,6 +61,8 @@ def read_gloss(E, where, raw, toks):
         for g in each:
             if not isinstance(g, str):
                 E.err(where, f"gloss for {k} parsed as {type(g).__name__} {g!r}; quote it")
+            elif not re.search(r"\w", g):
+                E.err(where, f"gloss for {k} says nothing: {g!r} (a bare \"?\" looks as if the meaning is missing; write \"(yes or no?)\")")
         n = sum(w == norm(k) for w, _ in toks)
         if not n:
             E.err(where, f"gloss override for {k} which isn't in km")

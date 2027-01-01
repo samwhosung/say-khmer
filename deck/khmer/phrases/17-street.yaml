@@ -64,7 +64,7 @@
   spk: f
   reply: អរគុណ | Thank you
   reply_card: false
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   find: "leftovers, cooked too much"
 
 - id: borrow-moto-q
@@ -74,7 +74,7 @@
   dir: LS
   band: 3
   lv: m
-  gloss: {ខ្ចី: borrow, ទេ: "?", បាន: can}
+  gloss: {ខ្ចី: borrow, ទេ: "(yes or no?)", បាន: can}
   scene: Your bike won't start, and your neighbor's is parked right beside it.
   chunks: "ខ្ចី ម៉ូតូ | បាន ទេ?"
   find: "scooter, motorbike, motorcycle, bike"
@@ -96,7 +96,7 @@
   reply: អត់ ខាំ ទេ | It doesn't bite
   reply_by: them
   note: Whatever the answer, let the owner go in ahead of you. Guard dogs here mean business.
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   scene: A big dog stands growling at the gate of the house you're visiting.
 
 - id: fierce-dog
@@ -241,7 +241,7 @@
   ctx: 📄 anyone, holding English paperwork
   dir: L
   band: 4
-  gloss: {អា: (this) one, ទេ: "?", បាន: can, ឲ្យ: for}
+  gloss: {អា: (this) one, ទេ: "(yes or no?)", បាន: can, ឲ្យ: for}
   find: "what does this say, what does it say, document"
 
 - id: neighbour
@@ -269,7 +269,7 @@
   dir: L
   band: 5
   reply: សុំ ទោស, អត់ មាន ទេ | Sorry, I don't have any
-  gloss: {ខ្ចី: borrow, ទេ: "?", បាន: can}
+  gloss: {ខ្ចី: borrow, ទេ: "(yes or no?)", បាន: can}
   find: "loan"
 
 - id: careful-that-guy
@@ -365,7 +365,7 @@
   dir: LS
   band: 2
   since: 2026-12
-  gloss: {នេះ: this, ណា: anywhere, ទេ: "?"}
+  gloss: {នេះ: this, ណា: anywhere, ទេ: "(yes or no?)"}
   reply: អត់ ទៅ ណា ទេ | I'm not going anywhere
   scene: It's almost noon, and your neighbor, who is usually off early, is still in his hammock.
   chunks: ថ្ងៃ នេះ | អត់ ទៅ ណា ទេ?
@@ -479,7 +479,7 @@
   band: 2
   since: 2026-12
   lv: m
-  gloss: {ឲ្យ: (to have), ខ្ញុំ: me, ទេ: "?"}
+  gloss: {ឲ្យ: (to have), ខ្ញុំ: me, ទេ: "(yes or no?)"}
   note: "To someone older, add the word for them at the end, like {ពូ} or {មីង}."
   scene: Your friend is moving into a third-floor room and carrying the boxes up one at a time.
   also: [anything-i-can-help-q]
@@ -628,7 +628,7 @@
   band: 3
   since: 2026-12
   after: want-me-to-help-q
-  gloss: {ឲ្យ: (to have), ខ្ញុំ: me, ទេ: "?"}
+  gloss: {ឲ្យ: (to have), ខ្ញុំ: me, ទេ: "(yes or no?)"}
   note: When the engine starts, everyone shouts {ឆេះ ហើយ!} Anywhere else, the same words mean something is on fire.
   scene: A car is stuck in the middle of your street. The driver turns the key again, and it only clicks.
   also: [want-me-to-help-q]
@@ -780,7 +780,7 @@
   band: 3
   since: 2026-12
   woman: same
-  gloss: {ពូ: uncle (you), ហ្អេ: "?"}
+  gloss: {ពូ: uncle (you), ហ្អេ: "right?"}
   scene: You come home at dusk. An older man in uniform is setting out his chair and his thermos by the entrance.
   chunks: "យប់ នេះ | ពូ យាម ហ្អេ?"
   find: "night shift, security, working tonight, on duty"
@@ -793,7 +793,7 @@
   band: 3
   since: 2026-12
   woman: same
-  gloss: {បាន: got to, ទេ: "?", ពូ: uncle (you)}
+  gloss: {បាន: got to, ទេ: "(yes or no?)", ពូ: uncle (you)}
   reply: គេង បាន បន្តិច | I slept a little
   reply_by: them
   scene: Six in the morning. The old man who guards the building next door is folding up his cot and yawning.
@@ -809,7 +809,7 @@
   band: 3
   since: 2026-12
   spk: m
-  gloss: {នៅ: still, ទាន់: yet, ទៀត: (still), ហ្អេ: "?"}
+  gloss: {នៅ: still, ទាន់: yet, ទៀត: (still), ហ្អេ: "right?"}
   reply: ដេក អត់ លក់ | I can't sleep
   find: "not asleep yet, up late, cant sleep"
 
@@ -822,7 +822,7 @@
   since: 2026-12
   spk: f
   woman: same
-  gloss: {លក់: sell, ទេ: "?"}
+  gloss: {លក់: sell, ទេ: "(yes or no?)"}
   note: "{អេតចាយ} is everything she can sell on: cans, bottles, cardboard, the fan that died."
   reply: អត់ មាន ទេ | We don't have any
   find: "recycling, bottles, junk, trash collector"
@@ -847,7 +847,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ហើយ: now, បង: you, យក: take, ទេ: "?"}
+  gloss: {ហើយ: now, បង: you, យក: take, ទេ: "(yes or no?)"}
   scene: You're cleaning out the house. A good fan is standing by the gate, and your neighbor is looking at it.
   chunks: "ខ្ញុំ លែង ប្រើ ហើយ, | បង យក ទេ?"
   find: "give away, free, old stuff, donate, dont need it"
@@ -910,7 +910,7 @@
   band: 3
   since: 2026-12
   woman: same
-  gloss: {ស្អាត: look nice, ស៊ី: eat (casual), ការ: wedding, ហ្អេ: "?"}
+  gloss: {ស្អាត: look nice, ស៊ី: eat (casual), ការ: wedding, ហ្អេ: "right?"}
   note: Ironed clothes on a normal day are enough to get this question.
   reply: ទៅ ស៊ី ការ | I'm going to a wedding
   reply_card: false
@@ -999,7 +999,7 @@
   band: 3
   since: 2026-12
   woman: same
-  gloss: {មាន: (is there), ណា: any, ក្មេង: child, ទេ: "?"}
+  gloss: {មាន: (is there), ណា: any, ក្មេង: child, ទេ: "(yes or no?)"}
   note: Ask this before you walk a lost child anywhere. Someone on the street usually knows the family.
   scene: A little girl you've never seen is crying by herself on the sidewalk. You turn to the women at the nearest food stall.
   chunks: "មាន អ្នក ណា | ស្គាល់ ក្មេង នេះ ទេ?"
@@ -1040,7 +1040,7 @@
   since: 2026-12
   after: havent-seen-you-two-three-days
   woman: same
-  gloss: {ខាន: miss (seeing), ច្រើន: many, ហើយ: now, គាត់: he, អត់: not, អី: anything, ទេ: "?"}
+  gloss: {ខាន: miss (seeing), ច្រើន: many, ហើយ: now, គាត់: he, អត់: not, អី: anything, ទេ: "(yes or no?)"}
   note: Any old neighbor can be {តា} or {យាយ}, whoever's grandparent it is.
   reply: គាត់ អត់ អី ទេ | He's fine
   reply_by: them

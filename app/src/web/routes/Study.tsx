@@ -264,6 +264,7 @@ function StudyScreen({ wordOpen }: { wordOpen: boolean }) {
       <TaskHead
         task={task}
         answered={revealed}
+        heard={look && card.note.dir === 'L'}
       >
       <StudyTopBar
         counts={s.counts}

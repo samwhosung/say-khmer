@@ -46,7 +46,7 @@
       spk: m
       km: "[យាយ|តា], ខ្ញុំ រត់ ជាមួយ បាន ទេ?"
       en: "[Grandma|Grandpa], can I run with you?"
-      gloss: {ខ្ញុំ: I, ជាមួយ: with (you), បាន: can, ទេ: "?"}
+      gloss: {ខ្ញុំ: I, ជាមួយ: with (you), បាន: can, ទេ: "(yes or no?)"}
       cue: "[She|He] is stretching, all set for a run. Ask if you can come along."
     - who: "old [lady|man]"
       spk: f|m
@@ -99,7 +99,7 @@
       spk: m|f
       km: នៅ សល់ ក្រូច មួយ, យក ទេ បង?
       en: There's one orange left. Do you want it?
-      gloss: {នៅ: still, សល់: left, យក: take (it), ទេ: "?", បង: you}
+      gloss: {នៅ: still, សល់: left, យក: take (it), ទេ: "(yes or no?)", បង: you}
   note: Fruit is the last thing on the table at a wedding. After that everybody goes home, fast.
   gist: Your friend wanted to stay for the fruit, but while you were dancing, it came and everyone went home, and only one orange was left.
   find: "wedding party, going home, leaving early, fruit, dancing"
@@ -124,7 +124,7 @@
       spk: f|m
       km: នៅ ម្នាក់ឯង ហ្អេ? អត់ បាន ទេ! ទៅ ស្រុក ជាមួយ គ្នា!
       en: All alone? No way! Come to our hometown with us!
-      gloss: {នៅ: stay, ហ្អេ: "?", អត់: not, បាន: OK, ទេ: "(not)", ស្រុក: hometown, ជាមួយ: with, គ្នា: "(us)"}
+      gloss: {នៅ: stay, ហ្អេ: "right?", អត់: not, បាន: OK, ទេ: "(not)", ស្រុក: hometown, ជាមួយ: with, គ្នា: "(us)"}
     - who: you
       spk: m
       km: តែ ឡាន ពេញ ហើយ!
@@ -173,7 +173,7 @@
       en: Have you eaten yet, dear? Come and have some rice porridge first.
       gloss: {ក្មួយ: dear (niece or nephew), បាយ: rice (a meal), នៅ: "yet?", មក: come, សិន: first}
   note: Guests at a funeral are given food, often rice porridge. Sitting down and eating with the family is a kindness, and nobody expects many words.
-  gist: You told your neighbor's [daughter|son] that [her|his] mom was a very good person, and then an old [uncle|aunt] asked if you had eaten, just like she used to.
+  gist: You told your neighbor's [daughter|son] that [her|his] mom was a very good person, and then an old [uncle|aunt] asked if you had eaten, just like [her|his] mom always did.
   find: "funeral, condolences, someone died, neighbor, rice porridge"
 
 - id: dlg-free-bring-what
@@ -221,7 +221,7 @@
       spk: f|m
       km: លេង បាល់, ដូរ ទៅ ម៉ោង ប្រាំមួយ វិញ បាន ទេ?
       en: "About soccer: can we change it to six o'clock instead?"
-      gloss: {លេង: play, បាល់: soccer, ដូរ: change, ទៅ: to, ម៉ោង: o'clock, វិញ: instead, បាន: can, ទេ: "?"}
+      gloss: {លេង: play, បាល់: soccer, ដូរ: change, ទៅ: to, ម៉ោង: o'clock, វិញ: instead, បាន: can, ទេ: "(yes or no?)"}
     - who: you
       spk: m
       km: បាន, អត់ អី ទេ

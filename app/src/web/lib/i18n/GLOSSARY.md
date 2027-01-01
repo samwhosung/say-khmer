@@ -111,5 +111,6 @@ Outside React (lib code, thrown errors), use `tr('area')`. An English function w
 | microphone | មីក្រូហ្វូន (as Android and Chrome spell it) |
 | browser | Chrome ឬ Safari where it fits: few people know កម្មវិធីរុករក |
 | They answer (the other person's reply) | គេឆ្លើយថា |
+| They say (over the question a phrase answers) | គេនិយាយថា |
 | minutes a day (how much he has; decisions/0019) | រយៈពេលរៀនក្នុងមួយថ្ងៃ (នាទី) |
 | off (a choice in a row of numbers) | មិនកំណត់ (បិទ reads as "close") |

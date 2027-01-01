@@ -8,7 +8,7 @@
       spk: m
       km: មាន បន្ទប់ ទំនេរ ទេ?
       en: Do you have a free room?
-      gloss: {ទំនេរ: free (empty), ទេ: "?"}
+      gloss: {ទំនេរ: free (empty), ទេ: "(yes or no?)"}
       cue: Ask about somewhere to stay.
     - who: owner
       spk: m

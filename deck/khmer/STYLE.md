@@ -166,7 +166,7 @@ One YAML list item per card-note in `khmer/phrases/<theme>.yaml`:
 - **gloss**: a chip shows the word's lexicon gloss unless the card overrides
   it. Override when that gloss doesn't fit this card or offers two different
   meanings: បាន "can / got" → `can`; ទេ closing a negative → `(not)`, ending a
-  question → `"?"`. Harmless pairs (what / anything) can stay. A word that appears twice
+  question → `"(yes or no?)"` (a bare "?" looks as if the meaning is missing; the build refuses it). Harmless pairs (what / anything) can stay. A word that appears twice
   can get one gloss each: `{ទៅ: [go, go on]}`. `tools/setgloss.py <id> word=gloss …`
   edits them in place.
 - **note**: optional, one short sentence, only if it adds something real:
@@ -199,7 +199,7 @@ One YAML list item per card-note in `khmer/phrases/<theme>.yaml`:
 - No example sentences. A phrase card *is* the example.
 - YAML gotchas: wrap a value in double quotes if it starts with `{`, `[`, `"`
   or contains `: ` (e.g. `note: "{កន្លះ} = half."`), and quote gloss values
-  containing `?` (`gloss: {ទេ: "?"}`). Never use `yes`/`no`/`on`/`off` as an id.
+  containing `?` (`gloss: {ទេ: "(yes or no?)"}`). Never use `yes`/`no`/`on`/`off` as an id.
 
 ## Look-alikes (families.yaml)
 

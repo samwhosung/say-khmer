@@ -14,7 +14,7 @@ BLANK_CTX = {"anyone", "you",
 # A single word has no situation, so its ctx says what kind of word it is: a hint above a sound. Beside
 # what the word means it says nothing, so not on a Say front either.
 KIND_OF_WORD = {
-    "address word", "ages, prices", "at the table", "big money", "body part", "breakfast", "clinic", "colors", "cooking",
+    "what to call someone", "ages, prices", "at the table", "big money", "body part", "breakfast", "clinic", "colors", "cooking",
     "dates", "days", "drinks", "family word", "flavors", "food word", "food, drinks, weather", "fruit", "getting around",
     "home, markets", "how long", "number", "on the table", "pharmacy", "phone numbers", "phone shop", "places", "prices",
     "prices, kilos, time", "shop", "shopping", "street food", "street snack", "street stall", "telling the time", "time of day",
@@ -161,7 +161,7 @@ def check_cues(E, items, answers, leads, by_id, address_words=None, english=True
         if say and not it.get("cue") and not re.search(r"[→↔]", say):
             for problem in cue_problems(say, english):
                 E.err(where, f"the Say front shows this line (ctx, or who asked): {problem} (write a cue:)")
-        vocab = ctx_body(it["ctx"]) in ("family word", "address word")  # the word is the answer, not a way of addressing
+        vocab = ctx_body(it["ctx"]) in ("family word", "what to call someone")  # the word is the answer, not a way of addressing
         if address_words and "S" in it["dir"] and len(it["toks"]) > 1 and not vocab and not say and not answers.get(it["id"]):
             words = sorted({w for w, _ in it["toks"]} & address_words)
             if words:

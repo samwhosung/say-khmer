@@ -83,7 +83,7 @@
       spk: m
       km: អង្គុយ ចឹង បាន ទេ?
       en: Is it OK to sit like this?
-      gloss: {ចឹង: like this, បាន: OK, ទេ: "?"}
+      gloss: {ចឹង: like this, បាន: OK, ទេ: "(yes or no?)"}
       cue: You tuck both feet to one side. Check with your neighbor.
     - who: neighbor
       spk: f|m
@@ -94,7 +94,7 @@
       spk: m
       km: មាន កៅអី ទេ?
       en: Is there a chair?
-      gloss: {មាន: is there, ទេ: "?"}
+      gloss: {មាន: is there, ទេ: "(yes or no?)"}
       cue: An hour later the monks are still chanting, and you can't stay on the floor.
     - who: neighbor
       spk: f|m
@@ -114,7 +114,7 @@
       spk: f|m
       km: លេង បាល់ទះ ទេ? ខាង ហ្នឹង ខ្វះ មនុស្ស ម្នាក់ ទៀត!
       en: Do you want to play volleyball? That side is one person short!
-      gloss: {លេង: play, ទេ: "?", ហ្នឹង: that, ខ្វះ: short (missing), មនុស្ស: person, ម្នាក់: one, ទៀត: more}
+      gloss: {លេង: play, ទេ: "(yes or no?)", ហ្នឹង: that, ខ្វះ: short (missing), មនុស្ស: person, ម្នាក់: one, ទៀត: more}
     - who: you
       spk: m
       km: ខ្ញុំ អត់ ចេះ លេង ទេ
@@ -155,7 +155,7 @@
       spk: m
       km: ខ្ញុំ និយាយ ខុស ហ្អេ?
       en: Did I say it wrong?
-      gloss: {ខ្ញុំ: I, និយាយ: say, ហ្អេ: "?"}
+      gloss: {ខ្ញុំ: I, និយាយ: say, ហ្អេ: "right?"}
       cue: You try again. Your friend bites back a smile.
     - who: friend
       spk: f|m

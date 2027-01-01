@@ -11,10 +11,10 @@ import {
   changedElsewhere,
   checkShown,
   checkWaiting,
-  dropStep,
   endLook,
   leaveSession,
   looksLeft,
+  markHinted,
   metToday,
   nextStep,
   openSession,
@@ -24,6 +24,7 @@ import {
   resumeClock,
   showNext,
   studySession,
+  undoAnswer,
   undoLook,
   type Moment,
 } from '@web/lib/studySession'
@@ -103,8 +104,7 @@ function learner(deck: Deck, events: StudyEvent[] = [], mode: StudyMode = 'norma
       if (last.kind === 'look') undoLook()
       else {
         log.splice(log.findIndex((e) => e.id === last.eventId), 1)
-        dropStep()
-        advance(last.cardId)
+        undoAnswer()
       }
       pick()
     },
@@ -243,6 +243,21 @@ describe('first looks', () => {
     // The next day it may come again.
     vi.setSystemTime(NOW + DAY)
     expect(metToday().size).toBe(0)
+  })
+
+  it('Undo brings a card back with the help he had opened, and only that card', () => {
+    const l = learner(phrases(20))
+    l.open()
+    while (l.shown()!.look) l.go()
+    const asked = l.shown()!.state.card.id
+    markHinted()
+    l.go(1)
+    expect(studySession.get()!.hinted).toBe(false)
+    l.undo()
+    expect(l.shown()!.state.card.id).toBe(asked)
+    expect(studySession.get()!.hinted).toBe(true)
+    l.go(1)
+    expect(studySession.get()!.hinted).toBe(false)
   })
 
   it('Undo steps back over Next: the look again, no answer touched; then the answer before it', () => {

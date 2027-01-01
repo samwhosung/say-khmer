@@ -7,7 +7,7 @@
       spk: f
       km: យក ស្វាយ អត់ បង? ផ្អែម ណាស់
       en: Do you want some mangoes? They're really sweet.
-      gloss: {អត់: "?", បង: you, ណាស់: so}
+      gloss: {អត់: "(or not?)", បង: you, ណាស់: so}
     - who: you
       spk: m
       km: មួយ គីឡូ ប៉ុន្មាន?
@@ -21,7 +21,7 @@
       spk: m
       km: ប្រាំមួយ ពាន់ បាន អត់?
       en: Six thousand, OK?
-      gloss: {បាន: OK, អត់: "?"}
+      gloss: {បាន: OK, អត់: "(or not?)"}
     - who: vendor
       spk: f
       km: ខាត ដើម ហើយ បង! ប្រាំពីរ ពាន់ ទៅ
@@ -49,7 +49,7 @@
       spk: f
       km: លើស បន្តិច បាន ទេ?
       en: It's a little over, is that OK?
-      gloss: {លើស: over, បាន: OK, ទេ: "?"}
+      gloss: {លើស: over, បាន: OK, ទេ: "(yes or no?)"}
     - who: you
       spk: m
       km: បាន, អត់ អី ទេ
@@ -86,7 +86,7 @@
       spk: m
       km: ថ្លៃ ពេក! ថ្លៃ ខ្មែរ បាន ទេ?
       en: Too expensive! Khmer price, OK?
-      gloss: {ថ្លៃ: [expensive, price], ខ្មែរ: Khmer, បាន: OK, ទេ: "?"}
+      gloss: {ថ្លៃ: [expensive, price], ខ្មែរ: Khmer, បាន: OK, ទេ: "(yes or no?)"}
     - who: vendor
       spk: f
       km: ចេះ និយាយ ខ្មែរ ដែរ! យក បី ដុល្លារ ទៅ
@@ -142,7 +142,7 @@
       spk: m
       km: បាទ, មាន សាយ តូច ទេ?
       en: Yes. Do you have a small size?
-      gloss: {ទេ: "?"}
+      gloss: {ទេ: "(yes or no?)"}
     - who: vendor
       spk: f
       km: មាន! ពណ៌ ក្រហម ឬ ពណ៌ ខ្មៅ?

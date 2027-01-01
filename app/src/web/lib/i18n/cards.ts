@@ -28,6 +28,8 @@ const en = {
     turnShown: { verb: 'Your line', line: 'Was yours close?', back: 'Could you have kept it going?' },
     look: { verb: 'New phrase', line: 'Listen, then say it out loud', back: 'New phrase' },
   } satisfies Record<string, TaskText>,
+  /** The line of a new phrase that only others say. */
+  heard: 'Someone says this to you',
   /** The big button, where one tap shows the answer: it says what comes. */
   show: {
     listen: 'Show the meaning',
@@ -57,6 +59,7 @@ const km: typeof en = {
     turnShown: { verb: 'ឃ្លារបស់អ្នក', line: 'អ្នកនិយាយស្រដៀងទេ?', back: 'អ្នកអាចនិយាយបន្តបានទេ?' },
     look: { verb: 'ឃ្លាថ្មី', line: 'ស្តាប់ រួចនិយាយតាមឲ្យឮៗ', back: 'ឃ្លាថ្មី' },
   },
+  heard: 'គេនិយាយមកកាន់អ្នក',
   show: {
     listen: 'បង្ហាញន័យ',
     talk: 'បង្ហាញន័យ',

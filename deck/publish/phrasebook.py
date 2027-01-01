@@ -19,8 +19,8 @@ FONT = HERE.parents[1] / "app/src/web/assets/NotoSansKhmer.woff2"
 # How our spelling reads: what trips people up first. All of it: khmer/STYLE.md, "Romanization". What the app's guide has, too
 # (components/intro/spellings.ts), says the same there: tests/web/spellings.test.ts compares them.
 SPELLING = [
-    ("aa", "a long “ah”, as in “father” (na has it, too)"), ("a", "the same, short"), ("aw", "law"), ("o", "short: song"), ("oh", "oh"), ("ov", "“uh” into “oo”, no v: tov"), ("oa", "“oo-ah”"), ("ao", "cow"), ("ai", "eye"),
-    ("ae", "“eye” cut off halfway: tae"), ("e", "between “eh” and “ay”: te"), ("ei", "day"), ("i", "ee"), ("u", "oo"), ("ou", "“oh” gliding into “oo”"), ("eu", "“oo” with flat lips: teuk"),
+    ("aa", "a long “ah”, as in “father” (na has it, too)"), ("a", "the same, short"), ("aw", "as in “law”"), ("o", "short: song"), ("oh", "oh"), ("ov", "“uh” into “oo”, no v: tov"), ("oa", "“oo-ah”"), ("ao", "cow"), ("ai", "eye"),
+    ("ae", "“eye” cut off halfway: tae"), ("e", "between “eh” and “ay”: te"), ("ei", "as in “day”"), ("i", "ee"), ("u", "oo"), ("ou", "“oh” gliding into “oo”"), ("eu", "“oo” with flat lips: teuk"),
     ("uo", "“oo-uh”"), ("eua", "“euh-uh”"), ("ie, ia", "“ee-uh”"), ("ea", "“ee-ah”"), ("j", "a soft ch, no puff of air"), ("ch", "chair"),
     ("k", "close to g"), ("kh", "k with a puff"), ("ny, nh", "as in “canyon”"), ("ng", "sing, also at the start of a word"), ("’", "a tiny catch, as in “uh-oh”: s’aat"), ("-", "joins the parts of one word"),
 ]

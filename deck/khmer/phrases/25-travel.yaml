@@ -129,7 +129,7 @@
   band: 3
   since: 2026-12
   topic: travel
-  gloss: {មាន: there is, ទេ: "?"}
+  gloss: {មាន: there is, ទេ: "(yes or no?)"}
   scene: The boat to Rabbit Island is small, the waves are not, and nobody on board is wearing anything that floats.
   also: [actually-cant-swim, im-scared]
   find: "life vest, safety vest"
@@ -142,7 +142,7 @@
   band: 3
   since: 2026-12
   topic: travel
-  gloss: {ឡាន: van / bus, នេះ: this, មែន: right, ទេ: "?"}
+  gloss: {ឡាន: van / bus, នេះ: this, មែន: right, ទេ: "(yes or no?)"}
   scene: Three minibuses without a sign are idling at the station in Phnom Penh. You're off to see the pepper farms.
   chunks: "ឡាន នេះ | ទៅ កំពត | មែន ទេ?"
   find: "van, minivan, minibus"
@@ -243,7 +243,7 @@
   dir: LS
   band: 2
   topic: travel
-  gloss: {ទំនេរ: free (empty), ទេ: "?"}
+  gloss: {ទំនេរ: free (empty), ទេ: "(yes or no?)"}
   scene: You walk into a guesthouse late at night with your backpack.
   chunks: "មាន បន្ទប់ | ទំនេរ ទេ?"
   find: "hotel, hostel, vacancy, availability, available"
@@ -353,7 +353,7 @@
   dir: L
   band: 4
   spk: f
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   reply: អត់ ចាំបាច់ ទេ | No need, don't bother
   find: "housekeeping"
   topic: travel
@@ -421,7 +421,7 @@
   dir: LS
   band: 4
   since: 2026-12
-  gloss: {ផ្ទះ: house, នេះ: this, មាន: "is there", លង: haunting, ទេ: "?"}
+  gloss: {ផ្ទះ: house, នេះ: this, មាន: "is there", លង: haunting, ទេ: "(yes or no?)"}
   note: Plenty of people here take ghosts seriously. Ask a friend, not the owner.
   scene: It's midnight in an old wooden guesthouse, something upstairs just creaked, and your Khmer friend has gone very quiet.
   also: [scared-of-ghosts-q]
@@ -550,7 +550,7 @@
   dir: LS
   band: 1
   since: 2026-12
-  gloss: {ទៅ: (there), បាន: can, ទេ: "?"}
+  gloss: {ទៅ: (there), បាន: can, ទេ: "(yes or no?)"}
   reply: បាន, នៅ ជិត | Yes, it's close
   reply_by: them
   scene: The guesthouse owner shows you the temple on a map. It looks close, and you'd rather not pay for a tuk-tuk.
@@ -573,7 +573,7 @@
   dir: LS
   band: 2
   since: 2026-12
-  gloss: {នៅ: still, សល់: left, កៅអី: seats, ទេ: "?"}
+  gloss: {នៅ: still, សល់: left, កៅអី: seats, ទេ: "(yes or no?)"}
   reply: ពេញ ហើយ | It's full
   reply_by: them
   scene: You finally reach the counter at the bus office. Tomorrow is a big holiday, and half the city is in line behind you.
@@ -685,7 +685,7 @@
   dir: LS
   band: 3
   since: 2026-12
-  gloss: {នេះ: this, មែន: right, ទេ: "?"}
+  gloss: {នេះ: this, មែន: right, ទេ: "(yes or no?)"}
   note: "Ask a second person too: a question with {មែន ទេ} makes it easy to just say yes."
   reply: មែន ហើយ, ទៅ ត្រង់ | That's right, go straight
   reply_by: them
@@ -734,7 +734,7 @@
   dir: LS
   band: 2
   since: 2026-12
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   reply: ផ្លូវ ខូច | The road is bad
   reply_by: them
   scene: You're about to ride a small moto to a village your host knows well. It rained all night.
@@ -760,7 +760,7 @@
   band: 3
   since: 2026-12
   lv: m
-  gloss: {រួច: get through, ទេ: "?"}
+  gloss: {រួច: get through, ទេ: "(yes or no?)"}
   reply: ទៅ អត់ រួច ទេ | You can't get through
   reply_by: them
   scene: A truck is stuck sideways across the road, with a narrow gap beside it. You're on two wheels, and a farmer is watching.
@@ -821,7 +821,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {នៅ: at, នេះ: here, បាន: can, ទេ: "?"}
+  gloss: {នៅ: at, នេះ: here, បាន: can, ទេ: "(yes or no?)"}
   scene: The painted walls of the old temple hall are stunning. You have your phone out, and a guard is watching you.
   chunks: "ថត រូប នៅ នេះ | បាន ទេ?"
   find: "picture, pictures, photography, camera, is it ok to film"
@@ -860,7 +860,7 @@
   dir: S
   band: 1
   since: 2026-12
-  gloss: {ម្តុំ: area, នេះ: this, មាន: there is, ទេ: "?"}
+  gloss: {ម្តុំ: area, នេះ: this, មាន: there is, ទេ: "(yes or no?)"}
   note: "{ម្តុំ នេះ} is the area around here, {ជិត នេះ} is near here. Both work, for anything you're looking for."
   scene: You're stuck in a small town at dusk, with no van until morning. A shopkeeper is pulling down the shutters.
   chunks: "ម្តុំ នេះ | មាន ផ្ទះសំណាក់ ទេ?"
@@ -896,7 +896,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {ត្រូវ: have to, មុន: first, ទេ: "?"}
+  gloss: {ត្រូវ: have to, មុន: first, ទេ: "(yes or no?)"}
   scene: The owner holds out the key for your three nights. You're not sure if the money is due now or when you leave.
   chunks: "ត្រូវ បង់ លុយ | មុន ទេ?"
   find: "pay in advance, pay up front, upfront, prepay, pay now or later"
@@ -909,7 +909,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {បាន: can, ទេ: "?"}
+  gloss: {បាន: can, ទេ: "(yes or no?)"}
   note: The answer is usually yes. At many guesthouses the motos sleep in the lobby.
   scene: You're at the guesthouse desk, and the motorbike you rented is out on the street with nothing but its own little lock.
   chunks: "ចត ម៉ូតូ | ខាង ក្នុង | បាន ទេ?"
@@ -965,7 +965,7 @@
   band: 3
   since: 2026-12
   after: photos-allowed-here-q
-  gloss: {សុំ: may I, បាន: can, ទេ: "?"}
+  gloss: {សុំ: may I, បាន: can, ទេ: "(yes or no?)"}
   note: "Change {មីង} to fit the person: {បង} for someone around your age, {ពូ} for an older man, {យាយ} or {តា} for someone old."
   scene: A fruit seller a good bit older than you is laughing behind her mountain of pineapples, and the light is perfect.
   chunks: "សុំ ថត រូប មីង | បាន ទេ?"
@@ -993,7 +993,7 @@
   band: 3
   since: 2026-12
   after: take-your-photo-auntie-q
-  gloss: {មើល: see, រូប: photo, ទេ: "?"}
+  gloss: {មើល: see, រូប: photo, ទេ: "(yes or no?)"}
   note: "Showing it is good manners. To someone old, add {តា} or {យាយ} at the end."
   scene: The noodle seller posed for you with her ladle in the air, and now she's trying to peek at your phone.
   find: "picture, show the picture"
@@ -1019,7 +1019,7 @@
   dir: LS
   band: 3
   since: 2026-12
-  gloss: {ត្រូវ: have to, ចុះ: get down, ពី: from, ឡាន: bus, ទេ: "?"}
+  gloss: {ត្រូវ: have to, ចុះ: get down, ពី: from, ឡាន: bus, ទេ: "(yes or no?)"}
   scene: Your bus is standing at the border. Half of the passengers are getting up, and the other half are still asleep.
   chunks: "ត្រូវ ចុះ | ពី ឡាន ទេ?"
   find: "get out, stay on the bus, stay in my seat"
@@ -1091,7 +1091,7 @@
   band: 3
   spk: f
   reply: បាន | OK, sure
-  gloss: {ទេ: "?", បាន: can}
+  gloss: {ទេ: "(yes or no?)", បាន: can}
   chunks: "សុំ ថត រូប | ជាមួយ បាន ទេ?"
   find: "picture, selfie, pic"
 
@@ -1153,7 +1153,7 @@
   dir: LS
   band: 2
   since: 2026-12
-  gloss: {កន្លែង: place, មាន: is there, គេ: someone, ទេ: "?"}
+  gloss: {កន្លែង: place, មាន: is there, គេ: someone, ទេ: "(yes or no?)"}
   note: "[Women don't sit next to monks, so you may be asked to trade seats.|Don't sit down next to a monk: the helper will find you another seat.]"
   reply: មាន គេ អង្គុយ ហើយ | Someone's sitting here already
   scene: The bus is nearly full. There's one free spot by an older man, but his bag is on it.
@@ -1167,7 +1167,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {មុខ: front, បាន: can, ទេ: "?"}
+  gloss: {មុខ: front, បាន: can, ទេ: "(yes or no?)"}
   scene: The van is still empty. Last time you were in the back row, and your stomach remembers every curve.
   chunks: "អង្គុយ ខាង មុខ | បាន ទេ?"
   find: "front seat, passenger seat, next to the driver"
@@ -1217,7 +1217,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {មាន: (is there), ទេ: "?"}
+  gloss: {មាន: (is there), ទេ: "(yes or no?)"}
   reply: កន្លះ ម៉ោង ទៀត | In half an hour
   reply_by: them
   scene: The bus isn't slowing down, it's eleven, and you've had no breakfast.
@@ -1244,7 +1244,7 @@
   dir: LS
   band: 3
   since: 2026-12
-  gloss: {ឡាន: bus, ចាំ: wait for, យើង: us, ទេ: "?"}
+  gloss: {ឡាន: bus, ចាំ: wait for, យើង: us, ទេ: "(yes or no?)"}
   scene: Everybody has to go inside at the border, and the line is long. Your suitcase is staying behind with the driver.
   find: "leave without us, border, how long will it wait"
 
@@ -1255,7 +1255,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {មាន: (is there), លក់: sell, ទេ: "?"}
+  gloss: {មាន: (is there), លក់: sell, ទេ: "(yes or no?)"}
   scene: Your needle is almost on empty. The village shop has rice, soap and cigarettes out front, but no yellow bottles.
   find: "petrol, fuel, gasoline, gas in bottles"
   woman: same
@@ -1280,7 +1280,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {មាន: is there, ផ្លូវ: road, ទេ: "?"}
+  gloss: {មាន: is there, ផ្លូវ: road, ទេ: "(yes or no?)"}
   scene: "A man waves you back: the way ahead is under water. You still have to get to the other side."
   find: "detour, other way, way around, alternative route, road closed"
   woman: same
@@ -1306,7 +1306,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {សុំ: may I, ដេក: lie down, បន្តិច: for a bit, បាន: can, ទេ: "?"}
+  gloss: {សុំ: may I, ដេក: lie down, បន្តិច: for a bit, បាន: can, ទេ: "(yes or no?)"}
   note: "At a drink stand they're for customers: buy a coconut and it's yours."
   scene: You've finished your coconut after five hours on the moto, and nobody is using the thing between the two posts.
   chunks: "សុំ ដេក អង្រឹង | បន្តិច | បាន ទេ?"
@@ -1365,7 +1365,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {មាន: is there, ឡាន: bus, ទេ: "?"}
+  gloss: {មាន: is there, ឡាន: bus, ទេ: "(yes or no?)"}
   note: "Many night buses have beds, and some beds are doubles: ask who gets the other half."
   scene: The ride takes nine hours, and you don't want to lose a whole day on the road.
   find: "sleeper bus, overnight bus, hotel bus, bed"
@@ -1402,7 +1402,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ដូរ: change, ទៅ: to, បាន: can, ទេ: "?"}
+  gloss: {ដូរ: change, ទៅ: to, បាន: can, ទេ: "(yes or no?)"}
   scene: You're supposed to leave today, but you woke up with a fever.
   chunks: "ដូរ សំបុត្រ | ទៅ ស្អែក | បាន ទេ?"
   find: "reschedule, another day, change the date, postpone"
@@ -1463,7 +1463,7 @@
   band: 3
   since: 2026-12
   after: feel-like-vomiting
-  gloss: {ថង់: plastic bag, ទេ: "?", ចង់: about to}
+  gloss: {ថង់: plastic bag, ទេ: "(yes or no?)", ចង់: about to}
   note: Say the first half fast. The helper knows the rest.
   scene: A mountain road, the back row, one curve after another. You've gone pale and there's no time to stop.
   also: [im-carsick, feel-like-vomiting]
@@ -1477,7 +1477,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {យូរ: long, ទេ: "?"}
+  gloss: {យូរ: long, ទេ: "(yes or no?)"}
   reply: អត់ យូរ ទេ | Not long
   reply_by: them
   scene: Everyone is standing in the shade, and the driver's legs stick out from under the van.
@@ -1529,7 +1529,7 @@
   band: 3
   since: 2026-12
   after: is-the-road-good-q
-  gloss: {ផ្លូវ: road, កៅស៊ូ: rubber (asphalt), រហូត: all the way, ទេ: "?"}
+  gloss: {ផ្លូវ: road, កៅស៊ូ: rubber (asphalt), រហូត: all the way, ទេ: "(yes or no?)"}
   note: "A paved road is a \"rubber road\": {ផ្លូវ កៅស៊ូ}. The other kind is {ផ្លូវ ដី}, a dirt road."
   scene: You're about to set off, your back still sore from yesterday's potholes. The guesthouse owner knows the next stretch.
   also: [is-the-road-good-q]
@@ -1604,7 +1604,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {មាន: is there, អ្នក: person, ណា: any, ទេ: "?"}
+  gloss: {មាន: is there, អ្នក: person, ណា: any, ទេ: "(yes or no?)"}
   scene: The engine died, and there's no repair stand in this village. Six people at the shop are watching you.
   also: [where-mechanic-q, moto-broken, moto-wont-start]
   chunks: "មាន អ្នក ណា | ចេះ ជួស ម៉ូតូ ទេ?"
@@ -1632,7 +1632,7 @@
   dir: S
   band: 4
   since: 2026-12
-  gloss: {សុំ: may I, ដេក: sleep, នៅ: at, នេះ: here, បាន: can, ទេ: "?"}
+  gloss: {សុំ: may I, ដេក: sleep, នៅ: at, នេះ: here, បាន: can, ទេ: "(yes or no?)"}
   note: Your hosts may tell the village chief you're staying. That's normal, they're supposed to.
   reply: បាន! ញ៉ាំ បាយ នៅ? | Yes! Have you eaten yet?
   reply_by: them
@@ -1685,7 +1685,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {មាន: has, ទេ: "?"}
+  gloss: {មាន: has, ទេ: "(yes or no?)"}
   reply: មាន | Yes, we have it
   reply_by: them
   scene: The owner is showing you a place up in the hills. It's cold outside, and you've been dreaming of a long shower since noon.
@@ -1700,7 +1700,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {ម្តុំ: area, មាន: is there, ដើរ: (go) around, លេង: for fun, ទេ: "?"}
+  gloss: {ម្តុំ: area, មាន: is there, ដើរ: (go) around, លេង: for fun, ទេ: "(yes or no?)"}
   note: "{ដើរ លេង} is any outing for fun, even when nobody walks a step."
   scene: You have a whole free day in a small town and no plan. The owner is drinking her coffee downstairs.
   chunks: "ម្តុំ នេះ | មាន កន្លែង | ដើរ លេង ទេ?"
@@ -1740,7 +1740,7 @@
   band: 3
   since: 2026-12
   after: when-to-leave-the-room-q
-  gloss: {សុំ: may I, ចេញ: leave, យឺត: late, បាន: can, ទេ: "?"}
+  gloss: {សុំ: may I, ចេញ: leave, យឺត: late, បាន: can, ទេ: "(yes or no?)"}
   note: Say the time too. It's usually fine, but a few hours can cost extra.
   reply: បាន | OK, sure
   reply_by: them
@@ -1768,7 +1768,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ហ្នឹង: that, មាន: has, បាយ: meal, ដែរ: too, ទេ: "?"}
+  gloss: {ហ្នឹង: that, មាន: has, បាយ: meal, ដែរ: too, ទេ: "(yes or no?)"}
   scene: The owner says it's fifteen dollars a night. There's a nice smell of eggs and coffee coming from the terrace.
   chunks: "បន្ទប់ ហ្នឹង | មាន បាយ ព្រឹក | ដែរ ទេ?"
   find: "breakfast included, morning meal"
@@ -1808,7 +1808,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   scene: You're looking at a bungalow with gaps in the walls, and something is already buzzing around your ear.
   find: "mosquitoes, bugs, bed net"
 
@@ -1819,7 +1819,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {សុំ: may I, ដូរ: change, បាន: can, ទេ: "?"}
+  gloss: {សុំ: may I, ដូរ: change, បាន: can, ទេ: "(yes or no?)"}
   scene: It's eleven, and karaoke is coming through the wall behind your bed. You go down to the front desk.
   chunks: "សុំ ដូរ បន្ទប់ | បាន ទេ?"
   find: "different room, switch rooms, move, noisy"
@@ -1869,7 +1869,7 @@
   dir: S
   band: 4
   since: 2026-12
-  gloss: {ចាំបាច់: "is it necessary", មាន: to have, ទេ: "?"}
+  gloss: {ចាំបាច់: "is it necessary", មាន: to have, ទេ: "(yes or no?)"}
   note: "{អ្នកនាំផ្លូវ} is literally 'person who leads the way.' For a long walk in the big forests, take one."
   scene: The trail into the forest starts behind the ranger's hut. You'd rather walk it alone, but he's looking at your sandals.
   chunks: "ចាំបាច់ | មាន អ្នកនាំផ្លូវ ទេ?"
@@ -1897,7 +1897,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ទៅ: to, ខាង: (side), លើ: top, នៅ: still, ទៀត: more, ទេ: "?"}
+  gloss: {ទៅ: to, ខាង: (side), លើ: top, នៅ: still, ទៀត: more, ទេ: "(yes or no?)"}
   note: The answer is nearly always {ជិត ដល់ ហើយ}, almost there. It is meant to be kind, not exact.
   scene: You've been climbing for half an hour, your shirt is soaked, and a family is coming down past you.
   chunks: "ទៅ ខាង លើ | នៅ ឆ្ងាយ ទៀត ទេ?"
@@ -1960,7 +1960,7 @@
   band: 4
   since: 2026-12
   after: lets-go-see-the-cave
-  gloss: {ថ្ងៃ: day, អត់: not, រៀន: have school, ទេ: (not), ហ្អេ: "?"}
+  gloss: {ថ្ងៃ: day, អត់: not, រៀន: have school, ទេ: (not), ហ្អេ: "right?"}
   note: Many schools teach in half-day shifts, so a kid who's free at ten may have class in the afternoon.
   scene: It's ten on a Tuesday morning, and a boy of about nine is offering to be your guide.
   chunks: "ថ្ងៃ នេះ | អត់ រៀន ទេ ហ្អេ?"
@@ -2029,7 +2029,7 @@
   dir: S
   band: 4
   since: 2026-12
-  gloss: {មុខ: face, ប្រឡាក់: dirty with, អី: something, ហ្អេ: "?", ខ្ញុំ: my}
+  gloss: {មុខ: face, ប្រឡាក់: dirty with, អី: something, ហ្អេ: "right?", ខ្ញុំ: my}
   note: Say it with a smile and they'll laugh. With older people, end it with {មែន ទេ} instead.
   scene: The students at the next table have stopped eating to look at you. They seem friendly, so you make a joke of it.
   chunks: "មុខ ខ្ញុំ | ប្រឡាក់ អី ហ្អេ?"

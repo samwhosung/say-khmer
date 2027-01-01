@@ -20,7 +20,7 @@
       spk: m
       km: ចាំ យូរ ទេ?
       en: Will I have to wait long?
-      gloss: {ចាំ: wait, ទេ: "?"}
+      gloss: {ចាំ: wait, ទេ: "(yes or no?)"}
       cue: Two or three people could take five minutes or two hours. Ask.
     - who: driver
       spk: m
@@ -47,7 +47,7 @@
       spk: m
       km: ផ្លូវ នេះ ទៅ ទឹកជ្រោះ មែន ទេ?
       en: This road goes to the waterfall, right?
-      gloss: {មែន: right, ទេ: "?"}
+      gloss: {មែន: right, ទេ: "(yes or no?)"}
       cue: Make sure you're on the way to the waterfall.
     - who: villager
       spk: f
@@ -58,7 +58,7 @@
       spk: m
       km: ដើរ ទៅ បាន ទេ?
       en: Can I walk there?
-      gloss: {ទៅ: there, បាន: can, ទេ: "?"}
+      gloss: {ទៅ: there, បាន: can, ទេ: "(yes or no?)"}
       cue: So the moto stays behind. Ask about going on foot.
     - who: villager
       spk: f
@@ -69,7 +69,7 @@
       spk: m
       km: ចត ម៉ូតូ នៅ នេះ បាន ទេ?
       en: Can I park my moto here?
-      gloss: {នៅ: at, នេះ: here, បាន: can, ទេ: "?"}
+      gloss: {នៅ: at, នេះ: here, បាន: can, ទេ: "(yes or no?)"}
       cue: All right, three kilometers it is. Ask about a spot for your bike.
   note: "{នៅ ជិត} is measured by people who walk it every day."
   gist: A moto can't get through to the waterfall, so you want to park yours and walk three kilometers.
@@ -85,7 +85,7 @@
       spk: m
       km: មាន គេ នៅ ខាង លើ ទេ?
       en: Is there someone upstairs?
-      gloss: {មាន: is there, គេ: someone, នៅ: at, ខាង: "(side)", លើ: above, ទេ: "?"}
+      gloss: {មាន: is there, គេ: someone, នៅ: at, ខាង: "(side)", លើ: above, ទេ: "(yes or no?)"}
       cue: Something is moving above your ceiling. Ask if there's a person up there.
     - who: owner
       spk: m
@@ -152,7 +152,7 @@
       spk: f
       km: យក ដូង មួយ ទៀត ទេ បង?
       en: Do you want another coconut?
-      gloss: {យក: take, ទៀត: more, ទេ: "?", បង: you}
+      gloss: {យក: take, ទៀត: more, ទេ: "(yes or no?)", បង: you}
     - who: you
       spk: m
       km: អត់ ទេ, ឡាន ជិត ចេញ ហើយ!
@@ -279,7 +279,7 @@
       spk: m
       km: មាន បន្ទប់ ទំនេរ ទេ?
       en: Do you have a free room?
-      gloss: {មាន: do you have, ទំនេរ: free, ទេ: "?"}
+      gloss: {មាន: do you have, ទំនេរ: free, ទេ: "(yes or no?)"}
     - who: owner
       spk: f|m
       km: សល់ តែ មួយ ទេ, យាយ នេះ ក៏ រក បន្ទប់ ដែរ
@@ -322,7 +322,7 @@
       spk: m
       km: មាន ផ្លូវ ផ្សេង ទេ?
       en: Is there another road?
-      gloss: {មាន: is there, ផ្លូវ: road, ទេ: "?"}
+      gloss: {មាន: is there, ផ្លូវ: road, ទេ: "(yes or no?)"}
     - who: farmer
       spk: f|m
       km: មាន បង, ដល់ វត្ត បត់ ឆ្វេង, កុំ សួរ ទូរស័ព្ទ ទៀត!

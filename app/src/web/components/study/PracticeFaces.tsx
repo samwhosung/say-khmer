@@ -1,9 +1,10 @@
 // "Answer them" (decisions/0009): someone says the note to him, and he answers. The cue is the real situation, not the English
 // sentence.
-import { useEffect, useId, useState } from 'react'
+import { useContext, useEffect, useId, useMemo, useState } from 'react'
 import { Lightbulb } from 'lucide-react'
 import { noteAudio, type Note, type Reply } from '@shared/content'
 import { useAudioTrouble } from '../../lib/audio'
+import { cn } from '../../lib/cn'
 import { getNote, useDeck } from '../../lib/content'
 import { useFace } from '../../lib/course'
 import { useT } from '../../lib/i18n'
@@ -13,7 +14,7 @@ import { NoteText } from '../NoteBack'
 import { Phrase, phraseOf, replyOf } from '../Phrase'
 import { PhraseTop } from '../PhraseTop'
 import { PlayButton, SlowButton } from '../ui/PlayButton'
-import { chipsOf } from '../word/tap'
+import { chipsOf, WordPlace, type TappedWord } from '../word/tap'
 import { buildSteps, useBuildUp } from './BuildUp'
 import { CueLine } from './CardCue'
 import { FrontButton } from './FrontButton'
@@ -40,30 +41,31 @@ export function ReplyFront({ note, line, onHint }: { note: Note; line?: string; 
   useEffect(() => {
     if (silent) setSaid((s) => s ?? 'itself')
   }, [silent])
+  // Its words can be looked up here too, but not in which phrases they are: the answer is often one of them.
+  const place = useContext(WordPlace)
+  const alone = useMemo(() => place && { ...place, open: (word: TappedWord) => place.open({ ...word, alone: true }) }, [place])
   const theirs = (
-    // Its words can be looked up here too. The big buttons above it are its sound.
-    <div onClick={(e) => e.stopPropagation()}>
+    <WordPlace.Provider value={alone}>
+      {/* The big buttons above it are its sound. */}
       <Phrase of={{ ...phraseOf(note, 'reply'), audioSlow: undefined }} whose="theirs" size="md" button={false} />
-    </div>
+    </WordPlace.Provider>
   )
   return (
     // Turned sideways they stand beside each other: both have to be in sight.
-    <div className="flex w-full max-w-md flex-col gap-4 low:gap-2 low:landscape:max-w-xl low:landscape:flex-row low:landscape:justify-between">
+    <div className="flex w-full max-w-md flex-col gap-4 low:gap-2 low:landscape:w-[calc(100vw-5rem)] low:landscape:max-w-3xl low:landscape:flex-row low:landscape:justify-between">
       <div className="flex min-w-0 flex-col">
         {line && <CueLine left className="mb-2 low:text-[15px]">{line}</CueLine>}
-        <Bubble by="them" className="p-2.5 pr-4 low:p-1.5 low:pr-3">
+        {/* Only the empty space around the two bubbles shows the answer: a tap in one is for what's in it. */}
+        <Bubble by="them" onClick={(e) => e.stopPropagation()} className="p-2.5 pr-4 low:p-1.5 low:pr-3">
           <div className="flex items-center gap-3">
             <PlayButton src={voice.audio} size="lg" variant="ink" label={t.playAgain} />
             <SlowButton src={voice.slow} />
           </div>
           <SoundTrouble files={files} className="-mb-1.5 mt-2 low:mt-0" />
-          {/* Reserved height, so that words of one line each move nothing. */}
-          <div className="mt-1.5 flex min-h-13 flex-col justify-center low:mt-0.5 low:min-h-9">
-            {said === 'asked' ? (
-              <Hint className="px-1">{theirs}</Hint>
-            ) : said ? (
-              <div className="px-1">{theirs}</div>
-            ) : (
+          {/* Reserved height, and the button's width stays when its words have come: the bubble only ever grows. */}
+          <div className="mt-1.5 grid min-h-13 items-center low:mt-0.5 low:min-h-9 *:col-start-1 *:row-start-1">
+            {said === 'asked' ? <Hint className="px-1">{theirs}</Hint> : said && <div className="px-1">{theirs}</div>}
+            <div className={cn('justify-self-start', said && 'invisible')}>
               <FrontButton
                 onClick={() => {
                   setSaid('asked')
@@ -73,7 +75,7 @@ export function ReplyFront({ note, line, onHint }: { note: Note; line?: string; 
               >
                 {t.showTheirs}
               </FrontButton>
-            )}
+            </div>
           </div>
         </Bubble>
       </div>
@@ -87,7 +89,8 @@ export function ReplyFront({ note, line, onHint }: { note: Note; line?: string; 
                 setIdea(true)
                 onHint()
               }}
-              icon={<Lightbulb size={15} />}
+              // Where there's little room the words need it.
+              icon={<Lightbulb size={15} className="low:hidden" />}
             >
               {t.anIdea}
             </FrontButton>

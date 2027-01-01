@@ -126,7 +126,7 @@
       spk: f|m
       km: ស្តាប់ បាន ទេ?
       en: Can you understand me?
-      gloss: {ស្តាប់: listen, បាន: can (understand), ទេ: "?"}
+      gloss: {ស្តាប់: listen, បាន: can (understand), ទេ: "(yes or no?)"}
     - who: you
       spk: m
       km: បាន ខ្លះ, តែ [មីង|ពូ] និយាយ លឿន ពេក!
@@ -139,7 +139,7 @@
       en: Then slowly, OK? Eat… some… more!
       gloss: {ចឹង: then, ណា: "OK?", ទៀត: more, ទៅ: go on}
   note: You don't have to keep up with ten people talking at once. Sitting there, eating and laughing along counts as joining in.
-  gist: You said you were fine and just listening, but that [her aunt|his uncle] talks too fast, so [she|he] told you slowly to eat some more.
+  gist: You told [her aunt|his uncle] that [she|he] talks too fast, so [she|he] told you to eat some more, very slowly.
   find: "the only foreigner, family dinner, in-laws, left out"
 
 - id: dlg-couple-suitcase

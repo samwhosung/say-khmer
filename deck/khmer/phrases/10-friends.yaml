@@ -165,7 +165,7 @@
   dir: LS
   band: 2
   reply: ទំនេរ | Yes, I'm free
-  gloss: {នេះ: this, ទេ: "?"}
+  gloss: {នេះ: this, ទេ: "(yes or no?)"}
   chunks: "ថ្ងៃ នេះ | ទំនេរ ទេ?"
   find: "are you busy, are you available"
 
@@ -337,7 +337,7 @@
   ctx: 👥 a buddy, making plans
   dir: LS
   band: 3
-  gloss: {ទេ: "?", បាន: can}
+  gloss: {ទេ: "(yes or no?)", បាន: can}
   chunks: "នាំ មិត្តភក្តិ មក | បាន ទេ?"
   find: "plus one, invite a mate"
 
@@ -583,7 +583,7 @@
   dir: LS
   band: 5
   lv: m
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   find: "gamble, casino"
 
 - id: lost-again
@@ -778,7 +778,7 @@
   since: 2026-12
   note: "Pick a tiger, a gourd, a rooster and so on, then three dice decide. It comes out at New Year. Play for candy: for money it's against the law."
   reply: តោះ លេង | Let's play
-  gloss: {លេង: play, ទេ: "?"}
+  gloss: {លេង: play, ទេ: "(yes or no?)"}
 
 - id: hes-not-all-there
   km: វា អត់ គ្រប់ ទឹក ទេ
@@ -1072,7 +1072,7 @@
   since: 2026-12
   note: Usually it means they're about to drop in.
   reply: បាទ, នៅ ផ្ទះ | Yes, I'm at home
-  gloss: {នៅ: at, ទេ: "?"}
+  gloss: {នៅ: at, ទេ: "(yes or no?)"}
   scene: You're at the corner of your friend's street with a bag of mangoes to share. You call her first.
   woman: same
 
@@ -1321,7 +1321,7 @@
   since: 2026-12
   topic: everyone
   after: off-work-yet-q
-  gloss: {ចេញ: get out, អី: something, គ្នា: each other, ទេ: "?"}
+  gloss: {ចេញ: get out, អី: something, គ្នា: each other, ទេ: "(yes or no?)"}
   note: "Others may be invited along. That's normal here: the more, the better."
   scene: It's five to five. Your friend is closing up the phone shop, and both your stomachs are growling.
   chunks: "ចេញ ពី ធ្វើ ការ | ទៅ ញ៉ាំ អី | ជាមួយ គ្នា ទេ"
@@ -1501,7 +1501,7 @@
   since: 2026-12
   topic: everyone
   lv: m
-  gloss: {ត្រូវ: win (hit), ហ្អេ: "?"}
+  gloss: {ត្រូវ: win (hit), ហ្អេ: "right?"}
   scene: Your friend, who always borrows money by the tenth of the month, is paying for everyone's dinner tonight.
 
 - id: hooray-cheer
@@ -1538,7 +1538,7 @@
   topic: everyone
   reply: អត់ មាន ទេ | We don't have any
   reply_by: them
-  gloss: {បទ: songs, ទេ: "?"}
+  gloss: {បទ: songs, ទេ: "(yes or no?)"}
   scene: It's your turn at karaoke, and the whole songbook is in Khmer script.
   chunks: មាន បទ | អង់គ្លេស ទេ?
 
@@ -1610,7 +1610,7 @@
   dir: LS
   band: 4
   note: Ask it back, and you may get a good ghost story.
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
 
 - id: ghosts-are-scared-of-me
   km: ខ្មោច ខ្លាច ខ្ញុំ វិញ!
@@ -1636,7 +1636,7 @@
   note: Khmer boxing is on TV every weekend. Watching it with the neighbors counts as conversation.
   reply: ចូលចិត្ត ណាស់ | I like it a lot
   reply_card: false
-  gloss: {មើល: watch, ទេ: "?"}
+  gloss: {មើល: watch, ទេ: "(yes or no?)"}
   scene: The café TV shows two men in gloves and shorts, and the older man at the next table keeps glancing up at it.
   find: "kickboxing, muay thai, kun khmer"
   woman: same
@@ -1805,7 +1805,7 @@
   since: 2026-12
   note: "Any time fits in front of {បាន ទេ?}"
   reply: បាន | OK, sure
-  gloss: {ម៉ោង: "o'clock", បាន: OK, ទេ: "?"}
+  gloss: {ម៉ោង: "o'clock", បាន: OK, ទេ: "(yes or no?)"}
   scene: Your friend asks when to have dinner tomorrow. You finish at six, and it takes an hour to get there.
   chunks: "ម៉ោង ប្រាំពីរ | បាន ទេ?"
   find: "does seven work, 7 pm, what time"
@@ -1820,7 +1820,7 @@
   note: The answer is nearly always no. Take some fruit anyway.
   reply: អត់ ចាំបាច់ ទេ | No need, don't bother
   reply_by: them
-  gloss: {ត្រូវ: have to, អី: anything, ទៅ: (there), ទេ: "?"}
+  gloss: {ត្រូវ: have to, អី: anything, ទៅ: (there), ទេ: "(yes or no?)"}
   scene: A colleague invites you to dinner with the family, and you don't want to show up with empty hands.
   chunks: "ខ្ញុំ ត្រូវ | យក អី ទៅ ទេ?"
   find: "should i bring something, gift, dinner invitation"
@@ -2018,7 +2018,7 @@
   note: "To a teacher, put {សុំ} in front: it's more polite."
   reply: បាន | OK, sure
   reply_card: false
-  gloss: {ដូរ: change, បាន: can, ទេ: "?"}
+  gloss: {ដូរ: change, បាន: can, ទេ: "(yes or no?)"}
   scene: You and a friend have dinner plans for Thursday, and you've just found out you'll be out of town that night.
   find: "reschedule, postpone, move it, another day"
 
@@ -2044,7 +2044,7 @@
   dir: LS
   band: 3
   since: 2026-12
-  gloss: {ដដែល: the same (as before), ហ្អេ: "?"}
+  gloss: {ដដែល: the same (as before), ហ្អេ: "right?"}
   scene: You and a friend are having coffee again tomorrow. A week ago you both liked the café with the big tree.
   find: "same place as last time, same spot, where we met before, the usual place"
 
@@ -2163,7 +2163,7 @@
   band: 2
   since: 2026-12
   reply: អត់ ធុញ ទេ | I'm not bored
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   scene: Your friends are talking fast in English, and your Khmer neighbor is folding a napkin into smaller and smaller squares.
   find: "is this boring, having fun"
 
@@ -2240,7 +2240,7 @@
   dir: LS
   band: 2
   since: 2026-12
-  gloss: {លេង: play, អី: any, ទេ: "?"}
+  gloss: {លេង: play, អី: any, ទេ: "(yes or no?)"}
   reply: លេង បាល់ទះ | I play volleyball
   reply_also: [walking-for-exercise]
   scene: Your new colleague rushes off at five every day in shorts and sneakers.
@@ -2267,7 +2267,7 @@
   band: 3
   since: 2026-12
   lv: m
-  gloss: {លេង: play, ទេ: "?"}
+  gloss: {លេង: play, ទេ: "(yes or no?)"}
   note: "{បាល់ទះ} is literally \"slap ball\". Soccer is {បាល់ទាត់}, \"kick ball\"."
   reply: តោះ ទៅ | Let's go!
   scene: Your team is warming up at the net in the late afternoon, and a friend has come along just to watch.
@@ -2280,7 +2280,7 @@
   dir: LS
   band: 2
   since: 2026-12
-  gloss: {លេង: play, ដែរ: too, បាន: can, ទេ: "?"}
+  gloss: {លេង: play, ដែរ: too, បាន: can, ទេ: "(yes or no?)"}
   scene: Some people are kicking a shuttlecock around in a circle by the river, and it looks like fun.
   chunks: ខ្ញុំ លេង ដែរ | បាន ទេ?
   find: "join in, join the game"
@@ -2386,7 +2386,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ទឹក: (in water), នៅ: at, នេះ: here, បាន: can, ទេ: "?"}
+  gloss: {ទឹក: (in water), នៅ: at, នេះ: here, បាន: can, ទេ: "(yes or no?)"}
   note: At a river or waterfall most Khmer people get in wearing a T-shirt and shorts. Do the same and you'll stand out less.
   scene: The river looks lovely, but nobody is in it. Two teenagers are fishing from the bank.
   also: [is-the-water-deep-here-q]
@@ -2400,7 +2400,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ត្រង់: right at, នេះ: here, ទេ: "?"}
+  gloss: {ត្រង់: right at, នេះ: here, ទេ: "(yes or no?)"}
   reply: ជ្រៅ ណាស់ | It's very deep
   reply_by: them
   scene: You're about to get into the brown river, and you can't see the bottom. The village kids play here every day.
@@ -2439,7 +2439,7 @@
   dir: LS
   band: 3
   since: 2026-12
-  gloss: {បង: you (bong), នៅ: still, ប្រើ: using, ទៀត: (any more), ទេ: "?"}
+  gloss: {បង: you (bong), នៅ: still, ប្រើ: using, ទៀត: (any more), ទេ: "(yes or no?)"}
   scene: Someone about your age has been sitting on the machine you need for ten minutes, looking at their phone.
   chunks: បង នៅ ប្រើ | ទៀត ទេ?
   find: "are you done, are you finished with this, gym machine"
@@ -2490,7 +2490,7 @@
   band: 4
   since: 2026-12
   lv: m
-  gloss: {លេង: play, ទេ: "?"}
+  gloss: {លេង: play, ទេ: "(yes or no?)"}
   note: "{អុក} is one short syllable, not \"okay\". It's Khmer chess: the board looks familiar, but the queen is one of the weakest pieces."
   reply: ចេះ បន្តិចបន្តួច | Just a tiny bit
   reply_card: false
@@ -2656,7 +2656,7 @@
   dir: LS
   band: 3
   since: 2026-12
-  gloss: {យប់: "night", នេះ: "this", មាន: "there is", មើល: "see", ទេ: "?"}
+  gloss: {យប់: "night", នេះ: "this", មាន: "there is", មើល: "see", ទេ: "(yes or no?)"}
   scene: "A singer your friend loves is on stage by the river in two hours, and tickets are free."
   chunks: "យប់ នេះ មាន ខនសឺត, | ទៅ មើល ទេ?"
   find: "live music, show, band, singer, gig"
@@ -2695,7 +2695,7 @@
   band: 2
   since: 2026-12
   note: "Order matters: {ទៅ ជាមួយ ខ្ញុំ បាន ទេ?} is 'Can you come with me?'"
-  gloss: {ជាមួយ: with (you), បាន: can, ទេ: "?"}
+  gloss: {ជាមួយ: with (you), បាន: can, ទេ: "(yes or no?)"}
   scene: Everyone is putting on nice shirts and climbing onto the motos. Nobody has told you why, but it looks fun.
   chunks: "ខ្ញុំ ទៅ ជាមួយ | បាន ទេ?"
   find: "can i join, tag along, go with you"
@@ -2737,7 +2737,7 @@
   band: 3
   since: 2026-12
   note: "{ជាង ហ្នឹង} is \"than that\": later than the time you agreed on. Without it, people understand you too."
-  gloss: {គ្នា: (each other), យឺត: late, ជាង: than, ហ្នឹង: that, បាន: can, ទេ: "?"}
+  gloss: {គ្នា: (each other), យឺត: late, ជាង: than, ហ្នឹង: that, បាន: can, ទេ: "(yes or no?)"}
   reply: បាន | OK, sure
   reply_card: false
   scene: You call the friend you're having coffee with at three. The man fixing your sink has only just started.
@@ -2754,7 +2754,7 @@
   band: 3
   since: 2026-12
   after: can-we-change-the-day-q
-  gloss: {ទៅ: to, ម៉ោង: "o'clock", វិញ: instead, បាន: can, ទេ: "?"}
+  gloss: {ទៅ: to, ម៉ោង: "o'clock", វិញ: instead, បាន: can, ទេ: "(yes or no?)"}
   reply: បាន | OK, sure
   reply_card: false
   chunks: "ដូរ ទៅ | ម៉ោង ប្រាំ វិញ | បាន ទេ?"
@@ -2822,7 +2822,7 @@
   band: 3
   lv: m
   since: 2026-12
-  gloss: {ល្ងាច: evening, នេះ: this, មក: come, លេង: play, បាល់: soccer, ទេ: "?"}
+  gloss: {ល្ងាច: evening, នេះ: this, មក: come, លេង: play, បាល់: soccer, ទេ: "(yes or no?)"}
   note: "{បាល់} on its own is soccer. Volleyball is {បាល់ទះ}."
   reply: បាទ មក | Yes, I'm coming
   scene: A teammate is walking past your gate. The match is at six, and you're still one short.
@@ -3037,7 +3037,7 @@
   dir: LS
   band: 3
   since: 2026-12
-  gloss: {ខ្ញុំ: I, ជាមួយ: with (you), បាន: can, ទេ: "?"}
+  gloss: {ខ្ញុំ: I, ជាមួយ: with (you), បាន: can, ទេ: "(yes or no?)"}
   scene: A small group jogs past your gate every morning. Today they've stopped to stretch, and you've got your sneakers on.
   chunks: ខ្ញុំ រត់ ជាមួយ | បាន ទេ?
   find: "jogging, jog, join, running group"
@@ -3089,7 +3089,7 @@
   band: 3
   lv: m
   since: 2026-12
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   note: Everyone keeps it in the air with their feet, ideally from behind the back. {វាយ សី}, hitting it, is badminton.
   reply: តោះ ទៅ | Let's go!
   reply_card: false
@@ -3104,7 +3104,7 @@
   band: 3
   lv: m
   since: 2026-12
-  gloss: {ចេះ: (know how to), ទឹក: (in water), ទេ: "?"}
+  gloss: {ចេះ: (know how to), ទឹក: (in water), ទេ: "(yes or no?)"}
   reply: អត់ ចេះ ទេ | No, I can't
   scene: You've rented a small boat for the afternoon, and your friend is holding on to the side with both hands.
   find: "swimming, know how to swim"
@@ -3116,7 +3116,7 @@
   dir: S
   band: 4
   since: 2026-12
-  gloss: {បាន: got, ទេ: "?"}
+  gloss: {បាន: got, ទេ: "(yes or no?)"}
   reply: អត់ ទាន់ បាន មួយ ផង | Not a single one yet
   reply_by: them
   scene: The man on the riverbank has been sitting there since lunch, with a bucket beside him.
@@ -3130,7 +3130,7 @@
   dir: LS
   band: 4
   since: 2026-12
-  gloss: {ចេះ: (know how to), លេង: play, ទេ: "?"}
+  gloss: {ចេះ: (know how to), លេង: play, ទេ: "(yes or no?)"}
   reply: ចេះ បន្តិចបន្តួច | Just a tiny bit
   reply_card: false
   scene: At a friend's house, something with six strings is gathering dust in the corner.
@@ -3160,7 +3160,7 @@
   dir: LS
   band: 4
   since: 2026-12
-  gloss: {ម្តង: at a time, ម្នាក់: one person, បាន: can, ទេ: "?"}
+  gloss: {ម្តង: at a time, ម្នាក់: one person, បាន: can, ទេ: "(yes or no?)"}
   scene: One machine, two people. The other one rests for three minutes after every set and stays sitting on it.
   also: [still-using-this-q, gym-how-many-more-sets-q]
   chunks: ម្តង ម្នាក់ | បាន ទេ?
@@ -3295,7 +3295,7 @@
   band: 2
   since: 2026-12
   reply: អត់ មាន អី ថ្មី ទេ, ដូច ធម្មតា | Nothing new, same as usual
-  gloss: {មាន: is there, អី: anything, ទេ: "?"}
+  gloss: {មាន: is there, អី: anything, ទេ: "(yes or no?)"}
   find: "any news, whats up, whats going on, how are things"
 
 - id: nothing-new-same-as-usual
@@ -3321,7 +3321,7 @@
   band: 3
   since: 2026-12
   reply: សប្បាយ ណាស់! | So much fun!
-  gloss: {លេង: (for fun), សប្បាយ: fun, ទេ: "?"}
+  gloss: {លេង: (for fun), សប្បាយ: fun, ទេ: "(yes or no?)"}
   scene: Your friend is back from three days in Kampot, sunburned, with a bag of pepper for you.
   chunks: "ទៅ លេង | សប្បាយ ទេ?"
   find: "how was your vacation, holiday, did you have a good time, enjoy"
@@ -3512,7 +3512,7 @@
   band: 3
   since: 2026-12
   reply: អ្នក ណា? | Who?
-  gloss: {ទេ: "?", ជួប: met, អ្នក: (person), ណា: who (which)}
+  gloss: {ទេ: "(yes or no?)", ជួប: met, អ្នក: (person), ណា: who (which)}
   scene: You sit down across from your friend, full of news. At the market you've just met your friend's old boss, the one who moved away.
   chunks: "ដឹង ទេ | ខ្ញុំ ជួប អ្នក ណា?"
   find: "guess who i saw, guess who i met, bumped into"
@@ -3574,7 +3574,7 @@
   band: 3
   since: 2026-12
   reply: រក ឃើញ ហើយ! | Found it!
-  gloss: {ចុះ: "so…?", ឃើញ: (see), ទេ: "?"}
+  gloss: {ចុះ: "so…?", ឃើញ: (see), ទេ: "(yes or no?)"}
   note: "{រក} is only the looking. {រក ឃើញ} is finding."
   scene: You meet your neighbor at the gate. Yesterday she turned the whole house upside down looking for her ring.
   woman: same
@@ -3788,7 +3788,7 @@
   dir: LS
   band: 3
   since: 2026-12
-  gloss: {រឿង: "story", ហ្អេ: "?"}
+  gloss: {រឿង: "story", ហ្អេ: "right?"}
   scene: "The movie ends with old photos of people who look just like the actors."
   chunks: "រឿង នេះ | រឿង ពិត ហ្អេ?"
   find: "real, really happened, based on"
@@ -3814,5 +3814,5 @@
   since: 2026-12
   reply: "ខ្ញុំ ស្គាល់ តែ ស៊ីន ស៊ីសាមុត | I only know Sinn Sisamouth"
   note: "Sinn Sisamouth was the great voice of the 1960s. Everyone here knows his songs."
-  gloss: {ខ្មែរ: "Khmer", ទេ: "?"}
+  gloss: {ខ្មែរ: "Khmer", ទេ: "(yes or no?)"}
   find: "artist, star, music, famous"

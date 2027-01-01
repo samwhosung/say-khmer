@@ -72,7 +72,7 @@
       spk: f
       km: ញ៉ាំ ហឹរ បាន ទេ បង?
       en: Can you eat spicy food?
-      gloss: {បាន: can, ទេ: "?", បង: you}
+      gloss: {បាន: can, ទេ: "(yes or no?)", បង: you}
     - who: you
       spk: m
       km: បាន បន្តិច
@@ -92,7 +92,7 @@
       spk: f
       km: ហឹរ ទេ បង? មុខ ក្រហម ហើយ!
       en: Is it spicy? Your face is all red!
-      gloss: {ទេ: "?", បង: you, មុខ: face}
+      gloss: {ទេ: "(yes or no?)", បង: you, មុខ: face}
   gist: You asked for just one chili, but then your face was all red, and the vendor asked if it was spicy.
 
 - id: dlg-wrong-dish
@@ -148,7 +148,7 @@
       spk: m
       km: ស្កេន បាន ទេ?
       en: Can I scan to pay?
-      gloss: {បាន: can, ទេ: "?"}
+      gloss: {បាន: can, ទេ: "(yes or no?)"}
       cue: Ask whether they take payment by QR code.
     - who: staff
       spk: f

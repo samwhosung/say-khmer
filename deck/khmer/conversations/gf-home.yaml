@@ -39,7 +39,7 @@
       spk: m
       km: ថ្ងៃ នេះ ហត់ ទេ អូន?
       en: Was today tiring, babe?
-      gloss: {នេះ: this, ទេ: "?", អូន: you (babe)}
+      gloss: {នេះ: this, ទេ: "(yes or no?)", អូន: you (babe)}
       cue: Ask how her day at work went.
     - who: her
       spk: f
@@ -64,7 +64,7 @@
         spk: m
         km: ថ្ងៃ នេះ ហត់ ទេ អូន?
         en: Was today tiring, babe?
-        gloss: {នេះ: this, ទេ: "?", អូន: you (babe)}
+        gloss: {នេះ: this, ទេ: "(yes or no?)", អូន: you (babe)}
       - who: you
         spk: f
         km: ហត់ ណាស់, ភ្ញៀវ ច្រើន ពេក
@@ -156,7 +156,7 @@
       spk: f
       km: បង ស្រលាញ់ អូន ទេ?
       en: Do you love me?
-      gloss: {បង: you, អូន: me, ទេ: "?"}
+      gloss: {បង: you, អូន: me, ទេ: "(yes or no?)"}
     - who: "[you|him]"
       spk: m
       km: ស្រលាញ់ ណាស់

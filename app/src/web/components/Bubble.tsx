@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { MouseEventHandler, ReactNode } from 'react'
 import { cn } from '../lib/cn'
 
 /**
@@ -6,9 +6,10 @@ import { cn } from '../lib/cn'
  * `also`: his too, only the outline: another one that would do, or one he hasn't said yet. `faint`: said a while ago. `wide`: a
  * little wider than the page's text, for the answer a card is about: in a bubble as wide as that more answers would take a second line.
  */
-export function Bubble({ by, faint, wide, className, children }: { by: 'them' | 'you' | 'also'; faint?: boolean; wide?: boolean; className?: string; children: ReactNode }) {
+export function Bubble({ by, faint, wide, onClick, className, children }: { by: 'them' | 'you' | 'also'; faint?: boolean; wide?: boolean; onClick?: MouseEventHandler; className?: string; children: ReactNode }) {
   return (
     <div
+      onClick={onClick}
       className={cn(
         'rounded-[20px] border-2',
         wide ? '-mx-2 self-stretch' : cn('max-w-[calc(100%-24px)] text-left low:max-w-full', by === 'them' ? 'self-start' : 'self-end'),

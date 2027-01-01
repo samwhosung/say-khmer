@@ -8,7 +8,7 @@
   spk: f
   reply: ប៉ុន្មាន? | How much?
   reply_card: false
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
 
 - id: aircon-broken
   km: ម៉ាស៊ីន ត្រជាក់ ខូច
@@ -111,7 +111,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {ឲ្យ: for (me), ផង: please, បាន: can, ទេ: "?"}
+  gloss: {ឲ្យ: for (me), ផង: please, បាន: can, ទេ: "(yes or no?)"}
   scene: Water is dripping through your ceiling, and you've got the landlord on the phone. He says "Oh", and then nothing.
   chunks: "មក មើល ឲ្យ ផង | បាន ទេ?"
   find: "leak, a water leak, a roof leak, plumber, electrician, handyman"
@@ -166,7 +166,7 @@
   dir: S
   band: 1
   since: 2026-12
-  gloss: {រួម: include, ទាំង: (as well), ទេ: "?"}
+  gloss: {រួម: include, ទាំង: (as well), ទេ: "(yes or no?)"}
   scene: The landlord says the room is $150 a month. You take long showers, and you don't want a second bill for them.
   find: "utilities, water bill, included"
 
@@ -212,7 +212,7 @@
   dir: S
   band: 1
   since: 2026-12
-  gloss: {នៅ: at, នេះ: here, លិច: flood, ទេ: "?"}
+  gloss: {នៅ: at, នេះ: here, លិច: flood, ទេ: "(yes or no?)"}
   note: Ask a neighbor too. They have nothing to rent out.
   scene: The ground-floor room is cheap. Then you notice a brown line on the wall, knee high.
   chunks: "នៅ នេះ | លិច ទឹក ទេ?"
@@ -272,7 +272,7 @@
   since: 2026-12
   woman: same
   spk: m
-  gloss: {សំបក: empty, ធុង: jugs, ទេ: "?"}
+  gloss: {សំបក: empty, ធុង: jugs, ទេ: "(yes or no?)"}
   note: "{សំបក} is a shell or a peel, and also any empty container you hand back."
   reply: មាន, ចាំ បន្តិច | Yes, wait a moment
   find: "empties, bottles, water delivery"
@@ -372,7 +372,7 @@
   band: 2
   since: 2026-12
   topic: everyone
-  gloss: {បាន: can, ទេ: "?"}
+  gloss: {បាន: can, ទេ: "(yes or no?)"}
   reply: បាន, ល្ងាច នេះ | Yes, this evening
   reply_by: them
   scene: You're on the phone with the plumber. Guests arrive tonight, and your toilet won't flush.
@@ -468,7 +468,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {សុំ: may I, មើល: see, បាន: can, ទេ: "?"}
+  gloss: {សុំ: may I, មើល: see, បាន: can, ទេ: "(yes or no?)"}
   scene: The landlady tells you what you owe for electricity. You'd like to check the numbers yourself.
   chunks: "សុំ មើល | វិក្កយបត្រ | បាន ទេ?"
   find: "invoice, receipt, statement, power bill, water bill"
@@ -545,7 +545,7 @@
   band: 4
   since: 2026-12
   after: moving-out-next-month
-  gloss: {សុំ: ask for, កក់: deposit, បាន: can, ទេ: "?"}
+  gloss: {សុំ: ask for, កក់: deposit, បាន: can, ទេ: "(yes or no?)"}
   note: Unpaid power and water bills may come out of it first.
   scene: Your bags are packed, the room is spotless, and the keys are on the table. The landlady is still holding $200 of yours.
   chunks: "សុំ លុយ កក់ វិញ | បាន ទេ?"
@@ -587,7 +587,7 @@
   band: 1
   since: 2026-12
   woman: same
-  gloss: {អាទិត្យ: week, ម្តង: once, បាន: can, ទេ: "?"}
+  gloss: {អាទិត្យ: week, ម្តង: once, បាន: can, ទេ: "(yes or no?)"}
   note: "Add {បង} at the end, or {មីង} for a woman about your mother's age."
   scene: A cleaner has just made your apartment shine, and you'd like it to stay that way. Every day would be too much.
   chunks: "មក | មួយ អាទិត្យ ម្តង | បាន ទេ?"
@@ -720,7 +720,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {ផ្ទះ: house, ជួល: for rent, នៅ: still, ទំនេរ: available, ទេ: "?"}
+  gloss: {ផ្ទះ: house, ជួល: for rent, នៅ: still, ទំនេរ: available, ទេ: "(yes or no?)"}
   scene: There's a sign with a phone number on a gate you like. You call, and a woman picks up.
   chunks: "ផ្ទះ ជួល | នៅ ទំនេរ ទេ?"
   find: "free, vacant, apartment, call about a sign"
@@ -844,7 +844,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {ឲ្យ: provided, ទេ: "?"}
+  gloss: {ឲ្យ: provided, ទេ: "(yes or no?)"}
   note: "Swap in anything you want them to provide: {មាន ទូទឹកកក ឲ្យ ទេ?} is the fridge."
   scene: The room he's showing you is completely empty. You own two suitcases, and you don't want to sleep on the tiles.
   find: "furnished, furniture, included, fridge"
@@ -856,7 +856,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ម្តុំ: around, នេះ: here, ទេ: "?"}
+  gloss: {ម្តុំ: around, នេះ: here, ទេ: "(yes or no?)"}
   note: Drop by once in the evening before you say yes.
   reply: អត់ ទេ, ស្ងាត់ ណាស់ | No, it's very quiet
   reply_by: them
@@ -871,7 +871,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {នៅ: at, នេះ: here, ចិញ្ចឹម: keep (a pet), បាន: can, ទេ: "?"}
+  gloss: {នៅ: at, នេះ: here, ចិញ្ចឹម: keep (a pet), បាន: can, ទេ: "(yes or no?)"}
   reply: ឆ្មា បាន, ឆ្កែ អត់ បាន ទេ | A cat is OK, a dog is not
   reply_by: them
   scene: You're about to say yes to the room. Somebody small and furry is waiting for you at the guesthouse.
@@ -898,7 +898,7 @@
   dir: S
   band: 4
   since: 2026-12
-  gloss: {ពេល: in the, នេះ: this, ត្រូវ: get, ថ្ងៃ: sun, ទេ: "?"}
+  gloss: {ពេល: in the, នេះ: this, ត្រូវ: get, ថ្ងៃ: sun, ទេ: "(yes or no?)"}
   note: If the answer is yes, you'll be sleeping in an oven.
   scene: It's ten in the morning and still nice and cool in here. But the big window faces west.
   chunks: "ពេល រសៀល | បន្ទប់ នេះ | ត្រូវ ថ្ងៃ ទេ?"
@@ -945,7 +945,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ចុះ: lower, ថ្លៃ: price, បាន: can, ទេ: "?"}
+  gloss: {ចុះ: lower, ថ្លៃ: price, បាន: can, ទេ: "(yes or no?)"}
   scene: You love the place and plan to stay a long time. It's just thirty dollars more than you wanted to spend.
   also: [bit-cheaper]
   chunks: "បើ ជួល មួយ ឆ្នាំ, | ចុះ ថ្លៃ បាន ទេ?"
@@ -958,7 +958,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ម្តង: at a time, បាន: can, ទេ: "?"}
+  gloss: {ម្តង: at a time, បាន: can, ទេ: "(yes or no?)"}
   scene: The landlord would like the money for half a year right now. You don't have that much.
   chunks: "បង់ មួយ ខែ ម្តង | បាន ទេ?"
   find: "monthly, installments, every month"
@@ -1032,7 +1032,7 @@
   band: 3
   since: 2026-12
   spk: m
-  gloss: {ឥវ៉ាន់: things, ទេ: "?"}
+  gloss: {ឥវ៉ាន់: things, ទេ: "(yes or no?)"}
   reply: អត់ ច្រើន ទេ | Not a lot
   find: "stuff, luggage, movers, belongings"
 
@@ -1107,7 +1107,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ម្តុំ: around, នេះ: here, មាន: is there, លក់: sell, ទេ: "?"}
+  gloss: {ម្តុំ: around, នេះ: here, មាន: is there, លក់: sell, ទេ: "(yes or no?)"}
   scene: You've just moved in, and your new bed is only a wooden frame. The woman next door is out sweeping.
   chunks: "ម្តុំ នេះ | មាន កន្លែង | លក់ ពូក ទេ?"
   find: "where can i buy, furniture store, shop, bedding"
@@ -1119,7 +1119,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {អា: one, ជាង: more than, នេះ: this, ទេ: "?"}
+  gloss: {អា: one, ជាង: more than, នេះ: this, ទេ: "(yes or no?)"}
   scene: You're lying on a mattress in the shop, and it's like sleeping on a table. There's a whole stack behind the seller.
   also: [mattress-too-hard]
   chunks: "មាន អា ទន់ | ជាង នេះ ទេ?"
@@ -1133,7 +1133,7 @@
   band: 3
   since: 2026-12
   topic: everyone
-  gloss: {សាក: try, មើល: (and see), បាន: can, ទេ: "?"}
+  gloss: {សាក: try, មើល: (and see), បាន: can, ទេ: "(yes or no?)"}
   note: Sellers expect it. Many shops have an outlet just for this.
   scene: The fan looks fine in its box. But once you've paid, it's yours, working or not.
   chunks: "ដោត សាក មើល | បាន ទេ?"
@@ -1157,7 +1157,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ស៊ី: eat (use), ភ្លើង: electricity, ទេ: "?"}
+  gloss: {ស៊ី: eat (use), ភ្លើង: electricity, ទេ: "(yes or no?)"}
   note: "In Khmer an old fridge eats electricity: {ស៊ី ភ្លើង}."
   scene: The old fridge is cheap and huge, and it hums like a truck. You're thinking about the end of the month.
   chunks: "ស៊ី ភ្លើង | ច្រើន ទេ?"
@@ -1196,7 +1196,7 @@
   dir: S
   band: 4
   since: 2026-12
-  gloss: {ឲ្យ: for (me), បាន: can, ទេ: "?"}
+  gloss: {ឲ្យ: for (me), បាន: can, ទេ: "(yes or no?)"}
   scene: You're buying curtains. The seller asks how wide and how high, and you hold out your arms and guess.
   chunks: "មក វាស់ បង្អួច | ឲ្យ បាន ទេ?"
   find: "curtains, blinds, size, measurements"
@@ -1209,7 +1209,7 @@
   band: 2
   since: 2026-12
   spk: f
-  gloss: {ទើបតែ: just, នៅ: live, ហ្អេ: "?"}
+  gloss: {ទើបតែ: just, នៅ: live, ហ្អេ: "right?"}
   reply: បាទ, ទើបតែ រើ មក | Yes, I just moved in
   find: "new here, new neighbor"
 
@@ -1306,7 +1306,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {ខ្ញុំ: [me, I], ទេ: "?", កំពុង: (doing it now), ហ្នឹង: right now}
+  gloss: {ខ្ញុំ: [me, I], ទេ: "(yes or no?)", កំពុង: (doing it now), ហ្នឹង: right now}
   scene: You're out in the road with your phone at your ear and one arm in the air. The rider is looking the other way.
   chunks: "ឃើញ ខ្ញុំ ទេ? | ខ្ញុំ កំពុង | បក់ ដៃ ហ្នឹង!"
   find: "over here, lost driver, package"
@@ -1431,7 +1431,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {មាន: is there, អ្នក: anyone, ណា: (at all), ខ្ញុំ: me, ទេ: "?"}
+  gloss: {មាន: is there, អ្នក: anyone, ណា: (at all), ខ្ញុំ: me, ទេ: "(yes or no?)"}
   scene: The guard has been sitting at the gate since noon. You're just getting back, and a friend had said he might stop by.
   chunks: "មាន អ្នក ណា | មក រក ខ្ញុំ ទេ?"
   find: "visitor, visitors, security guard"
@@ -1508,7 +1508,7 @@
   band: 3
   since: 2026-12
   woman: same
-  gloss: {លើក: time, មុន: last, ខ្ញុំ: I, នៅ: still, អី: anything, ទេ: "?"}
+  gloss: {លើក: time, មុន: last, ខ្ញុំ: I, នៅ: still, អី: anything, ទេ: "(yes or no?)"}
   scene: The water man is back. On Monday he had no change for your twenty and waved it away.
   chunks: "លើក មុន | ខ្ញុំ នៅ ជំពាក់ | អី ទេ?"
   find: "debt, pay back, unpaid, change"
@@ -1668,7 +1668,7 @@
   band: 3
   since: 2026-12
   after: rent-is-due
-  gloss: {ថ្លៃ: cost, ផ្ទះ: house, បាន: can, ទេ: "?"}
+  gloss: {ថ្លៃ: cost, ផ្ទះ: house, បាន: can, ទេ: "(yes or no?)"}
   reply: បាន, អត់ អី ទេ | Sure, no problem
   reply_by: them
   scene: The landlady is at your door on the first of the month, and your bank app has been down since this morning.
@@ -1735,7 +1735,7 @@
   band: 4
   since: 2026-12
   after: rent-is-going-up
-  gloss: {យក: take, បាន: can, ទេ: "?"}
+  gloss: {យក: take, បាន: can, ទេ: "(yes or no?)"}
   scene: The landlord wants more rent from next month. You've lived there for two years and never paid late.
   chunks: "យក តម្លៃ ចាស់ | បាន ទេ?"
   find: "rent increase, same rent, negotiate, raise the rent"
@@ -1984,7 +1984,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {កន្លែង: place, នេះ: this, ធ្វើ: do, បាន: can, ទេ: "?"}
+  gloss: {កន្លែង: place, នេះ: this, ធ្វើ: do, បាន: can, ទេ: "(yes or no?)"}
   note: Say it to the builder quietly, not in front of his crew, and nobody loses face.
   scene: One step of the new stairs came out higher than the others. You point at it and smile at the builder.
   chunks: "កន្លែង នេះ | ធ្វើ ឡើងវិញ | បាន ទេ?"
@@ -2038,7 +2038,7 @@
   dir: L
   band: 3
   since: 2026-12
-  gloss: {ផ្ទះ: house, ហ្អេ: "?"}
+  gloss: {ផ្ទះ: house, ហ្អេ: "right?"}
   find: "construction, new house"
 
 - id: build-how-much-is-this-house-costing-q
@@ -2130,7 +2130,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ម៉ោង: o'clock, បាន: can, ទេ: "?"}
+  gloss: {ម៉ោង: o'clock, បាន: can, ទេ: "(yes or no?)"}
   note: Seven is a normal time to start. Some crews begin at first light, before the heat.
   scene: The builder is packing up. His saw woke you in the dark today, and you'd like to sleep until half past six.
   chunks: "ស្អែក ចាប់ផ្តើម | ម៉ោង ប្រាំពីរ | បាន ទេ?"
@@ -2158,7 +2158,7 @@
   band: 3
   spk: m
   since: 2026-12
-  gloss: {សុំ: ask for, បាន: can, ទេ: "?"}
+  gloss: {សុំ: ask for, បាន: can, ទេ: "(yes or no?)"}
   note: Many builders buy the materials with your money as they go along. It's fine to ask for the receipt.
   reply: ត្រូវការ ប៉ុន្មាន? | How much do you need?
   reply_card: false
@@ -2295,7 +2295,7 @@
   band: 3
   since: 2026-12
   after: bigger-one
-  gloss: {មាន: have, ជាង: than, នេះ: this, ទេ: "?"}
+  gloss: {មាន: have, ជាង: than, នេះ: this, ទេ: "(yes or no?)"}
   scene: You put your old screw next to the ones in the shopkeeper's box. Those would never reach through the board.
   chunks: "មាន វែង | ជាង នេះ ទេ?"
   find: "too short, screw, screws, nails, rope, hose, cable"
@@ -2504,7 +2504,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {អាវ: shirts, នេះ: these, ឲ្យ: for me, ផង: please, បាន: can, ទេ: "?"}
+  gloss: {អាវ: shirts, នេះ: these, ឲ្យ: for me, ផង: please, បាន: can, ទេ: "(yes or no?)"}
   scene: You have meetings all week, and everything you'd wear has come off the line full of creases.
   chunks: "អ៊ុត អាវ នេះ | ឲ្យ ផង បាន ទេ?"
   find: "ironing, pressed, laundry, maid, housekeeper"

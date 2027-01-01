@@ -32,7 +32,7 @@
   band: 2
   spk: f
   reply: ស្តាប់ បាន បន្តិច | A little
-  gloss: {ទេ: "?", បាន: can}
+  gloss: {ទេ: "(yes or no?)", បាន: can}
 
 - id: you-speak-khmer
   km: ចេះ និយាយ ខ្មែរ ដែរ!
@@ -141,7 +141,7 @@
   band: 3
   spk: f
   reply: អត់ ចេះ អាន ទេ | No, I can't read it
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
 
 - id: cant-read-khmer
   km: អត់ ចេះ អាន ខ្មែរ ទេ
@@ -219,7 +219,7 @@
   band: 3
   spk: f
   reply: ពិបាក, តែ សប្បាយ | Hard, but fun
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
 
 # ---- more
 
@@ -367,7 +367,7 @@
   since: 2026-12
   reply: ត្រូវ ហើយ | That's right
   reply_by: them
-  gloss: {និយាយ: say, ចឹង: like that, ត្រូវ: right, ទេ: "?"}
+  gloss: {និយាយ: say, ចឹង: like that, ត្រូវ: right, ទេ: "(yes or no?)"}
   scene: You try a brand-new phrase on a fruit vendor, whose face tells you nothing.
   chunks: និយាយ ចឹង | ត្រូវ ទេ?
   find: "pronounce, pronunciation, accent"
@@ -379,7 +379,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {មាន: is there, អ្នក: person, ណា: any, ចេះ: know, ទេ: "?"}
+  gloss: {មាន: is there, អ្នក: person, ណា: any, ចេះ: know, ទេ: "(yes or no?)"}
   scene: The nurse at the clinic is asking you something important, and you've run out of Khmer.
   also: [speak-english-q]
   chunks: មាន អ្នក ណា | ចេះ អង់គ្លេស ទេ?
@@ -404,7 +404,7 @@
   band: 3
   since: 2026-12
   note: "{ងាយ យល់} is easy to understand, {ពិបាក យល់} is hard to understand."
-  gloss: {និយាយ: say, ឲ្យ: so that, បាន: can, ទេ: "?"}
+  gloss: {និយាយ: say, ឲ្យ: so that, បាន: can, ទេ: "(yes or no?)"}
   scene: You ask what something means, and the explanation is even harder to follow.
   also: [still-dont-get-it, speak-slowly]
   chunks: និយាយ | ឲ្យ ងាយ យល់ | បាន ទេ?
@@ -530,7 +530,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {និយាយ: speak, ខ្មែរ: Khmer, ខ្ញុំ: me, បាន: can, ទេ: "?"}
+  gloss: {និយាយ: speak, ខ្មែរ: Khmer, ខ្ញុំ: me, បាន: can, ទេ: "(yes or no?)"}
   scene: You order, ask what is in the soup and say thanks without a word of English. The waiter answers in English every time.
   also: [speak-khmer-not-english]
   chunks: "និយាយ ខ្មែរ | ជាមួយ ខ្ញុំ | បាន ទេ?"
@@ -556,7 +556,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ខ្ញុំ: I, និយាយ: say, ហ្អេ: "?"}
+  gloss: {ខ្ញុំ: I, និយាយ: say, ហ្អេ: "right?"}
   scene: You order in Khmer, and the whole table goes quiet, then bursts out laughing.
   also: [saying-it-right-q, laughing-at-q]
   chunks: "ខ្ញុំ និយាយ | ខុស ហ្អេ?"
@@ -684,7 +684,7 @@
   dir: LS
   band: 2
   since: 2026-12
-  gloss: {ហ្អេ: "?"}
+  gloss: {ហ្អេ: "right?"}
   scene: A friend shows you how to fold a banana leaf. You copy every move and hold up the result.
   find: "this way, am i doing it right"
 
@@ -786,7 +786,7 @@
   since: 2026-12
   lv: m
   note: Put anything you think you heard in the middle. It saves a lot of waiting on the wrong day.
-  gloss: {ចង់: want, ថា: to say, ហ្អេ: "?"}
+  gloss: {ចង់: want, ថា: to say, ហ្អេ: "right?"}
   scene: You only half catch which day the repairman is coming. It sounded like the very next one, so you check.
   find: "you mean, did you say"
 
@@ -877,7 +877,7 @@
   since: 2026-12
   after: saying-it-right-q
   note: "{និយាយ ចឹង ត្រូវ ទេ?} asks if it's correct. This one asks if you can get away with it."
-  gloss: {និយាយ: say, ចឹង: like that, បាន: OK, ទេ: "?"}
+  gloss: {និយាយ: say, ចឹង: like that, បាន: OK, ទេ: "(yes or no?)"}
   scene: You try a new phrase on a friend before you use it on your landlady. You picked it up from the teenagers next door.
   also: [that-a-bad-word-q]
   chunks: "និយាយ ចឹង | បាន ទេ?"
@@ -1019,7 +1019,7 @@
   spk: m
   reply: អត់ ចេះ ទេ | No, I can't
   reply_card: false
-  gloss: {ខ្មែរ: Khmer, ដែរ: too, ហ្អេ: "?"}
+  gloss: {ខ្មែរ: Khmer, ដែរ: too, ហ្អេ: "right?"}
 
 - id: can-read-a-tiny-bit
   km: ចេះ អាន បន្តិចបន្តួច
@@ -1084,7 +1084,7 @@
   reply: ស្តាប់ បាន ខ្លះ | I understand some
   reply_ctx: 💬 someone asks your friend about you, right beside you
   note: They ask the person beside you, not you. Answer it yourself once and watch their faces.
-  gloss: {គាត់: "[he|she]", ស្តាប់: understand (hear), បាន: can, ទេ: "?"}
+  gloss: {គាត់: "[he|she]", ស្តាប់: understand (hear), បាន: can, ទេ: "(yes or no?)"}
 
 - id: an-hour-of-lessons-q
   km: រៀន មួយ ម៉ោង ប៉ុន្មាន?

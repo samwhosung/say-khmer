@@ -302,7 +302,7 @@
   dir: LS
   band: 2
   spk: f
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   reply: អត់ មាន លុយ រាយ ទេ | I don't have any small bills
   find: "small change, small notes"
 
@@ -515,7 +515,7 @@
   ctx: 🏪 you, at a shop
   dir: LS
   band: 4
-  gloss: {ទេ: "?", បាន: can}
+  gloss: {ទេ: "(yes or no?)", បាន: can}
   chunks: "ដូរ លុយ រាយ | បាន ទេ?"
   find: "break a bill, break a 20, break a twenty, break a 100, break a hundred"
 
@@ -604,7 +604,7 @@
   dir: LS
   band: 2
   since: 2026-12
-  gloss: {សុំ: ask for, បាន: can, ទេ: "?"}
+  gloss: {សុំ: ask for, បាន: can, ទេ: "(yes or no?)"}
   note: ABA is a bank, and lots of people pay each other with its app. Some will just show you their QR code.
   scene: You owe your colleague six dollars for lunch and you have no cash, only your phone.
   chunks: "សុំ លេខ អេប៊ីអេ | បាន ទេ?"
@@ -635,7 +635,7 @@
   band: 2
   since: 2026-12
   lv: m
-  gloss: {គ្រប់: enough, ទេ: "?"}
+  gloss: {គ្រប់: enough, ទេ: "(yes or no?)"}
   note: "{គ្រប់} asks if it's all there: money, people, chairs. The amount of ice in your drink is {ល្មម}."
   reply: គ្រប់ ហើយ | Yes, it's enough
   reply_by: them
@@ -659,7 +659,7 @@
   ctx: 🙂 a friend
   dir: LS
   band: 2
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   reply: អស់ លុយ ហើយ | I'm out of money
 
 - id: out-of-money
@@ -681,7 +681,7 @@
   dir: LS
   band: 3
   since: 2026-12
-  gloss: {ចូល: go in, ត្រូវ: have to, ទេ: "?"}
+  gloss: {ចូល: go in, ត្រូវ: have to, ទេ: "(yes or no?)"}
   scene: There's a booth and a rope across the path to the waterfall, and people ahead of you are reaching for their wallets.
   chunks: ចូល | ត្រូវ បង់ លុយ ទេ?
   find: "cover charge, entrance fee, entry fee, admission"
@@ -742,5 +742,5 @@
   spk: f
   reply: "បាន | OK, sure"
   reply_card: false
-  gloss: {អាប់: "(for) change", បាន: "OK", ទេ: "?"}
+  gloss: {អាប់: "(for) change", បាន: "OK", ទេ: "(yes or no?)"}
   find: "sweets instead of change"

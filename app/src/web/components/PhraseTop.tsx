@@ -29,11 +29,14 @@ function topOf(el: HTMLElement, page: HTMLElement): number {
   return y
 }
 
-/** The same place, or where the first thing ends that the page would begin in the middle of: a line or a bubble cut in half looks broken. */
+/** Past the border of a bubble, and still in the gap after it: its last line alone looks like a slip of the pen. */
+const PAST = 4
+
+/** The same place, or right after the first thing that the page would begin in the middle of: a line or a bubble cut in half looks broken. */
 function notThrough(y: number, words: HTMLElement, page: HTMLElement): number {
   const above: [from: number, to: number][] = []
   for (let e: Element | null = words; e && e !== page; e = e.parentElement)
-    for (let s = e.previousElementSibling; s; s = s.previousElementSibling) if (s instanceof HTMLElement) above.push([topOf(s, page), topOf(s, page) + s.offsetHeight])
+    for (let s = e.previousElementSibling; s; s = s.previousElementSibling) if (s instanceof HTMLElement) above.push([topOf(s, page), topOf(s, page) + s.offsetHeight + PAST])
   return Math.max(y, ...above.filter(([from, to]) => from < y && y < to).map(([, to]) => to))
 }
 

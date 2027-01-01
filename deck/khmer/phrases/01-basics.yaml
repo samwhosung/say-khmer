@@ -17,7 +17,7 @@
   band: 1
   reply: សុខសប្បាយ | Good!
   reply_ctx: 👋 a neighbor, passing by
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   scene: You run into a colleague at the market. You haven't seen each other for a couple of weeks.
   also: [hows-it-going, where-disappear]
   find: "how are you doing, whats up, how is it going"
@@ -208,7 +208,7 @@
   ctx: 😵 you, when they talk fast
   dir: LS
   band: 2
-  gloss: {ទេ: "?", បាន: can}
+  gloss: {ទេ: "(yes or no?)", បាន: can}
   scene: The pharmacist rattles off the instructions so quickly that you only pick out one word.
   also: [cant-catch-it, one-more-time]
   chunks: "និយាយ យឺតៗ | បាន ទេ?"
@@ -220,7 +220,7 @@
   ctx: 😵 you, missed what they said
   dir: LS
   band: 2
-  gloss: {ទេ: "?", បាន: can}
+  gloss: {ទេ: "(yes or no?)", បាន: can}
   scene: A truck roars past just as the vendor tells you the price.
   also: [cant-catch-it, cant-hear-you, how-much]
   note: "{ម្តង ទៀត} = one more time. {មួយ ទៀត} = one more thing, like a coffee."
@@ -235,7 +235,7 @@
   band: 1
   spk: f
   reply: ចេះ បន្តិចបន្តួច | Just a tiny bit
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
 
 - id: tiny-bit
   km: ចេះ បន្តិចបន្តួច
@@ -253,7 +253,7 @@
   ctx: 💬 you, asking anyone
   dir: LS
   band: 2
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   chunks: "ចេះ និយាយ | អង់គ្លេស ទេ?"
   find: "english speaker, anyone speak english"
 
@@ -432,7 +432,7 @@
 - id: addr-bong
   km: បង
   en: Big brother or sister (anyone a bit older)
-  ctx: 👥 address word
+  ctx: 👥 what to call someone
   dir: LS
   band: 1
   note: "Most vendors and drivers will call you this, and it's your safest guess for someone around your age. If your hair is gray, you may hear [{ពូ}, {អ៊ំ} or {តា}|{មីង}, {អ៊ំ} or {យាយ}] instead."
@@ -440,7 +440,7 @@
 - id: addr-oun
   km: អូន
   en: Little brother or sister (anyone younger)
-  ctx: 👥 address word
+  ctx: 👥 what to call someone
   dir: LS
   band: 2
   note: Couples use it too, so with a waiter or a young colleague {ប្អូន} is the safer word.
@@ -448,7 +448,7 @@
 - id: addr-pou
   km: ពូ
   en: Uncle (a man about your parents' age)
-  ctx: 👥 address word
+  ctx: 👥 what to call someone
   dir: LS
   band: 2
   note: "[Kids may call you this too. Say it|Say it] to a driver or a guard about your parents' age."
@@ -457,7 +457,7 @@
 - id: addr-ming
   km: មីង
   en: Auntie (a woman about your parents' age)
-  ctx: 👥 address word
+  ctx: 👥 what to call someone
   dir: LS
   band: 2
   note: "[|Kids may call you this too. ]When unsure, guess younger: hardly anyone minds {បង}."
@@ -466,7 +466,7 @@
 - id: addr-om
   km: អ៊ំ
   en: Elder aunt or uncle (older than your parents)
-  ctx: 👥 address word
+  ctx: 👥 what to call someone
   dir: LS
   band: 2
   note: "In your own family it goes by your parents, not by age: their older brothers and sisters are {អ៊ំ}, the younger ones {ពូ} (men) and {មីង} (women)."
@@ -475,7 +475,7 @@
 - id: addr-yeay
   km: យាយ
   en: Grandma (any old woman)
-  ctx: 👥 address word
+  ctx: 👥 what to call someone
   dir: LS
   band: 2
   note: "Grandpa is {តា}.[| Once your hair is gray, kids will call you {យាយ} too.]"
@@ -484,7 +484,7 @@
 - id: addr-taa
   km: តា
   en: Grandpa (any old man)
-  ctx: 👥 address word
+  ctx: 👥 what to call someone
   dir: LS
   band: 2
   find: grandfather, grandad, great-uncle
@@ -588,7 +588,7 @@
   ctx: 💬 you, to anyone
   dir: LS
   band: 2
-  gloss: {ទេ: "?", បាន: can}
+  gloss: {ទេ: "(yes or no?)", បាន: can}
   chunks: "ជួយ ខ្ញុំ បន្តិច | បាន ទេ?"
   find: need help, i need help, favor, favour
 
@@ -598,7 +598,7 @@
   ctx: 🔌 a charger, the bathroom, a bike
   dir: LS
   band: 2
-  gloss: {ទេ: "?", បាន: can}
+  gloss: {ទេ: "(yes or no?)", បាន: can}
   scene: Your phone is at two percent, and there's a charger plugged in by the café counter.
   also: [can-i-charge-q]
   find: "i want to borrow this"
@@ -657,7 +657,7 @@
   dir: LS
   band: 2
   reply: យល់ ហើយ | I understand
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
 
 - id: got-it
   km: យល់ ហើយ
@@ -688,7 +688,7 @@
   dir: LS
   band: 2
   reply: ចាំ ហើយ | Yes, I remember
-  gloss: {ចាំ: remember, ទេ: "?"}
+  gloss: {ចាំ: remember, ទេ: "(yes or no?)"}
   scene: You spot the tuk-tuk driver who took you to Kep last month, and he gives you a blank look.
   find: "recognize me"
 
@@ -721,7 +721,7 @@
   dir: LS
   band: 2
   reply: ត្រូវ ហើយ | That's right
-  gloss: {ត្រូវ: right, ទេ: "?"}
+  gloss: {ត្រូវ: right, ទេ: "(yes or no?)"}
   reply_by: them
 
 - id: thats-right
@@ -750,7 +750,7 @@
   band: 2
   reply: នៅ ចាំ | I still remember
   reply_card: false
-  gloss: {នៅ: still, ចាំ: remember, ទេ: "?"}
+  gloss: {នៅ: still, ចាំ: remember, ទេ: "(yes or no?)"}
 
 - id: forgot-word
   km: ភ្លេច ហើយ
@@ -916,7 +916,7 @@
   dir: LS
   band: 1
   since: 2026-12
-  gloss: {បាន: OK, ទេ: "?"}
+  gloss: {បាន: OK, ទេ: "(yes or no?)"}
   reply: បាន | OK, sure
   note: It also goes on the end of almost any request.
   scene: You're about to set your wet helmet down on the café counter, and you look at the owner.
@@ -987,7 +987,7 @@
   band: 2
   since: 2026-12
   spk: m
-  gloss: {ធ្វើ: do, ហ្អេ: "?"}
+  gloss: {ធ្វើ: do, ហ្អេ: "right?"}
   reply: បាទ | Yes
   reply_card: false
   note: "They can see the answer. It means good morning, so {[បាទ|ចាស]} is enough."
@@ -1226,7 +1226,7 @@
   band: 2
   since: 2026-12
   lv: m
-  gloss: {ទៅ: going, ហ្អេ: "?"}
+  gloss: {ទៅ: going, ហ្អេ: "right?"}
   reply: ទៅ សិន ហើយ | I'm going now
   note: It's a friendly goodbye, not a complaint about your hours.
   scene: Your colleague has shut her laptop and is putting on her helmet.
@@ -1314,7 +1314,7 @@
   band: 3
   since: 2026-12
   spk: f
-  gloss: {ទៅ: going, ហើយ: now, ហ្អេ: "?"}
+  gloss: {ទៅ: going, ហើយ: now, ហ្អេ: "right?"}
   reply: ងងុយ ដេក ហើយ | I'm sleepy
   note: "{គេង} is the gentler word for sleep, {ដេក} the plain one. You'll hear both."
   find: "off to bed, sleeping already"
@@ -1650,7 +1650,7 @@
   band: 3
   since: 2026-12
   note: Said quietly, it's kind. Said loudly to a stranger, it can start a fight.
-  gloss: {មាន: is there, អី: any, ទេ: "?"}
+  gloss: {មាន: is there, អី: any, ទេ: "(yes or no?)"}
   reply: អត់ អី ទេ | That's OK / it's nothing
   reply_card: false
   scene: The guard at your building looks at your moto, then at you, then at your moto again, and says nothing.

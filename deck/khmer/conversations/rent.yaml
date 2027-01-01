@@ -13,7 +13,7 @@
       spk: m
       km: នៅ នេះ លិច ទឹក ទេ?
       en: Does it flood here?
-      gloss: {នៅ: at, នេះ: here, លិច: flood, ទេ: "?"}
+      gloss: {នៅ: at, នេះ: here, លិច: flood, ទេ: "(yes or no?)"}
       cue: There's a brown line all along the wall, as if from high water. Ask about it.
     - who: "[landlady|landlord]"
       spk: f|m
@@ -79,7 +79,7 @@
       spk: f|m
       km: អា នេះ បោះ ចោល ទេ បង?
       en: Should I throw this away?
-      gloss: {អា: "(the)", នេះ: this, ចោល: away, ទេ: "?", បង: you}
+      gloss: {អា: "(the)", នេះ: this, ចោល: away, ទេ: "(yes or no?)", បង: you}
     - who: you
       spk: m
       km: កុំ! ខ្ញុំ អត់ ទាន់ ញ៉ាំ អស់ ទេ!
@@ -90,12 +90,12 @@
       spk: f|m
       km: សុំ ទោស! ស្អែក ខ្ញុំ មក ទៀត ទេ?
       en: Sorry! Should I come again tomorrow?
-      gloss: {សុំ: ask for, ខ្ញុំ: I, មក: come, ទៀត: again, ទេ: "?"}
+      gloss: {សុំ: ask for, ខ្ញុំ: I, មក: come, ទៀត: again, ទេ: "(yes or no?)"}
     - who: you
       spk: m
       km: មក មួយ អាទិត្យ ម្តង បាន ទេ?
       en: Can you come once a week?
-      gloss: {អាទិត្យ: week, ម្តង: once, បាន: can, ទេ: "?"}
+      gloss: {អាទិត្យ: week, ម្តង: once, បាន: can, ទេ: "(yes or no?)"}
       cue: Every day is too much. Suggest one day a week.
     - who: cleaner
       spk: f|m
@@ -121,7 +121,7 @@
       spk: m
       km: សុំ មើល វិក្កយបត្រ បាន ទេ?
       en: Can I see the bill?
-      gloss: {សុំ: may I, មើល: see, បាន: can, ទេ: "?"}
+      gloss: {សុំ: may I, មើល: see, បាន: can, ទេ: "(yes or no?)"}
       cue: You were away for two weeks. Ask to have a look at it in writing.
     - who: "[landlady|landlord]"
       spk: f|m
@@ -164,7 +164,7 @@
       spk: f|m
       km: ឆ្មា ហ្នឹង ចេះ ចាប់ កណ្តុរ ទេ?
       en: Does that cat know how to catch rats?
-      gloss: {ហ្នឹង: that, ទេ: "?"}
+      gloss: {ហ្នឹង: that, ទេ: "(yes or no?)"}
     - who: you
       spk: m
       km: អត់ ចេះ ទេ, វា ដេក ពេញ មួយ ថ្ងៃ
@@ -196,7 +196,7 @@
       spk: f|m
       km: ច្រៀង ខារ៉ាអូខេ ទៀត ហ្អេ?
       en: Are you singing karaoke again?
-      gloss: {ទៀត: again, ហ្អេ: "?"}
+      gloss: {ទៀត: again, ហ្អេ: "right?"}
     - who: you
       spk: m
       km: បើ ឡូឡា ពេក, ប្រាប់ ខ្ញុំ ណា

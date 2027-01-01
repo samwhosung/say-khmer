@@ -92,8 +92,9 @@ export function DialogueBack({
       {/* With very big phone text its first line has to be in sight. */}
       <Art noteId={note.id} className="-mb-1 size-16 low:hidden" />
       <div className="flex flex-col items-center gap-1 text-center text-balance">
-        <div className="text-[24px] font-semibold leading-snug low:text-[20px]">{face(note).meaning}</div>
-        {note.gist && <p className="text-[15px] leading-snug text-muted">{note.gist}</p>}
+        {/* What happened is what the front asked. Its title only gives it a name. */}
+        <div className={note.gist ? 'text-[15px] leading-snug text-muted' : 'text-[24px] font-semibold leading-snug low:text-[20px]'}>{face(note).meaning}</div>
+        {note.gist && <p className="text-[19px] font-semibold leading-snug low:text-[17px]">{note.gist}</p>}
       </div>
       <div className="flex flex-wrap items-center justify-center gap-3">
         <SequencePlayButton files={dialogueAudio(note)} seqKey={dialogueKey(note)} size="lg" variant="ink" label={t.playAll} />

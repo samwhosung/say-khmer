@@ -23,7 +23,7 @@ import { SPELLINGS } from './spellings'
  * romanization and no bong and oun, so it has two (a step past the end shows the last one).
  */
 export function IntroSheet() {
-  const { step } = useStore(introStore)
+  const { step, alone } = useStore(introStore)
   const t = useT('intro')
   const { calling } = useT('people')
   const course = useCourse()
@@ -39,7 +39,7 @@ export function IntroSheet() {
   ]
   const open = step !== null
   const current = Math.min(step ?? 0, panels.length - 1)
-  const last = current === panels.length - 1
+  const last = alone || current === panels.length - 1
   // Whoever scrolled to the end of one panel starts the next at its top.
   const grid = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
@@ -55,7 +55,7 @@ export function IntroSheet() {
       footer={
         <div className="flex flex-wrap items-center gap-x-2">
           <div className="-ml-1.5 flex items-center">
-            {panels.map((p, i) => (
+            {!alone && panels.map((p, i) => (
               <button
                 key={i}
                 type="button"

@@ -1025,7 +1025,7 @@
   dir: LS
   band: 3
   lv: m
-  gloss: {ទេ: "?", បាន: can}
+  gloss: {ទេ: "(yes or no?)", បាន: can}
 
 - id: seen-my-phone-q
   km: ឃើញ ទូរស័ព្ទ ខ្ញុំ ទេ?
@@ -1035,7 +1035,7 @@
   band: 2
   since: 2026-12
   reply: នៅ លើ តុ | It's on the table
-  gloss: {ខ្ញុំ: my, ទេ: "?"}
+  gloss: {ខ្ញុំ: my, ទេ: "(yes or no?)"}
   scene: You're late, you've patted every pocket twice, and there are three people in the living room.
   also: [call-my-phone-to-find-it]
   chunks: "ឃើញ | ទូរស័ព្ទ ខ្ញុំ ទេ?"
@@ -1086,7 +1086,7 @@
   since: 2026-12
   woman: same
   lv: m
-  gloss: {ចូល: come in, បាន: can, ទេ: "?"}
+  gloss: {ចូល: come in, បាន: can, ទេ: "(yes or no?)"}
   reply: បាទ, ចូល មក | Yes, come in
   scene: You've come to see your neighbor. The door is wide open, and she's sitting inside folding laundry.
   find: "may i enter, knock knock, anyone home"
@@ -1100,7 +1100,7 @@
   band: 3
   since: 2026-12
   after: power-cut
-  gloss: {ផ្ទះ: house, បង: your (bong), ដាច់: cut off, ភ្លើង: power, ដែរ: too, ហ្អេ: "?"}
+  gloss: {ផ្ទះ: house, បង: your (bong), ដាច់: cut off, ភ្លើង: power, ដែរ: too, ហ្អេ: "right?"}
   note: "To an older neighbor, say {មីង} or {ពូ} instead of {បង}."
   reply: ដាច់ ដែរ | Yes, ours too
   scene: Your fan stops and the lights die. The woman next door, about your age, is outside with a flashlight.
@@ -1153,7 +1153,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {សោ: key, ទៀត: more, ទេ: "?"}
+  gloss: {សោ: key, ទៀត: more, ទេ: "(yes or no?)"}
   reply: មាន, ចាំ បន្តិច | Yes, wait a moment
   reply_by: them
   scene: Your door clicked shut behind you, with everything still inside. You go and find the landlady.
@@ -1196,7 +1196,7 @@
   band: 3
   since: 2026-12
   spk: f
-  gloss: {ដែរ: too, ទេ: "?", បង: you (bong)}
+  gloss: {ដែរ: too, ទេ: "(yes or no?)", បង: you (bong)}
   reply: អត់ ចាំបាច់ ទេ | No need, don't bother
   find: "ironing, pressed"
 
@@ -1247,7 +1247,7 @@
   band: 2
   since: 2026-12
   reply: មាន មនុស្ស! | Someone's in here!
-  gloss: {មាន: is there, មនុស្ស: a person, ទេ: "?"}
+  gloss: {មាន: is there, មនុស្ស: a person, ទេ: "(yes or no?)"}
   scene: The café bathroom is shut and the light is on. You've been waiting for five minutes, and you can't hear a thing.
   find: "anybody in there, occupied, toilet, restroom, knock knock"
 
@@ -1272,7 +1272,7 @@
   band: 2
   since: 2026-12
   note: "Often the answer is no: people use water."
-  gloss: {មាន: is there, ក្រដាស: paper, បង្គន់: toilet, ទេ: "?"}
+  gloss: {មាន: is there, ក្រដាស: paper, បង្គន់: toilet, ទេ: "(yes or no?)"}
   scene: 'You look into the small room behind the house: a hole in the floor, a tank of water, and no paper anywhere.'
   also: [tissues]
   chunks: "មាន | ក្រដាស បង្គន់ ទេ?"
@@ -1285,7 +1285,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ចាក់: turn (lock), សោ: lock, បាន: can, ទេ: "?"}
+  gloss: {ចាក់: turn (lock), សោ: lock, បាន: can, ទេ: "(yes or no?)"}
   scene: You're being shown the room you'll sleep in. You push it shut behind you, and it swings slowly open again.
   chunks: "ទ្វារ នេះ | ចាក់ សោ បាន ទេ?"
 
@@ -1410,7 +1410,7 @@
   dir: LS
   band: 3
   since: 2026-12
-  gloss: {បាន: can, ទេ: "?"}
+  gloss: {បាន: can, ទេ: "(yes or no?)"}
   note: "{វា} is \"it\", for animals and things. About a grown-up it's rude."
   scene: The café's kitten is asleep on the chair next to yours, and the owner is wiping the table.
   chunks: អង្អែល វា | បាន ទេ?
@@ -1437,7 +1437,7 @@
   dir: S
   band: 4
   since: 2026-12
-  gloss: {នេះ: here, មាន: there is, ពេទ្យ: doctor, សត្វ: animal, ទេ: "?"}
+  gloss: {នេះ: here, មាន: there is, ពេទ្យ: doctor, សត្វ: animal, ទេ: "(yes or no?)"}
   note: "{ពេទ្យ សត្វ} is \"animal doctor\"."
   scene: Your cat hasn't eaten for two days. You ask the neighbor who keeps four of them.
   chunks: ជិត នេះ | មាន ពេទ្យ សត្វ ទេ?
@@ -1450,7 +1450,7 @@
   dir: LS
   band: 4
   since: 2026-12
-  gloss: {សុំ: ask for, មួយ: a, ទៅ: (to go), ដាំ: plant, បាន: can, ទេ: "?"}
+  gloss: {សុំ: ask for, មួយ: a, ទៅ: (to go), ដាំ: plant, បាន: can, ទេ: "(yes or no?)"}
   scene: The bougainvillea next door is the prettiest on the street, and your neighbor is out there with her scissors.
   woman: same
   chunks: សុំ មែក មួយ | ទៅ ដាំ បាន ទេ?
@@ -1475,7 +1475,7 @@
   dir: S
   band: 4
   since: 2026-12
-  gloss: {ដាក់: put, ក្នុង: inside, ផ្ទះ: house, បាន: can, ទេ: "?"}
+  gloss: {ដាក់: put, ក្នុង: inside, ផ្ទះ: house, បាន: can, ទេ: "(yes or no?)"}
   scene: You've fallen for a big fern at the garden shop, but you have no yard and no balcony.
   chunks: ដាក់ ក្នុង ផ្ទះ | បាន ទេ?
   find: "indoor plant, indoors, houseplant, shade"
@@ -1502,7 +1502,7 @@
   dir: L
   band: 4
   since: 2026-12
-  gloss: {កើត: have (a baby), កូន: babies, ហើយ: (already), យក: take, ទេ: "?"}
+  gloss: {កើត: have (a baby), កូន: babies, ហើយ: (already), យក: take, ទេ: "(yes or no?)"}
   find: "gave birth, adopt, baby cats"
 
 - id: want-to-take-him-home-and-keep-him
@@ -1552,7 +1552,7 @@
   dir: LS
   band: 4
   since: 2026-12
-  gloss: {ខ្ញុំ: my, ទេ: "?"}
+  gloss: {ខ្ញុំ: my, ទេ: "(yes or no?)"}
   scene: The gate was open, the leash is on the ground, and you're walking from house to house with a photo.
   chunks: ឃើញ | ឆ្កែ ខ្ញុំ ទេ?
   find: "lost dog, missing, ran away, got out"
@@ -1590,7 +1590,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ថ្នាំ: bug killer, ស្រមោច: ants, ទេ: "?"}
+  gloss: {ថ្នាំ: bug killer, ស្រមោច: ants, ទេ: "(yes or no?)"}
   note: "{ថ្នាំ} is medicine, and also what kills bugs. This kind isn't meant to make them better."
   scene: A long black line is walking across your kitchen counter to the sugar. You go to the little shop on the corner.
   chunks: "មាន ថ្នាំ ស្រមោច | ទេ?"
@@ -1620,7 +1620,7 @@
   dir: LS
   band: 3
   since: 2026-12
-  gloss: {នេះ: this, របស់: belongs to, បង: you (bong), មែន: right, ទេ: "?"}
+  gloss: {នេះ: this, របស់: belongs to, បង: you (bong), មែន: right, ទេ: "(yes or no?)"}
   reply: អត់ មាន ម្ចាស់ ទេ | It doesn't have an owner
   reply_by: them
   scene: A brown puppy has followed you all the way home. The neighbor from next door, about your age, is sweeping the yard.
@@ -1691,7 +1691,7 @@
   note: "{សំឡី} is also cotton. Between two women nobody will bring you cotton balls."
   reply: "មាន, ចាំ បន្តិច | Yes, wait a moment"
   reply_by: them
-  gloss: {សំឡី: "pads (cotton)", ទេ: "?"}
+  gloss: {សំឡី: "pads (cotton)", ទេ: "(yes or no?)"}
   scene: "Your period is four days early, the shop is closed, and your roommate is folding clothes next to you."
   find: "period, sanitary napkins, tampons, menstruation"
 
@@ -1707,7 +1707,7 @@
   after: power-cut
   reply: "អត់ ទេ, ដាច់ ពេញ ភូមិ | No, it's out in the whole village"
   reply_by: them
-  gloss: {ដាច់: "cut off", ភ្លើង: "power", តែ: "only", ផ្ទះ: "house", យើង: "our", ហ្អេ: "?"}
+  gloss: {ដាច់: "cut off", ភ្លើង: "power", តែ: "only", ផ្ទះ: "house", យើង: "our", ហ្អេ: "right?"}
   scene: "Everything goes black in the middle of dinner. Your host father goes to the window to look for other lights."
   also: [power-cut]
   chunks: "ដាច់ ភ្លើង | តែ ផ្ទះ យើង ហ្អេ?"
@@ -1720,7 +1720,7 @@
   dir: LS
   band: 3
   since: 2026-12
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   scene: The lights went out an hour ago, your phone is at three percent, and the shop across the street is still open.
   find: "power cut, blackout, power outage"
 

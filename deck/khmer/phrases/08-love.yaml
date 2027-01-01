@@ -155,7 +155,7 @@
   band: 2
   spk: f
   reply: នឹក ណាស់ | I miss you so much
-  gloss: {អូន: me (oun), ទេ: "?"}
+  gloss: {អូន: me (oun), ទេ: "(yes or no?)"}
   woman:
     flip: true
     scene: Your boyfriend's texts are getting shorter, on his third day at his parents' house. You tease him a little.
@@ -398,7 +398,7 @@
   band: 2
   spk: f
   reply: ស្រលាញ់ ណាស់ | Very much
-  gloss: {អូន: me (oun), ទេ: "?"}
+  gloss: {អូន: me (oun), ទេ: "(yes or no?)"}
   woman:
     flip: true
     scene: Your boyfriend has been staring at his phone all evening. You take it out of his hands and look him in the eye.
@@ -565,7 +565,7 @@
   cue: 😏 to her
   dir: S
   band: 2
-  gloss: {បង: me (bong), ទេ: "?", ញ៉ាំ: drink}
+  gloss: {បង: me (bong), ទេ: "(yes or no?)", ញ៉ាំ: drink}
   scene: The woman at the phone shop smiles at you again. You've chatted all week, and today you finally ask her out.
   chunks: "ទៅ ញ៉ាំ កាហ្វេ | ជាមួយ បង ទេ?"
   find: "date, first date, ask her out, grab a coffee"
@@ -880,7 +880,7 @@
   band: 2
   spk: f
   reply: ស្អាត ណាស់ | You're so pretty
-  gloss: {អូន: I (oun), ទេ: "?", ស្អាត: pretty}
+  gloss: {អូន: I (oun), ទេ: "(yes or no?)", ស្អាត: pretty}
   woman:
     flip: true
     scene: You've spent an hour on your hair for the wedding, and you turn around once in front of your boyfriend.
@@ -893,7 +893,7 @@
   band: 2
   spk: f
   reply: អត់ ទេ, ល្មម ល្អ | No! You're just right
-  gloss: {អូន: I (oun), ទេ: "?"}
+  gloss: {អូន: I (oun), ទេ: "(yes or no?)"}
   woman:
     flip: true
     note: If he has to think about it, the answer was yes.
@@ -1303,7 +1303,7 @@
   woman: {flip: true, chunks: "នៅ ជាមួយ អូន | សប្បាយ ចិត្ត ទេ?"}
   spk: f
   reply: សប្បាយ ចិត្ត ណាស់ | Really happy
-  gloss: {នៅ: being, អូន: me (oun), ទេ: "?"}
+  gloss: {នៅ: being, អូន: me (oun), ទេ: "(yes or no?)"}
 
 - id: see-you-again-q
   km: ជួប គ្នា ទៀត បាន ទេ?
@@ -1311,7 +1311,7 @@
   ctx: 😏 end of a date
   dir: LS
   band: 3
-  gloss: {ជួប: see, ទៀត: again, ទេ: "?", បាន: can}
+  gloss: {ជួប: see, ទៀត: again, ទេ: "(yes or no?)", បាន: can}
   chunks: "ជួប គ្នា ទៀត | បាន ទេ?"
   find: "a second date, go on another date, when can we meet again"
 
@@ -1411,7 +1411,7 @@
   reply: ចង់ បាន កូន ពីរ | I want two kids
   reply_also: [dont-want-kids-yet]
   reply_ctx: 💍 [her|him], talking about the future
-  gloss: {បាន: have, ទេ: "?"}
+  gloss: {បាន: have, ទេ: "(yes or no?)"}
   find: "want children, lets start a family, have a baby"
 
 - id: baby
@@ -1499,7 +1499,7 @@
   band: 3
   woman: flip
   note: "[Asking after her family scores big points, and it gets back to them.|He's scoring points with your family, and it will get back to them.]"
-  gloss: {អូន: your (oun), ទេ: "?"}
+  gloss: {អូន: your (oun), ទេ: "(yes or no?)"}
   scene: Your girlfriend sits down across from you, a bit pale. Her mom was in the hospital last week.
   cue: ❤️ to her
   chunks: "ម៉ាក់ អូន | សុខសប្បាយ ទេ?"
@@ -1524,7 +1524,7 @@
   band: 3
   woman: {flip: true, chunks: "បង ចែចង់ អូន | មែន ទេ?"}
   spk: f
-  gloss: {បង: you (bong), អូន: me (oun), មែន: really, ទេ: "?"}
+  gloss: {បង: you (bong), អូន: me (oun), មែន: really, ទេ: "(yes or no?)"}
   reply: បង ចូលចិត្ត អូន | I like you
 
 - id: sent-the-money
@@ -1570,7 +1570,7 @@
   woman: {ctx: "👀 a younger friend, curious", reply: "អត់ ដែល ទេ | Never (not once)"}
   spk: f
   reply: អត់ ទេ, តែ អូន ម្នាក់ | No, only you
-  gloss: {បង: you (bong), ទេ: "?"}
+  gloss: {បង: you (bong), ទេ: "(yes or no?)"}
 
 - id: drinking-every-night
   km: បង ទៅ ផឹក រាល់ យប់!
@@ -1778,7 +1778,7 @@
   dir: S
   band: 4
   woman: flip
-  gloss: {ទេ: "?", បង: I (bong), ឲ្យ: for (you)}
+  gloss: {ទេ: "(yes or no?)", បង: I (bong), ឲ្យ: for (you)}
   scene: Your girlfriend's stomach growls as you walk past the noodle stalls.
   chunks: "ឃ្លាន ទេ? | បង ទិញ ឲ្យ"
 
@@ -1788,9 +1788,9 @@
   ctx: 💍 she says it to you
   dir: L
   band: 4
-  woman: {flip: true, en: "Will you take me to your hometown?", ctx: "❤️ to him, before New Year", gloss: {ស្រុក: hometown, អូន: me (oun), បង: your (bong), ទេ: "?"}, scene: "The holiday is coming, and your boyfriend is packing to go see his family in the provinces.", chunks: "នាំ អូន ទៅ | ស្រុក បង ទេ?"}
+  woman: {flip: true, en: "Will you take me to your hometown?", ctx: "❤️ to him, before New Year", gloss: {ស្រុក: hometown, អូន: me (oun), បង: your (bong), ទេ: "(yes or no?)"}, scene: "The holiday is coming, and your boyfriend is packing to go see his family in the provinces.", chunks: "នាំ អូន ទៅ | ស្រុក បង ទេ?"}
   spk: f
-  gloss: {អូន: me (oun), បង: your (bong), ទេ: "?"}
+  gloss: {អូន: me (oun), បង: your (bong), ទេ: "(yes or no?)"}
 
 - id: ask-my-parents
   km: សួរ ប៉ា ម៉ាក់ អូន សិន
@@ -1822,7 +1822,7 @@
   band: 4
   woman: {flip: true, chunks: "បង ទៅ បារ មក | មែន ទេ?"}
   spk: f
-  gloss: {បង: you (bong), មែន: right, ទេ: "?", មក: (and back)}
+  gloss: {បង: you (bong), មែន: right, ទេ: "(yes or no?)", មក: (and back)}
   reply: បង អត់ បាន ធ្វើ អី ទេ! | I didn't do anything!
   reply_card: false
 
@@ -1857,7 +1857,7 @@
   band: 4
   woman: {flip: true, chunks: "គ្រួសារ បង | ចូលចិត្ត អូន ទេ?"}
   spk: f
-  gloss: {បង: your (bong), អូន: me (oun), ទេ: "?"}
+  gloss: {បង: your (bong), អូន: me (oun), ទេ: "(yes or no?)"}
   reply: ច្បាស់ ហើយ! | Of course!
 
 - id: fb-like
@@ -2025,7 +2025,7 @@
   ctx: 😏 to her, the big ask
   dir: S
   band: 5
-  gloss: {ធ្វើ: be, បង: my (bong), ទេ: "?", បាន: can}
+  gloss: {ធ្វើ: be, បង: my (bong), ទេ: "(yes or no?)", បាន: can}
   chunks: "ធ្វើ សង្សារ បង | បាន ទេ?"
   find: "date, go out with me, relationship, gf"
   woman:
@@ -2053,7 +2053,7 @@
   band: 5
   spk: f
   reply: ចាស់ ក៏ ស្រលាញ់ ដែរ | I'll love you even when you're old
-  gloss: {អូន: I / me (oun), បង: you (bong), នៅ: still, ទេ: "?"}
+  gloss: {អូន: I / me (oun), បង: you (bong), នៅ: still, ទេ: "(yes or no?)"}
   woman:
     flip: true
     scene: You've just found your first gray hair. He says it looks nice.
@@ -2141,7 +2141,7 @@
   ctx: 😏 to her
   dir: S
   band: 5
-  gloss: {ទេ: "?", បាន: can}
+  gloss: {ទេ: "(yes or no?)", បាន: can}
   find: "hold hands"
   woman:
     dir: LS
@@ -2155,7 +2155,7 @@
   dir: L
   band: 5
   spk: f|m
-  gloss: {ចាំ: remember, ពេល: when, ទេ: "?"}
+  gloss: {ចាំ: remember, ពេល: when, ទេ: "(yes or no?)"}
   reply: ស្រលាញ់ តាំងពី ឃើញ លើក ដំបូង | I loved you from the first time I saw you
 
 - id: parents-want-grandkids
@@ -2223,7 +2223,7 @@
   dir: L
   band: 5
   spk: f
-  gloss: {បង: you (bong), ឆ្កួត: crazy for, ស្រី: girls, មែន: right, ទេ: "?"}
+  gloss: {បង: you (bong), ឆ្កួត: crazy for, ស្រី: girls, មែន: right, ទេ: "(yes or no?)"}
   reply: អត់ ទេ, តែ អូន ម្នាក់ | No, only you
   reply_card: false
   find: "playboy, such a womanizer, player"
@@ -2608,7 +2608,7 @@
   band: 3
   since: 2026-12
   spk: f
-  gloss: {ខ្លាច: scared of, អូន: my (oun), ទេ: "?"}
+  gloss: {ខ្លាច: scared of, អូន: my (oun), ទេ: "(yes or no?)"}
   reply: បាទ ខ្លាច ណាស់! | Yes, very scared!
   woman:
     flip: true
@@ -2708,7 +2708,7 @@
   dir: LS
   band: 3
   since: 2026-12
-  gloss: {មែន: really, ទេ: "?"}
+  gloss: {មែន: really, ទេ: "(yes or no?)"}
   note: An ex is an "old sweetheart", whatever their age.
   scene: You're scrolling through a friend's old photos. He has his arm around a woman you've never seen, and he scrolls on fast.
   chunks: "សង្សារ ចាស់ | មែន ទេ"
@@ -2841,7 +2841,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {បង: I (bong), បាន: can, ទេ: "?"}
+  gloss: {បង: I (bong), បាន: can, ទេ: "(yes or no?)"}
   reply: ទៅ បាន, តែ មក វិញ មុន ម៉ោង ដប់ | You can go, but be back before ten
   reply_by: them
   scene: "The guys just texted: they're already on the second case of beer. She's next to you on the couch."
@@ -2905,7 +2905,7 @@
   spk: f
   reply: អត់ ទេ, មាន តែ ប្រុសៗ ទេ | No, only guys
   reply_card: false
-  gloss: {មាន: is there, ស្រី: girl, ជាមួយ: with (you), ទេ: "?"}
+  gloss: {មាន: is there, ស្រី: girl, ជាមួយ: with (you), ទេ: "(yes or no?)"}
   woman:
     flip: true
     ctx: 📞 to him, hearing the bar
@@ -2982,7 +2982,7 @@
   note: "{វា} is fine for things, kids and close friends. For a woman she's jealous of it's rude on purpose, so don't copy it."
   reply: បង មើល តែ អូន ម្នាក់ | I only look at you
   reply_card: false
-  gloss: {វា: she (rude), ញ៉ែ: hit on, បង: you (bong), មែន: right, ទេ: "?"}
+  gloss: {វា: she (rude), ញ៉ែ: hit on, បង: you (bong), មែន: right, ទេ: "(yes or no?)"}
   woman:
     flip: true
     ctx: 😤 to him, after the friendly waitress
@@ -3223,7 +3223,7 @@
   spk: f
   note: "{ធុញ} is \"bored\". Aimed at a person, it's \"tired of\"."
   reply: ចិត្ត បង នៅ ដដែល | My heart hasn't changed
-  gloss: {បង: you (bong), ធុញ: tired of, អូន: me (oun), ហើយ: now, មែន: right, ទេ: "?"}
+  gloss: {បង: you (bong), ធុញ: tired of, អូន: me (oun), ហើយ: now, មែន: right, ទេ: "(yes or no?)"}
   woman:
     flip: true
     scene: He yawns through dinner and answers with one word at a time. He used to text you all day long.
@@ -3238,7 +3238,7 @@
   since: 2026-12
   spk: f
   reply: បង សុំ ទោស | I'm sorry
-  gloss: {បង: you (bong), មែន: right, ទេ: "?"}
+  gloss: {បង: you (bong), មែន: right, ទេ: "(yes or no?)"}
   woman:
     flip: true
     ctx: 😤 to him, seeing his empty hands
@@ -3254,7 +3254,7 @@
   since: 2026-12
   spk: f
   reply: បង អត់ បាន ធ្វើ អី ទេ! | I didn't do anything!
-  gloss: {បង: you (bong), រឿង: matter, អី: some, លាក់: hide (from), អូន: me (oun), មែន: right, ទេ: "?"}
+  gloss: {បង: you (bong), រឿង: matter, អី: some, លាក់: hide (from), អូន: me (oun), មែន: right, ទេ: "(yes or no?)"}
   woman:
     flip: true
     ctx: 🤨 to him, eyeing his phone
@@ -3464,7 +3464,7 @@
   dir: L
   band: 3
   spk: f
-  gloss: {បង: your (bong), ទេ: "?"}
+  gloss: {បង: your (bong), ទេ: "(yes or no?)"}
   topic: partner
 
 - id: gf-wont-let-you-q
@@ -3650,7 +3650,7 @@
   band: 3
   spk: f
   reply: បាទ មីង, ស្រលាញ់ ណាស់ | Yes, auntie, very much
-  gloss: {ក្មួយ: "you ([nephew|niece])", កូន: "[daughter|son]", មីង: my (auntie's), ទេ: "?"}
+  gloss: {ក្មួយ: "you ([nephew|niece])", កូន: "[daughter|son]", មីង: my (auntie's), ទេ: "(yes or no?)"}
 
 - id: take-care-of-her
   km: មើល ថែ កូន មីង ឲ្យ ល្អ ណា
@@ -3895,7 +3895,7 @@
   band: 3
   spk: f
   note: Speak some Khmer and plenty of people will guess this.
-  gloss: {មែន: right, ទេ: "?"}
+  gloss: {មែន: right, ទេ: "(yes or no?)"}
   reply: មាន សង្សារ ខ្មែរ | I have a Khmer [girlfriend|boyfriend]
   topic: partner
 
@@ -4098,7 +4098,7 @@
   band: 2
   since: 2026-12
   note: "{ផ្ញើ} is \"send\", but also \"leave with someone\": here the one staying home leaves the errand with the one going out, often with the money."
-  gloss: {ផ្ញើ: leave with me, អី: anything, ទេ: "?"}
+  gloss: {ផ្ញើ: leave with me, អី: anything, ទេ: "(yes or no?)"}
   scene: You're off to the market with the moto keys in your hand, and your partner is still busy in the kitchen.
   find: "get you something, need anything from the shop, pick something up"
 
@@ -4238,7 +4238,7 @@
   since: 2026-12
   spk: m
   note: "{ផ្ញើ} is \"send\", and also what you bring people from a trip. Half a joke: a bag of cakes from the road settles it."
-  gloss: {អី: anything, មក: (back), ផ្ញើ: as a gift for, ខ្ញុំ: me, ទេ: "?"}
+  gloss: {អី: anything, មក: (back), ផ្ញើ: as a gift for, ខ្ញុំ: me, ទេ: "(yes or no?)"}
   find: "souvenir, gift from a trip, present"
 
 - id: ill-stay-watch-the-house

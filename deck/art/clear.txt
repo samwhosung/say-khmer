@@ -280,7 +280,6 @@ call-me-te
 call-me-when-its-ready
 call-my-phone-to-find-it
 call-staff
-call-teacher-man
 call-teacher-woman
 call-the-police
 call-the-repairman

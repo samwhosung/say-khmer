@@ -44,7 +44,7 @@
   ctx: 🎉 a coworker, before the holiday
   dir: LS
   band: 3
-  gloss: {ចូល: enter, ស្រុក: hometown, ទេ: "?"}
+  gloss: {ចូល: enter, ស្រុក: hometown, ទេ: "(yes or no?)"}
   chunks: "ចូល ឆ្នាំ | ទៅ ស្រុក ទេ?"
 
 - id: come-to-my-wedding
@@ -496,7 +496,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {ចូល: go in, បាន: can, ទេ: "?"}
+  gloss: {ចូល: go in, បាន: can, ទេ: "(yes or no?)"}
   scene: The door of the pagoda hall is half open, and you see paintings all over the ceiling. A caretaker is sweeping the steps.
   find: "enter, inside, visit, temple"
 
@@ -522,7 +522,7 @@
   since: 2026-12
   after: shoes-off
   note: A pile of flip-flops at the door means yes.
-  gloss: {ត្រូវ: have to, ទេ: "?"}
+  gloss: {ត្រូវ: have to, ទេ: "(yes or no?)"}
   scene: You're at the steps of a pagoda hall. Some people have left their flip-flops at the bottom, others haven't.
   chunks: "ត្រូវ ដោះ | ស្បែកជើង ទេ?"
   find: "barefoot, sandals"
@@ -574,7 +574,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {ចឹង: like this, បាន: OK, ទេ: "?"}
+  gloss: {ចឹង: like this, បាន: OK, ទេ: "(yes or no?)"}
   scene: You've copied everyone on the pagoda mat, more or less, and you aren't sure about your feet. You look at your friend.
   find: "is this right, am i doing it right, feet, legs, floor"
 
@@ -586,7 +586,7 @@
   band: 2
   since: 2026-12
   note: Put it at the back, behind the people on the mat. Sitting high up close to the monks looks disrespectful.
-  gloss: {មាន: is there, ទេ: "?"}
+  gloss: {មាន: is there, ទេ: "(yes or no?)"}
   scene: Everyone is on the mat with their legs folded. Your knees really hurt, and your hosts are kind people.
   find: "seat, sit down, cant sit on the floor"
 
@@ -613,7 +613,7 @@
   note: Any amount is fine. So is a smile and a polite no.
   reply: បាទ | Yes
   reply_card: false
-  gloss: {ចូល: chip in, បុណ្យ: ceremony, ទេ: "?", បង: you (bong)}
+  gloss: {ចូល: chip in, បុណ្យ: ceremony, ទេ: "(yes or no?)", បង: you (bong)}
   find: "donation, charity, give money"
 
 - id: when-are-we-going-home-q
@@ -1015,7 +1015,7 @@
   band: 4
   since: 2026-12
   after: water-festival
-  gloss: {មើល: watch, អុំ: row, ទេ: "?"}
+  gloss: {មើល: watch, អុំ: row, ទេ: "(yes or no?)"}
   chunks: "ទៅ មើល | អុំ ទូក ទេ?"
   find: "water festival, river, rowing"
 
@@ -1292,7 +1292,7 @@
   note: "{អ្នក កំដរ} keep the bride or groom company, and they're usually young and not married yet. It starts before sunrise, and the clothes are not your choice."
   reply: ច្បាស់ ហើយ! | Of course!
   reply_card: false
-  gloss: {ធ្វើ: be, ឲ្យ: for, ខ្ញុំ: me, បាន: can, ទេ: "?"}
+  gloss: {ធ្វើ: be, ឲ្យ: for, ខ្ញុំ: me, បាន: can, ទេ: "(yes or no?)"}
   find: "best man, groomsman, bridesmaid, maid of honor"
 
 - id: love-each-other-until-old
@@ -1377,7 +1377,7 @@
   since: 2026-12
   reply: អត់ ទេ, អង្គុយ ស្តាប់ ទៅ | No, just sit and listen
   reply_by: them
-  gloss: {ត្រូវ: have to, តាម: along, ទេ: "?"}
+  gloss: {ត្រូវ: have to, តាម: along, ទេ: "(yes or no?)"}
   scene: Everyone on the mat suddenly answers the monks in one voice. You look at your friend, your mouth still shut.
   chunks: "ខ្ញុំ ត្រូវ | សូត្រ តាម ទេ?"
   find: "pray, prayer, repeat, monks, blessing"
@@ -1409,7 +1409,7 @@
   note: Most guests come in a white shirt with something dark below. Never wear red.
   reply: ពាក់ អាវ ស ល្អ ជាង | A white shirt is better
   reply_by: them
-  gloss: {អាវ: shirt, បាន: can, ទេ: "?"}
+  gloss: {អាវ: shirt, បាន: can, ទេ: "(yes or no?)"}
   scene: You hold up a dark top and look at your neighbor. The funeral is this afternoon, and your white one has a stain.
   also: [what-should-i-wear]
   chunks: "ពាក់ អាវ ខ្មៅ | បាន ទេ?"
@@ -1566,7 +1566,7 @@
   band: 3
   since: 2026-12
   after: no-shorts-inside
-  gloss: {សុំ: may I, ខ្ចី: borrow, បាន: can, ទេ: "?"}
+  gloss: {សុំ: may I, ខ្ចី: borrow, បាន: can, ទេ: "(yes or no?)"}
   note: Sometimes they lend you one, sometimes you rent or buy it.
   scene: The guard at the temple gate looks at your bare knees and shakes his head. The woman beside him has a pile of cloth.
   chunks: "សុំ ខ្ចី សារុង | បាន ទេ?"
@@ -1580,7 +1580,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {សុំ: may I, លោក: (title of respect), សង្ឃ: monk, បាន: can, ទេ: "?"}
+  gloss: {សុំ: may I, លោក: (title of respect), សង្ឃ: monk, បាន: can, ទេ: "(yes or no?)"}
   scene: A row of orange robes is crossing the pagoda yard. You have your phone out, and an old man is sweeping next to you.
   also: [photos-allowed-here-q]
   chunks: "សុំ ថត រូប | លោក សង្ឃ | បាន ទេ?"

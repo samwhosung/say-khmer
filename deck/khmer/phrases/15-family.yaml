@@ -236,7 +236,7 @@
   ctx: 🙏 you, arriving at a friend's house
   dir: LS
   band: 3
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   scene: Your friend's grandmother is sitting on the mat as you come in, smiling at you.
   also: [hello-elders]
   chunks: "យាយ | សុខសប្បាយ ទេ?"
@@ -473,7 +473,7 @@
   since: 2026-12
   reply: អត់ អី ទេ, អង្គុយ ទៅ | No no, it's fine, sit down
   reply_by: them
-  gloss: {មាន: is there, អី: anything, ឲ្យ: for (me), ជួយ: help, ទេ: "?"}
+  gloss: {មាន: is there, អី: anything, ឲ្យ: for (me), ជួយ: help, ទេ: "(yes or no?)"}
   scene: The whole family is busy cooking, and you're standing in your friend's kitchen doorway with empty hands.
   also: [meal-let-me-help, offer-let-me-help]
   chunks: "មាន អី | ឲ្យ ជួយ ទេ?"
@@ -599,7 +599,7 @@
   band: 3
   since: 2026-12
   lv: m
-  gloss: {មាន: is there, អ្នក: person, ណា: any, នៅ: at, ទេ: "?"}
+  gloss: {មាន: is there, អ្នក: person, ណា: any, នៅ: at, ទេ: "(yes or no?)"}
   scene: You've come to see a friend. The gate is open, the porch is empty, and only the dog has noticed you.
   chunks: មាន អ្នក ណា | នៅ ផ្ទះ ទេ?
   find: "anybody home, anybody there, knock knock"
@@ -701,7 +701,7 @@
   spk: f
   reply: អរគុណ | Thank you
   reply_card: false
-  gloss: {ទេ: "?", មក: [come, come on], ជិត: near}
+  gloss: {ទេ: "(yes or no?)", មក: [come, come on], ជិត: near}
 
 - id: dont-go-to-any-trouble
   km: អត់ បាច់ ពិបាក ទេ
@@ -1502,7 +1502,7 @@
   since: 2026-12
   topic: roots
   note: Palms together first. Hugging isn't the custom, but few grandmothers say no.
-  gloss: {បាន: can, ទេ: "?"}
+  gloss: {បាន: can, ទេ: "(yes or no?)"}
   scene: Your grandmother is wiping her eyes in front of you. You don't know if you're allowed to put your arms around her.
   chunks: "ខ្ញុំ ឱប យាយ | បាន ទេ?"
   find: "hold, embrace"
@@ -1710,7 +1710,7 @@
   band: 3
   since: 2026-12
   topic: roots
-  gloss: {ថត: record, សំឡេង: voice, បាន: can, ទេ: "?"}
+  gloss: {ថត: record, សំឡេង: voice, បាន: can, ទេ: "(yes or no?)"}
   scene: Your grandmother starts telling a story from her childhood. Your phone is in your hand, and you'd like to keep every word.
   chunks: "ខ្ញុំ ថត សំឡេង យាយ | បាន ទេ?"
   find: "recording, story, memories"
@@ -1754,7 +1754,7 @@
   topic: roots
   spk: m
   note: A real hope, not a trick. Say kindly that it's hard rather than promise something.
-  gloss: {ប្រុស: male, អ៊ំ: "my (elder aunt / uncle)", បាន: can, ទេ: "?"}
+  gloss: {ប្រុស: male, អ៊ំ: "my (elder aunt / uncle)", បាន: can, ទេ: "(yes or no?)"}
   find: "visa, sponsor, immigrate, abroad"
   woman: same
 
@@ -1950,7 +1950,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {ខ្ញុំ: me, ហ្នឹង: (it's), ទេ: "?"}
+  gloss: {ខ្ញុំ: me, ហ្នឹង: (it's), ទេ: "(yes or no?)"}
   scene: Your grandmother has picked up the video call, and all you see is the ceiling.
   chunks: "យាយ, ខ្ញុំ ហ្នឹង! | ឃើញ ខ្ញុំ ទេ?"
   find: "video chat, facetime, do you see me"
@@ -2272,7 +2272,7 @@
   spk: m
   since: 2026-12
   reply: ខ្ញុំ សុំ គិត ពីរ បី ថ្ងៃ សិន ណា | Let me think about it for two or three days first, OK?
-  gloss: {ក្មួយ: "you ([nephew|niece])", ថ្លៃ: cost, ប្អូន: younger cousin, បាន: can, ទេ: "?"}
+  gloss: {ក្មួយ: "you ([nephew|niece])", ថ្លៃ: cost, ប្អូន: younger cousin, បាន: can, ទេ: "(yes or no?)"}
 
 - id: roots-let-me-think-two-three-days
   topic: roots

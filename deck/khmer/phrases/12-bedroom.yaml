@@ -209,7 +209,7 @@
   dir: S
   band: 2
   note: "If you're not sure of the answer, stop."
-  gloss: {អូន: you (oun), អី: anything, ទេ: "?"}
+  gloss: {អូន: you (oun), អី: anything, ទេ: "(yes or no?)"}
   find: "are you alright, did i hurt you"
   woman:
     flip: true
@@ -787,7 +787,7 @@
   since: 2026-12
   spk: f
   note: "Bring your own: asking her if she has one can offend. At a pharmacy, say the full word, {ស្រោមអនាម័យ}."
-  gloss: {ស្រោម: condom, អត់: "?"}
+  gloss: {ស្រោម: condom, អត់: "(or not?)"}
   woman:
     flip: true
     ctx: 🔥 to him, stopping for a second

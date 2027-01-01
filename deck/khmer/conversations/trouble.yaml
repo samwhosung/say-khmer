@@ -7,7 +7,7 @@
       spk: f|m
       km: សុំ ទោស ណា! ក្រោក រួច ទេ?
       en: Sorry! Can you get up?
-      gloss: {សុំ: ask for, ណា: "(please)", រួច: able to, ទេ: "?"}
+      gloss: {សុំ: ask for, ណា: "(please)", រួច: able to, ទេ: "(yes or no?)"}
     - who: you
       spk: m
       km: រួច! រលាត់ តែ បន្តិច ទេ
@@ -22,7 +22,7 @@
       spk: m
       km: អត់ ចាំបាច់ ទេ! [មីង|ពូ] អត់ អី ទេ?
       en: No need! Are you OK, [auntie|uncle]?
-      gloss: {អត់: "not", ទេ: ["(not)", "?"], អី: anything (wrong), "[មីង|ពូ]": "[you (auntie)|you (uncle)]"}
+      gloss: {អត់: "not", ទេ: ["(not)", "(yes or no?)"], អី: anything (wrong), "[មីង|ពូ]": "[you (auntie)|you (uncle)]"}
       cue: You don't want any money. Ask if the other person is all right.
     - who: "[auntie|uncle]"
       spk: f|m
@@ -42,7 +42,7 @@
       spk: m
       km: មិត្តភក្តិ ខ្ញុំ ចុះ រាគ, មាន ថ្នាំ ទេ?
       en: My friend has diarrhea. Do you have any medicine?
-      gloss: {ខ្ញុំ: my, ចុះ: go down, មាន: do you have, ថ្នាំ: medicine, ទេ: "?"}
+      gloss: {ខ្ញុំ: my, ចុះ: go down, មាន: do you have, ថ្នាំ: medicine, ទេ: "(yes or no?)"}
     - who: pharmacist
       spk: f|m
       km: ប៉ុន្មាន ថ្ងៃ ហើយ?
@@ -120,7 +120,7 @@
       spk: f|m
       km: មាន អ្នក កំដរ ទេ?
       en: Is anyone staying with her?
-      gloss: {មាន: there is, អ្នក: person, ទេ: "?"}
+      gloss: {មាន: there is, អ្នក: person, ទេ: "(yes or no?)"}
     - who: you
       spk: m
       km: អត់ មាន ទេ, ខ្ញុំ ជា អ្នក ជិតខាង
@@ -144,7 +144,7 @@
       spk: m
       km: សុំ លេខ បាន ទេ?
       en: Can I have your number?
-      gloss: {សុំ: ask for, បាន: can, ទេ: "?"}
+      gloss: {សុំ: ask for, បាន: can, ទេ: "(yes or no?)"}
     - who: you
       spk: m
       km: ខ្ញុំ អត់ ឲ្យ លេខ អ្នក ណា ទេ

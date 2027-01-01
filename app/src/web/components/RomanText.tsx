@@ -5,7 +5,7 @@ import { playAudio, useAudio } from '../lib/audio'
 import { cn } from '../lib/cn'
 import { useDeck } from '../lib/content'
 import { useT } from '../lib/i18n'
-import { chipsOf, endsSelection, useOpens, WordPlace } from './word/tap'
+import { chipsOf, endsSelection, useOpens, useScrollTo, WordPlace } from './word/tap'
 import { WordChips } from './WordChips'
 
 /**
@@ -175,7 +175,15 @@ export function RomanText({ segments, from }: { segments: Segment[]; from?: stri
 /** The words of the open bit, under the whole text: in the middle of a line they would tear it apart. */
 function BitWords({ id, chips, from }: { id: string; chips: WordChip[]; from?: string }) {
   const { open } = useOpens(id, () => {})
-  return open && <WordChips words={chips} from={from} start className="animate-fade whitespace-normal py-1.5" />
+  const row = useRef<HTMLSpanElement>(null)
+  useScrollTo(row, open)
+  return (
+    open && (
+      <span ref={row} className="block scroll-my-7">
+        <WordChips words={chips} from={from} start className="animate-fade whitespace-normal py-1.5" />
+      </span>
+    )
+  )
 }
 
 /** Plain text in three pieces: what closes the word before it (", " without the space), the rest, and what opens the word after it. */

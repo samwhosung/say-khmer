@@ -165,7 +165,7 @@
   ctx: 🏪 you, at the pharmacy
   dir: LS
   band: 2
-  gloss: {ថ្នាំ: medicine, ទេ: "?"}
+  gloss: {ថ្នាំ: medicine, ទេ: "(yes or no?)"}
   scene: You're at the pharmacy counter, and your head has been pounding since you got up.
   chunks: "មាន ថ្នាំ | ឈឺ ក្បាល ទេ?"
   find: "painkiller, pain relief, paracetamol or panadol, tylenol or advil, ibuprofen, aspirin, pharmacy, pharmacist"
@@ -412,7 +412,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {ជិត: near, នេះ: here, មាន: there is, លក់: that sells, ថ្នាំ: medicine, ទេ: "?"}
+  gloss: {ជិត: near, នេះ: here, មាន: there is, លក់: that sells, ថ្នាំ: medicine, ទេ: "(yes or no?)"}
   scene: Your head is pounding, and you don't know this part of town. A woman is selling fruit on the corner.
   woman: same
   chunks: "ជិត នេះ | មាន ហាង លក់ ថ្នាំ ទេ?"
@@ -511,7 +511,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   scene: The air over the city is brown with smoke today, and you've been coughing since you left home. You step into a pharmacy.
   find: "dust, smoke, pollution, cough, surgical mask, pharmacy, pharmacist"
 
@@ -534,7 +534,7 @@
   dir: L
   band: 3
   since: 2026-12
-  gloss: {ត្រង់: at (exactly), នេះ: here, ឈឺ: hurt, ទេ: "?"}
+  gloss: {ត្រង់: at (exactly), នេះ: here, ឈឺ: hurt, ទេ: "(yes or no?)"}
   reply: ឈឺ បន្តិច | It hurts a little
 
 - id: better-after-some-sleep
@@ -593,7 +593,7 @@
   band: 3
   since: 2026-12
   lv: m
-  gloss: {ឈឺ: sick, ធ្ងន់: heavy (serious), ទេ: "?"}
+  gloss: {ឈឺ: sick, ធ្ងន់: heavy (serious), ទេ: "(yes or no?)"}
   note: "{ធ្ងន់} is \"heavy\", for bags as well as bad news."
   scene: A colleague hangs up the phone and says her grandma has been taken to the hospital.
   woman: same
@@ -606,7 +606,7 @@
   band: 2
   spk: f
   reply: ឈឺ បន្តិច | It hurts a little
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   topic: everyone
 
 # ---- massage shop
@@ -933,7 +933,7 @@
   band: 2
   since: 2026-12
   only: woman
-  gloss: {សំឡី: pad (cotton), អនាម័យ: sanitary, ទេ: "?"}
+  gloss: {សំឡី: pad (cotton), អនាម័យ: sanitary, ទេ: "(yes or no?)"}
   note: "Say both words: {សំឡី} alone can get you cotton balls. Tampons are hard to find outside the big cities."
   scene: Your period is early. The little shop has shampoo, noodles and batteries on display, but not what you need.
   chunks: "មាន សំឡី | អនាម័យ ទេ?"
@@ -946,7 +946,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {ថ្នាំ: medicine, នេះ: this, ទេ: "?"}
+  gloss: {ថ្នាំ: medicine, នេះ: this, ទេ: "(yes or no?)"}
   scene: You're at the pharmacy counter, holding out the empty box from the pills you brought from home.
   find: "prescription, refill, same pills, tablets, pharmacy, pharmacist"
 
@@ -957,7 +957,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {ថ្នាំ: medicine, ទេ: "?"}
+  gloss: {ថ្នាំ: medicine, ទេ: "(yes or no?)"}
   note: "It gets you something for acid: {ឈឺ ក្រពះ} is what people here say for heartburn and gastritis. For diarrhea, say {ចុះ រាគ}."
   scene: You're at the pharmacy counter with a sour, burning feeling under your ribs.
   find: "antacid, stomach acid, heartburn, acid reflux, indigestion, gastritis, ulcer, pharmacy, pharmacist"
@@ -1032,7 +1032,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {ការពារ: protect (from), ទេ: "?"}
+  gloss: {ការពារ: protect (from), ទេ: "(yes or no?)"}
   scene: Your ankles are covered in bites, and you're spending the evening in a garden. You stop at a pharmacy on the way.
   chunks: "មាន ឡេ | ការពារ មូស ទេ?"
   find: "bug spray, insect repellent, deet, bug cream, pharmacy, pharmacist"
@@ -1045,7 +1045,7 @@
   band: 2
   since: 2026-12
   woman: same
-  gloss: {ឈឺ: hurt, ខ្លាំង: a lot (strong), ទេ: "?"}
+  gloss: {ឈឺ: hurt, ខ្លាំង: a lot (strong), ទេ: "(yes or no?)"}
   note: "About pain. {ឈឺ ធ្ងន់ ទេ?} asks if someone is seriously ill."
   reply: ឈឺ បន្តិច | It hurts a little
   reply_card: false
@@ -1100,7 +1100,7 @@
   band: 3
   since: 2026-12
   only: woman
-  gloss: {មាន: there is, ពេទ្យ: doctor, ស្រី: woman, ទេ: "?"}
+  gloss: {មាន: there is, ពេទ្យ: doctor, ស្រី: woman, ទេ: "(yes or no?)"}
   scene: An older gentleman in a white coat is waving you in. For this, you'd be more comfortable with someone else.
   find: "female doctor, gynecologist, lady doctor, obgyn"
 
@@ -1112,7 +1112,7 @@
   band: 3
   since: 2026-12
   woman: same
-  gloss: {នៅ: here (in), ទេ: "?"}
+  gloss: {នៅ: here (in), ទេ: "(yes or no?)"}
   note: "{ពេទ្យ} can be the doctor or the hospital; {គ្រូពេទ្យ} is only the doctor. Many doctors also work at a public hospital, so they're often out by day."
   scene: The little clinic is open, but the waiting room is empty and there's only a young man at the desk.
   find: "is the doctor here, available, clinic hours"
@@ -1239,7 +1239,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ថ្នាំ: medicine, នេះ: this, ខ្ញុំ: I, លេប: take (swallow), បាន: can, ទេ: "?"}
+  gloss: {ថ្នាំ: medicine, នេះ: this, ខ្ញុំ: I, លេប: take (swallow), បាន: can, ទេ: "(yes or no?)"}
   note: "Then say why: {ខ្ញុំ មាន ជំងឺ លើស ឈាម}, I have high blood pressure."
   scene: You're already on pills for something else, and the pharmacist is holding out a new box. You want to be sure first.
   chunks: "ថ្នាំ នេះ | ខ្ញុំ លេប បាន ទេ?"
@@ -1422,7 +1422,7 @@
   since: 2026-12
   only: woman
   after: have-period-cramps
-  gloss: {ខ្ញុំ: I, ឈឺ: hurt, រដូវ: period, ថ្នាំ: medicine, ទេ: "?"}
+  gloss: {ខ្ញុំ: I, ឈឺ: hurt, រដូវ: period, ថ្នាំ: medicine, ទេ: "(yes or no?)"}
   scene: It's the first day, your belly is in knots, and the pharmacist asks what you're looking for.
   chunks: "ខ្ញុំ ឈឺ ពោះ | មក រដូវ, | មាន ថ្នាំ ទេ?"
   find: "menstrual pain, painkiller, ibuprofen, pms"
@@ -1435,7 +1435,7 @@
   band: 3
   since: 2026-12
   only: woman
-  gloss: {ថ្នាំ: pills, ទេ: "?"}
+  gloss: {ថ្នាំ: pills, ទេ: "(yes or no?)"}
   scene: You take one every day at the same time, and the last pack from home is finished. You go into a pharmacy.
   chunks: "មាន ថ្នាំ | ពន្យារ កំណើត ទេ?"
   find: "contraception, contraceptive, the pill"
@@ -1461,7 +1461,7 @@
   since: 2026-12
   only: woman
   spk: m
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   note: "The polite word, and the one you hear at a clinic. Aunties looking at your belly are more likely to say {ពពោះ}."
   reply: អត់ ទេ | No
   reply_card: false
@@ -1489,7 +1489,7 @@
   band: 4
   since: 2026-12
   only: woman
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   scene: You're two weeks late, and you'd like to know for sure. You walk into a pharmacy.
   chunks: "មាន តេស្ត | ផ្ទៃពោះ ទេ?"
   find: "test kit, missed period, am i pregnant"
@@ -1503,7 +1503,7 @@
   since: 2026-12
   only: woman
   after: do-you-have-birth-control-pills-q
-  gloss: {ថ្នាំ: pill, ទេ: "?"}
+  gloss: {ថ្នាំ: pill, ទេ: "(yes or no?)"}
   note: "{បន្ទាន់} is urgent, and it is: the sooner you take it, the better it works."
   scene: You're the first customer at the pharmacy. The condom broke last night.
   chunks: "មាន ថ្នាំ | ពន្យារ កំណើត | បន្ទាន់ ទេ?"
@@ -1529,7 +1529,7 @@
   band: 4
   since: 2026-12
   spk: f
-  gloss: {មាន: there is, អ្នក: person, ទេ: "?"}
+  gloss: {មាន: there is, អ្នក: person, ទេ: "(yes or no?)"}
   note: In many hospitals your own people bring the food, help you wash and sleep beside the bed. The nurse is asking who yours is.
   find: "caregiver, companion, family at the hospital, ward"
 
@@ -1607,7 +1607,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   note: "Say the whole word at a counter: {ស្រោម} alone is any kind of cover."
   scene: You have a date tonight and want to be safe. You can't see the box you need on the pharmacy shelves.
   chunks: "មាន | ស្រោមអនាម័យ ទេ?"
@@ -1633,7 +1633,7 @@
   spk: f
   note: A coin, some oil, your shirt up, and red stripes on your back for a few days. It's fine to say no.
   reply: អត់ ទេ អរគុណ | No, thanks
-  gloss: {ទេ: "?", ឲ្យ: for (you)}
+  gloss: {ទេ: "(yes or no?)", ឲ្យ: for (you)}
   find: "gua sha, cupping, coin rubbing"
 
 - id: does-it-still-hurt-q
@@ -1646,7 +1646,7 @@
   lv: m
   after: does-it-hurt
   woman: same
-  gloss: {នៅ: still, ឈឺ: hurt, ទេ: "?"}
+  gloss: {នៅ: still, ឈឺ: hurt, ទេ: "(yes or no?)"}
   reply: ធូរ ជាង ម្សិលមិញ បន្តិច | A bit better than yesterday
   scene: Your colleague is back at his desk, holding his cheek. He had a tooth pulled yesterday.
   also: [does-it-hurt-a-lot-q, better-yet-q]
@@ -1700,7 +1700,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ថ្នាំ: medicine, នេះ: this, លេប: take (swallow), ទៅ: (and then), ដេក: sleep, ទេ: "?"}
+  gloss: {ថ្នាំ: medicine, នេះ: this, លេប: take (swallow), ទៅ: (and then), ដេក: sleep, ទេ: "(yes or no?)"}
   reply: ងងុយ បន្តិច | A little sleepy
   reply_by: them
   scene: The pharmacist is counting out your pills. You still have an hour on the moto ahead of you.
@@ -1764,7 +1764,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ណាត់: make an appointment, ថ្ងៃ: day, បាន: can, ទេ: "?"}
+  gloss: {ណាត់: make an appointment, ថ្ងៃ: day, បាន: can, ទេ: "(yes or no?)"}
   scene: The dentist's waiting room is packed, and the receptionist says today is hopeless. Your tooth can wait one more night.
   chunks: "ណាត់ ថ្ងៃ ស្អែក | បាន ទេ?"
   find: "book, booking, schedule, dentist"
@@ -1791,7 +1791,7 @@
   since: 2026-12
   spk: f
   after: allergic-to-this-medicine
-  gloss: {ជាមួយ: with (to), ថ្នាំ: medicine, អី: any, ទេ: "?"}
+  gloss: {ជាមួយ: with (to), ថ្នាំ: medicine, អី: any, ទេ: "(yes or no?)"}
   note: "Penicillin keeps its name: {ប៉េនីស៊ីលីន}. {អាឡែស៊ី}, which some people use for food, is the newer word."
   reply: អត់ ទេ | No
   find: "allergy, allergies, penicillin, reaction"
@@ -1893,7 +1893,7 @@
   dir: LS
   band: 4
   since: 2026-12
-  gloss: {ឆ្លង: spread (cross), ទេ: "?"}
+  gloss: {ឆ្លង: spread (cross), ទេ: "(yes or no?)"}
   note: "{ឆ្លង} is also what you do to a street. This time it's the germs crossing."
   scene: Your roommate has a red, sticky eye, and the two of you share a bathroom. The doctor has just had a look at it.
   find: "catching, infectious, can i catch it, spread"
@@ -1906,7 +1906,7 @@
   band: 3
   since: 2026-12
   woman: same
-  gloss: {ចូល: go in, គាត់: him, បាន: can, ទេ: "?"}
+  gloss: {ចូល: go in, គាត់: him, បាន: can, ទេ: "(yes or no?)"}
   scene: You've brought an old neighbor to the clinic. The nurse calls his name, and he looks back at you from the door.
   chunks: "ខ្ញុំ ចូល ជាមួយ គាត់ | បាន ទេ?"
   find: "accompany, come along, stay with the patient"
@@ -1918,7 +1918,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ត្រូវ: have to, ម្តង: once, ទៀត: more, ទេ: "?"}
+  gloss: {ត្រូវ: have to, ម្តង: once, ទៀត: more, ទេ: "(yes or no?)"}
   scene: The doctor has changed your bandage and is already washing his hands. Nobody has said anything about next week.
   chunks: "ត្រូវ មក | ម្តង ទៀត ទេ?"
   find: "follow up, next appointment, return visit"
@@ -2184,7 +2184,7 @@
   band: 4
   since: 2026-12
   woman: same
-  gloss: {នេះ: this, គាត់: she, អី: anything, បាន: was able, ខ្លះ: (some), ទេ: "?"}
+  gloss: {នេះ: this, គាត់: she, អី: anything, បាន: was able, ខ្លះ: (some), ទេ: "(yes or no?)"}
   reply: បាន បន្តិច | Yes, a little
   reply_card: false
   note: "Families say {ញ៉ាំ} about their own grandma too. {ពិសា} is the more polite word for someone old."
@@ -2236,7 +2236,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ថ្នាំ: medicine, ទេ: "?"}
+  gloss: {ថ្នាំ: medicine, ទេ: "(yes or no?)"}
   scene: You can't stop blinking after a day on dusty roads, and there's a pharmacy right in front of you.
   chunks: "មាន ថ្នាំ | បន្តក់ ភ្នែក ទេ?"
   find: "dry eyes, itchy eyes, red eyes, dust, pharmacy"

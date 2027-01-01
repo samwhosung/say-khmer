@@ -71,7 +71,7 @@
   dir: LS
   band: 3
   since: 2026-12
-  gloss: {មាន: is there, អ្នក: person, ណា: any, ទេ: "?"}
+  gloss: {មាន: is there, អ្នក: person, ណា: any, ទេ: "(yes or no?)"}
   scene: Two motos are lying in the middle of the junction, and you're the first to reach them.
   chunks: "មាន អ្នក ណា | របួស ទេ?"
   find: "accident, is everyone ok"
@@ -224,7 +224,7 @@
   band: 2
   spk: f
   reply: អត់ អី ទេ | I'm fine
-  gloss: {បង: you (bong), អី: anything (wrong), ទេ: "?"}
+  gloss: {បង: you (bong), អី: anything (wrong), ទេ: "(yes or no?)"}
   find: "are you alright, are you hurt"
 
 - id: fell-off-moto
@@ -285,7 +285,7 @@
   band: 3
   since: 2026-12
   lv: m
-  gloss: {បាក់: broken, ទេ: "?"}
+  gloss: {បាក់: broken, ទេ: "(yes or no?)"}
   note: "{បាក់} is for bones and branches. A moto that won't start is {ខូច}."
   scene: The doctor holds your X-ray up to the light and says nothing.
   find: "fracture, i think i broke my arm, a broken leg"
@@ -336,7 +336,7 @@
   band: 3
   since: 2026-12
   after: bleeding
-  gloss: {គាត់: he, ចេញ: come out, ឈាម: blood, ទេ: "?"}
+  gloss: {គាត់: he, ចេញ: come out, ឈាម: blood, ទេ: "(yes or no?)"}
   scene: 'Your neighbor calls: a friend of yours has fallen off a ladder. You can''t see how bad it is from where you are.'
   find: "blood, wound, is she bleeding, cut"
 
@@ -474,7 +474,7 @@
   dir: LS
   band: 2
   since: 2026-12
-  gloss: {ខ្ញុំ: me, បាន: can, ទេ: "?"}
+  gloss: {ខ្ញុំ: me, បាន: can, ទេ: "(yes or no?)"}
   note: "Order matters: {ខ្ញុំ ទៅ ជាមួយ បាន ទេ?} is \"Can I come with you?\""
   scene: You have to report a theft, and nobody at the police station speaks English. Your neighbor is home.
   also: [can-you-help-me]
@@ -586,7 +586,7 @@
   dir: LS
   band: 3
   since: 2026-12
-  gloss: {គាត់: he, នៅ: still, ដក: take, ដង្ហើម: a breath, ទេ: "?"}
+  gloss: {គាត់: he, នៅ: still, ដក: take, ដង្ហើម: a breath, ទេ: "(yes or no?)"}
   reply: នៅ ដក ដង្ហើម | He's still breathing
   reply_by: them
   scene: A nurse is kneeling at the bus stop next to someone who has collapsed, with an ear close to his mouth.
@@ -704,7 +704,7 @@
   band: 2
   since: 2026-12
   lv: m
-  gloss: {សុំ: may I, ខ្ចី: borrow, បាន: can, ទេ: "?"}
+  gloss: {សុំ: may I, ខ្ចី: borrow, បាន: can, ទេ: "(yes or no?)"}
   scene: Your battery is dead, your friend is waiting somewhere across town, and the lady in the corner shop is texting.
   also: [phone-died, can-i-charge-q]
   chunks: "សុំ ខ្ចី ទូរស័ព្ទ | បាន ទេ?"
@@ -732,7 +732,7 @@
   band: 3
   since: 2026-12
   lv: m
-  gloss: {រួច: able to, ទេ: "?"}
+  gloss: {រួច: able to, ទេ: "(yes or no?)"}
   note: "{រួច} after a verb asks if it can be managed, not if it's allowed."
   scene: A kid on a bicycle has tipped over right in front of you and is still sitting in the road.
   also: [where-hurts-q]
@@ -889,7 +889,7 @@
   dir: LS
   band: 2
   since: 2026-12
-  gloss: {គ្រោះថ្នាក់: dangerous, ទេ: "?"}
+  gloss: {គ្រោះថ្នាក់: dangerous, ទេ: "(yes or no?)"}
   scene: The path to the waterfall goes over a very old wooden bridge. A local man is just coming back across.
   find: "safe, is it safe, risky, danger"
   woman: same
@@ -926,7 +926,7 @@
   dir: LS
   band: 3
   since: 2026-12
-  gloss: {មាន: there is, ណា: any, រើស: pick up, បាន: got, ខ្ញុំ: my, ទេ: "?"}
+  gloss: {មាន: there is, ណា: any, រើស: pick up, បាន: got, ខ្ញុំ: my, ទេ: "(yes or no?)"}
   note: "{រើស} is picking something up, so nobody hears that you suspect them."
   scene: You run back into the café where you had lunch. Your pocket is empty, and so is the table.
   also: [lost-my-phone, seen-my-phone-q]
@@ -1100,7 +1100,7 @@
   band: 3
   since: 2026-12
   lv: m
-  gloss: {មុខ: ahead, ទៅ: get through, រួច: able to, ទេ: "?"}
+  gloss: {មុខ: ahead, ទៅ: get through, រួច: able to, ទេ: "(yes or no?)"}
   scene: You stop your moto before the bend. They say a tree is down behind it, and a man is just coming from there.
   also: [is-it-dangerous-q, can-a-moto-get-through-q, how-deep-is-the-water-q]
   chunks: "ផ្លូវ ខាង មុខ | ទៅ រួច ទេ?"
@@ -1166,7 +1166,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {អី: anything (wrong), ទេ: (not), ហ្អេ: "?"}
+  gloss: {អី: anything (wrong), ទេ: (not), ហ្អេ: "right?"}
   note: "With no word for \"you\", it works for any age. The answer is the same words without the {ហ្អេ}."
   reply: អត់ អី ទេ | That's OK / it's nothing
   reply_by: them

@@ -67,7 +67,8 @@ export function WordSheet({ km, tapped, leaves = true, onClose }: { km: string |
   // The phrase it was tapped in is no news. On a phrase's own page that's the page's.
   const { noteId } = useParams()
   const from = word?.from ?? noteId
-  const phrases = useMemo(() => (deck && km ? wordPhrases(notesWithWord(deck, km).filter((n) => n.id !== from), knowledge) : []), [deck, km, from, knowledge])
+  const alone = word?.alone
+  const phrases = useMemo(() => (deck && km && !alone ? wordPhrases(notesWithWord(deck, km).filter((n) => n.id !== from), knowledge) : []), [deck, km, from, alone, knowledge])
   const [all, setAll] = useState(allOf)
   const { face, course, targetLang } = useFace()
   const t = useT('phrases')

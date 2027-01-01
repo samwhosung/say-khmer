@@ -4,7 +4,7 @@
   ctx: 🛒 you, clothes and stuff
   dir: LS
   band: 3
-  gloss: {ជាង: than, ទេ: "?"}
+  gloss: {ជាង: than, ទេ: "(yes or no?)"}
   chunks: "មាន ធំ | ជាង នេះ ទេ?"
   find: "larger, xl"
 
@@ -14,7 +14,7 @@
   ctx: 🛒 you, clothes and stuff
   dir: LS
   band: 3
-  gloss: {ជាង: than, ទេ: "?"}
+  gloss: {ជាង: than, ទេ: "(yes or no?)"}
   chunks: "មាន តូច | ជាង នេះ ទេ?"
 
 - id: try-on
@@ -23,7 +23,7 @@
   ctx: 🛒 you, clothes
   dir: LS
   band: 2
-  gloss: {មើល: and see, ទេ: "?", បាន: can, សាក: try}
+  gloss: {មើល: and see, ទេ: "(yes or no?)", បាន: can, សាក: try}
   scene: You like a pair of shorts at the stall, but you're not sure they'll fit.
   find: "fitting room, changing room, wear"
 
@@ -34,7 +34,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   scene: You've pulled a shirt on over your T-shirt at the market. The seller says it's perfect, but you'd like to check.
   find: "see myself, looking glass"
 
@@ -157,7 +157,7 @@
   topic: everyone
   spk: f
   reply: ស្អាត ណាស់ | It looks so nice
-  gloss: {ទេ: "?", ស្អាត: nice}
+  gloss: {ទេ: "(yes or no?)", ស្អាត: nice}
   scene: You come out of the fitting room in a silk shirt and turn around for your friend.
   find: "outfit"
 
@@ -186,7 +186,7 @@
   band: 3
   spk: f
   note: Say yes. You lie down and get a head massage with it.
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   reply: បាទ | Yes
 
 - id: how-want-it-cut-q
@@ -269,7 +269,7 @@
   band: 3
   since: 2026-12
   spk: m|f
-  gloss: {ប៉ុណ្ណឹង: this much, បាន: OK, ទេ: "?"}
+  gloss: {ប៉ុណ្ណឹង: this much, បាន: OK, ទេ: "(yes or no?)"}
   note: If it's fine, say {ប៉ុណ្ណឹង បាន ហើយ}. Look first, nod second.
   reply: ខ្លី បន្តិច ទៀត | A little shorter
   find: "haircut, hairdresser, salon, length"
@@ -319,7 +319,7 @@
   band: 4
   since: 2026-12
   spk: m
-  gloss: {ដែរ: too, ទេ: "?"}
+  gloss: {ដែរ: too, ទេ: "(yes or no?)"}
   note: Make sure he puts a new blade in the razor first.
   reply: បាទ | Yes
   reply_card: false
@@ -438,7 +438,7 @@
   band: 3
   since: 2026-12
   spk: f
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   note: For pants and skirts it's {ស្លៀក ល្មម ទេ?}
   reply: ល្មម | Just right
   scene: You brought your friend a T-shirt from your trip and guessed the size. She has just pulled it on.
@@ -491,7 +491,7 @@
   dir: S
   band: 4
   since: 2026-12
-  gloss: {ដូច: like, នេះ: this, បាន: can, ទេ: "?"}
+  gloss: {ដូច: like, នេះ: this, បាន: can, ទេ: "(yes or no?)"}
   note: Leave your favorite one with the tailor as the pattern. It beats explaining.
   scene: Your favorite shirt is falling apart, and no shop sells it anymore. You put it on the tailor's table.
   chunks: ដេរ មួយ | ដូច នេះ | បាន ទេ?
@@ -556,7 +556,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ស្លៀកពាក់: dress, ចឹង: like this, បាន: OK, ទេ: "?"}
+  gloss: {ស្លៀកពាក់: dress, ចឹង: like this, បាន: OK, ទេ: "(yes or no?)"}
   note: Ask before you leave the house. After, everyone tells you anyway.
   scene: You're about to leave for the pagoda with your neighbor, and you're not sure about your short sleeves.
   chunks: ស្លៀកពាក់ ចឹង | បាន ទេ?
@@ -710,7 +710,7 @@
   dir: S
   band: 4
   since: 2026-12
-  gloss: {ត្រង់: right at, នេះ: here, បាន: can, ទេ: "?"}
+  gloss: {ត្រង់: right at, នេះ: here, បាន: can, ទេ: "(yes or no?)"}
   scene: Your favorite shirt got caught on a gate. The woman with the sewing machine looks up.
   also: [can-you-fix-this]
   chunks: "រហែក ត្រង់ នេះ, | ដេរ បាន ទេ?"

@@ -95,7 +95,7 @@
       spk: m
       km: ញ៉ាំ ការ៉េម ទេ?
       en: Do you want some ice cream?
-      gloss: {ញ៉ាំ: eat, ទេ: "?"}
+      gloss: {ញ៉ាំ: eat, ទេ: "(yes or no?)"}
       cue: Time for a bribe. Offer something cold and sweet.
     - who: your daughter
       spk: f
@@ -137,7 +137,7 @@
       spk: m
       km: កាហ្វេ? ក្មេង ញ៉ាំ បាន ទេ?
       en: Coffee? Can kids have that?
-      gloss: {ក្មេង: kids, ញ៉ាំ: have (eat), បាន: can, ទេ: "?"}
+      gloss: {ក្មេង: kids, ញ៉ាំ: have (eat), បាន: can, ទេ: "(yes or no?)"}
       cue: The only word you understood was "coffee". Ask if that's right for a child.
     - who: pharmacist
       spk: m
@@ -240,7 +240,7 @@
       spk: m
       km: ចេញ ឈាម ទេ?
       en: Is he bleeding?
-      gloss: {ចេញ: come out, ទេ: "?"}
+      gloss: {ចេញ: come out, ទេ: "(yes or no?)"}
       cue: Your heart stops. Ask if there's blood.
     - who: nanny
       spk: f
@@ -251,7 +251,7 @@
       spk: m
       km: កូន យំ ទេ?
       en: Did he cry?
-      gloss: {កូន: he (the child), ទេ: "?"}
+      gloss: {កូន: he (the child), ទេ: "(yes or no?)"}
       cue: The scrape is taken care of. Now you picture his little face. Ask about tears.
     - who: nanny
       spk: f
@@ -333,7 +333,7 @@
       spk: f|m
       km: ឡាន ក្រហម ហ្អេ? យី! កូន ខ្ញុំ ហ្នឹង ហើយ!
       en: A red car? Oh no! That's my kid!
-      gloss: {ហ្អេ: "?", យី: oh no, កូន: child, ខ្ញុំ: my, ហ្នឹង: that, ហើយ: "(exactly)"}
+      gloss: {ហ្អេ: "right?", យី: oh no, កូន: child, ខ្ញុំ: my, ហ្នឹង: that, ហើយ: "(exactly)"}
   note: "{គេ} is \"someone\" or \"they\": handy when you'd rather not point at anybody."
   gist: You told the [mom|dad] on the bench that somebody took your son's car, and it was [her|his] kid.
   find: "playground, toy, sharing, other parents, fight"
@@ -372,7 +372,7 @@
       en: Don't tell! [Dad|Mom] doesn't understand!
       gloss: {អត់: not, ទេ: "(not)"}
   note: Many children here learn Khmer faster than their parents. You heard it all, though.
-  gist: You asked your daughter what the noodle seller said, and she told you to buy her ice cream, but the seller never said that.
+  gist: Your daughter said the noodle seller told you to buy her ice cream, but the seller never said that.
   find: "translate, translator, bilingual, mixed family, wrong translation"
 
 - id: dlg-kids-party-pickup
@@ -386,7 +386,7 @@
       spk: f
       km: ខ្ញុំ មក យក កូន! វា ចង់ ទៅ ផ្ទះ ទេ?
       en: I'm here to pick up my child! Does he want to go home?
-      gloss: {ខ្ញុំ: I, យក: pick up, កូន: my child, វា: he (a child), ចង់: want to, ទេ: "?"}
+      gloss: {ខ្ញុំ: I, យក: pick up, កូន: my child, វា: he (a child), ចង់: want to, ទេ: "(yes or no?)"}
     - who: you
       spk: m
       km: កូន បង ពាក់ ស្បែកជើង ហើយ

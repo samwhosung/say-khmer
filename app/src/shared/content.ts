@@ -247,6 +247,9 @@ export const isDaily = (note: Note | undefined, kind: CardKind): boolean => kind
  */
 export const situationOf = (note: Note): string | undefined => (note.lead?.bare ? undefined : note.ctx)
 
+/** Whether somebody says this phrase to the learner, by its line: "a neighbor, saying hello". Not where it's his own line, or anybody's. */
+export const isHeard = (note: Note): boolean => note.dir === 'L' || (note.lead ? !!note.lead.hear : !!note.ctx)
+
 export const isDialogue = (note: Note): note is Dialogue => !!note.lines?.length
 
 /** Every clip of a dialogue, in order: normal speed, or slow. */

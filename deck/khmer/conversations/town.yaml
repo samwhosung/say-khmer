@@ -98,7 +98,7 @@
       spk: f|m
       km: អាន ត្រង់ នេះ បាន ទេ?
       en: Can you read this part?
-      gloss: {ត្រង់: "(at)", នេះ: here, បាន: can, ទេ: "?"}
+      gloss: {ត្រង់: "(at)", នេះ: here, បាន: can, ទេ: "(yes or no?)"}
     - who: you
       spk: m
       km: អត់ បាន ទេ
@@ -148,7 +148,7 @@
       spk: m
       km: ឃើញ ខ្ញុំ ទេ?
       en: Do you see me?
-      gloss: {ឃើញ: see, ខ្ញុំ: me, ទេ: "?"}
+      gloss: {ឃើញ: see, ខ្ញុំ: me, ទេ: "(yes or no?)"}
       cue: You wave with both arms. Ask if that helps.
     - who: rider
       spk: f|m
@@ -168,7 +168,7 @@
       spk: f|m
       km: ព្រឹក មិញ ទៅ ពេទ្យ ហ្អេ? កើត អី?
       en: Did you go to the doctor this morning? What's wrong?
-      gloss: {មិញ: this (past), ទៅ: went to, ពេទ្យ: the doctor, ហ្អេ: "?", កើត: "(to) have (an illness)", អី: what}
+      gloss: {មិញ: this (past), ទៅ: went to, ពេទ្យ: the doctor, ហ្អេ: "right?", កើត: "(to) have (an illness)", អី: what}
     - who: you
       spk: m
       km: ផ្តាសាយ ធម្មតា ទេ [មីង|ពូ]
@@ -179,7 +179,7 @@
       spk: f|m
       km: ផ្តាសាយ ហ្អេ? អ្នក យាម ថា ក្មួយ ឈឺ ខ្លាំង ណាស់!
       en: A cold? The guard said you were really sick!
-      gloss: {ហ្អេ: "?", អ្នក: person (who), យាម: guards, ថា: said, ក្មួយ: "you (young one)", ឈឺ: sick, ខ្លាំង: badly, ណាស់: very}
+      gloss: {ហ្អេ: "right?", អ្នក: person (who), យាម: guards, ថា: said, ក្មួយ: "you (young one)", ឈឺ: sick, ខ្លាំង: badly, ណាស់: very}
     - who: you
       spk: m
       km: អត់ ទេ! ខ្ញុំ អត់ អី ទេ!

@@ -97,7 +97,7 @@
   band: 3
   spk: m
   note: Say yes. It's the best invitation of the week.
-  gloss: {ពូ: me (uncle), ទេ: "?"}
+  gloss: {ពូ: me (uncle), ទេ: "(yes or no?)"}
 
 - id: sleep-under-net
   km: ដេក ក្នុង មុង ណា
@@ -393,7 +393,7 @@
   spk: f
   note: "{ផ្ញើ ទិញ} is asking someone who's going anyway to buy a thing for you."
   reply: អត់ ទេ អរគុណ | No, thanks
-  gloss: {មីង: I (auntie), ផ្ញើ: send (an order), អី: anything, ទេ: "?"}
+  gloss: {មីង: I (auntie), ផ្ញើ: send (an order), អី: anything, ទេ: "(yes or no?)"}
 
 - id: village-market-buy-you-anything-auntie-q
   km: ខ្ញុំ ទៅ ផ្សារ, មីង ផ្ញើ ទិញ អី ទេ?
@@ -403,7 +403,7 @@
   band: 2
   since: 2026-12
   after: host-anything-from-the-market-q
-  gloss: {មីង: you (auntie), ផ្ញើ: send (an order), អី: anything, ទេ: "?"}
+  gloss: {មីង: you (auntie), ផ្ញើ: send (an order), អី: anything, ទេ: "(yes or no?)"}
   scene: You're off to get some fruit, and your host mother is looking into an almost empty basket of vegetables.
   chunks: "ខ្ញុំ ទៅ ផ្សារ, | មីង ផ្ញើ ទិញ អី ទេ?"
   find: "need anything, get you something, shopping, pick up"
@@ -690,7 +690,7 @@
   since: 2026-12
   reply: ទៅ ស្រែ | I'm going to the rice field
   reply_by: them
-  gloss: {ទៅ: going, ហ្អេ: "?"}
+  gloss: {ទៅ: going, ហ្អេ: "right?"}
   note: "Asking the obvious is a friendly hello here. Put {ពូ} or {មីង} in front for someone older."
   scene: Six in the morning, and your neighbor walks past with a hoe on his shoulder.
   also: [where-going]
@@ -715,7 +715,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {សុំ: ask to, ខ្ចី: borrow, កង់: bicycle, បាន: can, ទេ: "?"}
+  gloss: {សុំ: ask to, ខ្ចី: borrow, កង់: bicycle, បាន: can, ទេ: "(yes or no?)"}
   note: "{កង់} is a bicycle, and also a tire."
   scene: The school is two kilometers away, and a bike with a basket is leaning against the house. Nobody's using it.
   chunks: "ខ្ញុំ សុំ ខ្ចី កង់ | បាន ទេ?"
@@ -756,7 +756,7 @@
   since: 2026-12
   reply: អត់ នៅ ទេ, គាត់ ទៅ ស្រែ | No, he's gone to the rice field
   reply_by: them
-  gloss: {លោក: Mr., នៅ: is in, ទេ: "?"}
+  gloss: {លោក: Mr., នៅ: is in, ទេ: "(yes or no?)"}
   note: "{លោក} is for a man. A woman is {អ្នកស្រី មេភូមិ}. Greet the chief first and the rest gets easier."
   woman: same
   scene: You've come to work in a new place, and there's one person you should greet before anyone else.
@@ -798,7 +798,7 @@
   band: 3
   since: 2026-12
   lv: m
-  gloss: {ស្រូវ: rice (in the field), នេះ: this, ទេ: "?"}
+  gloss: {ស្រូវ: rice (in the field), នេះ: this, ទេ: "(yes or no?)"}
   note: "{ស្រូវ} is rice in the field, {អង្ករ} is rice in the bag, {បាយ} is rice on your plate."
   scene: You're sitting with a farmer, looking out over his field, and the conversation needs a next topic.
   chunks: "ស្រូវ ឆ្នាំ នេះ | ល្អ ទេ?"
@@ -827,7 +827,7 @@
   since: 2026-12
   spk: m
   reply: ខ្ញុំ អត់ ហ៊ាន សន្យា ទេ | I can't promise
-  gloss: {យើង: our, ផង: please, បាន: can, ទេ: "?"}
+  gloss: {យើង: our, ផង: please, បាន: can, ទេ: "(yes or no?)"}
   find: "ask for help, donate, donation"
 
 - id: thanks-for-looking-after-me-mom
@@ -1053,7 +1053,7 @@
   spk: f
   note: "{ម៉ែ ឪ} is mom and dad in the village, and {ចៅ}, grandchild, is you. If you're older, she'll ask about your {កូន ចៅ} instead, your children and grandchildren."
   reply: "នឹក ណាស់ យាយ | They miss me a lot, grandma"
-  gloss: {ម៉ែ: "mom", ចៅ: "you (grandchild)", ទេ: "(not)", ហ្អេ: "?"}
+  gloss: {ម៉ែ: "mom", ចៅ: "you (grandchild)", ទេ: "(not)", ហ្អេ: "right?"}
   woman: same
   find: "homesick, mom and dad, family back home"
 
@@ -1067,7 +1067,7 @@
   spk: f
   note: "In many village houses everybody sleeps side by side. A room of your own sounds lonely, not lucky."
   reply: "ខ្ញុំ ដេក ម្នាក់ឯង ស៊ាំ ហើយ | I'm used to sleeping alone"
-  gloss: {ដេក: "sleep", ខ្លាច: "scared", ទេ: "(not)", ហ្អេ: "?"}
+  gloss: {ដេក: "sleep", ខ្លាច: "scared", ទេ: "(not)", ហ្អេ: "right?"}
   find: "afraid, by yourself, own room"
 
 - id: im-used-to-sleeping-alone
@@ -1120,7 +1120,7 @@
   since: 2026-12
   note: "Say yes and there will be three blankets on your bed tonight."
   reply: "រងា បន្តិច | A little cold"
-  gloss: {យប់: "night", មិញ: "last", រងា: "cold", ទេ: "?"}
+  gloss: {យប់: "night", មិញ: "last", រងា: "cold", ទេ: "(yes or no?)"}
   scene: Your host brother comes to breakfast sneezing. It's December, and he gave you his blanket.
   find: "chilly, blanket, sleep well"
 
@@ -1146,7 +1146,7 @@
   note: "Nobody will laugh. Half the house doesn't like going alone either."
   reply: "តោះ | Let's go"
   reply_by: them
-  gloss: {ជូន: "walk (someone)", ខ្ញុំ: "me", បង្គន់: "toilet", បាន: "can", ទេ: "?", ណាស់: "so"}
+  gloss: {ជូន: "walk (someone)", ខ្ញុំ: "me", បង្គន់: "toilet", បាន: "can", ទេ: "(yes or no?)", ណាស់: "so"}
   scene: The hut is at the far end of the pitch-black yard, and your battery is dead. Your host [brother|sister] is still awake.
   chunks: "ជូន ខ្ញុំ | ទៅ បង្គន់ បាន ទេ? | ងងឹត ណាស់"
   find: "outhouse, bathroom at night, come with me, scared of the dark"
@@ -1429,7 +1429,7 @@
   band: 2
   since: 2026-12
   reply: "ញ៉ាំ អត់ បាន ទេ! | You can't eat it!"
-  gloss: {អីគេ: "what", ហ្នឹង: "that", បាន: "can", ទេ: "?"}
+  gloss: {អីគេ: "what", ហ្នឹង: "that", បាន: "can", ទេ: "(yes or no?)"}
   scene: Something is moving in the bucket your host sister brings back from the pond, and you've never seen anything like it.
   also: [whats-that]
   woman: same
@@ -1750,7 +1750,7 @@
   since: 2026-12
   reply: "បេះ តាម ចិត្ត ទៅ! | Pick whatever you want!"
   reply_by: them
-  gloss: {សុំ: "ask to", បាន: "can", ទេ: "?"}
+  gloss: {សុំ: "ask to", បាន: "can", ទេ: "(yes or no?)"}
   scene: "You're standing under your neighbor's guava tree together, and a ripe fruit hangs right in front of your nose."
   chunks: "សុំ បេះ មួយ | បាន ទេ?"
   find: "fruit, off the tree"
@@ -1774,7 +1774,7 @@
   dir: S
   band: 4
   since: 2026-12
-  gloss: {មីង: "you (auntie)", លក់: "to sell", ទេ: "?"}
+  gloss: {មីង: "you (auntie)", លក់: "to sell", ទេ: "(yes or no?)"}
   scene: "You want to cook a real Sunday dinner, and a dozen hens are running around in your neighbor's yard."
   chunks: "មីង មាន មាន់ | លក់ ទេ?"
   find: "buy a chicken, hen"
@@ -1987,7 +1987,7 @@
   dir: S
   band: 4
   since: 2026-12
-  gloss: {លិច: "flood", ផ្ទះ: "house", ពូ: "your (uncle)", ទេ: "?"}
+  gloss: {លិច: "flood", ផ្ទះ: "house", ពូ: "your (uncle)", ទេ: "(yes or no?)"}
   scene: "The rice fields have turned into one big lake, and an older neighbor from the low end of the village comes by in a boat."
   chunks: "ទឹក លិច | ផ្ទះ ពូ ទេ?"
   find: "flood, water in the house"
@@ -2035,7 +2035,7 @@
   dir: S
   band: 4
   since: 2026-12
-  gloss: {ខ្ញុំ: "I", បាន: "can", ទេ: "?"}
+  gloss: {ខ្ញុំ: "I", បាន: "can", ទេ: "(yes or no?)"}
   note: "{ស្ទូង} is only for rice. Any other plant is {ដាំ}."
   scene: Twenty people are pushing green shoots into a flooded field in neat lines. You watch from the edge with bare feet.
   chunks: "ខ្ញុំ ជួយ ស្ទូង | បាន ទេ?"
@@ -2099,7 +2099,7 @@
   band: 3
   since: 2026-12
   woman: same
-  gloss: {លោក: "you (sir)", ជា: "are", មែន: "right", ទេ: "?"}
+  gloss: {លោក: "you (sir)", ជា: "are", មែន: "right", ទេ: "(yes or no?)"}
   note: "{លោក} is the respectful word for a man with an office. Once you know it's him, call him {លោក មេភូមិ}."
   scene: "You've come to introduce yourself. A man in his fifties gets up from his hammock as if he's been expecting you."
   also: [village-chief-here-q]
@@ -2153,7 +2153,7 @@
   since: 2026-12
   spk: f
   reply: "អត់ មាន ទេ, គ្រាន់តែ មក សួរ សុខទុក្ខ | No, we've just come to see how you're doing"
-  gloss: {នេះ: "this", មាន: "is there", ចែក: "give out", អី: "anything", ទេ: "?"}
+  gloss: {នេះ: "this", មាន: "is there", ចែក: "give out", អី: "anything", ទេ: "(yes or no?)"}
   find: "donation, gifts, hand out, distribute"
 
 - id: ngo-just-came-to-see-how-youre-doing
@@ -2266,7 +2266,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ខាង: "at the", ក្រោយ: "back", ទេ: "?"}
+  gloss: {ខាង: "at the", ក្រោយ: "back", ទេ: "(yes or no?)"}
   scene: You're speaking to sixty people without a microphone. In the last rows, they lean forward with a hand behind one ear.
   also: [can-you-hear-q]
   find: "microphone, loud enough, behind"
@@ -2290,7 +2290,7 @@
   band: 3
   since: 2026-12
   woman: same
-  gloss: {ជួយ: "help", ធ្វើ: "do", ឲ្យ: "for", គេ: "the others", មើល: "to see", បាន: "can", ទេ: "?"}
+  gloss: {ជួយ: "help", ធ្វើ: "do", ឲ្យ: "for", គេ: "the others", មើល: "to see", បាន: "can", ទេ: "(yes or no?)"}
   note: "{ធ្វើ ឲ្យ គេ មើល}: do it for people to see. That's \"show how\"."
   scene: An older woman in the front row already does it better than you, and everyone else is struggling.
   chunks: "មីង ជួយ ធ្វើ | ឲ្យ គេ មើល | បាន ទេ?"
@@ -2303,7 +2303,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {មាន: "is there", អី: "anything", ទេ: "?"}
+  gloss: {មាន: "is there", អី: "anything", ទេ: "(yes or no?)"}
   note: "Expect silence. The questions come afterwards, next to the motos."
   chunks: "មាន អី | ចង់ សួរ ទេ?"
   find: "any questions, questions"
@@ -2328,7 +2328,7 @@
   band: 2
   since: 2026-12
   woman: same
-  gloss: {ខ្ញុំ: "I", សុំ: "ask to", ទុក: "(to keep)", បាន: "can", ទេ: "?"}
+  gloss: {ខ្ញុំ: "I", សុំ: "ask to", ទុក: "(to keep)", បាន: "can", ទេ: "(yes or no?)"}
   scene: "A woman in the village is telling you about her family, and you'd like to remember it properly. Your notebook is still in your bag."
   chunks: "ខ្ញុំ សុំ | កត់ ទុក បាន ទេ?"
   find: "take notes, note it down, survey"

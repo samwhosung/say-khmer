@@ -110,7 +110,7 @@
   band: 2
   spk: f
   reply: ចូលចិត្ត ណាស់ | I like it a lot
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
 
 - id: what-work
   km: ធ្វើ ការ អី?
@@ -132,7 +132,7 @@
   band: 2
   spk: f
   reply: បាន, ឆ្ងាញ់ ណាស់ | Yes, it's delicious
-  gloss: {ទេ: "?", បាន: can}
+  gloss: {ទេ: "(yes or no?)", បាន: can}
 
 - id: can-eat-spicy
   km: ញ៉ាំ ហឹរ បាន ទេ?
@@ -142,7 +142,7 @@
   band: 1
   spk: f
   reply: បាន បន្តិច | A little
-  gloss: {ទេ: "?", បាន: can}
+  gloss: {ទេ: "(yes or no?)", បាន: can}
 
 # ---- the foreigner interview (questions you always get, and ask back)
 
@@ -449,7 +449,7 @@
   band: 2
   spk: f
   reply: ធ្លាប់ ទៅ ហើយ | I've been there
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
 
 - id: been-there
   km: ធ្លាប់ ទៅ ហើយ
@@ -480,7 +480,7 @@
   band: 2
   spk: f
   reply: ចង់ នៅ នេះ យូរ | I want to stay here a long time
-  gloss: {នៅ: stay, ទេ: "?"}
+  gloss: {នៅ: stay, ទេ: "(yes or no?)"}
 
 - id: want-stay-long
   km: ចង់ នៅ នេះ យូរ
@@ -542,7 +542,7 @@
   band: 3
   lv: m
   reply: ខ្ញុំ អត់ ជក់ ទេ | I don't smoke
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   woman: same
 
 - id: dont-smoke
@@ -563,7 +563,7 @@
   band: 3
   spk: f
   note: The ultimate test. Say {បាន!} and watch the whole table cheer.
-  gloss: {ទេ: "?", បាន: can}
+  gloss: {ទេ: "(yes or no?)", បាន: can}
 
 - id: how-many-siblings-q
   km: បងប្អូន ប៉ុន្មាន នាក់?
@@ -583,7 +583,7 @@
   band: 3
   spk: f
   note: Not morbid here, just caring.
-  gloss: {នៅ: still, ទេ: "?"}
+  gloss: {នៅ: still, ទេ: "(yes or no?)"}
   chunks: "ប៉ា ម៉ាក់ | នៅ រស់ ទេ?"
 
 - id: cold-in-your-country-q
@@ -595,7 +595,7 @@
   spk: f
   reply: ត្រជាក់ ណាស់, មាន ព្រិល | Very cold, there's snow
   reply_card: false
-  gloss: {បង: your (bong), ទេ: "?"}
+  gloss: {បង: your (bong), ទេ: "(yes or no?)"}
 
 - id: find-you-a-gf
   km: ចង់ បាន សង្សារ ខ្មែរ អត់? រក ឲ្យ!
@@ -671,7 +671,7 @@
   spk: f
   reply: មាន សង្សារ ខ្មែរ | I have a Khmer girlfriend
   reply_card: false
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   topic: partner
   woman: skip
 
@@ -692,7 +692,7 @@
   dir: LS
   band: 3
   spk: f
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   find: "homesick"
 
 - id: zodiac-year-q
@@ -713,7 +713,7 @@
   dir: LS
   band: 4
   lv: m
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   chunks: "ចេះ ជិះ | ម៉ូតូ ទេ?"
 
 - id: marry-khmer-q
@@ -726,7 +726,7 @@
   note: "Careful: {យក ប្រពន្ធ គេ} means stealing someone's wife."
   reply: ចាំ មើល សិន | We'll see
   reply_card: false
-  gloss: {យក: take (marry), ទេ: "?"}
+  gloss: {យក: take (marry), ទេ: "(yes or no?)"}
   topic: partner
   woman: skip
 
@@ -787,7 +787,7 @@
   band: 5
   spk: f
   reply: ញ៉ាំ នំបុ័ង ច្រើន ជាង | We eat bread more
-  gloss: {បង: your (bong), ទេ: "?", នៅ: in}
+  gloss: {បង: your (bong), ទេ: "(yes or no?)", នៅ: in}
 
 - id: no-gf-yet
   km: អត់ ទាន់ មាន សង្សារ ទេ
@@ -870,7 +870,7 @@
   dir: LS
   band: 3
   note: Vendors love being asked.
-  gloss: {ដាច់: (sells) well, ទេ: "?", លក់: sell}
+  gloss: {ដាច់: (sells) well, ទេ: "(yes or no?)", លក់: sell}
 
 - id: how-many-kids-q
   km: មាន កូន ប៉ុន្មាន?
@@ -911,7 +911,7 @@
   ctx: 🙂 getting to know people
   dir: LS
   band: 3
-  gloss: {នៅ: live, ទេ: "?"}
+  gloss: {នៅ: live, ទេ: "(yes or no?)"}
 
 - id: probably-not
   km: ប្រហែល អត់ ទេ
@@ -927,7 +927,7 @@
   ctx: 🙂 friends, neighbors
   dir: LS
   band: 3
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   chunks: "គ្រួសារ | សុខសប្បាយ ទេ?"
 
 - id: work-until-when-q
@@ -1341,7 +1341,7 @@
   note: Usually asked by an auntie with a niece in mind.
   reply: មាន សង្សារ ខ្មែរ | I have a Khmer girlfriend
   reply_also: [im-single, already-have-a-partner]
-  gloss: {នៅ: still, ទេ: "?"}
+  gloss: {នៅ: still, ទេ: "(yes or no?)"}
   topic: partner
   woman: skip
 
@@ -1485,7 +1485,7 @@
   dir: LS
   band: 4
   since: 2026-12
-  gloss: {ឈឺ: hurt, ទេ: "?"}
+  gloss: {ឈឺ: hurt, ទេ: "(yes or no?)"}
 
 - id: times-a-week-q
   km: មួយ អាទិត្យ ប៉ុន្មាន ដង?
@@ -1537,7 +1537,7 @@
   spk: f
   reply: ងងុយ ដេក ហើយ | I'm sleepy
   reply_card: false
-  gloss: {ទេ: "?", បង: you (bong)}
+  gloss: {ទេ: "(yes or no?)", បង: you (bong)}
   topic: everyone
 
 - id: whatcha-doing
@@ -1610,7 +1610,7 @@
   dir: LS
   band: 2
   reply: ហត់ ដែរ | Quite tiring
-  gloss: {ហត់: tiring, ទេ: "?"}
+  gloss: {ហត់: tiring, ទេ: "(yes or no?)"}
   scene: Your neighbor gets home from a ten-hour shift and drops into the hammock.
   also: [tired-q]
   chunks: "ថ្ងៃ នេះ | ធ្វើ ការ | ហត់ ទេ?"
@@ -1636,7 +1636,7 @@
   topic: everyone
   reply: ធម្មតា | So-so
   reply_card: false
-  gloss: {នេះ: this, ទេ: "?"}
+  gloss: {នេះ: this, ទេ: "(yes or no?)"}
   scene: Your roommate just got home from the first shift at a new job.
   chunks: "ថ្ងៃ នេះ | សប្បាយ ទេ?"
   find: "how was your day, how was today"
@@ -1700,7 +1700,7 @@
   band: 3
   spk: f
   reply: លើក ដំបូង | It's my first time
-  gloss: {នេះ: here, ទេ: "?"}
+  gloss: {នេះ: here, ទេ: "(yes or no?)"}
   find: "come here often"
   topic: everyone
 
@@ -2046,7 +2046,7 @@
   band: 2
   since: 2026-12
   spk: f
-  gloss: {ស្រុក: country, បង: your (bong), អា: (thing), នេះ: this, ទេ: "?"}
+  gloss: {ស្រុក: country, បង: your (bong), អា: (thing), នេះ: this, ទេ: "(yes or no?)"}
   reply: អត់ មាន ទេ | We don't have any
 
 - id: live-alone-q
@@ -2057,7 +2057,7 @@
   band: 2
   since: 2026-12
   spk: f
-  gloss: {នៅ: live, ហ្អេ: "?"}
+  gloss: {នៅ: live, ហ្អេ: "right?"}
   reply: ខ្ញុំ នៅ ម្នាក់ឯង | I live alone
   reply_also: [my-spouse-is-at-home]
   note: "If you'd rather not say, {នៅ ជាមួយ មិត្តភក្តិ} (with a friend) is a fine answer."
@@ -2138,7 +2138,7 @@
   band: 3
   since: 2026-12
   spk: f
-  gloss: {ស្រុក: country, បង: your (bong), មាន: (does it), ទេ: "?"}
+  gloss: {ស្រុក: country, បង: your (bong), មាន: (does it), ទេ: "(yes or no?)"}
   note: Snow is something most people here have only seen on a screen, so a photo on your phone goes a long way.
   find: "winter, weather back home"
 
@@ -2385,7 +2385,7 @@
   band: 3
   since: 2026-12
   spk: f
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   note: Say no and you may well have one by the end of the meal.
   find: "nickname"
 
@@ -2577,7 +2577,7 @@
   since: 2026-12
   spk: f
   after: live-alone-q
-  gloss: {នៅ: live, អផ្សុក: lonely / bored, ទេ: "?"}
+  gloss: {នៅ: live, អផ្សុក: lonely / bored, ទេ: "(yes or no?)"}
   note: "{អផ្សុក} is bored and lonely in one word."
   find: "by yourself, on your own"
 
@@ -2644,7 +2644,7 @@
   since: 2026-12
   spk: f
   after: came-alone-q
-  gloss: {ខ្លាច: scared, ទេ: (not), ហ្អេ: "?"}
+  gloss: {ខ្លាច: scared, ទេ: (not), ហ្អេ: "right?"}
   reply: អត់ ខ្លាច ទេ | I'm not scared
   find: "afraid, solo travel, by yourself"
   woman: same
@@ -2657,7 +2657,7 @@
   band: 3
   since: 2026-12
   spk: m
-  gloss: {នៅ: stay, ស្រុក: country, ខ្មែរ: Khmer, រហូត: forever, ហ្អេ: "?"}
+  gloss: {នៅ: stay, ស្រុក: country, ខ្មែរ: Khmer, រហូត: forever, ហ្អេ: "right?"}
   reply: ចង់ នៅ នេះ យូរ | I want to stay here a long time
   reply_card: false
   find: "live here forever, permanently, settle down"
@@ -2860,7 +2860,7 @@
   note: "{លីវ} works for women and men. If you'd rather end the subject, say {មាន សង្សារ ហើយ}, true or not."
   reply: ខ្ញុំ នៅ លីវ | I'm still single
   reply_card: false
-  gloss: {នៅ: still, ទេ: "?"}
+  gloss: {នៅ: still, ទេ: "(yes or no?)"}
   find: "unmarried, not married, available"
 
 - id: hows-your-mom-now-q
@@ -3025,7 +3025,7 @@
   band: 2
   spk: f
   reply: លក់ ស្រួល ណាស់ | I slept really well
-  gloss: {លក់: asleep, ស្រួល: well, ទេ: "?"}
+  gloss: {លក់: asleep, ស្រួល: well, ទេ: "(yes or no?)"}
 
 - id: go-to-sleep
   km: ទៅ ដេក ទៅ
@@ -3483,7 +3483,7 @@
   band: 3
   since: 2026-12
   after: what-work
-  gloss: {បង: you (bong), ការងារ: job, ហ្នឹង: that, ទេ: "?"}
+  gloss: {បង: you (bong), ការងារ: job, ហ្នឹង: that, ទេ: "(yes or no?)"}
   reply: ចូលចិត្ត ណាស់ | I like it a lot
   reply_card: false
   scene: The receptionist has just told you what she does all day. You'd like to know how she feels about it.
@@ -3821,7 +3821,7 @@
   dir: S
   band: 4
   since: 2026-12
-  gloss: {បង: "you (bong)", ល្អៗ: "good", ទេ: "?"}
+  gloss: {បង: "you (bong)", ល្អៗ: "good", ទេ: "(yes or no?)"}
   scene: "You've paid for a piece of land, and now somebody else says it's theirs."
   chunks: "បង ស្គាល់ | មេធាវី ល្អៗ ទេ?"
   find: "attorney, legal help, contract, court, land"
@@ -3872,7 +3872,7 @@
   since: 2026-12
   reply: "អត់ មាន ទេ | We don't have any"
   reply_card: false
-  gloss: {ស្រុក: "country", បង: "your", មាន: "there are", ទេ: "?"}
+  gloss: {ស្រុក: "country", បង: "your", មាន: "there are", ទេ: "(yes or no?)"}
   find: "natural disaster, shaking"
 
 - id: im-retired

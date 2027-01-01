@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Maximize2 } from 'lucide-react'
-import { situationOf, type CardKind, type Note } from '@shared/content'
+import { isHeard, situationOf, type CardKind, type Note } from '@shared/content'
 import { cn } from '../lib/cn'
 import { getNote, useDeck } from '../lib/content'
 import { useFace } from '../lib/course'
@@ -78,6 +78,9 @@ export function NoteBack({
   const situation = about && (question ? question.lead?.hear : situationOf(note))
   const also = useAlsoRight(note, asked)
   const reply = replyOf(note)
+  // Who answers it: whoever didn't just say it. On a say card that's the other person, and where the phrase is shown whole it depends on its line.
+  const said = about ? !question && isHeard(note) : side !== 'say'
+  const his = said && note.reply?.by !== 'them'
   const words = chipsOf(deck, note)
   const buildUp = useBuildUp(build ? note : undefined, { strong: buildStrong })
   // On the phrase page he may be holding the phone out to someone: "Show someone" comes right under the play button, building it up after.
@@ -138,7 +141,7 @@ export function NoteBack({
         <div className={BOX}>
           {howToRead && <HowToRead />}
           {situation && (
-            <BoxText label={t.note.situation}>
+            <BoxText label={!question && isHeard(note) ? t.note.heard : t.note.situation}>
               <p data-cue>{situation}</p>
             </BoxText>
           )}
@@ -147,7 +150,7 @@ export function NoteBack({
             (typeof about === 'function' ? (
               about(question, `${t.page.answers} “${face(question).meaning}”`)
             ) : (
-              <BoxText label={t.page.answers}>
+              <BoxText label={t.note.question}>
                 {/* Somebody else's line: in ink here too. */}
                 <div className="their-bubble">
                   <CardPhrase of={phraseOf(question, 'listen')} whose="theirs" />
@@ -155,12 +158,12 @@ export function NoteBack({
               </BoxText>
             ))}
           {reply && (
-            <BoxText label={note.reply!.by === 'them' ? t.note.theirReply : t.note.reply}>
-              <div className={cn('flex items-start gap-1', note.reply!.by === 'them' && 'their-bubble')}>
+            <BoxText label={his ? t.note.reply : t.note.theirReply}>
+              <div className={cn('flex items-start gap-1', !his && 'their-bubble')}>
                 <div className="min-w-0 flex-1">
-                  <CardPhrase of={reply} whose={note.reply!.by === 'them' ? 'theirs' : 'his'} />
+                  <CardPhrase of={reply} whose={his ? 'his' : 'theirs'} />
                 </div>
-                {copyReply && note.reply!.by !== 'them' && <CopyIcon text={reply.r} />}
+                {copyReply && his && <CopyIcon text={reply.r} />}
               </div>
             </BoxText>
           )}

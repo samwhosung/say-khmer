@@ -21,7 +21,8 @@ export function SoundTrouble({ files, className }: { files: string[]; className?
   useEffect(() => void (retry && soundNotice.set(null)), [retry])
   if (!retry) return null
   return (
-    <div role="status" data-sound-trouble className={cn('flex flex-col items-center text-[14px] text-muted animate-fade', className)}>
+    // Beside "Try again" is meant for it, and doesn't show the answer.
+    <div role="status" data-sound-trouble onClick={(e) => e.stopPropagation()} className={cn('flex flex-col items-center text-[14px] text-muted animate-fade', className)}>
       {/* With big phone text "Try again" goes under it, in one piece. */}
       <div className="flex flex-wrap items-center justify-center text-center">
         {navigator.onLine ? t.noSound : t.noSoundOffline}

@@ -121,7 +121,7 @@
       spk: f|m
       km: វា រពឹស ទេ?
       en: Is he naughty?
-      gloss: {វា: he, ទេ: "?"}
+      gloss: {វា: he, ទេ: "(yes or no?)"}
     - who: you
       spk: m
       km: អត់ ទេ, តែ និយាយ ច្រើន ណាស់!
@@ -161,7 +161,7 @@
       spk: m
       km: អត់ ទេ! ស្អែក មាន រៀន ទេ?
       en: No! Is there school tomorrow?
-      gloss: {អត់: "no", មាន: there is, រៀន: class (study), ទេ: ["(not)", "?"]}
+      gloss: {អត់: "no", មាន: there is, រៀន: class (study), ទេ: ["(not)", "(yes or no?)"]}
       cue: Nobody did. Better ask about the next day too.
     - who: "[snack lady|guard]"
       spk: f|m
@@ -252,7 +252,7 @@
       spk: m
       km: "មាន គេ មក យក ក្មេង, ស្គាល់ គាត់ ទេ [លោកគ្រូ|អ្នកគ្រូ]?"
       en: Someone's here to pick up a child. Do you know them, teacher?
-      gloss: {មាន: there is, គេ: someone, គាត់: them, ក្មេង: child, យក: pick up, ទេ: "?"}
+      gloss: {មាន: there is, គេ: someone, គាត់: them, ក្មេង: child, យក: pick up, ទេ: "(yes or no?)"}
     - who: you
       spk: m
       km: អត់ ស្គាល់ ទេ
@@ -268,7 +268,7 @@
       spk: m
       km: ដារ៉ា, កូន ស្គាល់ គាត់ ទេ?
       en: Dara, do you know her?
-      gloss: {កូន: you (child), គាត់: her, ទេ: "?"}
+      gloss: {កូន: you (child), គាត់: her, ទេ: "(yes or no?)"}
       cue: Dara is right here beside you. Better to ask than to guess.
     - who: Dara, your student
       spk: f|m
@@ -334,7 +334,7 @@
       spk: m
       km: ខ្ញុំ នៅ ស្ងៀម ហើយ! ចេញ លេង បាន ទេ?
       en: I'm being quiet! Can I go out and play?
-      gloss: {នៅ: stay, ស្ងៀម: quiet, ហើយ: (now), ចេញ: go out, លេង: play, បាន: can, ទេ: "?"}
+      gloss: {នៅ: stay, ស្ងៀម: quiet, ហើយ: (now), ចេញ: go out, លេង: play, បាន: can, ទេ: "(yes or no?)"}
       cue: It works like magic. Point out how good you're being yourself, and ask for the same reward as the kids.
     - who: your assistant
       spk: f|m
@@ -370,7 +370,7 @@
       spk: m
       km: គាត់ ដឹង ទេ?
       en: Does he know?
-      gloss: {គាត់: he, ទេ: "?"}
+      gloss: {គាត់: he, ទេ: "(yes or no?)"}
       cue: You stop chewing. One question about the principal.
     - who: principal, at the door
       spk: m
@@ -390,7 +390,7 @@
       spk: f|m
       km: "[លោកគ្រូ|អ្នកគ្រូ], ឆ្នាំ ក្រោយ បង្រៀន ខ្ញុំ ទៀត ទេ?"
       en: Teacher, are you going to teach me again next year?
-      gloss: {ក្រោយ: next, ខ្ញុំ: me, ទៀត: again, ទេ: "?"}
+      gloss: {ក្រោយ: next, ខ្ញុំ: me, ទៀត: again, ទេ: "(yes or no?)"}
     - who: you
       spk: m
       km: អត់ ទេ! កូន ឡើង ថ្នាក់ ហើយ!
@@ -412,7 +412,7 @@
       spk: f|m
       km: ស្អែក មក បាន ទេ?
       en: Can I come tomorrow?
-      gloss: {បាន: can, ទេ: "?"}
+      gloss: {បាន: can, ទេ: "(yes or no?)"}
   gist: Your student is moving up a grade and won't have you next year, so you said to come visit, and the student wants to come tomorrow.
 
 - id: dlg-school-latecomer-sings

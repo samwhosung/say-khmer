@@ -638,7 +638,7 @@
   band: 1
   since: 2026-12
   spk: m
-  gloss: {ហ្អេ: "?"}
+  gloss: {ហ្អេ: "right?"}
   note: Not a remark about your working hours, just a friendly goodbye.
   reply: បាទ, ទៅ ផ្ទះ ហើយ | Yes, I'm going home now
 
@@ -768,7 +768,7 @@
   dir: LS
   band: 2
   since: 2026-12
-  gloss: {មាន: is there, រៀន: school, ទេ: "?"}
+  gloss: {មាន: is there, រៀន: school, ទេ: "(yes or no?)"}
   note: With about twenty public holidays a year, it's worth asking.
   reply: អត់ ទេ, ស្អែក ឈប់ សម្រាក | No, we have the day off tomorrow
   reply_by: them
@@ -1004,7 +1004,7 @@
   spk: m
   reply: ទៅ បង្រៀន | I'm going to teach
   reply_card: false
-  gloss: {ទៅ: going, ហ្អេ: "?"}
+  gloss: {ទៅ: going, ហ្អេ: "right?"}
   note: They know the answer. This is "good morning".
 
 - id: class-one-sheet-each
@@ -1582,7 +1582,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ផ្លាស់: to change into, ទេ: "?"}
+  gloss: {ផ្លាស់: to change into, ទេ: "(yes or no?)"}
   scene: Nap time is over, and there's a wet spot on one mat. You ask your assistant quietly, by the row of bags.
   chunks: គាត់ មាន | ខោ អាវ ផ្លាស់ ទេ?
   find: "spare clothes, extra clothes, wet, accident, does she have"
@@ -1607,7 +1607,7 @@
   band: 3
   since: 2026-12
   note: Ask the child quietly, and have somebody call the parents even if the answer is yes. {គាត់} works for a man or a woman.
-  gloss: {កូន: you (child), គាត់: him / her, ទេ: "?"}
+  gloss: {កូន: you (child), គាត់: him / her, ទេ: "(yes or no?)"}
   scene: A man you've never seen says he's here for one of your girls. You bend down to her first.
   find: "stranger, do you know her, who is that"
   woman: same
@@ -1809,7 +1809,7 @@
   spk: m
   reply: បាន | OK, sure
   reply_card: false
-  gloss: {ជា: in, បាន: can, ទេ: "?"}
+  gloss: {ជា: in, បាន: can, ទេ: "(yes or no?)"}
   find: "translate it, say it in khmer"
 
 - id: class-do-we-write-it-down-q
@@ -1822,7 +1822,7 @@
   after: class-write-it-down
   reply: អត់ ចាំបាច់ ទេ | No need, don't bother
   reply_card: false
-  gloss: {ត្រូវ: have to, ទេ: "?"}
+  gloss: {ត្រូវ: have to, ទេ: "(yes or no?)"}
   find: "copy it, take notes"
 
 - id: class-scared-of-saying-it-wrong
@@ -1897,7 +1897,7 @@
   since: 2026-12
   reply: បាន | OK, sure
   reply_card: false
-  gloss: {ដូរ: change, ម៉ោង: the time, បាន: can, ទេ: "?"}
+  gloss: {ដូរ: change, ម៉ោង: the time, បាន: can, ទេ: "(yes or no?)"}
   scene: You call your private student on Tuesday night. The school wants you in a meeting on Wednesday, right when he comes.
   chunks: ស្អែក ខ្ញុំ រវល់, | ដូរ ម៉ោង | បាន ទេ?
   find: "reschedule, postpone, move the lesson, cancel, another time"
@@ -2114,7 +2114,7 @@
   since: 2026-12
   after: class-test-tomorrow
   note: "A question on a test \"comes out\", {ចេញ}. So do lottery numbers."
-  gloss: {អា: (thing), នេះ: this, ចេញ: come out, ប្រឡង: (on the) test, ទេ: "?"}
+  gloss: {អា: (thing), នេះ: this, ចេញ: come out, ប្រឡង: (on the) test, ទេ: "(yes or no?)"}
   find: "exam, quiz"
 
 - id: class-minutes-left-q
@@ -2150,7 +2150,7 @@
   band: 3
   since: 2026-12
   note: "{ជាប់} is also \"stuck\": whoever sticks has passed, and whoever falls, {ធ្លាក់}, has failed."
-  gloss: {ប្រឡង: take the test, ជាប់: pass, ទេ: "?"}
+  gloss: {ប្រឡង: take the test, ជាប់: pass, ទេ: "(yes or no?)"}
   find: "exam, test result, fail, grade"
 
 - id: teacher-were-you-a-good-student-q
@@ -2163,7 +2163,7 @@
   spk: m
   reply: អត់ ទេ | No
   reply_card: false
-  gloss: {ពី: (from), មុន: before, "[លោកគ្រូ|អ្នកគ្រូ]": you (teacher), រៀន: study, ពូកែ: well, ទេ: "?"}
+  gloss: {ពី: (from), មុន: before, "[លោកគ្រូ|អ្នកគ្រូ]": you (teacher), រៀន: study, ពូកែ: well, ទេ: "(yes or no?)"}
   find: "good at school"
 
 - id: teacher-used-to-be-lazy-too
@@ -2189,7 +2189,7 @@
   band: 3
   since: 2026-12
   note: "Fine for someone younger or a friend. With someone older, start with {បង}, or it sounds like a reproach."
-  gloss: {ថា: that, នេះ: this, មាន: there is, រៀន: a lesson, ហ្អេ: "?"}
+  gloss: {ថា: that, នេះ: this, មាន: there is, រៀន: a lesson, ហ្អេ: "right?"}
   scene: You call your private student. You've been sitting at the table with two glasses of water for half an hour.
   chunks: ភ្លេច ថា | ថ្ងៃ នេះ | មាន រៀន ហ្អេ?
   find: "no show, didnt come, where are you, tutoring"
@@ -2258,7 +2258,7 @@
   reply: អត់ ទេ | No
   reply_card: false
   note: "Teachers count their work in {ម៉ោង}, hours."
-  gloss: {មាន: have, ម៉ោង: hour (of), បង្រៀន: teaching, ទេ: "?"}
+  gloss: {មាន: have, ម៉ោង: hour (of), បង្រៀន: teaching, ទេ: "(yes or no?)"}
   scene: You want to get a coffee with a colleague. She's sitting next to a tall pile of notebooks, looking at the clock.
   woman: same
   chunks: ឥឡូវ មាន | ម៉ោង បង្រៀន ទេ?
@@ -2298,7 +2298,7 @@
   band: 2
   since: 2026-12
   note: Parents often go by their child's name, so this is polite.
-  gloss: {អាឡូ: hello (phone), មែន: right, ទេ: "?"}
+  gloss: {អាឡូ: hello (phone), មែន: right, ទេ: "(yes or no?)"}
   scene: You're calling a number from the class list about a boy named Dara. A woman picks up.
   woman: same
   chunks: អាឡូ, | ម៉ាក់ ដារ៉ា | មែន ទេ?
@@ -2341,7 +2341,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {សុំ: ask for, ម៉ាក់: mom, គាត់: his / her, បាន: can, ទេ: "?"}
+  gloss: {សុំ: ask for, ម៉ាក់: mom, គាត់: his / her, បាន: can, ទេ: "(yes or no?)"}
   scene: A boy has left his glasses on your desk. His mother will be looking for them tonight, and the office has the class list.
   woman: same
   chunks: សុំ លេខ | ម៉ាក់ គាត់ | បាន ទេ?
@@ -2370,7 +2370,7 @@
   since: 2026-12
   reply: បាន | OK, sure
   reply_card: false
-  gloss: {នេះ: this, ជួយ: (help), គាត់: him / her, បាន: can, ទេ: "?"}
+  gloss: {នេះ: this, ជួយ: (help), គាត់: him / her, បាន: can, ទេ: "(yes or no?)"}
   woman: same
   find: "cover a class, covering, substitute, fill in, her place"
 
@@ -2382,7 +2382,7 @@
   band: 3
   since: 2026-12
   after: school-teach-in-his-place-q
-  gloss: {មាន: is there, អ្នក: person, ណា: any, ខ្ញុំ: me, បាន: can, ទេ: "?"}
+  gloss: {មាន: is there, អ្នក: person, ណា: any, ខ្ញុំ: me, បាន: can, ទេ: "(yes or no?)"}
   scene: You call the school, too sick to stand up. Your first lesson starts in an hour, and thirty children are coming.
   chunks: មាន អ្នក ណា | បង្រៀន ជំនួស ខ្ញុំ | បាន ទេ?
   find: "cover my class, substitute, sick day, fill in for me"
@@ -2489,7 +2489,7 @@
   spk: m
   reply: អត់ ស្គាល់ ទេ | No, I don't
   note: If you don't know the person, call the parents first.
-  gloss: {មាន: there is, គេ: someone, គាត់: them, យក: pick up, ក្មេង: a child, ទេ: "?"}
+  gloss: {មាន: there is, គេ: someone, គាត់: them, យក: pick up, ក្មេង: a child, ទេ: "(yes or no?)"}
   find: "stranger, pickup, who is this person"
 
 - id: school-bathroom-is-out-of-soap
@@ -2538,7 +2538,7 @@
   spk: m
   reply: បាទ ស្តាប់ | Yes, he does
   note: "Often followed by: at home he doesn't."
-  gloss: {វា: he / she, ស្តាប់: listen to, ទេ: "?"}
+  gloss: {វា: he / she, ស្តាប់: listen to, ទេ: "(yes or no?)"}
   woman: same
   find: "does she listen, behave, obey"
 
@@ -2550,7 +2550,7 @@
   band: 3
   since: 2026-12
   after: school-is-this-daras-mom-q
-  gloss: {គាត់: [he / she, him / her], ខ្លួន: body, យក: get, បាន: can, ទេ: "?"}
+  gloss: {គាត់: [he / she, him / her], ខ្លួន: body, យក: get, បាន: can, ទេ: "(yes or no?)"}
   scene: A boy from your class is lying on the office bench, hot and very quiet. You've got his dad on the phone.
   woman: same
   chunks: គាត់ ក្តៅ ខ្លួន, | មក យក គាត់ | បាន ទេ?
@@ -2604,7 +2604,7 @@
   since: 2026-12
   spk: f
   reply: ចាំ ខ្ញុំ ជួយ មើល គាត់ | I'll keep an eye on him
-  gloss: {មាន: is there, គេ: someone, ធ្វើបាប: being mean to, វា: him / her, ទេ: "?"}
+  gloss: {មាន: is there, គេ: someone, ធ្វើបាប: being mean to, វា: him / her, ទេ: "(yes or no?)"}
   woman: same
   find: "bully, bullying, picking on her, mean kids"
 
@@ -2655,7 +2655,7 @@
   band: 4
   since: 2026-12
   after: school-dara-hasnt-come-for-two-weeks
-  gloss: {ផ្ទះ: house, គាត់: his / her, ខ្ញុំ: me, បាន: can, ទេ: "?"}
+  gloss: {ផ្ទះ: house, គាត់: his / her, ខ្ញុំ: me, បាន: can, ទេ: "(yes or no?)"}
   scene: A boy has stopped coming to class and nobody answers the phone. You want to visit the family, but not alone.
   woman: same
   chunks: ទៅ ផ្ទះ គាត់ | ជាមួយ ខ្ញុំ | បាន ទេ?
@@ -2726,7 +2726,7 @@
   spk: m
   reply: ចង់ | I want to
   reply_card: false
-  gloss: {នៅ: at, នេះ: here, ទៀត: more, ទេ: "?"}
+  gloss: {នៅ: at, នេះ: here, ទៀត: more, ទេ: "(yes or no?)"}
   woman: same
   find: "contract, renew, stay on, extend"
 
@@ -2738,7 +2738,7 @@
   band: 4
   since: 2026-12
   after: school-teach-here-another-year-q
-  gloss: {ទៅ: (away), នៅ: at, បាន: can, ទេ: "?"}
+  gloss: {ទៅ: (away), នៅ: at, បាន: can, ទេ: "(yes or no?)"}
   scene: The new contract is six pages of Khmer. The principal has already taken the cap off the pen for you.
   chunks: ខ្ញុំ យក ទៅ អាន | នៅ ផ្ទះ សិន | បាន ទេ?
   find: "contract, sign later, before signing, paperwork"
@@ -2836,7 +2836,7 @@
   band: 4
   since: 2026-12
   reply: អត់ ទាន់ ដឹង ទេ | I don't know yet
-  gloss: {ក្រោយ: next, ទេ: "?"}
+  gloss: {ក្រោយ: next, ទេ: "(yes or no?)"}
   find: "goodbye, leaving, farewell, end of the year"
 
 - id: school-thank-you-for-teaching-my-child
@@ -2901,7 +2901,7 @@
   dir: LS
   band: 3
   since: 2026-12
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   scene: A student has written the whole line in the wrong place and is trying to fix it with a wet finger.
   find: "rubber, rub out, pencil, correct a mistake"
 

@@ -133,11 +133,15 @@ const en = {
   },
   /** NoteBack, RomanText. What a phrase is called for a screen reader is the phrase itself (Phrase.tsx). */
   note: {
-    /** The learner's own answer, wherever one stands. */
+    /** The learner's own answer, to something said to him. */
     reply: 'You could say',
-    /** Over a phrase's `ctx`: who says it and where. It fits a line of his own ("you, ordering") as well as somebody else's. */
+    /** Over a phrase's `ctx`, where that is his own line ("you, ordering"), and over the one of the question it answers. */
     situation: 'Situation',
-    /** When the answer in the note is the other person's (reply_by: them). */
+    /** Over its `ctx` where that is somebody else, who says it to him: the drawing beside it often shows himself saying it. */
+    heard: 'When you hear it',
+    /** Over the question this phrase answers, in the words of its Say front. */
+    question: 'They say',
+    /** When the answer is the other person's: to what he has just said himself, and wherever the deck says so (reply_by: them). */
     theirReply: 'They answer',
     /** Where he answers: over the note, which is about the phrase that was said to him. */
     aboutTheirs: 'About what they said',
@@ -268,6 +272,8 @@ const km: typeof en = {
   note: {
     reply: 'អាចនិយាយថា',
     situation: 'ស្ថានការណ៍',
+    heard: 'ស្ថានការណ៍',
+    question: 'គេនិយាយថា',
     theirReply: 'គេឆ្លើយថា',
     aboutTheirs: 'អំពីឃ្លារបស់គេ',
     hear: (r) => `ស្តាប់ “${r}”`,

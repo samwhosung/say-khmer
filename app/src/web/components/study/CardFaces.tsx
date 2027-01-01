@@ -49,9 +49,9 @@ export function ListenFront({ note, line, spellingShown, steady = false }: { not
         e.stopPropagation() // only the big button and the empty space show the answer
         void playAudio(voice.audio)
       }}
-      className="min-h-9 select-text px-2"
+      className="min-h-9 select-text px-2 low:py-1.5"
     >
-      <Roman r={note.r} lang={targetLang} size="text-[24px] low:text-[20px]" />
+      <Roman r={note.r} lang={targetLang} size="text-[24px] low:text-[20px]" small="text-[24px] tiny:text-[20px] low:text-[18px]" />
     </button>
   )
   return (
@@ -60,15 +60,20 @@ export function ListenFront({ note, line, spellingShown, steady = false }: { not
       steady={steady}
       play={<PlayButton src={voice.audio} size="xl" variant="ink" label={t.playAgain} />}
       trouble={<SoundTrouble files={files} />}
-      shown={spelled === 'asked' ? <Hint>{spelling}</Hint> : spelled && spelling}
+      // The button stands where the spelling comes, so the second tap of a double tap only plays it.
+      shown={
+        spelled === 'asked' ? (
+          <Hint>{spelling}</Hint>
+        ) : spelled ? (
+          spelling
+        ) : (
+          <FrontButton onClick={() => setSpelled('asked')} icon={<Type size={15} />}>
+            {t.showSpelling}
+          </FrontButton>
+        )
+      }
     >
       <SlowButton src={voice.slow} />
-      {/* Its place stays, so that "slow" keeps its own. */}
-      <div className={cn(spelled && 'invisible')}>
-        <FrontButton onClick={() => setSpelled('asked')} icon={<Type size={15} />}>
-          {t.showSpelling}
-        </FrontButton>
-      </div>
     </HeardFront>
   )
 }
@@ -134,7 +139,8 @@ export function CardBack({ note, kind, look, state, showKhmer }: { note: Note; k
           // What else would be right is for whoever has just said something.
           asked={kind === 'say' && !look}
           buildStrong={buildStrong}
-          theirs={kind === 'listen' && !look}
+          // What only others say is theirs from the first look on, as on its page.
+          theirs={note.dir === 'L' || (kind === 'listen' && !look)}
           showKhmer={showKhmer}
         />
       )}

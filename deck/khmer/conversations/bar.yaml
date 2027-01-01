@@ -8,7 +8,7 @@
       spk: f|m
       km: ចេះ និយាយ ខ្មែរ ទេ បង?
       en: Can you speak Khmer?
-      gloss: {និយាយ: speak, ខ្មែរ: Khmer, ទេ: "?", បង: you}
+      gloss: {និយាយ: speak, ខ្មែរ: Khmer, ទេ: "(yes or no?)", បង: you}
     - who: you
       spk: m
       km: ចេះ បន្តិចបន្តួច
@@ -17,7 +17,7 @@
       spk: f|m
       km: មាន សង្សារ ខ្មែរ មែន ទេ?
       en: You have a Khmer [girlfriend|boyfriend], right?
-      gloss: {សង្សារ: "[girlfriend|boyfriend]", ខ្មែរ: Khmer, មែន: right, ទេ: "?"}
+      gloss: {សង្សារ: "[girlfriend|boyfriend]", ខ្មែរ: Khmer, មែន: right, ទេ: "(yes or no?)"}
     - who: you
       spk: m
       km: សម្ងាត់!
@@ -43,7 +43,7 @@
       spk: f
       km: ឲ្យ អូន ផឹក មួយ បាន អត់ បង?
       en: Can you buy me a drink?
-      gloss: {ឲ្យ: let, អូន: me, បាន: can, អត់: "?", បង: you}
+      gloss: {ឲ្យ: let, អូន: me, បាន: can, អត់: "(or not?)", បង: you}
     - who: you
       spk: m
       km: បាន, ហៅ មួយ ទៅ
@@ -53,7 +53,7 @@
       spk: f
       km: អរគុណ បង! លេង ឡុកឡាក់ ទេ?
       en: Thanks! Do you want to play dice?
-      gloss: {បង: you, លេង: play, ឡុកឡាក់: dice game, ទេ: "?"}
+      gloss: {បង: you, លេង: play, ឡុកឡាក់: dice game, ទេ: "(yes or no?)"}
     - who: you
       spk: m
       km: លេង! អ្នក ណា ចាញ់ ផឹក
@@ -88,7 +88,7 @@
       spk: f
       km: សង្សារ ស្អាត ជាង អូន ទេ?
       en: Is she prettier than me?
-      gloss: {សង្សារ: girlfriend, ស្អាត: pretty, អូន: me, ទេ: "?"}
+      gloss: {សង្សារ: girlfriend, ស្អាត: pretty, អូន: me, ទេ: "(yes or no?)"}
     - who: you
       spk: m
       km: ស្អាត ដូច គ្នា

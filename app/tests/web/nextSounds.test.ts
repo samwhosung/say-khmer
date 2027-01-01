@@ -4,6 +4,7 @@ import type { Deck } from '@shared/content'
 import type { EventLog } from '@web/lib/events'
 import { computeStates } from '@web/lib/scheduler'
 import { basicSounds, CARDS_AHEAD, cardSounds, ownSounds, soundsForToday, soundsForTomorrow } from '@web/lib/nextSounds'
+import { cardWords } from '@web/components/word/cardWords'
 import { deck, dialogue } from './fixtures/deck'
 
 const at = (day: number, h: number) => new Date(2026, 0, day, h).getTime()
@@ -63,6 +64,20 @@ it('a card brings what its answer side can play: the question it answers, what w
   expect(cardSounds(d, d.notes[1], 'say').sort()).toEqual([...both('answer', 'question', 'twin'), 'answer-bit.mp3', 'answer-piece.mp3'].sort())
   expect(cardSounds(d, d.notes[0], 'reply').sort()).toEqual([...both('question', 'answer', 'other'), 'answer-bit.mp3', 'answer-piece.mp3'].sort())
   expect(cardSounds(d, d.notes[0], 'reply', { slow: false }).filter((f) => f.includes('slow'))).toEqual([])
+})
+
+it('the words of an answer side: of every phrase on it and of its note, each in the voice that says it there', () => {
+  const word = (km: string) => ({ km, r: km, g: km })
+  const plain = { ...deck.notes[1], sayAudio: undefined, sayAudioSlow: undefined, note: undefined, reply: undefined, same: undefined, chunks: undefined, lead: undefined }
+  const question = { ...plain, id: 'question', r: 'question', audio: 'q.mp3', spk: 'f', words: [word('a'), word('b')], reply: { km: '', r: 'answer', en: '', audio: 'x.mp3', words: [word('c')], noteId: 'answer' } }
+  const answer = { ...plain, id: 'answer', r: 'answer', audio: 'x.mp3', spk: 'm', words: [word('c')], lead: { answers: 'question' }, note: [{ t: 'Or ' }, { km: 'd', r: 'd', audio: 'd.mp3' }] }
+  const lexicon = Object.fromEntries(['a', 'b', 'c', 'd', 'e'].map((km) => [km, { ...word(km), audio: `${km}-f.mp3`, audioM: `${km}-m.mp3` }]))
+  const d = { ...deck, notes: [question, answer], lexicon } as unknown as Deck
+  for (const [note, kind] of [[d.notes[0], 'reply'], [d.notes[1], 'say']] as const) {
+    const words = cardWords(d, note, kind)
+    expect(new Set(words.map((f) => f[0]))).toEqual(new Set(['a', 'b', 'c', 'd']))
+    expect(words).toEqual(expect.arrayContaining(['a-f.mp3', 'b-f.mp3']))
+  }
 })
 
 it('on Today: only what today’s cards play by themselves', () => {

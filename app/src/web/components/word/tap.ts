@@ -1,5 +1,5 @@
 // What a tap does wherever a phrase stands with its meaning: on the phrase, its words open under it; on a word, its sheet opens.
-import { createContext, useContext, type MouseEvent } from 'react'
+import { createContext, useContext, useEffect, type MouseEvent, type RefObject } from 'react'
 import { courseOf, ownWord, type Deck, type WordChip } from '@shared/content'
 import { playAudio } from '../../lib/audio'
 import { useDeck } from '../../lib/content'
@@ -17,6 +17,8 @@ export interface TappedWord {
   from?: string
   /** The tap has played it already. */
   heard?: boolean
+  /** On a front: its sheet lists no phrases, one of them may be the answer. */
+  alone?: boolean
 }
 
 /** Where a word's sheet opens, and whether anything in it may lead to another page. Null: nowhere (WordHost). */
@@ -94,4 +96,11 @@ export function useOpens(id: string | null, play: () => void): { open: boolean; 
       if (!endsSelection(e)) tapPhrase(opened, id, play)
     },
   }
+}
+
+/** What has just opened comes into sight: on the last phrase of a screen its words would open below it, or under the fade (MoreBelow), which its scroll margin has to clear. */
+export function useScrollTo(what: RefObject<HTMLElement | null>, open: boolean): void {
+  useEffect(() => {
+    if (open) what.current?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }, [open, what])
 }

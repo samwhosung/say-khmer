@@ -9,8 +9,8 @@ import { createStore } from './store'
 const KEY = 'kd-intro-seen'
 const STEP_KEY = 'kd-first-step'
 
-/** Which panel of the guide is open; null = closed. */
-export const introStore = createStore<{ step: number | null }>({ step: null })
+/** Which panel of the guide is open, and whether it's only that one; null = closed. */
+export const introStore = createStore<{ step: number | null; alone?: boolean }>({ step: null })
 
 let seenInMemory = false
 
@@ -36,9 +36,9 @@ export function markIntroSeen(): void {
   }
 }
 
-/** Open the guide at a panel (or move to another one while it's open). */
-export function openIntro(step = 0): void {
-  introStore.set({ step })
+/** Open the guide at a panel (or move to another one while it's open). `alone`: only that one, for whoever is in the middle of something. */
+export function openIntro(step = 0, { alone = false } = {}): void {
+  introStore.set({ step, alone })
 }
 
 /** Close (Skip, Got it, ✕, Escape). Whoever reads this before anything else still gets the first run. */

@@ -22,7 +22,7 @@
       spk: m
       km: ប្រាំ ពាន់ បាន អត់? ជិត ណាស់
       en: Five thousand, OK? It's really close.
-      gloss: {បាន: OK, អត់: "?", ណាស់: so}
+      gloss: {បាន: OK, អត់: "(or not?)", ណាស់: so}
     - who: driver
       spk: m
       km: ប្រាំបី ពាន់ បង, ឡើង មក
@@ -72,7 +72,7 @@
       spk: m
       km: ចាំ យូរ ទេ?
       en: Will I have to wait long?
-      gloss: {ចាំ: wait, ទេ: "?"}
+      gloss: {ចាំ: wait, ទេ: "(yes or no?)"}
     - who: you
       spk: m
       km: អត់ យូរ ទេ, ដប់ នាទី
@@ -100,7 +100,7 @@
       spk: m
       km: ស្អែក ទៅ បូកគោ អត់ បង? ថោក!
       en: Do you want to go to Bokor tomorrow? It's cheap!
-      gloss: {អត់: "?", បង: you}
+      gloss: {អត់: "(or not?)", បង: you}
     - who: you
       spk: m
       km: អត់ ទេ, ធ្លាប់ ទៅ ហើយ
@@ -150,7 +150,7 @@
       spk: f
       km: ខាង នោះ! ឃើញ ក្របី ទេ? ផ្ទះ នៅ ហ្នឹង ហើយ!
       en: That way! Do you see the buffalo? The house is right there!
-      gloss: {ខាង: way, នោះ: that, ទេ: "?", ផ្ទះ: house, នៅ: is, ហ្នឹង: there, ហើយ: "(that's it)"}
+      gloss: {ខាង: way, នោះ: that, ទេ: "(yes or no?)", ផ្ទះ: house, នៅ: is, ហ្នឹង: there, ហើយ: "(that's it)"}
     - who: you
       spk: m
       km: ឃើញ ហើយ, អរគុណ មីង!

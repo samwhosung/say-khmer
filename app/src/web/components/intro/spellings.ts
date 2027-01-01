@@ -7,9 +7,12 @@
  */
 export const SPELLINGS: { r: string; like: string; ex: string; km: string; sound?: string }[] = [
   { r: 'aa', like: 'a long “ah”, as in “f[a]ther” (na has it, too)', ex: 'paa', km: 'ប៉ា', sound: 'short-a-long-aa' },
+  { r: 'aw', like: 'as in “l[aw]”', ex: 'aw-kun', km: 'អរគុណ' },
   { r: 'ae', like: '“eye” cut off halfway', ex: 'tae', km: 'តែ', sound: 'ae-vowel' },
   { r: 'e', like: 'between “eh” and “ay”', ex: 'te', km: 'ទេ' },
+  { r: 'ei', like: 'as in “d[ay]”', ex: 'suo-sdei', km: 'សួស្តី' },
   { r: 'eu', like: '“oo” with flat lips', ex: 'teuk', km: 'ទឹក', sound: 'eu-vowel' },
+  { r: 'uo', like: '“oo-uh”', ex: 'muoy', km: 'មួយ' },
   { r: 'ov', like: '“uh” into “oo”, no v', ex: 'tov, nov', km: 'ទៅ', sound: 'ao-ov' },
   { r: 'j', like: 'a soft ch, no puff of air', ex: 'jong', km: 'ចង់', sound: 'puff-or-no-puff' },
   { r: 'ny', like: 'as in “ca[ny]on”', ex: 'nyam', km: 'ញ៉ាំ', sound: 'ny-nh' },

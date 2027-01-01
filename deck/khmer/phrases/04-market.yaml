@@ -367,7 +367,7 @@
   band: 3
   reply: ស្រស់ៗ | Very fresh
   reply_by: them
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   find: "is this fresh today, is the fish fresh"
 
 - id: is-this-fish-fresh-q
@@ -377,7 +377,7 @@
   dir: LS
   band: 2
   since: 2026-12
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   reply: ស្រស់ៗ | Very fresh
   reply_by: them
   scene: It's nearly noon at the market. You'd like the big one on the left, but its eyes look a little cloudy.
@@ -403,7 +403,7 @@
   ctx: 🥘 you, at a food stall
   dir: LS
   band: 3
-  gloss: {សុំ: may I, ទេ: "?", បាន: can}
+  gloss: {សុំ: may I, ទេ: "(yes or no?)", បាន: can}
   chunks: "សុំ ភ្លក់ បន្តិច | បាន ទេ?"
   find: "try some, can i try it, free sample"
 
@@ -421,7 +421,7 @@
   ctx: 🛒 you, clothes and stuff
   dir: LS
   band: 3
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   find: "colours, another color"
 
 - id: shop-come-back-later
@@ -442,7 +442,7 @@
   band: 2
   spk: f
   reply: អត់ យក ថង់ ទេ | No bag
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
 
 - id: no-bag
   km: អត់ យក ថង់ ទេ
@@ -462,7 +462,7 @@
   dir: LS
   band: 3
   note: Only where they know your face.
-  gloss: {ជំពាក់: owe, សិន: for now, ទេ: "?", បាន: can}
+  gloss: {ជំពាក់: owe, សិន: for now, ទេ: "(yes or no?)", បាន: can}
   chunks: "ជំពាក់ សិន | បាន ទេ?"
   find: "pay later, on my tab"
 
@@ -481,7 +481,7 @@
   band: 4
   reply: ទុំ ហើយ | It's ripe
   reply_by: them
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
 
 - id: colour-blue
   km: ខៀវ
@@ -699,7 +699,7 @@
   dir: LS
   band: 2
   note: Gets a laugh, and sometimes a discount.
-  gloss: {ថ្លៃ: price, ទេ: "?", បាន: OK}
+  gloss: {ថ្លៃ: price, ទេ: "(yes or no?)", បាន: OK}
   scene: The vendor quotes you double what the customer before you paid, and you answer with a grin.
   find: local price, foreigner price, not a tourist
 
@@ -762,7 +762,7 @@
   dir: LS
   band: 3
   note: You want to hear {ផ្អែម ណាស់}, "really sweet".
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   find: "grapefruit"
 
 - id: custard-apple-ripe
@@ -772,7 +772,7 @@
   dir: LS
   band: 4
   note: You want to hear {ទុំ ហើយ}, "it's ripe".
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
 
 # ---- more
 
@@ -845,7 +845,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {ដូច: like, នេះ: this, ទេ: "?"}
+  gloss: {ដូច: like, នេះ: this, ទេ: "(yes or no?)"}
   note: Take the broken part, or a photo of it, and you don't need to know its name.
   scene: You hold out a dead light bulb across the counter of the hardware store.
   find: "same one, replacement, light bulb, spare part, screwdriver, tool"
@@ -871,7 +871,7 @@
   dir: S
   band: 4
   since: 2026-12
-  gloss: {លក់: sell, ទេ: "?"}
+  gloss: {លក់: sell, ទេ: "(yes or no?)"}
   scene: You have a picture to hang and a box of nails, but nothing to hit them with. You step into a hardware store.
   find: "hammer, tools, nails, tool shop, hardware store"
 
@@ -882,7 +882,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ដូរ: exchange, បាន: can, ទេ: "?"}
+  gloss: {ដូរ: exchange, បាន: can, ទេ: "(yes or no?)"}
   scene: You're back at the shop with yesterday's sandals. One of them is clearly a size smaller than the other.
   find: "return it, swap, wrong size"
 
@@ -969,7 +969,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {អា: "(thing)", នេះ: this, សូត្រ: silk, សុទ្ធ: real, មែន: "right", ទេ: "?"}
+  gloss: {អា: "(thing)", នេះ: this, សូត្រ: silk, សុទ្ធ: real, មែន: "right", ទេ: "(yes or no?)"}
   scene: The scarf is soft, shiny and three times the price of the others. You rub it between two fingers.
   chunks: "អា នេះ | សូត្រ សុទ្ធ | មែន ទេ?"
   find: "genuine, krama, scarf, cloth, fabric"
@@ -1063,7 +1063,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {សុំ: ask for, បាន: can, ទេ: "?"}
+  gloss: {សុំ: ask for, បាន: can, ទេ: "(yes or no?)"}
   scene: The bus never came, and the ticket seller is offering you a seat on tomorrow's.
   chunks: សុំ លុយ វិញ | បាន ទេ?
   find: "refund"
@@ -1075,7 +1075,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ធានា: warranty, ទេ: "?"}
+  gloss: {ធានា: warranty, ទេ: "(yes or no?)"}
   scene: The seller hands you a new fan. The last one you bought died within a week.
   find: "guarantee"
 
@@ -1102,7 +1102,7 @@
   dir: LS
   band: 3
   since: 2026-12
-  gloss: {ថៅកែ: owner, នៅ: be here, ទេ: "?"}
+  gloss: {ថៅកែ: owner, នៅ: be here, ទេ: "(yes or no?)"}
   reply: ថៅកែ អត់ នៅ ទេ | The owner isn't here
   reply_by: them
   scene: The kid minding the phone shop can't fix your problem and just keeps shrugging.
@@ -1141,7 +1141,7 @@
   band: 2
   since: 2026-12
   spk: f
-  gloss: {ប៉ុណ្ណឹង: this much, ទេ: "?", បង: (to you)}
+  gloss: {ប៉ុណ្ណឹង: this much, ទេ: "(yes or no?)", បង: (to you)}
   reply: ប៉ុណ្ណឹង បាន ហើយ | That's all
   find: "anything else, is that everything"
 
@@ -1165,7 +1165,7 @@
   band: 2
   since: 2026-12
   spk: f
-  gloss: {យក: take, ទេ: "?", បង: you}
+  gloss: {យក: take, ទេ: "(yes or no?)", បង: you}
   reply: អត់ យក ទេ | No, I won't take it
   find: "will you take it, are you buying"
 
@@ -1213,7 +1213,7 @@
   band: 4
   since: 2026-12
   spk: f
-  gloss: {ទេ: "?", បង: you}
+  gloss: {ទេ: "(yes or no?)", បង: you}
   find: "loyalty card, membership, points, supermarket"
 
 - id: ive-transferred-the-money
@@ -1332,7 +1332,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {សុំ: may I, មើល: look at, មួយ: one, ហ្នឹង: that, បាន: can, ទេ: "?"}
+  gloss: {សុំ: may I, មើល: look at, មួយ: one, ហ្នឹង: that, បាន: can, ទេ: "(yes or no?)"}
   reply_by: them
   reply: បាន! មក មើល | Sure! Come look
   scene: The shirt you like hangs at the very top, behind the vendor.
@@ -1346,7 +1346,7 @@
   dir: LS
   band: 2
   since: 2026-12
-  gloss: {នេះ: this, ត្រូវ: right, ទេ: "?"}
+  gloss: {នេះ: this, ត្រូវ: right, ទេ: "(yes or no?)"}
   note: The account is often a husband's or a sister's, so everybody checks.
   reply: ត្រូវ ហើយ | That's right
   reply_by: them
@@ -1398,7 +1398,7 @@
   dir: S
   band: 4
   since: 2026-12
-  gloss: {អា: (this) thing, ធ្វើ: made, នៅ: in, ស្រុក: (country), មែន: right, ទេ: "?"}
+  gloss: {អា: (this) thing, ធ្វើ: made, នៅ: in, ស្រុក: (country), មែន: right, ទេ: "(yes or no?)"}
   scene: You like a scarf for your mom, but the very same one hangs in every shop on the street. You start to wonder.
   chunks: "អា នេះ | ធ្វើ នៅ ស្រុក ខ្មែរ | មែន ទេ?"
   find: "handmade, local, souvenir, present, gift, imported"
@@ -1411,7 +1411,7 @@
   dir: S
   band: 4
   since: 2026-12
-  gloss: {សុទ្ធ: real, ទេ: "?"}
+  gloss: {សុទ្ធ: real, ទេ: "(yes or no?)"}
   scene: One of the bands on the tray fits your finger perfectly. It's very shiny, and suspiciously cheap.
   chunks: "ចិញ្ចៀន នេះ | ប្រាក់ សុទ្ធ ទេ?"
   find: "jewelry, jewellery, genuine, fake"

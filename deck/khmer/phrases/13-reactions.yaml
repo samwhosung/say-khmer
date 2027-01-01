@@ -268,7 +268,7 @@
   dir: LS
   band: 2
   reply: ល្អ ណាស់ | Great!
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   scene: You show your friend the secondhand phone you just bought, and want his honest opinion.
   note: "{ល្អ} for things, {ឆ្ងាញ់} for food, {ស្រួល} for your body, {សប្បាយ} for a good time."
 
@@ -301,7 +301,7 @@
   band: 3
   lv: m
   reply: ហ៊ាន! | Yes, I dare!
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
 
 - id: scary
   km: គួរឲ្យ ខ្លាច!
@@ -449,7 +449,7 @@
   ctx: 😈 teasing
   dir: LS
   band: 4
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   find: "afraid, frightened"
 
 - id: im-scared
@@ -563,7 +563,7 @@
   ctx: 🗣️ a friend, leaning in close
   dir: LS
   band: 3
-  gloss: {រឿង: story, ហ្នឹង: that, ទេ: "?"}
+  gloss: {រឿង: story, ហ្នឹង: that, ទេ: "(yes or no?)"}
   find: "have you heard, heard the news"
 
 - id: since-when-q
@@ -917,7 +917,7 @@
   band: 2
   reply: សប្បាយ ណាស់! | So much fun!
   reply_ctx: 🎉 a friend, at a party
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   note: "{សុខសប្បាយ ទេ?} asks how you are; cut the first beat and you're asking about fun."
 
 - id: whats-wrong-q
@@ -1072,7 +1072,7 @@
   ctx: 🙂 after a haircut, a deal
   dir: LS
   band: 5
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
 
 # ---- more
 
@@ -1295,7 +1295,7 @@
   dir: LS
   band: 2
   since: 2026-12
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   note: "Being right is no reason to say it often."
   scene: Your friends are dripping in your doorway. You said it would rain, and they left without raincoats.
   also: [i-knew-it-all-along]
@@ -1734,7 +1734,7 @@
   band: 2
   reply: ហត់ ណាស់ | I'm so tired
   reply_ctx: 🙂 a friend, after a long day
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   note: "To an older person, put {យាយ}, {មីង} or {ពូ} first. {ហត់} starts with a clear h: without it, {អត់ ទេ} is 'no'."
   scene: You're halfway up a long flight of steps to a hilltop temple, and your friend has stopped to hold the railing.
   also: [look-tired]
@@ -1757,7 +1757,7 @@
   topic: everyone
   spk: f
   reply: ច្បាស់ ហើយ! | Of course!
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   scene: The mechanic says your moto will be ready by Friday. You've heard that twice before.
   also: [sure-q]
 
@@ -1908,7 +1908,7 @@
   note: Also how you ask if a chair, a bed or new shoes are comfortable.
   reply: ស្រួល ណាស់ | It feels so good
   reply_card: false
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   scene: The power is out. You're fanning your friend's grandmother, and she leans back with her eyes closed and a big smile.
   find: "is it comfortable, are you comfortable, comfy"
   adult: false
@@ -1921,7 +1921,7 @@
   ctx: 🎁 a friend, watching you open it
   dir: LS
   band: 2
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   reply: ចូលចិត្ត ណាស់ | I like it a lot
   find: "did you like it, was it good, did you enjoy it"
   scene: Your colleague is holding up the scarf you brought her from home, and she hasn't said a word yet.
@@ -1988,7 +1988,7 @@
   dir: S
   band: 2
   since: 2026-12
-  gloss: {អី: something, មែន: right, ទេ: "?"}
+  gloss: {អី: something, មែន: right, ទេ: "(yes or no?)"}
   note: People rarely tell a foreigner. If you ask, they often will.
   scene: You sit down in the pagoda hall, and an old woman gives your feet a long look. The people around you go quiet.
   also: [sorry]
@@ -2036,7 +2036,7 @@
   band: 3
   since: 2026-12
   after: dont-be-mad-at-me
-  gloss: {ខឹង: mad at, ខ្ញុំ: me, មែន: "true", ទេ: "?"}
+  gloss: {ខឹង: mad at, ខ្ញុំ: me, មែន: "true", ទេ: "(yes or no?)"}
   note: "The usual answer is {អត់ ខឹង ទេ}, true or not. Watch the face, not the words."
   reply: អត់ ខឹង ទេ | I'm not mad
   scene: Your roommate closes a door a little harder than doors need, after a morning of single-word answers.
@@ -2258,7 +2258,7 @@
   dir: LS
   band: 3
   since: 2026-12
-  gloss: {ពិបាក: hard, ណាស់: really, មែន: right, ទេ: "?"}
+  gloss: {ពិបាក: hard, ណាស់: really, មែន: right, ទេ: "(yes or no?)"}
   scene: Your friend tells you about the year the shop closed and there was no money for rice. Then it's quiet for a moment.
   chunks: "ពិបាក ណាស់ | មែន ទេ?"
   find: "tough time, difficult, must have been hard, sympathy"

@@ -102,6 +102,7 @@ class Broken(Course):
             phrase("script", "បី", "Three", note="Say ខ្ញុំ first."),
             phrase("typo", "បួន", "Four", sceen="You count your friends."),
             phrase("en-five", "ប្រាំ", "Five"),
+            phrase("mute", "ដប់ ទេ?", "Ten?", gloss={"ទេ": "?"}),
         ])
         cls.write(MORE, "- id: yes-please\n  km: បាទ\n  en: yes\n  ctx: 👋 a friend\n  dir: S\n  band: 1\n")
         cls.write(TALKS, [{**TALK, "lines": TALK["lines"][:1]}])
@@ -122,6 +123,9 @@ class Broken(Course):
 
     def test_yaml_reads_yes_as_true(self):
         self.says(self.out, ":yes-please: en parsed as bool True; quote it")
+
+    def test_a_word_that_means_a_question_mark(self):
+        self.says(self.out, ":mute: gloss for ទេ says nothing")
 
     def test_after_a_phrase_that_isnt_there(self):
         self.says(self.out, ":no-question: after: unknown id gone")

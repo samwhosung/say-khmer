@@ -57,7 +57,7 @@
   dir: LS
   band: 2
   reply: ឮ ហើយ | Yes, I can hear you
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   scene: The line keeps crackling, and your friend has gone quiet.
   also: [cant-hear-you]
   find: "are you there"
@@ -111,7 +111,7 @@
   band: 3
   reply: នៅ ទេ | Not yet
   reply_card: false
-  gloss: {ទេ: "?", ខ្ញុំ: my}
+  gloss: {ទេ: "(yes or no?)", ខ្ញុំ: my}
   find: "did you get my text"
 
 - id: no-signal
@@ -131,7 +131,7 @@
   ctx: 🙂 a friend, at your place
   dir: LS
   band: 3
-  gloss: {សាក: charge, ទេ: "?", បាន: can}
+  gloss: {សាក: charge, ទេ: "(yes or no?)", បាន: can}
   scene: Your battery is at two percent, and there's a socket behind the café counter.
   also: [can-i-use-q]
 
@@ -478,7 +478,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {មាន: there is, ព្រីភ្លើង: outlet, ទេ: "?"}
+  gloss: {មាន: there is, ព្រីភ្លើង: outlet, ទេ: "(yes or no?)"}
   scene: You sit down in a café with your laptop, and the battery is at five percent.
   also: [can-i-charge-q]
   find: "socket, plug"
@@ -516,7 +516,7 @@
   dir: LS
   band: 2
   note: Most people here chat on Telegram or Facebook Messenger.
-  gloss: {សុំ: may I have, ទេ: "?", បាន: can}
+  gloss: {សុំ: may I have, ទេ: "(yes or no?)", បាន: can}
   chunks: "សុំ តេឡេក្រាម | បាន ទេ?"
   find: "contact, chat, whatsapp, messenger"
 
@@ -552,7 +552,7 @@
   ctx: 🙂 someone you just met
   dir: LS
   band: 2
-  gloss: {សុំ: may I have, ទេ: "?", បាន: can}
+  gloss: {សុំ: may I have, ទេ: "(yes or no?)", បាន: can}
   scene: The tuk-tuk driver was careful, funny and right on time, and you'd like to ride with him every week.
   also: [ask-telegram]
   find: "phone number, contact, whatsapp"
@@ -651,7 +651,7 @@
   dir: LS
   band: 3
   since: 2026-12
-  gloss: {មាន: [is there, has], អ្នក: person, ណា: any, ឆ្នាំង: charger (pot), សាក: charge, ទេ: "?"}
+  gloss: {មាន: [is there, has], អ្នក: person, ណា: any, ឆ្នាំង: charger (pot), សាក: charge, ទេ: "(yes or no?)"}
   note: "{ឆ្នាំង សាក} is literally a \"charging pot\". The cable alone is {ខ្សែ សាក}."
   scene: You're at a café with a table full of friends. Your phone is at three percent, and your cable is at home.
   also: [can-i-charge-q]
@@ -715,7 +715,7 @@
   since: 2026-12
   note: Often sent before a call. A call out of nowhere can feel like an emergency.
   reply: អត់ ទេ | No
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   scene: You have a long story for your friend, but it's the middle of the workday, so you text first.
   find: "got a minute, do you have time, can you talk"
 
@@ -730,7 +730,7 @@
   after: are-you-busy-q
   reply: បាន | OK, sure
   reply_card: false
-  gloss: {ទៅ: (to you), បាន: can, ទេ: "?"}
+  gloss: {ទៅ: (to you), បាន: can, ទេ: "(yes or no?)"}
   scene: Your friend can't find your house, and you've been typing directions for ten minutes.
   chunks: "ខ្ញុំ តេ ទៅ | បាន ទេ?"
   find: "phone you, ring you, give you a call"
@@ -838,7 +838,7 @@
   band: 2
   since: 2026-12
   spk: f
-  gloss: {សុំ: may I, ថត: take a photo of, បាន: OK, ទេ: "?", បង: you (bong)}
+  gloss: {សុំ: may I, ថត: take a photo of, បាន: OK, ទេ: "(yes or no?)", បង: you (bong)}
   reply: បាន | OK, sure
   reply_card: false
   find: "id, sim card, picture"
@@ -892,7 +892,7 @@
   band: 2
   since: 2026-12
   note: "To someone older, put {បង}, {ពូ} or {មីង} before {តេ}."
-  gloss: {តេ: call, មក: to, ខ្ញុំ: me, ហ្អេ: "?"}
+  gloss: {តេ: call, មក: to, ខ្ញុំ: me, ហ្អេ: "right?"}
   cue: 📱 to a friend
   scene: You come out of the shower and see a friend's name on your phone, from two minutes ago.
   chunks: "អម្បាញ់មិញ | តេ មក ខ្ញុំ ហ្អេ?"
@@ -1177,7 +1177,7 @@
   band: 3
   since: 2026-12
   note: "{ផ្តាំ} is leaving word with one person for another."
-  gloss: {មាន: is there, អី: anything, ផ្តាំ: leave word for, គាត់: him, ទេ: "?"}
+  gloss: {មាន: is there, អី: anything, ផ្តាំ: leave word for, គាត់: him, ទេ: "(yes or no?)"}
   reply: ប្រាប់ គាត់ ឲ្យ តេ មក ខ្ញុំ វិញ ផង | Please tell him to call me back
   cue: 📞 to a caller
   scene: Your roommate left his phone on the table. It keeps ringing, so you pick up, but he's out.
@@ -1332,7 +1332,7 @@
   dir: LS
   band: 3
   since: 2026-12
-  gloss: {ហ្នឹង: "that", ទេ: "?"}
+  gloss: {ហ្នឹង: "that", ទេ: "(yes or no?)"}
   scene: "A friend reads you a Facebook post: tomorrow all the banks will close."
   find: "real, fake, rumor, facebook, false"
 

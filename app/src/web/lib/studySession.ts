@@ -159,8 +159,9 @@ export interface SessionStep {
   rating?: Rating
   wasNew: boolean
   durationMs: number
-  /** Where the bar stood before it, for Undo. */
+  /** Where the bar stood before it, and whether he had opened a hint: for Undo. */
   bar?: number
+  hinted?: boolean
 }
 
 /** Where a conversation is that he has a part in (the game Your part, and the last card of a set). */
@@ -295,15 +296,15 @@ export function showNext(cards: readonly CardState[], events: readonly StudyEven
   const note = step.card ? getNote(step.card.card.noteId) : undefined
   // Still away (the card before was answered on another device meanwhile): away from this one since now.
   const leftAt = s.leftAt === null ? null : now
-  const base = { bar: barAt(s, cards, m, !step.card && !step.waiting.length), revealed: false, hinted: false, pinned: null, awayMs: 0, leftAt, waiting: step.card ? [] : step.waiting }
+  const base = { bar: barAt(s, cards, m, !step.card && !step.waiting.length), revealed: false, hinted: !!pinned && s.hinted, pinned: null, awayMs: 0, leftAt, waiting: step.card ? [] : step.waiting }
   if (!step.card || !note) return update({ ...base, shown: null })
   const { id } = step.card.card
   // Once: after another answer it waits again.
   update({ ...base, early: new Set([...early].filter((e) => e !== id)), shown: { state: step.card, note, look: step.look, shownAt: now, learner } })
 }
 
-/** Done with the card on screen: pick the next one, or bring back `pinned`. */
-export const advance = (pinned: string | null = null): void => update({ shown: undefined, revealed: false, pinned, clock: Date.now() })
+/** Done with the card on screen: pick the next one, or bring back `pinned`, still `hinted` if he had opened a hint on it. */
+export const advance = (pinned: string | null = null, hinted = false): void => update({ shown: undefined, revealed: false, pinned, hinted, clock: Date.now() })
 
 /**
  * Whether what's on screen still stands. A new day starts a new session (also after the end
@@ -342,11 +343,19 @@ export function undoLook(): void {
 /** Add a step (an answer, a skip, a first look) or take back the last one. */
 export function addStep(step: SessionStep): void {
   const s = studySession.get()
-  if (s) update({ steps: [...s.steps, { ...step, bar: s.bar }] })
+  if (s) update({ steps: [...s.steps, { ...step, bar: s.bar, hinted: s.hinted }] })
 }
 export function dropStep(): void {
   const s = studySession.get()
   if (s) update({ steps: s.steps.slice(0, -1), bar: s.steps.at(-1)?.bar ?? 0 })
+}
+
+/** The last answer, taken back: its card again. Help he had before he answered is still help, so Not yet stays marked. */
+export function undoAnswer(): void {
+  const last = studySession.get()?.steps.at(-1)
+  if (!last) return
+  dropStep()
+  advance(last.cardId, last.hinted)
 }
 
 /** The end's "Check them now": the waiting cards may come back early after all. */

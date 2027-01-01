@@ -112,18 +112,18 @@ export const HEAD_MIDDLE = 'low:landscape:group-data-one-row/head:opacity-0'
  * head is one quiet row in the same corner: what was asked; on a phone held sideways it's in the middle of the top row, as the
  * answer needs all the height there is. Screen readers get the task from the card's heading
  * (SideHeading), so this is hidden from them. No task, as for a moment between two cards: just the row, in the same place, so
- * that it stays the same row and its progress bar can glide on. `words`: in place of the task's own, over something that is no phrase. `tone`: that row's, in a game with a question of its own.
+ * that it stays the same row and its progress bar can glide on. `heard`: a first look at what only others say, so there's nothing to say. `words`: in place of the task's own, over something that is no phrase. `tone`: that row's, in a game with a question of its own.
  */
-export function TaskHead({ task, tone: rowTone, answered = false, words, children }: { task: Task | null; tone?: Tone; answered?: boolean; words?: { verb: string; back: string }; children: ReactNode }) {
-  const tasks = useT('cards').tasks
+export function TaskHead({ task, tone: rowTone, answered = false, heard = false, words, children }: { task: Task | null; tone?: Tone; answered?: boolean; heard?: boolean; words?: { verb: string; back: string }; children: ReactNode }) {
+  const { tasks, heard: toHim } = useT('cards')
   if (!task)
     return (
       <div data-tone={rowTone} className="task-head relative z-10 shrink-0">
         {children}
       </div>
     )
-  const { verb, line, back } = { ...tasks[task], ...words }
-  const tone = answered && TONE[task] === 'own' ? 'given' : TONE[task]
+  const { verb, line, back } = { ...tasks[task], ...(heard && { line: toHim }), ...words }
+  const tone = heard ? 'theirs' : answered && TONE[task] === 'own' ? 'given' : TONE[task]
   // A first look shows everything at once: it's the answer side with a front's head, small where there's little room.
   const look = task === 'look'
   const oneRow = answered || look
@@ -136,7 +136,7 @@ export function TaskHead({ task, tone: rowTone, answered = false, words, childre
         className={cn('mx-auto w-full max-w-xl animate-fade', oneRow && 'low:landscape:pointer-events-none low:landscape:absolute low:landscape:inset-x-0 low:landscape:bottom-0 low:landscape:max-w-md')}
       >
         {answered ? (
-          <div className="flex min-h-9 items-center gap-2.5 px-5 pb-2 text-[16px] font-semibold leading-tight low:text-[15px] low:landscape:h-12 low:landscape:justify-center low:landscape:pb-0">
+          <div className="flex min-h-9 items-center gap-2.5 px-5 pb-2 text-[16px] font-semibold leading-tight text-balance max-[339px]:gap-2 max-[339px]:px-4 max-[339px]:text-[15px] low:text-[15px] low:landscape:h-12 low:landscape:justify-center low:landscape:pb-0">
             <TaskSign task={task} className="size-6" />
             {back}
           </div>

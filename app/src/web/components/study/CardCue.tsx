@@ -33,9 +33,9 @@ export function CardCue({ cue, compact, left, className }: { cue: Cue; compact?:
 }
 
 /**
- * The front where he only listens: who and where, the voice, then the help. The play button has one place on all of them, whatever
- * stands above and below it, so nothing moves when the spelling comes: the two halves beside it are equal, and the lower one may be
- * too full. `steady={false}`: between other things (the first run), only as high as what's in it.
+ * The front where he only listens: who and where, the voice, the help in the place of what it shows, and slow. The play button has
+ * one place on all of them, whatever stands above and below it, so nothing moves when the spelling comes: the two halves beside it
+ * are equal, and the lower one may be too full. `steady={false}`: between other things (the first run), only as high as what's in it.
  */
 export function HeardFront({
   line,
@@ -48,9 +48,10 @@ export function HeardFront({
   line?: string
   play: ReactNode
   trouble: ReactNode
-  /** The spelling, or how far a conversation is. Its place is kept. */
+  /** The spelling, or the button for it, or how far a conversation is. */
   shown?: ReactNode
   steady?: boolean
+  /** The slow sound. */
   children: ReactNode
 }) {
   return (
@@ -59,7 +60,7 @@ export function HeardFront({
       {play}
       <div className={cn('relative flex w-full flex-col items-center', steady && 'min-h-0 grow basis-0')}>
         <div className="-mb-2 mt-2 empty:hidden low:mt-0">{trouble}</div>
-        <div className={cn('mt-2 flex min-h-12 w-full shrink-0 flex-col items-center justify-center py-2 low:mt-0 low:py-0', steady ? 'low:min-h-8' : 'low:min-h-3')}>{shown}</div>
+        <div className={cn('mt-2 flex min-h-12 w-full shrink-0 flex-col items-center justify-center py-2 tiny:mt-1 tiny:py-0.5 low:mt-0 low:py-0', steady ? 'low:min-h-8' : 'low:min-h-3')}>{shown}</div>
         {/* On a phone held sideways there's no room under the spelling: beside the play button. */}
         <div className={cn('flex shrink-0 flex-wrap items-center justify-center gap-2', steady && 'low:landscape:absolute low:landscape:-top-13.5 low:landscape:left-1/2 low:landscape:ml-13 low:landscape:w-max low:landscape:flex-nowrap')}>{children}</div>
       </div>

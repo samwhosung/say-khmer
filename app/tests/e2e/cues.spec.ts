@@ -56,7 +56,7 @@ test('Say fronts: an answer shows what was said to him, right above the English;
     await expect(page.getByRole('button', { name: /^Got it/ })).toBeVisible()
     // The line stays on top. The question is in the box now, with its Khmer, its sound and its words.
     if (await main.getByRole('button', { name: question.r, exact: true }).isVisible()) {
-      await expect(main.getByText('Answers', { exact: true })).toBeVisible()
+      await expect(main.getByText('They say', { exact: true })).toBeVisible()
       if (answer.lead!.say) await expect(main.locator('[data-cue]').first()).toHaveText(answer.lead!.say)
       seen.add('answered')
     }

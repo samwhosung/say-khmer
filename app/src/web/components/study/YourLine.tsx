@@ -9,10 +9,11 @@ import { Bubble, BubbleLabel } from '../Bubble'
  * His line, not said yet: on every card where the words are his own, so that what's missing is seen to be an answer and not a
  * translation. The answer side fills it (CouldSay). `children`: some help, in the place of the dots.
  */
-export function YourLine({ className = 'w-48 low:landscape:w-60', children }: { className?: string; children?: ReactNode }) {
+export function YourLine({ className = 'w-48 low:w-52', children }: { className?: string; children?: ReactNode }) {
   const { you } = useT('study').dialogue
   return (
-    <Bubble by="also" className={cn('flex min-h-19 shrink-0 flex-col px-4 pb-2 pt-2 low:min-h-11 low:flex-row low:items-center low:gap-3 low:py-1', className)}>
+    // A tap in it is for the help, not for the card.
+    <Bubble by="also" onClick={(e) => e.stopPropagation()} className={cn('flex min-h-19 shrink-0 flex-col px-4 pb-2 pt-2 low:min-h-12 low:flex-row low:items-center low:gap-2 low:px-3 low:py-1', className)}>
       <div aria-hidden>
         <BubbleLabel>{you}</BubbleLabel>
       </div>

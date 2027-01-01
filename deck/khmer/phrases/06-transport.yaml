@@ -70,7 +70,7 @@
   band: 2
   spk: m
   note: To foreigners they'll mostly just shout "tuk-tuk?" in English.
-  gloss: {ទេ: "?", បង: you (bong)}
+  gloss: {ទេ: "(yes or no?)", បង: you (bong)}
   reply: អត់ ទេ អរគុណ | No, thanks
   reply_card: false
   find: "moto taxi"
@@ -142,7 +142,7 @@
   dir: S
   band: 4
   since: 2026-12
-  gloss: {បន្ថយ: turn down, សំឡេង: volume, បាន: can, ទេ: "?"}
+  gloss: {បន្ថយ: turn down, សំឡេង: volume, បាន: can, ទេ: "(yes or no?)"}
   scene: You're in the back of a taxi with your mom on the phone, and all you can hear is the evening news.
   chunks: "បន្ថយ សំឡេង វិទ្យុ | បន្តិច បាន ទេ?"
   find: "volume, loud, music, quieter"
@@ -193,7 +193,7 @@
   dir: LS
   band: 2
   reply: អត់ ឆ្ងាយ ទេ | It's not far
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   reply_by: them
   scene: Your friend suggests walking to the waterfall, and it's noon on a blazing hot day.
   also: [take-long-q]
@@ -305,7 +305,7 @@
   band: 2
   spk: m
   reply: អត់ យូរ ទេ | Not long
-  gloss: {ទេ: "?", ចាំ: wait}
+  gloss: {ទេ: "(yes or no?)", ចាំ: wait}
 
 - id: driver-out-front
   km: បង, ខ្ញុំ នៅ មុខ ផ្ទះ ហើយ
@@ -374,7 +374,7 @@
   dir: LS
   band: 2
   note: A yes can be a hopeful yes, so show the pin on your map too.
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   scene: You give the driver the name of a small pagoda out in the countryside, and he hesitates.
   find: "know this place"
 
@@ -700,7 +700,7 @@
   dir: LS
   band: 4
   reply: ប្រហែល ម្ភៃ នាទី | About twenty minutes
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   reply_by: them
   find: "how long is the ride"
 
@@ -828,7 +828,7 @@
   dir: LS
   band: 3
   note: Swap in any place, like {ហាង លក់ ថ្នាំ} for a pharmacy.
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   chunks: "ជិត នេះ | មាន ធនាគារ ទេ?"
   find: "atm, where is an atm"
 
@@ -1111,7 +1111,7 @@
   band: 3
   since: 2026-12
   topic: everyone
-  gloss: {ទុក: leave, នៅ: at, នេះ: here, បាន: can, ទេ: "?"}
+  gloss: {ទុក: leave, នៅ: at, នេះ: here, បាន: can, ទេ: "(yes or no?)"}
   scene: It's late, your engine won't start, and every mechanic is closed. The family at the shop out front seems friendly.
   chunks: ទុក ម៉ូតូ | នៅ នេះ | មួយ យប់ | បាន ទេ?
 
@@ -1158,7 +1158,7 @@
   dir: LS
   band: 3
   lv: m
-  gloss: {ជូន: take, ទេ: "?", បាន: can}
+  gloss: {ជូន: take, ទេ: "(yes or no?)", បាន: can}
   chunks: "ជូន ខ្ញុំ | ទៅ ផ្សារ | បាន ទេ?"
   find: "give me a lift, drive me"
 
@@ -1302,7 +1302,7 @@
   band: 2
   spk: m
   note: "{ប៉ែរមី} comes from the French 'permis'."
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
 
 - id: no-helmet-fine
   km: អត់ ពាក់ មួក, ត្រូវ ពិន័យ
@@ -1408,7 +1408,7 @@
   dir: LS
   band: 3
   since: 2026-12
-  gloss: {បង: you (bong), ស្រា: alcohol, មក: (before coming), ហ្អេ: "?"}
+  gloss: {បង: you (bong), ស្រា: alcohol, មក: (before coming), ហ្អេ: "right?"}
   note: Ask a driver quietly, so he isn't shamed. If you still smell beer, don't get in.
   reply: អត់ ទេ | No
   scene: The tuk-tuk you ordered pulls up. The driver's eyes are red, and you think you can smell beer.
@@ -1423,7 +1423,7 @@
   band: 2
   since: 2026-12
   spk: m
-  gloss: {បង: you (bong), ហៅ: order, រ៉ឺម៉ក: tuk-tuk, មែន: right, ទេ: "?"}
+  gloss: {បង: you (bong), ហៅ: order, រ៉ឺម៉ក: tuk-tuk, មែន: right, ទេ: "(yes or no?)"}
   reply: បាទ | Yes
   note: Check the plate against your app before you get in.
   find: "passapp, grab, did you call, my ride"
@@ -1436,7 +1436,7 @@
   band: 2
   since: 2026-12
   spk: m
-  gloss: {ត្រង់: right at, នេះ: here, ហ្អេ: "?", បង: (to you)}
+  gloss: {ត្រង់: right at, នេះ: here, ហ្អេ: "right?", បង: (to you)}
   reply: ត្រង់ នេះ | Right here
   reply_card: false
   find: "this place, stop here"
@@ -1449,7 +1449,7 @@
   band: 1
   since: 2026-12
   spk: m
-  gloss: {ទេ: "?", បង: you}
+  gloss: {ទេ: "(yes or no?)", បង: you}
   reply: អត់ ទេ អរគុណ | No, thanks
   note: The same thing as {រ៉ឺម៉ក}. You'll hear both.
   find: "need a ride, taxi"
@@ -1474,7 +1474,7 @@
   band: 3
   since: 2026-12
   spk: f
-  gloss: {ហ្អេ: "?", បង: you}
+  gloss: {ហ្អេ: "right?", បង: you}
   reply: ខ្ញុំ វង្វេង ផ្លូវ | I got lost
   find: "need directions, cant find the way"
 
@@ -1584,7 +1584,7 @@
   lv: m
   band: 2
   since: 2026-12
-  gloss: {ខិត: move, បាន: can, ទេ: "?", បង: you (bong)}
+  gloss: {ខិត: move, បាន: can, ទេ: "(yes or no?)", បង: you (bong)}
   scene: Someone has parked right across your gate and is still sitting there, looking at his phone.
   chunks: "ខិត ម៉ូតូ បន្តិច | បាន ទេ បង?"
   find: "blocking, in the way, move your scooter, move your motorbike"
@@ -1620,7 +1620,7 @@
   band: 3
   since: 2026-12
   after: leave-passport-at-moto-shop
-  gloss: {ទុក: leave, ជំនួស: instead, បាន: can, ទេ: "?"}
+  gloss: {ទុក: leave, ជំនួស: instead, បាន: can, ទេ: "(yes or no?)"}
   scene: The rental shop wants to keep your passport until you bring the moto back, and you'd rather not hand it over.
   chunks: "ទុក លុយ ជំនួស | បាន ទេ?"
   find: "cash deposit"
@@ -1646,7 +1646,7 @@
   band: 3
   since: 2026-12
   spk: m
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   note: "From the French \"carte grise\", gray card. If you rent, ask the shop for a copy."
   find: "vehicle papers, moto papers, documents"
 
@@ -1682,7 +1682,7 @@
   dir: LS
   band: 2
   since: 2026-12
-  gloss: {មួក: helmet, ទេ: "?"}
+  gloss: {មួក: helmet, ទេ: "(yes or no?)"}
   note: "{មួក} is any hat. Next to a moto, it's a helmet."
   scene: The shop owner hands you the key to your rented moto, and nothing else.
 
@@ -1840,7 +1840,7 @@
   note: It usually means your name, your thumb and some red ink. Ask what the paper is first.
   reply: ចាំ ខ្ញុំ គិត សិន | Wait, let me think
   reply_card: false
-  gloss: {ធ្វើ: be, ឲ្យ: for, ខ្ញុំ: me, បាន: can, ទេ: "?"}
+  gloss: {ធ្វើ: be, ឲ្យ: for, ខ្ញុំ: me, បាន: can, ទេ: "(yes or no?)"}
   find: "sign, thumbprint, marriage papers, land papers, legal"
 
 - id: call-me-when-its-ready
@@ -1876,7 +1876,7 @@
   band: 3
   spk: f
   since: 2026-12
-  gloss: {មាន: (did), យក: bring, មក: (along), ទេ: "?", បង: you (bong)}
+  gloss: {មាន: (did), យក: bring, មក: (along), ទេ: "(yes or no?)", បង: you (bong)}
   reply: ភ្លេច នៅ ផ្ទះ | I left it at home
   find: "id, identification, do you have your passport with you"
 
@@ -1902,7 +1902,7 @@
   band: 3
   since: 2026-12
   after: what-do-i-write-here-q
-  gloss: {ឲ្យ: for, ខ្ញុំ: me, បាន: can, ទេ: "?"}
+  gloss: {ឲ្យ: for, ខ្ញុំ: me, បាន: can, ទេ: "(yes or no?)"}
   scene: They've handed you two pages of boxes and dotted lines, and you can't read a word.
   also: [what-do-i-write-here-q, what-does-it-say-here-q]
   chunks: "ជួយ បំពេញ | ឲ្យ ខ្ញុំ | បាន ទេ?"
@@ -2004,7 +2004,7 @@
   band: 3
   since: 2026-12
   after: saturday
-  gloss: {ទេ: "?"}
+  gloss: {ទេ: "(yes or no?)"}
   scene: You're at work from Monday to Friday, and this office shuts before you get off.
   find: "weekend, opening hours, closed"
 
@@ -2082,7 +2082,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {ទុក: leave, នៅ: at, នេះ: here, សិន: for now, បាន: can, ទេ: "?"}
+  gloss: {ទុក: leave, នៅ: at, នេះ: here, សិន: for now, បាន: can, ទេ: "(yes or no?)"}
   scene: The repairman has four other phones in front of him, and you have to be at work in ten minutes.
   also: [when-will-it-be-ready-q, call-me-when-its-ready]
   chunks: "ទុក នៅ នេះ សិន | បាន ទេ?"
@@ -2145,7 +2145,7 @@
   dir: S
   band: 3
   since: 2026-12
-  gloss: {បាន: can, ទេ: "?"}
+  gloss: {បាន: can, ទេ: "(yes or no?)"}
   reply: បាន, ផ្ញើ តាម តេឡេក្រាម មក | Yes, send it on Telegram
   reply_by: them
   scene: The office wants your ticket on paper. All you have is a file, and there's a copy shop across the street.
@@ -2223,7 +2223,7 @@
   band: 3
   since: 2026-12
   after: ive-transferred-the-money
-  gloss: {ឲ្យ: to, បង: you (bong), ដូរ: swap, យក: (for), សុទ្ធ: (cash), បាន: can, ទេ: "?"}
+  gloss: {ឲ្យ: to, បង: you (bong), ដូរ: swap, យក: (for), សុទ្ធ: (cash), បាន: can, ទេ: "(yes or no?)"}
   note: Small shops often do this for people they know, sometimes for a small fee.
   scene: The tuk-tuk driver doesn't take QR payments, and the nearest ATM is far away. The owner of the corner shop knows you.
   also: [where-can-i-get-cash-q]
@@ -2336,7 +2336,7 @@
   band: 3
   since: 2026-12
   after: fix-how-much-q
-  gloss: {រួច: finish, ទេ: "?"}
+  gloss: {រួច: finish, ទេ: "(yes or no?)"}
   reply: ស្អែក មក យក បាន | You can pick it up tomorrow
   reply_by: them
   scene: Your moto lies in pieces on the mechanic's floor. It's three o'clock, and you need it in the morning.

@@ -131,7 +131,7 @@
       km: បាន បី ម៉ោង ហើយ!
       en: It's been three hours!
       gloss: {បាន: "(it's) been", ម៉ោង: hours, ហើយ: already}
-  gist: Your friend told you about quitting smoking, but that was only three hours ago.
+  gist: Your friend's big news was quitting smoking, but it had only been three hours.
   find: "stop smoking, cigarettes, congratulations"
 
 - id: dlg-talk-news-from-home
@@ -257,7 +257,7 @@
       spk: m
       km: ព័ត៌មាន ហ្នឹង ពិត ទេ?
       en: Is that news true?
-      gloss: {ហ្នឹង: that, ទេ: "?"}
+      gloss: {ហ្នឹង: that, ទេ: "(yes or no?)"}
       cue: That sounds strange. Ask if you can trust it.
     - who: friend
       spk: f|m
