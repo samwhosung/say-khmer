@@ -516,6 +516,35 @@ class YourPart(unittest.TestCase):
                 self.assertEqual(wrong, [], name)
 
 
+@unittest.skipUnless(all((DECK.parent / "app/content" / f"deck{x}.json").exists() for x in ("", "-woman", "-en")), "the decks aren't built")
+class AnswersOfTheCourses(unittest.TestCase):
+    """What the phrases themselves have to get right, where the build can't know it."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.asked = {}
+        for name in ("deck", "deck-woman", "deck-en"):
+            notes = json.loads((DECK.parent / "app/content" / f"{name}.json").read_text(encoding="utf-8"))["notes"]
+            cls.asked[name] = {n["id"]: n for n in notes if "reply" in n.get("practice", {}) and not n["reply"].get("rest")}
+
+    def test_are_you_ok_is_answered_with_im_fine(self):
+        """The same words also mean "That's OK" and "Nothing": the card says what they mean here, in her deck too."""
+        for name, questions in (("deck", {"are-you-ok-fall"}), ("deck-woman", {"are-you-ok-fall", "you-ok-q"})):
+            said = {n["id"]: n["reply"]["en"] for n in self.asked[name].values() if n["en"] == "Are you OK?"}
+            self.assertEqual(said, dict.fromkeys(questions, "I'm fine"), name)
+
+    def test_why_are_you_here_has_two_answers(self):
+        """Two questions a newcomer meets close together: not "on vacation" to both, which isn't true for who lives here."""
+        for name in ("deck", "deck-woman"):
+            a, b = (self.asked[name][i]["reply"]["r"] for i in ("holiday-or-work-q", "what-brought-you-to-cambodia-q"))
+            self.assertNotEqual(a, b, name)
+
+    def test_who_works_in_a_house_is_asked_to_be_careful(self):
+        """The other card with this answer is about a guest's knee: only for who picked massage."""
+        topics = {n.get("topic") for n in self.asked["deck-en"].values() if n["reply"]["r"] == "OK, I'll be careful"}
+        self.assertEqual(topics, {"house", "massage"})
+
+
 class Cues(unittest.TestCase):
     """The line over a phrase (decisions/0010): who says it to him, never "say this"."""
 

@@ -214,7 +214,7 @@
   woman:
     flip: true
     note: "If you're not, say {ឈប់}: stop."
-    reply: អត់ អី ទេ | That's OK / it's nothing
+    reply: អត់ អី ទេ | I'm fine
 
 - id: on-my-period
   km: អូន មក រដូវ

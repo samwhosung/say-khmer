@@ -345,8 +345,9 @@
   dir: L
   band: 2
   spk: f
-  reply: មក ដើរ លេង | I'm just here on vacation
+  reply: មក ធ្វើ ការ | I'm here for work
   reply_also: [work-online]
+  note: "If you're just visiting, say {មក ដើរ លេង}."
 
 - id: just-travelling
   km: មក ដើរ លេង
