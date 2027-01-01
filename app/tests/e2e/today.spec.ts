@@ -132,7 +132,7 @@ test('the greeting is an opener he knows for this hour: hear it, and what to ans
   const reply = page.waitForRequest((r) => r.url().endsWith(`/content/audio/${note.reply!.audio}`))
   const button = session(page).getByRole('button', { name: 'Start' })
   const top = (await button.boundingBox())!.y
-  await page.getByRole('button', { name: 'Answer', exact: true }).click()
+  await page.getByRole('button', { name: 'Show one answer', exact: true }).click()
   await reply
   const answer = page.getByRole('button', { name: note.reply!.r, exact: true })
   await expect(answer).toBeFocused()

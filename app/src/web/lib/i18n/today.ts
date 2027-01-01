@@ -8,8 +8,6 @@ const en = {
   greeting: {
     hello: 'Hello',
     first: 'Welcome! Let’s learn your first phrases.',
-    /** Shows what to say back to the opener. */
-    answer: 'Answer',
   },
   start: {
     allDone: 'All done for today',
@@ -123,7 +121,6 @@ const km: typeof en = {
   greeting: {
     hello: 'Hello',
     first: 'សូមស្វាគមន៍! តោះរៀនឃ្លាដំបូងរបស់អ្នក។',
-    answer: 'ឆ្លើយតប',
   },
   start: {
     allDone: 'ថ្ងៃនេះរៀនរួចហើយ',

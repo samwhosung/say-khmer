@@ -41,16 +41,16 @@ export function Greeting({ name, state, waiting }: { name?: string; state: DaySt
 }
 
 /**
- * The opener with its meaning, and "Answer" under it: that says what to say back and shows it in the same place, so the Start button
- * below doesn't move. Both open their words on a tap.
+ * The opener with its meaning, and under it the button an answer card has: it says what to say back and shows it in the same place, so
+ * the Start button below doesn't move. Both open their words on a tap.
  */
 function Opener({ note }: { note: Note }) {
-  const t = useT('today').greeting
+  const { show } = useT('cards')
   const { targetLang } = useFace()
   const [answered, setAnswered] = useState(false)
   const reply = replyOf(note)
   const line = useRef<HTMLDivElement>(null)
-  // The Answer button is gone: its focus moves on to the answer.
+  // The button is gone: its focus moves on to the answer.
   useEffect(() => {
     if (answered) line.current?.querySelector<HTMLElement>('[aria-labelledby]')?.focus({ preventScroll: true })
   }, [answered])
@@ -77,7 +77,7 @@ function Opener({ note }: { note: Note }) {
               // Under the words, not under the play button.
               className="ml-9.5 inline-flex h-11 items-center rounded-full px-2.5 text-[15px] font-semibold text-accent transition-colors hover:bg-accent-soft"
             >
-              {t.answer}
+              {show.reply}
             </button>
           )}
         </div>
