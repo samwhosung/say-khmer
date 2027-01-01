@@ -155,7 +155,7 @@ export const askAgain = (missed: readonly DrillStep[], rng: Rng): DrillStep[] =>
     rng,
   )
 
-/** The amounts in these, each once. One missed both ways stands there in full, as it's said. */
+/** The amounts in these, each once: what a round counts, since each is asked twice. One missed both ways stands there in full, as it's said. */
 export const amountsOf = (steps: readonly DrillStep[]): DrillStep[] => [...new Map(steps.map((x) => [x.id, x])).values()]
 
 /** An answer button: an amount (in riel, dollars at DRILL_RATE) and how it's written. */

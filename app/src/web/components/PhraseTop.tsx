@@ -23,7 +23,7 @@ const LEAST = 56
 export const PHRASE_SIZE = { size: 'text-[28px] low:text-[24px]', small: 'text-[24px] low:text-[21px]' }
 
 /** Where an element starts in the scrolling page, counted from the page's top. An animation that moves it makes no difference. */
-function topOf(el: HTMLElement, page: HTMLElement): number {
+export function topOf(el: HTMLElement, page: HTMLElement): number {
   let y = 0
   for (let e: Element | null = el; e instanceof HTMLElement && e !== page && page.contains(e); e = e.offsetParent) y += e.offsetTop
   return y
@@ -40,9 +40,13 @@ function notThrough(y: number, words: HTMLElement, page: HTMLElement): number {
   return Math.max(y, ...above.filter(([from, to]) => from < y && y < to).map(([, to]) => to))
 }
 
-/** How much is missing until an element is in sight, with the page at its top. What lies under the fade at the lower edge (MoreBelow) can hardly be seen. */
+/**
+ * How much is missing until an element is in sight, with the page at its top. What lies under the fade at the lower edge (MoreBelow), or
+ * under what stays there (Choices), can hardly be seen.
+ */
 function missing(el: HTMLElement, page: HTMLElement): number {
-  const fade = page.querySelector<HTMLElement>('[data-fade]')?.offsetHeight ?? 0
+  const over = [...page.querySelectorAll<HTMLElement>('[data-fade]')].filter((e) => getComputedStyle(e).position === 'sticky')
+  const fade = Math.max(0, ...over.map((e) => e.offsetHeight))
   return topOf(el, page) + el.offsetHeight - (page.clientHeight - fade)
 }
 

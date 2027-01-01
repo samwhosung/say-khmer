@@ -46,10 +46,10 @@ function Rounds({ deck, soundId }: { deck: Deck; soundId: string | null }) {
 }
 
 /** A missed pair: the word that played, and above it, heard first, the one it was taken for. */
-function missedPair({ options, answer, voice, audio }: SoundRound, course: Course): EndPhrase {
+function missedPair({ options, answer, voice, audio }: SoundRound, course: Course, his: string): EndPhrase {
   const [word, other] = [options[answer], options[1 - answer]]
   // In Say English what it means is in Khmer (useFace), and its key is the English.
-  return { ...(course === 'en' ? { km: word.g, en: word.r } : { km: word.km, en: word.g }), r: word.r, audio, spk: voice, whose: 'theirs', to: { r: other.r, audio: wordAudio(other, voice) } }
+  return { ...(course === 'en' ? { km: word.g, en: word.r } : { km: word.km, en: word.g }), r: word.r, audio, spk: voice, whose: 'theirs', to: { r: other.r, audio: wordAudio(other, voice), as: his } }
 }
 
 function Play({ soundId, rounds, onAgain, onOnly }: { soundId: string | null; rounds: SoundRound[]; onAgain: () => void; onOnly: (missed: SoundRound[]) => void }) {
@@ -80,7 +80,7 @@ function Play({ soundId, rounds, onAgain, onOnly }: { soundId: string | null; ro
     answer(picked === round?.answer, { undo: false })
   }, [answer, picked, round])
 
-  if (!round) return <RoundEnd title={t.score(right, asked)} missed={pairs.map((r) => missedPair(r, course))} actions={end} />
+  if (!round) return <RoundEnd title={t.score(right, asked)} missed={pairs.map((r) => missedPair(r, course, drill.yourAnswer))} actions={end} />
 
   const answered = picked !== null
   const word = round.options[round.answer]
@@ -96,6 +96,7 @@ function Play({ soundId, rounds, onAgain, onOnly }: { soundId: string | null; ro
       task="listen"
       words={question}
       answered={answered}
+      flag={answered ? { id: round.pair.id } : null}
       big={answered ? { label: t.next, run: next } : null}
     >
       <SideHeading key={answered ? 'back' : 'front'}>
@@ -108,24 +109,21 @@ function Play({ soundId, rounds, onAgain, onOnly }: { soundId: string | null; ro
         )}
       </SideHeading>
       <div data-pair={round.pair.id} data-target={round.target} data-voice={round.voice} className={cn('flex w-full flex-1 flex-col items-center gap-5 short:gap-4', answered ? 'low:landscape:flex-row' : 'low:landscape:gap-2')}>
-        {/* As high as the screen leaves it: the two words stay where they are. */}
-        <div className="flex w-full flex-1 flex-col items-center justify-center text-center">
+        <div className="flex w-full flex-1 flex-col items-center justify-end pb-[8vh] text-center short:pb-0 tiny:justify-center low:justify-center">
           <div className="flex flex-col items-center gap-5 short:gap-3 low:landscape:flex-row low:landscape:gap-6">
             <p className="text-[14px] text-muted">{round.sound.title}</p>
             <PlayButton src={round.audio} size="xl" variant="ink" label={ear.playAgain} className="short:size-20 tiny:size-16" />
           </div>
           <SoundTrouble files={[round.audio]} className="mt-2" />
-          {answered && (
-            // No link to the guide: it would end the round.
-            <div className="mt-5 flex max-w-xs flex-col gap-1.5 text-[15px] leading-snug text-muted animate-rise short:mt-3">
-              {round.pair.note && <p>{round.pair.note}</p>}
-              <p>
-                {round.sound.short}
-                {!targetLang && '.'}
-              </p>
-              <p>{ear.compare}</p>
-            </div>
-          )}
+          {/* Its place is kept, and all of it stands right above the two words, so that the play button stays where it is too. No link to the guide: it would end the round. */}
+          <div className={cn('mt-5 flex max-w-xs flex-col gap-1.5 text-[15px] leading-snug text-muted short:mt-3', answered ? 'animate-fade' : 'invisible tiny:hidden low:hidden')}>
+            {round.pair.note && <p>{round.pair.note}</p>}
+            <p>
+              {round.sound.short}
+              {!targetLang && '.'}
+            </p>
+            <p>{ear.compare}</p>
+          </div>
         </div>
         <Choices
           step={at}
@@ -141,7 +139,7 @@ function Play({ soundId, rounds, onAgain, onOnly }: { soundId: string | null; ro
                   </span>
                   <span className="mt-0.5 text-[14px] font-normal leading-snug text-muted khmer:text-[16px] khmer:text-fg">{o.g}</span>
                   {/* Its place is kept, or the words would move under his finger. */}
-                  <Volume2 aria-hidden size={14} className={cn('mt-1 text-faint low:landscape:hidden', !answered && 'invisible')} />
+                  <Volume2 aria-hidden size={14} className={cn('mt-1 low:landscape:hidden', !answered && 'invisible')} />
                 </>
               ),
             }

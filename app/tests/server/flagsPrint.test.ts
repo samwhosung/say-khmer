@@ -60,6 +60,14 @@ describe('the flags list, which an AI assistant may read', () => {
     expect(out).not.toContain('no longer in the deck')
   })
 
+  it('shows a flagged pair of words of the ear drill', () => {
+    const word = (r: string, g: string) => ({ km: r, r, g })
+    const en = { ...decks.en, sounds: [{ id: 'teen', pairs: [{ id: 'en-snd-teen-1', a: word('nineteen', '19'), b: word('ninety', '90') }] }] }
+    const out = printFlags([row({ note_id: 'en-snd-teen-1', shown: 'nineteen / ninety\n19 / 90' })], { ...decks, en })
+    expect(out).toContain('nineteen / ninety  =  19 / 90')
+    expect(out).not.toContain('changed since')
+  })
+
   it('shows a flagged sentence of Mix it up, with the frame it’s made from', () => {
     const pattern = (id: string, item: object) => ({ id, items: [item] })
     const km = { ...decks.km, patterns: [pattern('want-to', { id: 'mx-want-to-64487c', r: 'knyom jong dek', en: 'I want to sleep', km: 'ខ្ញុំចង់ដេក' })] }

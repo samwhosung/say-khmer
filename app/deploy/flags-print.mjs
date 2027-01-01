@@ -43,7 +43,7 @@ export function printFlags(rows, decks) {
   /** What stands on the screen now for what was flagged (shownText in src/web/lib/flagged.ts), cleaned like the row's own. */
   const words = (f, x) => {
     const y = f.card_kind === 'reply' && x.reply ? x.reply : x
-    const meaning = f.card_kind === 'scene' && x.scene ? x.scene : (x.display ?? (f.note_id.startsWith('en-') ? y.km : y.en))
+    const meaning = f.card_kind === 'scene' && x.scene ? x.scene : (x.display ?? x.g ?? (f.note_id.startsWith('en-') ? y.km : y.en))
     return clean([...new Set([y.km, y.r, meaning])].join('\n').slice(0, 2000).trim())
   }
   const candidates = (f) => [notesOf.get(f.deck_version), ...notesOf.values()].map((notes) => notes?.get(f.note_id)).filter(Boolean)
@@ -51,6 +51,8 @@ export function printFlags(rows, decks) {
   const prices = new Map(all.flatMap((d) => d.drill?.prices ?? []).map((p) => [p.id, p]))
   // Mix it up's sentences, by id, with the frame each is made from.
   const made = new Map(all.flatMap((d) => d.patterns ?? []).flatMap((p) => p.items.map((s) => [s.id, { ...s, frame: p.id }])))
+  // The ear drill's pairs of words (snd-…), two that sound alike.
+  const pairs = new Map(all.flatMap((d) => d.sounds ?? []).flatMap((s) => s.pairs.map((p) => [p.id, Object.fromEntries(['km', 'r', 'g'].map((k) => [k, `${p.a[k]} / ${p.b[k]}`]))])))
   const devices = [...new Set(flags.map((f) => f.device_id))]
   const out = [NOTICE, '']
   // Every line of theirs starts with a bar, so that none can pass for one of ours.
@@ -59,9 +61,10 @@ export function printFlags(rows, decks) {
     const n = noteFor(f)
     const p = prices.get(f.note_id)
     const m = made.get(f.note_id)
+    const s = pairs.get(f.note_id)
     const when = new Date(f.created_at).toISOString().slice(0, 16).replace('T', ' ')
     const who = `device ${devices.indexOf(f.device_id) + 1}${f.synced ? ' (syncing)' : ''}${f.phone ? ` (${f.phone})` : ''}`
-    const now = n ?? p ?? m
+    const now = n ?? p ?? m ?? s
     const before = f.shown && now && words(f, now) !== f.shown
     const stale = before ? ' [changed since]' : !f.shown && f.deck_version && !notesOf.has(f.deck_version) ? ' [phrase may have changed since]' : ''
     if (isFeedback(f)) {
@@ -73,9 +76,9 @@ export function printFlags(rows, decks) {
     }
     const card = f.card_kind ? ` on its ${f.card_kind} card` : ''
     // An id nobody checks on the way in (server/routes/flags.ts): one line of it, whatever it holds.
-    out.push(`${when}  ${f.kind.toUpperCase()}  ${n || p || m ? f.note_id : JSON.stringify(clean(f.note_id))}${card}${stale}  · ${who}  · id ${f.id}`)
+    out.push(`${when}  ${f.kind.toUpperCase()}  ${now ? f.note_id : JSON.stringify(clean(f.note_id))}${card}${stale}  · ${who}  · id ${f.id}`)
     const line = n && (n.id.startsWith('en-') ? `   Say English: ${n.en}  =  ${n.km}` : `   ${n.r}  =  ${n.en}   (${n.km})`)
-    out.push(n ? line : p ? `   🔢 number drill: ${p.r}  =  ${p.display}   (${p.km})` : m ? `   🧩 Mix it up, frame ${m.frame}: ${m.r}  =  ${m.id.startsWith('en-') ? m.km : `${m.en}   (${m.km})`}` : '   (no longer in the deck)')
+    out.push(n ? line : p ? `   🔢 number drill: ${p.r}  =  ${p.display}   (${p.km})` : m ? `   🧩 Mix it up, frame ${m.frame}: ${m.r}  =  ${m.id.startsWith('en-') ? m.km : `${m.en}   (${m.km})`}` : s ? `   👂 ear drill: ${s.r}  =  ${s.g}` : '   (no longer in the deck)')
     // A practice card (decisions/0009): what was actually on screen.
     if (n && f.card_kind === 'reply' && n.reply) out.push(`   reply: ${n.reply.r}  =  ${n.reply.en}   (${n.reply.km})`)
     if (n && f.card_kind === 'scene' && n.scene) out.push(`   scene: ${n.scene}`)

@@ -30,6 +30,9 @@ export const wordAudio = (w: PairWord, voice: Voice) => (voice === 'm' ? w.audio
 export const findSound = (deck: Deck | null | undefined, id: string | undefined): SoundGuide | undefined =>
   id ? deck?.sounds?.find((s) => s.id === id) : undefined
 
+/** A pair of words of the ear drill, by its id. */
+export const findPair = (deck: Deck, id: string): SoundPair | undefined => deck.sounds?.flatMap((s) => s.pairs).find((p) => p.id === id)
+
 /** The guides for a list of sound ids, in the deck's priority order, at most `max`; unknown ids drop out. */
 export function guidesFor(deck: Deck, ids: Iterable<string>, max = MAX_NOTE_SOUNDS): SoundGuide[] {
   const want = new Set(ids)

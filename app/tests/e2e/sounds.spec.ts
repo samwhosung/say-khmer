@@ -104,11 +104,25 @@ test('Ear drill: hear a word, pick it, right and wrong, compare, ten questions, 
   expect((await first).url()).toContain(r.audio)
   await expect(answers(page).getByRole('button')).toHaveCount(2)
   await expect(page.locator('footer').getByRole('button')).toHaveCount(0)
-  await clickPlays(page, () => page.getByRole('button', { name: 'Play the word again' }).click(), r.audio)
+  const again = page.getByRole('button', { name: 'Play the word again' })
+  await clickPlays(page, () => again.click(), r.audio)
+  const flag = page.getByRole('button', { name: 'Flag this card' })
+  await expect(flag).toBeDisabled()
+  const place = (await again.boundingBox())!.y
 
   // Right, then both words play to compare.
   await answers(page).getByRole('button', { name: label(r.word), exact: true }).click()
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Right!')
+  expect(Math.abs((await again.boundingBox())!.y - place)).toBeLessThan(2)
+  // A word that sounds wrong can be flagged, as a pair.
+  await flag.click()
+  const sheet = page.getByRole('dialog', { name: 'Flag a problem' })
+  await expect(sheet.getByText(`${r.pair.a.r} / ${r.pair.b.r}`, { exact: true })).toBeVisible()
+  const sent = page.waitForResponse((x) => x.url().endsWith('/api/flags') && x.request().method() === 'POST')
+  await sheet.getByRole('button', { name: 'Send flag' }).click()
+  expect((await sent).request().postDataJSON()).toMatchObject({ noteId: r.pair.id })
+  await sheet.getByRole('button', { name: 'Close' }).click()
+  await expect(sheet).toBeHidden()
   // No guide link mid-drill: it would throw the round away.
   await expect(page.getByRole('main').getByRole('link')).toHaveCount(0)
   await clickPlays(
@@ -137,7 +151,7 @@ test('Ear drill: hear a word, pick it, right and wrong, compare, ten questions, 
   await expect(page.getByRole('heading', { name: '9 of 10' })).toBeVisible()
   // The pair he missed: what it was, and above it what he took it for.
   const list = page.getByRole('region', { name: 'Missed' }).getByRole('listitem')
-  await expect(list).toHaveText([`${missed.other.r}${missed.word.r}${missed.word.g}`])
+  await expect(list).toHaveText([`${missed.other.r} (your answer)${missed.word.r}${missed.word.g}`])
   await expect(page.getByRole('button', { name: 'Done' })).toBeInViewport({ ratio: 1 })
   await page.getByRole('button', { name: 'Only this one again' }).click()
   expect((await current(page, 1, 1)).pair.id).toBe(missed.pair.id)

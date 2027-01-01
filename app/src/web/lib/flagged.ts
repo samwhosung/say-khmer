@@ -4,6 +4,7 @@ import { MAX_SHOWN } from '@shared/api'
 import { courseOf, face, type CardKind, type Deck } from '@shared/content'
 import { getNote } from './content'
 import { findSentence } from './play/mix'
+import { findPair } from './sounds'
 
 export interface Shown {
   km: string
@@ -12,7 +13,7 @@ export interface Shown {
   en: string
 }
 
-/** `id`: a phrase, a number of the drill or a made-up sentence. On a reply card it's the reply, on a scene card the scene. */
+/** `id`: a phrase, a number of the drill, a pair of words of the ear drill or a made-up sentence. On a reply card it's the reply, on a scene card the scene. */
 export function shownOf(deck: Deck, id: string, kind?: string | CardKind | null): Shown | undefined {
   const course = courseOf(deck)
   const of = (x: { km: string; r: string; en: string }): Shown => ({ km: x.km, r: x.r, en: face(course, x).meaning })
@@ -20,6 +21,9 @@ export function shownOf(deck: Deck, id: string, kind?: string | CardKind | null)
   if (note) return kind === 'reply' && note.reply ? of(note.reply) : kind === 'scene' && note.scene ? { ...of(note), en: note.scene } : of(note)
   const price = deck.drill?.prices.find((p) => p.id === id)
   if (price) return { km: price.km, r: price.r, en: price.display }
+  const pair = findPair(deck, id)
+  const both = (of: 'km' | 'r' | 'g') => `${pair!.a[of]} / ${pair!.b[of]}`
+  if (pair) return { km: both('km'), r: both('r'), en: both('g') }
   const made = findSentence(deck, id)?.sentence
   return made && of(made)
 }

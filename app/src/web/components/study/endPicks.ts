@@ -11,8 +11,8 @@ export interface EndPhrase extends PhraseOf {
   audio: string
   /** Whose line it is. His own, unless it says so. */
   whose?: Whose
-  /** The line this answers: on its own the answer doesn't say what for. */
-  to?: { r: string; audio: string }
+  /** The line this answers: on its own the answer doesn't say what for. Or the word it was taken for, and then `as` says so. */
+  to?: { r: string; audio: string; as?: string }
 }
 
 /** Two of these are the same when he learns the same from them (not by meaning: in Say English two can share their Khmer). One answer to two lines is two. */

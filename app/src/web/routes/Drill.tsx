@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useMemo, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
-import type { Deck, DrillPrice } from '@shared/content'
+import type { Course, Deck, DrillPrice } from '@shared/content'
 import { playAudio, stopAudio, useAudioTrouble } from '../lib/audio'
 import { cn } from '../lib/cn'
 import { useDeck } from '../lib/content'
@@ -26,6 +26,7 @@ import { SoundTrouble } from '../components/study/SoundTrouble'
 import { Button } from '../components/ui/Button'
 import { PlayButton, SlowButton } from '../components/ui/PlayButton'
 import { useLeave } from '../components/ui/useLeave'
+import { wordClip } from '../components/word/tap'
 
 /**
  * The drill for prices (/drill/prices) and, where the deck has them, times and phone numbers: hear five, each picked from four, then
@@ -62,6 +63,11 @@ function NumberDrill({ kind }: { kind: DrillSet }) {
   return <Rounds key={kind} deck={deck} words={words} kind={kind} kinds={kinds} />
 }
 
+/** All a round can play: the amounts, then every word of them. */
+const drillSounds = (deck: Deck, steps: DrillStep[]): string[] => [
+  ...new Set([...steps.flatMap(({ price }) => [price.audio, price.audioSlow]), ...steps.flatMap(({ price: { words, spk } }) => (words ?? []).flatMap(({ km }) => wordClip(deck, { km, spk }) ?? []))]),
+]
+
 interface Choice {
   deck: Deck
   kind: DrillSet
@@ -73,10 +79,13 @@ function Rounds({ deck, words, ...choice }: Choice & { words: ReadonlySet<string
   return <Play key={n} deck={deck} {...choice} steps={items} onAgain={again} onOnly={(missed) => only(askAgain(missed, seeded(newSeed())))} />
 }
 
-/** An amount as it was asked, to hear once more at the end. A phone number has no Khmer of its own: its digits. */
-const missedPhrase = ({ as, price: p }: DrillStep): EndPhrase => ({
-  km: p.kind === 'phone' ? p.display : p.km,
-  r: p.r,
+/** No line breaks inside a group of a phone number: that's how it's said. */
+const grouped = (r: string) => r.split(', ').map((group) => group.replaceAll(' ', '\u00a0')).join(', ')
+
+/** An amount as it was asked, to hear once more at the end. In Say English what it means is the figure, as it was in the round. */
+const missedPhrase = ({ as, price: p }: DrillStep, course: Course): EndPhrase => ({
+  km: course === 'en' ? p.display : p.km,
+  r: p.kind === 'phone' ? grouped(p.r) : p.r,
   en: p.display,
   audio: p.audio,
   audioSlow: p.audioSlow,
@@ -90,11 +99,12 @@ function Play({ deck, kind, kinds, steps, onAgain, onOnly }: Choice & { steps: D
   const { tasks, show } = useT('cards')
   const { drill, numbers } = useT('enapp')
   const [{ autoplay }] = useSettings()
-  const { at, item: step, right, asked, missed, answer, undo } = useProgress('prices', steps, (x) => x.id)
+  const { course } = useFace()
+  const { at, item: step, missed, answer, undo } = useProgress('prices', steps, (x) => x.id)
   /** What he tapped, and the one whose answer he looked at. */
   const [picked, setPicked] = useState<number | null>(null)
   const [turned, setTurned] = useState<number | null>(null)
-  useRoundSound(useMemo(() => steps.flatMap(({ price }) => [price.audio, price.audioSlow]), [steps]))
+  useRoundSound(useMemo(() => drillSounds(deck, steps), [deck, steps]))
   // Each one to hear says its price by itself (unless autoplay is off). One to say waits in silence, whatever was still playing.
   useEffect(() => {
     if (step?.as === 'hear' && autoplay) void playAudio(step.price.audio)
@@ -103,6 +113,7 @@ function Play({ deck, kind, kinds, steps, onAgain, onOnly }: Choice & { steps: D
   }, [step])
   const leave = useLeave('/')
   const over = amountsOf(missed)
+  const amounts = amountsOf(steps).length
   const end = useEndActions(onAgain, { missed: over.length, only: () => onOnly(missed) })
   const go = (had: boolean, byItself = false) => {
     setPicked(null)
@@ -119,7 +130,8 @@ function Play({ deck, kind, kinds, steps, onAgain, onOnly }: Choice & { steps: D
 
   if (!step)
     return (
-      <RoundEnd title={t.round.score(right, asked)} missed={over.map(missedPhrase)} actions={end} onUndo={takeBack}>
+      // By amount, like the list and the button under it: one he heard but couldn't say he has missed.
+      <RoundEnd title={t.round.score(amounts - over.length, amounts)} missed={over.map((x) => missedPhrase(x, course))} actions={end} onUndo={takeBack}>
         <NumberSwitches kind={kind} kinds={kinds} className="mt-4 short:mt-3" />
       </RoundEnd>
     )
@@ -157,7 +169,6 @@ function Play({ deck, kind, kinds, steps, onAgain, onOnly }: Choice & { steps: D
           )}
         </SideHeading>
         <div data-price={price.id} className={cn('flex w-full flex-1 flex-col items-center gap-5 short:gap-4', answered ? 'low:landscape:flex-row' : 'low:landscape:gap-2')}>
-          {/* As high as the screen leaves it, so the four amounts stay where they are when the words come up over them. */}
           <div className="flex w-full flex-1 flex-col items-center justify-center low:landscape:flex-row low:landscape:gap-6">
             {choice}
             {answered ? <Words deck={deck} price={price} heard /> : <Heard price={price} kind={kind} first={at === 0 && kinds.length > 1} />}

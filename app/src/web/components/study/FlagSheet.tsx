@@ -9,6 +9,7 @@ import { shownOf, shownText } from '../../lib/flagged'
 import { sendFlag } from '../../lib/flags'
 import { useT } from '../../lib/i18n'
 import { findSentence } from '../../lib/play/mix'
+import { findPair } from '../../lib/sounds'
 import { thisPhoneAndApp } from '../../lib/phone'
 import { AskFriend } from '../help/AskFriend'
 import { SentAlong } from '../SentAlong'
@@ -29,13 +30,14 @@ const field = 'w-full rounded-2xl bg-surface-2 px-4 py-3 text-[16px] placeholder
 
 /**
  * Flag a card: what's wrong and how it should be said. Works offline (queued).
- * `noteId` can also be a drill clip's id (which spoken price or time sounded off) or that of a made-up sentence (Mix it up).
+ * `noteId` can also be a drill clip's id (which spoken price or time sounded off) or that of a made-up sentence (Mix it up), or of a pair of words in the ear drill.
  */
 export function FlagSheet({ noteId, cardKind, onClose }: { noteId: string | null; cardKind?: CardKind; onClose: () => void }) {
   const { deck } = useDeck()
   const note = deck && noteId ? getNote(deck, noteId) : undefined
   const drill = note ? undefined : deck?.drill?.prices.find((p) => p.id === noteId)
   const made = deck && noteId && !note ? findSentence(deck, noteId)?.sentence : undefined
+  const pair = !!deck && !!noteId && !!findPair(deck, noteId)
   const { targetLang } = useFace()
   const t = useT('study').flag
   const { numbers } = useT('enapp')
@@ -131,8 +133,8 @@ export function FlagSheet({ noteId, cardKind, onClose }: { noteId: string | null
               className={`${field} resize-none`}
             />
           </label>
-          {/* Say English asks how a Cambodian would put the meaning: a number has none to put. */}
-          {!(drill && targetLang) && (
+          {/* Say English asks how a Cambodian would put the meaning: a number has none to put, and two words that sound alike are only heard. */}
+          {!(pair || (drill && targetLang)) && (
             <div className="flex flex-col gap-1.5">
               <label className="flex flex-col gap-1.5">
                 <span className="text-[13px] font-medium text-muted">{t.howSay}</span>

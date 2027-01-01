@@ -123,8 +123,9 @@ test('Prices: hear five, each picked from four, then say the same five; the word
   for (let n = 7; n <= 10; n++) said.push(await say(page, n, (await current(page, n)).display !== heard[0].display && n > 6))
   expect(said.map((p) => p.display).sort()).toEqual(heard.map((p) => p.display).sort())
 
+  // By amount, as the list and the button count: missing one both ways is missing one.
   const missedBoth = said[0].display !== heard[0].display
-  await expect(page.getByRole('heading', { name: missedBoth ? '8 of 10' : '9 of 10' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '4 of 5' })).toBeVisible()
   // Once, however often it was missed, and its words open.
   const missed = page.getByRole('region', { name: 'Missed' }).getByRole('listitem')
   await expect(missed).toHaveCount(1)
@@ -138,6 +139,7 @@ test('Prices: hear five, each picked from four, then say the same five; the word
   await page.getByRole('button', { name: 'Only this one again' }).click()
   await hear(page, 1, true, missedBoth ? 2 : 1)
   if (missedBoth) await say(page, 2, true, 2)
+  await expect(page.getByRole('heading', { name: '1 of 1' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Another round' })).toBeVisible()
   await page.getByRole('button', { name: 'Done' }).click()
   await expect(page).toHaveURL(`${ORIGIN}/`)
@@ -150,7 +152,7 @@ test('the next round has other amounts; the old address for saying them opens th
   const first: string[] = []
   for (let n = 1; n <= 5; n++) first.push((await hear(page, n, true)).display)
   for (let n = 6; n <= 10; n++) await say(page, n, true)
-  await expect(page.getByRole('heading', { name: '10 of 10' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '5 of 5' })).toBeVisible()
   await expect(page.getByRole('region', { name: 'Missed' })).toHaveCount(0)
   await page.getByRole('button', { name: 'Another round' }).click()
   const second: string[] = []
@@ -187,4 +189,61 @@ test('a price whose sound won’t load is spelled out, so the round goes on', as
   const price = await current(page, 1)
   await expect(page.getByRole('main').getByText(price.r, { exact: true })).toBeVisible()
   await expect(page.locator('[data-sound-trouble]')).toHaveCount(1)
+})
+
+test('whether he was right is in sight on small phones and with big text, however long the number', async ({ page }) => {
+  await start(page)
+  for (const [width, height] of [[360, 640], [320, 568], [277, 492]])
+    for (const drill of [`${ORIGIN.replace('//', '//en.')}/drill/phones`, `${ORIGIN}/drill/prices`]) {
+      await page.setViewportSize({ width, height })
+      await page.goto(drill)
+      const choices = page.locator('[data-answers]').getByRole('button')
+      for (let n = 0; n < 3; n++) {
+        await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', String(n))
+        const { display } = prices.get((await page.locator('[data-price]').getAttribute('data-price'))!)!
+        const wrong = choices.filter({ hasNotText: display }).first()
+        const text = (await wrong.textContent())!
+        const place = (await wrong.boundingBox())!.y
+        await wrong.click()
+        await expect(footer(page).getByRole('button')).toBeVisible()
+        const named = (amount: string) => page.locator('[data-answers]').getByRole('button', { name: new RegExp(`^${escapeRe(amount)} \\(`) })
+        for (const shown of [named(display), named(text)]) {
+          await expect(shown).toBeInViewport({ ratio: 1 })
+          // And nothing lies over it: a tap in its middle reaches it.
+          expect(await shown.evaluate((b) => { const r = b.getBoundingClientRect(); return b.contains(document.elementFromPoint(r.x + r.width / 2, r.bottom - 4)) })).toBe(true)
+        }
+        // Under his finger still, but where the two others leave to make room.
+        if (height > 540) expect(Math.abs((await named(text).boundingBox())!.y - place)).toBeLessThan(2)
+        await footer(page).getByRole('button').click()
+      }
+    }
+})
+
+test('the words of every number play without a signal too', async ({ page }) => {
+  await start(page)
+  await page.goto('/drill/prices')
+  const price = await current(page, 1)
+  const needs = price.words!.map((w) => deck.lexicon[w.km]).map((w) => (price.spk === 'm' ? (w.audioM ?? w.audio) : w.audio)!)
+  const saved = () => page.evaluate(async () => (await (await caches.open('kd-audio')).keys()).map((r) => r.url.split('/').at(-1)!))
+  await expect.poll(async () => { const has = await saved(); return needs.filter((f) => !has.includes(f)) }, { timeout: 20_000 }).toEqual([])
+})
+
+test('Say English: at the end a price is the figure it was, and a phone number breaks only between its groups', async ({ page }) => {
+  await start(page)
+  for (const set of ['prices', 'phones']) {
+    await page.goto(`${ORIGIN.replace('//', '//en.')}/drill/${set}`)
+    for (let n = 0; n < 10; n++) {
+      await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', String(n))
+      await page.keyboard.press(n < 5 ? '1' : 'Space')
+      await page.waitForTimeout(400)
+      await page.keyboard.press(n < 5 ? 'Space' : '1')
+    }
+    const rows = page.locator('section[aria-labelledby=missed] li')
+    await expect(rows).toHaveCount(5)
+    for (const row of await rows.all()) {
+      const text = (await row.textContent())!
+      if (set === 'prices') expect(text).toMatch(/(\$[\d.]+|[\d,]+ riel)$/)
+      else expect(text.split(', ')[1]).toMatch(/^\w+\u00a0\w+\u00a0\w+$/)
+    }
+  }
 })

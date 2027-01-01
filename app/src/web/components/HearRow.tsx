@@ -26,8 +26,9 @@ export function HearRow({ phrase, big, indent }: { phrase: EndPhrase; big?: bool
           after={to?.audio}
           lead={
             to && (
-              <span lang={targetLang} className="block text-[13px] leading-snug text-muted">
-                {to.r}
+              <span className="block text-[13px] leading-snug text-muted">
+                <span lang={targetLang}>{to.r}</span>
+                {to.as && ` ${to.as}`}
               </span>
             )
           }

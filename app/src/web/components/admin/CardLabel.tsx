@@ -4,6 +4,7 @@ import { DECK_FILES, isCourseCard, originFor, parseCardId, type Course, type Dec
 import { APP_COURSE } from '../../lib/app'
 import { getNote } from '../../lib/content'
 import { findSentence } from '../../lib/play/mix'
+import { findPair } from '../../lib/sounds'
 
 export type Decks = Partial<Record<string, Deck>>
 
@@ -12,7 +13,7 @@ export const courseOfId = (id: string): Course => (isCourseCard(id, 'en') ? 'en'
 /** The deck a card belongs to (the woman's Say Khmer has a few phrases of its own). */
 export function deckOf(decks: Decks, noteId: string): Deck | undefined {
   const all = Object.values(decks) as Deck[]
-  return all.find((d) => getNote(d, noteId)) ?? all.find((d) => d.drill?.prices.some((p) => p.id === noteId) || findSentence(d, noteId))
+  return all.find((d) => getNote(d, noteId)) ?? all.find((d) => d.drill?.prices.some((p) => p.id === noteId) || findSentence(d, noteId) || findPair(d, noteId))
 }
 
 /** Every deck as the server has it now (labels for any learner's cards, whatever this device studies). */
@@ -40,6 +41,7 @@ export function CardLabel({ decks, id }: { decks: Decks; id: string }) {
   if (!note) {
     const price = deck?.drill?.prices.find((p) => p.id === noteId)
     const made = deck && !price && findSentence(deck, noteId)
+    const pair = deck && !price && !made && findPair(deck, noteId)
     if (made)
       return (
         <span className="text-muted">
@@ -49,7 +51,7 @@ export function CardLabel({ decks, id }: { decks: Decks; id: string }) {
     return (
       <span className="text-muted">
         {side}
-        {price ? `🔢 ${price.r} = ${price.display}` : `${noteId}${Object.keys(decks).length ? ' (no longer in the deck)' : ''}`}
+        {price ? `🔢 ${price.r} = ${price.display}` : pair ? `👂 ${pair.a.r} = ${pair.a.g} / ${pair.b.r} = ${pair.b.g}` : `${noteId}${Object.keys(decks).length ? ' (no longer in the deck)' : ''}`}
       </span>
     )
   }
