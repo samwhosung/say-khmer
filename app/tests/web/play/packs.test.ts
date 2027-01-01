@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { isDialogue, type Deck, type Dialogue, type Note, type Pack } from '@shared/content'
+import { setSounds, soundsOf } from '@web/components/play/packClips'
 import type { Met } from '@web/lib/play/met'
 import { drillSets } from '@web/lib/drill'
 import { askedIn, ASKED_AFTER, canWarmUp, dealWarmUp, NEW_MAX, nextSet, offeredOn, PACK_DRILL, packSounds, saidToHim, sideOf, WARM_UP, warmedUp } from '@web/lib/play/packs'
@@ -78,8 +79,10 @@ describe('a round of Warm up', () => {
   it('two new ones at the very end have a card in between that waited for them', () => {
     const late = deal(twenty.slice(0, 10), met(idsOf(twenty.slice(3, 8))))
     expect(names(late)).toEqual(['look:n0', 'look:n1', 'look:n2', 'say:n0', 'say:n3', 'say:n1', 'say:n4', 'say:n5', 'say:n6', 'say:n7', 'look:n8', 'look:n9', 'say:n2', 'say:n8', 'say:n9'])
-    // With no other new one to wait, the first of the two comes after one card, and the last is last.
-    expect(names(deal(twenty.slice(0, 4), met(['n0', 'n1'])))).toEqual(['say:n0', 'say:n1', 'look:n2', 'look:n3', 'say:n2', 'say:n3'])
+    // With no other new one to wait, the two are shown before the last one he knows.
+    expect(names(deal(twenty.slice(0, 4), met(['n0', 'n1'])))).toEqual(['say:n0', 'look:n2', 'look:n3', 'say:n1', 'say:n2', 'say:n3'])
+    // With nothing he knows there's nothing to put in between.
+    expect(names(deal(twenty.slice(0, 2), met([])))).toEqual(['look:n0', 'look:n1', 'say:n0', 'say:n1'])
   })
 
   it('the next round brings the others first, then those asked longest ago', () => {
@@ -173,6 +176,14 @@ describe('the set on Today', () => {
 })
 
 describe('a set’s sounds', () => {
+  it('its page saves the slow ones too, but leaves the single words to the warm-up', () => {
+    const his = phrase('his', { dir: 'S', audio: 'his.mp3', audioSlow: 'his-slow.mp3', sayAudio: undefined, sayAudioSlow: undefined, reply: undefined, note: undefined, chunks: undefined, words: [{ km: 'w1', r: 'a', g: 'a' }, { km: 'w2', r: 'b', g: 'b' }] })
+    const pack = set([his])
+    const deck = { ...fixture, notes: [his], packs: [pack], lexicon: { w1: { r: 'a', g: 'a', audio: 'w1.mp3' }, w2: { r: 'b', g: 'b', audio: 'w2.mp3' } } } as unknown as Deck
+    expect(setSounds(deck, pack)).toEqual(['his.mp3', 'his-slow.mp3'])
+    expect(soundsOf(deck, [{ note: his, kind: 'say' }])).toEqual(['his.mp3', 'his-slow.mp3', 'w1.mp3', 'w2.mp3'])
+  })
+
   it('his own voice for every row, theirs too for what the warm-up says to him, and a conversation’s lines', () => {
     const asked = phrase('asked', { dir: 'LS', audio: 'asked-f.mp3', sayAudio: 'asked-m.mp3', reply, practice: { reply: 3 } })
     const his = phrase('his', { dir: 'LS', audio: 'his-f.mp3', sayAudio: 'his-m.mp3' })
@@ -236,14 +247,17 @@ describe('the built sets', () => {
             expect(new Set(asks.map((s) => s.note.id)).size, at).toBe(asks.length)
             // As each comes up for the first time.
             const places = [...new Set(round.map((s) => s.note))].map((n) => inSet.indexOf(n))
-            expect(places, at).toEqual([...places].sort((a, b) => a - b))
+            // Where the round's only two new ones end it, they are shown before the one that comes before them.
+            const lastTwo = asks.map((s) => inSet.indexOf(s.note)).sort((a, b) => a - b).slice(-2)
+            const ends = looks.length === 2 && lastTwo.every((i) => isNew.has(inSet[i].id))
+            const inTurn = ends ? asks.map((s) => inSet.indexOf(s.note)) : places
+            expect(inTurn, at).toEqual([...inTurn].sort((a, b) => a - b))
             const last = asks.at(-1)
             for (const s of looks) {
               const from = round.indexOf(s)
               const to = round.findIndex((x) => x.as !== 'look' && x.note === s.note)
-              // Sooner only as the last one, or where the round has just two new ones and they end it: then there's no card to put in between.
-              const ends = looks.length === 2 && round.slice(from).every((x) => isNew.has(x.note.id) || isDialogue(x.note))
-              expect(to - from >= ASKED_AFTER || (to > from && (round[to] === last || ends)), `${at}: ${s.note.id}`).toBe(true)
+              // Sooner only as the last one.
+              expect(to - from >= ASKED_AFTER || (to > from && round[to] === last), `${at}: ${s.note.id}`).toBe(true)
             }
             round.forEach((s, i) => {
               if (isDialogue(s.note)) return expect(i, at).toBe(round.length - 1)

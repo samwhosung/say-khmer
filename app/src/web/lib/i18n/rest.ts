@@ -5,7 +5,7 @@ const en = {
   /** Under "Say this to someone today": opens the phrase's page at "Say it", where he can record himself. */
   nobody: 'Nobody around? Say it to your phone',
   /** On top of the numbers theme: prices alone, or times and phone numbers too. */
-  drill: { prices: 'Practice prices', numbers: 'Practice numbers', sub: 'Hear them, or say them yourself' },
+  drill: { prices: 'Practice prices', numbers: 'Practice numbers', sub: 'Hear them, then say them yourself' },
   /** Mix it up, once the answer shows. */
   flagSentence: 'Flag this sentence',
   /** Under the switch in Settings, in one sentence. The whole list is on the Privacy page. */
@@ -16,7 +16,7 @@ const en = {
 
 const km: typeof en = {
   nobody: 'គ្មានអ្នកនិយាយជាមួយ? សាកនិយាយដាក់ទូរស័ព្ទសិន',
-  drill: { prices: 'ហាត់តម្លៃ', numbers: 'ហាត់លេខ', sub: 'ហាត់ស្តាប់ ឬហាត់និយាយដោយខ្លួនឯង' },
+  drill: { prices: 'ហាត់តម្លៃ', numbers: 'ហាត់លេខ', sub: 'ហាត់ស្តាប់ រួចហាត់និយាយដោយខ្លួនឯង' },
   flagSentence: 'រាយការណ៍បញ្ហាឃ្លានេះ',
   statsNote: 'អ្វីដែលអ្នកហាត់ និងបញ្ហាក្នុងកម្មវិធី គ្រាន់តែបូកចូលក្នុងចំនួនសរុប ដោយគ្មានឈ្មោះអ្នក ដើម្បីឲ្យយើងដឹងថាត្រូវកែអ្វី។',
   otherApp: { ask: 'Learning Khmer instead?', name: 'Say Khmer' },

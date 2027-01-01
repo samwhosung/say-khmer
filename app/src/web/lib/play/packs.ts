@@ -135,7 +135,15 @@ export function dealWarmUp(deck: Deck, pack: Pack, met: Met, { asked, shown }: {
   }
   // Two new ones at the very end would be asked one card after they were shown: then those before them wait, and come in between.
   const ways = Array.from({ length: fresh + 1 }, (_, keep) => lay(keep))
-  const { order } = ways.find((w) => !w.soon) ?? ways[0]
+  let order = ways.find((w) => !w.soon)?.order
+  if (!order) {
+    // Those two are the only new ones: they are shown before the last phrase he knows, and still asked last.
+    order = ways[0].order
+    const shows = order.filter((x) => x.look)
+    const asks = order.filter((x) => !x.look)
+    const before = Math.max(0, asks.length - shows.length - 1)
+    order = [...asks.slice(0, before), ...shows, ...asks.slice(before)]
+  }
 
   const steps = order.map(({ note, look }, i): WarmUpStep => {
     const { reply } = note

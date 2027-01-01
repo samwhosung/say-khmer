@@ -67,6 +67,7 @@ interface PhraseProps {
   quiet?: () => boolean
   button?: boolean
   trouble?: ReactNode
+  written?: boolean
 }
 
 /**
@@ -74,8 +75,9 @@ interface PhraseProps {
  * on a word opens that word (WordHost). A second tap closes it again. `lead`: what stands over it, in its bubble. `after`: a clip heard
  * right before it, the line it answers. `quiet`: asked at the tap, whether something else is playing that it mustn't cut off. `button`:
  * false where a bigger play button of its own stands over it. `trouble`: right under that button, when its sound won't load.
+ * `written`: its script stands under its meaning even while it's closed, and whatever Settings say: it's what gets copied.
  */
-export function Phrase({ of, whose, size = 'sm', lead, after, quiet, button = true, trouble }: PhraseProps) {
+export function Phrase({ of, whose, size = 'sm', lead, after, quiet, button = true, trouble, written }: PhraseProps) {
   const { deck } = useDeck()
   const { face, course, targetLang } = useFace()
   const [settings] = useSettings()
@@ -117,12 +119,17 @@ export function Phrase({ of, whose, size = 'sm', lead, after, quiet, button = tr
               {meaning}
             </span>
           </button>
+          {written && script && (
+            <p lang="km" className="select-text text-[17px] leading-relaxed text-muted">
+              {script}
+            </p>
+          )}
         </div>
       </div>
       {trouble}
       {open && (
         <div className={cn(ON_GRAY, 'flex flex-col items-start gap-2.5 pb-1 pt-2 animate-fade')}>
-          {settings.showKhmerScript && script && (
+          {settings.showKhmerScript && script && !written && (
             <span lang="km" className="text-[16px] text-muted">
               {script}
             </span>
