@@ -197,14 +197,18 @@ test('english: the sets are there with their content', async ({ page }) => {
   await page.getByRole('button', { name: km.play.packs.warmUp }).click()
   const footer = page.locator('footer')
   const asked = new Set<string>()
-  for (let i = 0; i < 10; i++) {
-    await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', String(i))
-    asked.add((await page.locator('[data-task]').getAttribute('data-task'))!)
-    await footer.getByRole('button').click()
-    await expect(footer.getByRole('button')).toHaveCount(2)
-    await footer.getByRole('button').last().click()
+  // Ten of the set's twelve, by chance, and only one of the twelve is said to him: the next round has what this one left out.
+  for (const round of [1, 2]) {
+    for (let i = 0; i < 10; i++) {
+      await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', String(i))
+      asked.add((await page.locator('[data-task]').getAttribute('data-task'))!)
+      await footer.getByRole('button').click()
+      await expect(footer.getByRole('button')).toHaveCount(2)
+      await footer.getByRole('button').last().click()
+    }
+    await expect(page.getByRole('button', { name: common.km.done })).toBeVisible()
+    if (round === 1) await page.getByRole('button', { name: km.play.round.again, exact: true }).click()
   }
-  await expect(page.getByRole('button', { name: common.km.done })).toBeVisible()
   expect(asked.has('say')).toBe(true)
   expect(asked.size).toBeGreaterThan(1)
 })
