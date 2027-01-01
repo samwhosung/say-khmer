@@ -1,9 +1,8 @@
-// Practice cards (decisions/0009): the cue is the real situation, not the English sentence.
-//   reply: someone says the note to him; he answers.  scene: a moment in words; he says what fits.
-// The your-turn dialogue is TurnFront.tsx.
+// "Answer them" (decisions/0009): someone says the note to him, and he answers. The cue is the real situation, not the English
+// sentence. What a conversation with a part for him shares with it is here too (TurnFront.tsx).
 import { useState, type ReactNode } from 'react'
 import { Lightbulb } from 'lucide-react'
-import { noteAudio, type Note, type PracticeKind, type WordChip } from '@shared/content'
+import { noteAudio, type Note, type WordChip } from '@shared/content'
 import { useFace } from '../../lib/course'
 import { useT } from '../../lib/i18n'
 import { cn } from '../../lib/cn'
@@ -11,14 +10,14 @@ import { BOX, BoxText } from '../BoxRow'
 import { Bubble, BubbleLabel } from '../Bubble'
 import { NoteBack } from '../NoteBack'
 import { PhraseTop } from '../PhraseTop'
-import { KhmerBit, LINE_44, Roman, RomanText, WholeWords } from '../RomanText'
+import { Roman, RomanText, WholeWords } from '../RomanText'
 import { PlayButton, SlowButton } from '../ui/PlayButton'
 import { WordChips } from '../WordChips'
 import { useBuildUp } from './BuildUp'
 import { CueLine } from './CardCue'
 import { FrontButton } from './FrontButton'
 import { Hint } from './Hint'
-import { AlsoAnswers, AlsoWorks } from './OtherWays'
+import { AlsoAnswers } from './OtherWays'
 import { SoundTrouble } from './SoundTrouble'
 
 /**
@@ -31,10 +30,10 @@ export function replyVoice(note: Note, reps: number): { audio: string; slow: str
 }
 
 /**
- * Where his answer goes, on the front of a reply card and in Comebacks: what they said is their bubble on the left, only to
- * hear, and under it his own is still empty (decisions/0024). `yours`: what is in his instead of the three dots.
+ * Where his answer goes, on the front of a reply card: what they said is their bubble on the left, only to hear, and under it
+ * his own is still empty (decisions/0024).
  */
-export function AnswerThem({ line, sound, words, trouble, yours }: { line?: string; sound: ReactNode; words?: ReactNode; trouble?: ReactNode; yours?: ReactNode }) {
+function AnswerThem({ line, sound, words, trouble }: { line?: string; sound: ReactNode; words?: ReactNode; trouble?: ReactNode }) {
   return (
     // Turned sideways they stand beside each other: both have to be in sight.
     <div className="flex w-full max-w-md flex-col gap-4 low:gap-2 low:landscape:max-w-xl low:landscape:flex-row low:landscape:justify-between">
@@ -46,16 +45,16 @@ export function AnswerThem({ line, sound, words, trouble, yours }: { line?: stri
         </Bubble>
         {trouble}
       </div>
-      <YourLine>{yours}</YourLine>
+      <YourLine />
     </div>
   )
 }
 
 /**
  * His line, not said yet: on every card where the words are his own, so that what's missing is seen to be an answer and not a
- * translation. The answer side fills it (CouldSay). `children`: what is in it instead of the three dots.
+ * translation. The answer side fills it (CouldSay).
  */
-function YourLine({ className = 'w-48 low:w-40', children }: { className?: string; children?: ReactNode }) {
+function YourLine({ className = 'w-48 low:w-40' }: { className?: string }) {
   const { you } = useT('study').dialogue
   return (
     <Bubble by="also" className={cn('flex min-h-19 shrink-0 flex-col px-4 pb-3 pt-2 low:min-h-11 low:flex-row low:items-center low:gap-3 low:py-1', className)}>
@@ -63,11 +62,9 @@ function YourLine({ className = 'w-48 low:w-40', children }: { className?: strin
         <BubbleLabel>{you}</BubbleLabel>
       </div>
       <div className="flex flex-1 items-center justify-center">
-        {children || (
-          <span aria-hidden className="text-[28px] leading-none tracking-[4px] text-accent">
-            •••
-          </span>
-        )}
+        <span aria-hidden className="text-[28px] leading-none tracking-[4px] text-accent">
+          •••
+        </span>
       </div>
     </Bubble>
   )
@@ -127,33 +124,6 @@ export function Moment({ text, hint, className }: { text: string; hint: ReactNod
   )
 }
 
-/** Scene front: a moment in plain words. What one could say, in his own language, is a hint. */
-export function SceneFront({ note, onHint }: { note: Note; onHint: () => void }) {
-  const { face } = useFace()
-  const t = useT('study').faces
-  const [hint, setHint] = useState(false)
-  return (
-    <Moment
-      text={note.scene ?? ''}
-      hint={
-        hint ? (
-          <Hint className="text-[17px] leading-snug text-muted">“{face(note).meaning}”</Hint>
-        ) : (
-          <FrontButton
-            onClick={() => {
-              setHint(true)
-              onHint()
-            }}
-            icon={<Lightbulb size={15} />}
-          >
-            {t.anIdea}
-          </FrontButton>
-        )
-      }
-    />
-  )
-}
-
 /** What was said to him, on the answer side: their bubble, to hear again. */
 export function TheySaid({ note }: { note: Note }) {
   const { face, targetLang } = useFace()
@@ -173,7 +143,7 @@ export function TheySaid({ note }: { note: Note }) {
 }
 
 /**
- * "You could say": one right answer, the hero of a reply or scene card's answer side, in his bubble. A phrase like any other
+ * "You could say": one right answer, the hero of a reply card's answer side, in his bubble. A phrase like any other
  * (PhraseTop), and as wide as the page, so its sound is where it is on every card. `build`: the note it is, to build it up;
  * `buildStrong` points at that: he keeps missing this one.
  */
@@ -247,45 +217,15 @@ export function ReplyBack({ note, showKhmer, onWord }: { note: Note; showKhmer: 
   )
 }
 
-/** Scene back: the moment, one answer, others that also work, and what they may say to it. */
-export function SceneBack({ note, buildStrong, showKhmer, onWord }: { note: Note; buildStrong?: boolean; showKhmer: boolean; onWord: (km: string) => void }) {
-  const { face, targetLang } = useFace()
-  const n = useT('phrases').note
-  const { meaning, script } = face(note)
-  const voice = noteAudio(note, 'scene')
-  return (
-    <div className="flex w-full flex-col gap-2.5">
-      {note.scene && <p className="mb-1 text-left text-[15px] leading-normal text-muted text-pretty">{note.scene}</p>}
-      <CouldSay
-        r={note.r}
-        meaning={meaning}
-        script={showKhmer && script}
-        audio={voice.audio}
-        audioSlow={voice.slow}
-        drawing={note.id}
-        build={note}
-        buildStrong={buildStrong}
-      />
-      <AlsoWorks ids={note.also} shown={note.r} />
-      {note.reply && note.reply.by !== 'you' && (
-        <Bubble by="them" className="px-3.5 py-2 text-[15px] leading-snug">
-          <BubbleLabel>{n.theirReply}</BubbleLabel>
-          <KhmerBit r={note.reply.r} audio={note.reply.audio} lang={targetLang} className={`${LINE_44} py-0.5`} />
-          <div className="text-muted khmer:text-[17px] khmer:text-fg">{face(note.reply).meaning}</div>
-        </Bubble>
-      )}
-      <About words={note.words} note={note} onWord={onWord} />
-    </div>
-  )
-}
-
 // ---------------------------------------------------------------- the first of a kind
 
+type OwnWords = 'reply' | 'turn'
+
 /** A new name in December 2026, when the cards got their head (decisions/0024): whoever knew them from before reads it once more. */
-const SEEN_KEY = (kind: PracticeKind) => `kd-task-seen-${kind}`
+const SEEN_KEY = (kind: OwnWords) => `kd-task-seen-${kind}`
 
 /** Whether this is the first card of its kind on this phone, asked once. */
-function firstOf(kind: PracticeKind): boolean {
+function firstOf(kind: OwnWords): boolean {
   try {
     if (localStorage.getItem(SEEN_KEY(kind)) === '1') return false
     localStorage.setItem(SEEN_KEY(kind), '1')
@@ -295,8 +235,8 @@ function firstOf(kind: PracticeKind): boolean {
   }
 }
 
-/** One sentence under the head of the first card of each practice kind: this isn't a sentence to translate. */
-export function FirstTime({ kind, className }: { kind: PracticeKind; className?: string }) {
+/** One sentence under the head of the first card of each kind where the words are his own: this isn't a sentence to translate. */
+export function FirstTime({ kind, className }: { kind: OwnWords; className?: string }) {
   const t = useT('cards').first
   const [first] = useState(() => firstOf(kind))
   if (!first) return null

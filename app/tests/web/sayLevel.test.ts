@@ -8,7 +8,7 @@ import { firstPhrase, hasCheck, levelsOf, skipCount } from '@web/lib/level'
 import { metFrom } from '@web/lib/play/met'
 import { buildQueue, computeStates, type CardState } from '@web/lib/scheduler'
 import { nextStep } from '@web/lib/studySession'
-import { deck as base, deckWithDialogue, dialogue, withLevels } from './fixtures/deck'
+import { deck as base, withLevels } from './fixtures/deck'
 
 const at = (day: number, h: number, m = 0) => new Date(2026, 0, day, h, m).getTime()
 let seq = 0
@@ -90,18 +90,18 @@ describe('what he has met goes by the say cards', () => {
     expect(knowledgeOf('hello', run(well, 0, now).states, settings(0))).toBe('learning')
   })
 
-  it('answers and scenes come once he can say the phrase, conversations once he has heard them', () => {
+  it('answers come once he can say the phrase, and the one he answers with', () => {
     const practice = (n: Note): Note =>
       n.id === 'thanks' ? { ...n, reply: { km: 'x', r: 'x', en: 'x', noteId: 'so-comfy' }, practice: { reply: 1.5 } }
-      : n.id === 'hello' ? { ...n, scene: 'You meet a friend.', practice: { scene: 0.5 } }
+      : n.id === 'hello' ? { ...n, reply: { km: 'y', r: 'y', en: 'y' }, practice: { reply: 0.5 } }
       : n
-    const deck: Deck = { ...deckWithDialogue, notes: [...base.notes.map(practice), { ...dialogue, practice: { turn: 10.3 } }] }
-    const learned = ['hello:say', 'thanks:say', 'so-comfy:say', `${dialogue.id}:listen`].flatMap((id) => learn(id, 1))
+    const deck: Deck = { ...base, notes: base.notes.map(practice) }
+    const learned = ['hello:say', 'thanks:say', 'so-comfy:say'].flatMap((id) => learn(id, 1))
     // Two more study days: practice starts after three.
     const events = [...learned, ev('water:say', at(4, 9)), ev('water:say', at(4, 9, 10))]
-    const practiced = (log: StudyEvent[]) => ids(run(log, SAY_LEVEL, at(6, 12), deck).queue.cards).filter((id) => /:(reply|scene|turn)$/.test(id))
-    expect(practiced(events)).toEqual(expect.arrayContaining(['hello:scene', 'thanks:reply', `${dialogue.id}:turn`]))
-    expect(practiced(events.filter((e) => !e.cardId.startsWith('thanks:')))).not.toContain('thanks:reply')
+    const answers = (log: StudyEvent[]) => ids(run(log, SAY_LEVEL, at(6, 12), deck).queue.cards).filter((id) => /:reply$/.test(id))
+    expect(answers(events)).toEqual(expect.arrayContaining(['hello:reply', 'thanks:reply']))
+    for (const id of ['thanks:', 'so-comfy:']) expect(answers(events.filter((e) => !e.cardId.startsWith(id)))).toEqual(['hello:reply'])
   })
 })
 

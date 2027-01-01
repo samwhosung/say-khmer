@@ -163,7 +163,7 @@ export interface SessionStep {
   bar?: number
 }
 
-/** Where a your-turn conversation is. */
+/** Where a conversation is that he has a part in (the game Your part, and the last card of a set). */
 export type TurnStep =
   /** Waiting to play their lines from `at` (autoplay off, or the audio was stopped or blocked). */
   | { mode: 'idle'; at: number }
@@ -185,8 +185,6 @@ export interface StudySession {
   revealed: boolean
   /** He opened a hint on this card: Not yet is the honest answer. */
   hinted: boolean
-  /** How far he is in this card's conversation (a your-turn card). */
-  turn: TurnStep | null
   steps: SessionStep[]
   /** How far the bar is, 0 to 1. It only moves forward (Undo takes back its step), and it's full once nothing is left. */
   bar: number
@@ -228,7 +226,6 @@ export function openSession(mode: StudyMode, { fresh = false } = {}): void {
     shown: undefined,
     revealed: false,
     hinted: false,
-    turn: null,
     steps: [],
     bar: 0,
     pinned: null,
@@ -298,7 +295,7 @@ export function showNext(cards: readonly CardState[], events: readonly StudyEven
   const note = step.card ? getNote(step.card.card.noteId) : undefined
   // Still away (the card before was answered on another device meanwhile): away from this one since now.
   const leftAt = s.leftAt === null ? null : now
-  const base = { bar: barAt(s, cards, m, !step.card && !step.waiting.length), revealed: false, hinted: false, turn: null, pinned: null, awayMs: 0, leftAt, waiting: step.card ? [] : step.waiting }
+  const base = { bar: barAt(s, cards, m, !step.card && !step.waiting.length), revealed: false, hinted: false, pinned: null, awayMs: 0, leftAt, waiting: step.card ? [] : step.waiting }
   if (!step.card || !note) return update({ ...base, shown: null })
   const { id } = step.card.card
   // Once: after another answer it waits again.
@@ -322,7 +319,6 @@ export function checkShown(states: Moment['states'], learner?: Learner): void {
 
 export const revealCard = (): void => update({ revealed: true })
 export const markHinted = (): void => update({ hinted: true })
-export const keepTurn = (turn: TurnStep): void => update({ turn })
 
 /** Next, after a first look: he has met the phrase. Nothing is logged. */
 export function endLook(): void {
@@ -361,14 +357,12 @@ export function checkWaiting(): void {
 
 /** Like Anki: thinking time beyond this is probably the phone lying on the table. */
 const MAX_ANSWER_MS = 60_000
-/** A your-turn dialogue plays for a minute or two before it's answered. */
-const MAX_TURN_MS = 300_000
 
 /** How long he took over the card on screen, without the time he was away from it. */
 export function answerTime(s: StudySession, now: number): number {
   if (!s.shown) return 0
   // Never below zero: the phone's clock can jump back while the card is up.
-  return Math.max(0, Math.min(now - s.shown.shownAt - s.awayMs, s.shown.state.card.kind === 'turn' ? MAX_TURN_MS : MAX_ANSWER_MS))
+  return Math.max(0, Math.min(now - s.shown.shownAt - s.awayMs, MAX_ANSWER_MS))
 }
 
 /** Tests only: a fresh app. */

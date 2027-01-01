@@ -103,7 +103,7 @@ describe('a day with minutes', () => {
   }
   const total = (events: StudyEvent[], s: Settings, now: number, deck = big) => {
     const { states, queue } = look(events, s, now, undefined, undefined, deck)
-    return queue.counts.new + [...states.values()].filter((x) => x.card.kind !== 'scene' && x.introducedAt !== null && x.introducedAt >= day(new Date(now - 4 * 3600_000).getDate())).length
+    return queue.counts.new + [...states.values()].filter((x) => x.card.kind !== 'reply' && x.introducedAt !== null && x.introducedAt >= day(new Date(now - 4 * 3600_000).getDate())).length
   }
   afterEach(() => liftedDay.set(null))
 
@@ -145,20 +145,20 @@ describe('a day with minutes', () => {
 
   it('the number of new cards never changes during a day, and “tomorrow” says what comes', () => {
     const s = chose(5)
-    // Every third phrase with a scene, which comes back only on days its phrase isn’t studied.
-    const scenes: Deck = { ...big, notes: big.notes.map((x, i) => (i % 3 ? x : { ...x, scene: 'You’re thirsty.', practice: { scene: i + 15.6 } })) }
+    // Every third phrase with an answer card, which comes back only on days its phrase isn’t studied. Some have the same answer.
+    const asks: Deck = { ...big, notes: big.notes.map((x, i) => (i % 3 ? x : { ...x, reply: { km: '', r: `answer ${i % 45}`, en: '' }, practice: { reply: i + 15.6 } })) }
     let events: StudyEvent[] = []
     const seen = new Set<number>()
     for (let d = 1; d <= 25; d++) {
-      const fixed = total(events, s, at(d, 9), scenes)
+      const fixed = total(events, s, at(d, 9), asks)
       seen.add(fixed)
-      events = study(events, s, d, (log, now) => expect(total(log, s, now, scenes), `day ${d}`).toBe(fixed), scenes)
-      const { forecast } = look(events, s, at(d, 23), undefined, undefined, scenes)
-      const tomorrow = look(events, s, at(d + 1, 9), undefined, undefined, scenes).queue
+      events = study(events, s, d, (log, now) => expect(total(log, s, now, asks), `day ${d}`).toBe(fixed), asks)
+      const { forecast } = look(events, s, at(d, 23), undefined, undefined, asks)
+      const tomorrow = look(events, s, at(d + 1, 9), undefined, undefined, asks).queue
       expect(forecast, `after day ${d}`).toEqual(tomorrow.counts)
     }
     expect(seen.size).toBeGreaterThan(1) // it does follow the reviews
-    expect(events.filter((e) => e.cardId.endsWith(':scene')).length).toBeGreaterThan(20)
+    expect(events.filter((e) => e.cardId.endsWith(':reply')).length).toBeGreaterThan(20)
   }, 30_000) // many days of queues; a busy computer needs longer than 5 seconds
 
   describe('a full day', () => {

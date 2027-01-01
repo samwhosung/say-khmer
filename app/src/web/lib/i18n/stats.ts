@@ -12,8 +12,8 @@ const en = {
   measure: 'Measure',
   phrases: 'Phrases',
   minutes: 'Minutes',
-  /** Practice cards he has started (reply, scene, your turn). */
-  situations: (n: number) => `${num(n)} ${n === 1 ? 'situation' : 'situations'} practiced (replying, scenes, your turn)`,
+  /** Practice cards he has started: answers, and from before they left daily study, scenes and his part in conversations. */
+  situations: (n: number) => `${num(n)} ${n === 1 ? 'situation' : 'situations'} answered`,
   byTheme: 'By topic',
   empty: {
     title: 'Nothing to count yet',

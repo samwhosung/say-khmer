@@ -1,15 +1,17 @@
 import { randomUUID } from 'node:crypto'
 import { DEFAULT_SETTINGS, type StudyEvent } from '../../src/shared/api'
-import { isDialogue, noteAudio, practicePrereqs, type Note, type PracticeKind } from '../../src/shared/content'
+import { isDaily, noteAudio, practicePrereqs, type Deck } from '../../src/shared/content'
+import type { BrowserContext, Page } from '@playwright/test'
 import { deck, expect, noteById, ORIGIN, serverEvents, signUp, test, todayPractice } from './helpers'
 
-// Practice cards (decisions/0009): reply, scene and your-turn cards. A learner whose phrases were
-// learned five days ago gets them; new phrases are off, so the session is only practice.
+// Practice cards (decisions/0009): "Answer them". A learner whose phrases were learned five days ago gets them; new phrases are
+// off, so the session is only practice. And what left daily study: scenes, his part in a conversation, answers that rest.
 
 const DAY = 86_400_000
 
-/** The first note in study order with this practice card. */
-const firstWith = (kind: PracticeKind) => [...deck.notes].sort((a, b) => a.pos - b.pos).find((n) => n.practice?.[kind] !== undefined)!
+const byPos = [...deck.notes].filter((n) => !n.adult && !n.topic).sort((a, b) => a.pos - b.pos)
+/** The first answer card in study order whose answer is no phrase of its own. */
+const reply = byPos.find((n) => n.practice?.reply !== undefined && isDaily(n, 'reply') && !n.reply?.noteId)!
 
 /** Learned: introduced 5 days ago and answered on the two days after, so nothing is due today and practice has begun (it waits for three days of study). */
 function learned(cardIds: string[]): StudyEvent[] {
@@ -19,7 +21,7 @@ function learned(cardIds: string[]): StudyEvent[] {
   )
 }
 
-const audioLog = (page: import('@playwright/test').Page) => {
+const audioLog = (page: Page) => {
   const heard: string[] = []
   page.on('request', (r) => {
     const m = r.url().match(/\/content\/audio\/(.+)$/)
@@ -28,178 +30,120 @@ const audioLog = (page: import('@playwright/test').Page) => {
   return heard
 }
 
-test('reply, scene and your-turn cards: the situation is the cue, any answer that works counts', async ({ page, context }) => {
-  // Three that share no phrase (else the same-day sibling rule rightly holds one back): a reply
-  // that isn't a phrase of its own, a scene on another note, a dialogue with no linked lines.
-  const byPos = [...deck.notes].sort((a, b) => a.pos - b.pos)
-  const reply = byPos.find((n) => n.practice?.reply !== undefined && !n.reply?.noteId)!
-  const scene = byPos.find((n) => n.practice?.scene !== undefined && n.id !== reply.id)!
-  const turn = byPos.find((n) => n.practice?.turn !== undefined && !n.lines?.some((l) => l.noteId))!
-  expect(reply && scene && turn, 'the built deck has all three kinds of practice card').toBeTruthy()
-  const prereqs = [...new Set([reply, scene, turn].flatMap((n) => practicePrereqs(n, Object.keys(n.practice!)[0] as PracticeKind, noteById)))]
-
+/** An account with these answers, no new phrases, on Today. */
+async function learner(page: Page, context: BrowserContext, events: StudyEvent[]) {
   await signUp(page)
   const res = await context.request.post(`${ORIGIN}/api/sync`, {
-    data: { since: 0, events: learned(prereqs), settings: { value: { ...DEFAULT_SETTINGS, minutesPerDay: 0, newPerDay: 0 }, updatedAt: Date.now() } },
+    data: { since: 0, events, settings: { value: { ...DEFAULT_SETTINGS, minutesPerDay: 0, newPerDay: 0 }, updatedAt: Date.now() } },
     headers: { Origin: ORIGIN },
   })
   expect(res.ok()).toBe(true)
   await page.reload()
+}
 
-  // Today counts them apart from new phrases and reviews.
-  await expect.poll(() => todayPractice(page)).toBeGreaterThanOrEqual(3)
+test('Answer them: what they say is the cue, and any answer that works counts', async ({ page, context }) => {
+  await learner(page, context, learned(practicePrereqs(reply, 'reply', noteById)))
+  await expect.poll(() => todayPractice(page)).toBe(1)
+  // In the words for everything he has met before.
+  await expect(page.getByRole('main').locator('section[data-new]')).toContainText('1 phrase to review')
   const heard = audioLog(page)
   await page.getByRole('button', { name: /^(Let’s go|Start|Continue)$/ }).click()
   await expect(page).toHaveURL(/\/study$/)
 
-  const seen = new Set<string>()
-  for (let i = 0; i < 6 && seen.size < 3; i++) {
-    // Their opening in a conversation is only to hear: his turn comes after it.
-    const task = await page.locator('[data-task]').getAttribute('data-task')
+  await expect(page.locator('[data-task]')).toHaveAttribute('data-task', 'reply')
+  // The first time, the card explains itself.
+  await expect(page.getByText(/^Someone says this to you\. Don’t translate it/)).toBeVisible()
+  await expect(page.getByRole('heading', { name: /^Answer them/ })).toBeVisible()
+  // What they said plays; no English on the front until he asks.
+  await expect.poll(() => heard).toContain(noteAudio(reply, 'reply').audio)
+  await expect(page.getByText(reply.en, { exact: true })).toBeHidden()
+  // What they said on the left, his own bubble still empty on the right: not the middle of a listen card (0024).
+  const [theirs, his] = await Promise.all(['.their-bubble', '.their-bubble ~ *, :has(> .their-bubble) + *'].map((s) => page.getByRole('main').locator(s).last().boundingBox()))
+  expect(his!.y).toBeGreaterThanOrEqual(theirs!.y + theirs!.height)
+  expect(his!.x).toBeGreaterThan(theirs!.x + 24)
+  await page.getByRole('button', { name: 'Show what they said' }).click()
+  await expect(page.getByText(reply.r, { exact: true })).toBeVisible()
+  // The button is gone: the focus is on what came in its place, and a screen reader reads it.
+  expect(await page.evaluate(() => document.activeElement?.textContent)).toContain(reply.r)
+  await page.getByRole('button', { name: /^Show (the meaning|the Khmer|one answer)/ }).click()
+  await expect(page.getByText('You could say')).toBeVisible()
+  await expect(page.getByText(reply.reply!.r, { exact: true }).first()).toBeVisible()
+  await expect.poll(() => heard).toContain(reply.reply!.audio)
+  // He peeked: Space is the honest Not yet.
+  await page.keyboard.press('Space')
+  await expect(page.getByText('1 phrase reviewed')).toBeVisible()
 
-    if (task === 'reply' && !seen.has('reply')) {
-      seen.add('reply')
-      // The first time, the card explains itself.
-      await expect(page.getByText(/^Someone says this to you\. Don’t translate it/)).toBeVisible()
-      await expect(page.getByRole('heading', { name: /^Answer them/ })).toBeVisible()
-      // What they said plays; no English on the front until he asks.
-      await expect.poll(() => heard).toContain(noteAudio(reply, 'reply').audio)
-      await expect(page.getByText(reply.en, { exact: true })).toBeHidden()
-      // What they said on the left, his own bubble still empty on the right: not the middle of a listen card (0024).
-      const [theirs, his] = await Promise.all(['.their-bubble', '.their-bubble ~ *, :has(> .their-bubble) + *'].map((s) => page.getByRole('main').locator(s).last().boundingBox()))
-      expect(his!.y).toBeGreaterThanOrEqual(theirs!.y + theirs!.height)
-      expect(his!.x).toBeGreaterThan(theirs!.x + 24)
-      await page.getByRole('button', { name: 'Show what they said' }).click()
-      await expect(page.getByText(reply.r, { exact: true })).toBeVisible()
-      // The button is gone: the focus is on what came in its place, and a screen reader reads it.
-      expect(await page.evaluate(() => document.activeElement?.textContent)).toContain(reply.r)
-      await page.getByRole('button', { name: /^Show (the meaning|the Khmer|one answer)/ }).click()
-      await expect(page.getByText('You could say')).toBeVisible()
-      await expect(page.getByText(reply.reply!.r, { exact: true }).first()).toBeVisible()
-      await expect.poll(() => heard).toContain(reply.reply!.audio)
-      // He peeked: Space is the honest Not yet.
-      await page.keyboard.press('Space')
-    } else if (task === 'scene' && !seen.has('scene')) {
-      seen.add('scene')
-      await expect(page.getByText(scene.scene!, { exact: true })).toBeVisible()
-      // The scene is the situation: no other line (decisions/0010).
-      await expect(page.getByRole('main').locator('[data-cue]')).toHaveCount(0)
-      await expect(page.getByText(`“${scene.en}”`)).toBeHidden()
-      // No r / s on a scene front: the audio would give the answer away.
-      const before = heard.length
-      await page.keyboard.press('r')
-      await page.waitForTimeout(300)
-      expect(heard.slice(before)).not.toContain(scene.sayAudio)
-      await page.getByRole('button', { name: /^Show (the meaning|the Khmer|one answer)/ }).click()
-      await expect(page.getByText(scene.r, { exact: true })).toBeVisible()
-      await page.getByRole('button', { name: /^Got it/ }).click()
-    } else if (/turn/i.test(task!) && !seen.has('turn')) {
-      seen.add('turn')
-      if (!isDialogue(turn)) throw new Error('turn card on a non-dialogue')
-      const mine = turn.lines.findIndex((l) => l.you)
-      // Their lines play, then it stops for his.
-      await expect(page.getByText('Your turn', { exact: true })).toBeVisible({ timeout: 30_000 })
-      expect(heard).toEqual(expect.arrayContaining(turn.lines.slice(0, mine).map((l) => l.audio)))
-      // What he wants to say is there for free; how to say it isn't.
-      await expect(page.getByText(turn.lines[mine].cue ?? `“${turn.lines[mine].en}”`, { exact: true })).toBeVisible()
-      await expect(page.getByText(turn.lines[mine].r, { exact: true })).toBeHidden()
-      // A stray tap on the card doesn't skip his turn.
-      await page.getByRole('main').click({ position: { x: 10, y: 10 } })
-      await expect(page.getByText('Your turn', { exact: true })).toBeVisible()
-      // What they said is only dots until he has answered. Then his line stays, however long he compares, with their words.
-      const asked = turn.lines[mine - 1]
-      if (asked) await expect(page.getByText(asked.r, { exact: true })).toHaveCount(0)
-      await page.getByRole('button', { name: /^Show my line/ }).click()
-      await expect.poll(() => heard).toContain(turn.lines[mine].audio)
-      await page.waitForTimeout(1500) // the test's clips are far shorter
-      await expect(page.getByText(turn.lines[mine].r, { exact: true })).toBeVisible()
-      if (asked) await expect(page.getByText(asked.r, { exact: true })).toBeVisible()
-      // Each of his turns: Space shows (and plays) his line, then the conversation goes on.
-      for (let k = 0; k < 40 && !(await page.getByRole('list', { name: 'Transcript' }).isVisible()); k++) {
-        // The last clip can end, and the transcript come up, while this waits for its button.
-        const step = page.getByRole('button', { name: /^(Show my line|Skip to|Go on|Start the conversation)/ })
-        await step.click({ timeout: 3000 }).catch(() => undefined)
-        await page.waitForTimeout(200)
-      }
-      await expect(page.getByRole('list', { name: 'Transcript' })).toBeVisible()
-      await expect(page.locator('[data-task]').getByText('Could you have kept it going?')).toBeVisible()
-      await expect(page.getByText(turn.lines[mine].r, { exact: true }).first()).toBeVisible()
-      await page.getByRole('button', { name: /^Got it/ }).click()
-    } else {
-      await page.getByRole('button', { name: /^(Show (?:the meaning|the Khmer|one answer)|Skip to my turn|Show my line|Go on|Start the conversation)/ }).click()
-      if (await page.getByRole('button', { name: /^Got it/ }).isVisible()) await page.getByRole('button', { name: /^Got it/ }).click()
-    }
-  }
-  expect([...seen].sort()).toEqual(['reply', 'scene', 'turn'])
-
-  // The phrase page shows how the practice cards are doing. (Leaving also sends the last answer.)
-  await page.goto(`/phrases/${scene.id}`)
-  await expect(page.getByText('In a situation')).toBeVisible()
-
-  // Ordinary review events on the new card ids; the peeked reply was answered Not yet.
-  await expect
-    .poll(async () => (await serverEvents(context)).filter((e) => e.kind === 'review' && /:(reply|scene|turn)$/.test(e.cardId)).map((e) => [e.cardId, e.rating]))
-    .toEqual(expect.arrayContaining([[`${reply.id}:reply`, 1], [`${scene.id}:scene`, 3], [`${turn.id}:turn`, 3]]))
+  // An ordinary review event; he peeked, so it was answered Not yet. (Leaving sends it.)
+  await page.goto('/')
+  await expect.poll(async () => (await serverEvents(context)).filter((e) => e.cardId.endsWith(':reply')).map((e) => [e.cardId, e.rating])).toEqual([[`${reply.id}:reply`, 1]])
 })
 
-test('a your-turn conversation picks up where he left it', async ({ page, context }) => {
-  const turn = [...deck.notes].sort((a, b) => a.pos - b.pos).find((n) => n.practice?.turn !== undefined && !n.lines?.some((l) => l.noteId))!
-  if (!isDialogue(turn)) throw new Error('turn card on a non-dialogue')
-  await signUp(page)
-  await context.request.post(`${ORIGIN}/api/sync`, {
-    data: {
-      since: 0,
-      events: learned(practicePrereqs(turn, 'turn', noteById)),
-      settings: { value: { ...DEFAULT_SETTINGS, minutesPerDay: 0, newPerDay: 0, autoplay: false }, updatedAt: Date.now() },
-    },
-    headers: { Origin: ORIGIN },
-  })
-  await page.reload()
-  await expect.poll(() => todayPractice(page)).toBe(1)
-  // With the phone sideways it begins at the top too: what's going on, and how this works.
-  const upright = page.viewportSize()!
-  await page.setViewportSize({ width: 640, height: 320 })
-  await page.getByRole('button', { name: /^(Let’s go|Start)$/ }).click()
-  await expect(page.locator('footer').getByRole('button', { name: 'Start the conversation' })).toBeVisible()
-  await page.waitForTimeout(300)
-  expect(await page.evaluate(() => [scrollY, ...[...document.querySelectorAll('main, main *')].map((e) => e.scrollTop)].filter(Boolean))).toEqual([])
-  await page.setViewportSize(upright)
+/** `n` of each kind that left, on phrases that share nothing, and the deck in which those answers rest. */
+function gone(n: number) {
+  const scenes = byPos.filter((x) => x.practice?.scene !== undefined && x.practice.reply === undefined).slice(0, n)
+  const turns = byPos.filter((x) => x.practice?.turn !== undefined).slice(0, n)
+  const resting = byPos.filter((x) => x.practice?.reply !== undefined && x.id !== reply.id).slice(0, n)
+  const rest = new Set(resting.map((x) => x.id))
+  const changed: Deck = { ...deck, version: 'e2e-rest', notes: deck.notes.map((x) => (rest.has(x.id) ? { ...x, reply: { ...x.reply!, rest: true } } : x)) }
+  const cards = [...scenes.map((x) => `${x.id}:scene`), ...turns.map((x) => `${x.id}:turn`), ...resting.map((x) => `${x.id}:reply`)]
+  return { scene: scenes[0], turn: turns[0], resting: resting[0], cards, deck: changed }
+}
 
-  const mine = turn.lines.find((l) => l.you)!
-  const bar = page.locator('footer')
-  const showLine = bar.getByRole('button', { name: /^Show my line/ })
-  // To his first line (their opening, if there is one, is skipped), and show it.
-  for (let i = 0; i < 3 && !(await showLine.isVisible()); i++) {
-    await bar.getByRole('button').click()
-    await page.waitForTimeout(900) // the guard that keeps a late tap from cutting their reply off
+test('whoever has begun scenes, turns and answers that rest now is asked none of them, and every screen counts the same', async ({ page, context }) => {
+  const left = gone(12)
+  await context.route('**/content/deck.json', (r) => r.fulfill({ json: left.deck }))
+  // Three phrases that are due, and 36 cards that would be.
+  const due = byPos.filter((n) => n.dir.includes('S') && !n.practice && !n.lines).slice(0, 3)
+  const long = (cardId: string, days: number[]): StudyEvent[] => days.map((d) => ({ id: randomUUID(), cardId, kind: 'review', rating: 3, at: Date.now() - d * DAY, deviceId: 'e2e-other' }))
+  await learner(page, context, [...due.flatMap((n) => long(`${n.id}:say`, [30, 29, 27])), ...left.cards.flatMap((id) => long(id, [25, 23]))])
+  const session = page.getByRole('main').locator('section[data-new]')
+  await expect(session).toContainText('3 phrases to review')
+  expect(await session.evaluate((e: HTMLElement) => ({ ...e.dataset }))).toMatchObject({ new: '0', learning: '0', due: '3', practice: '0' })
+
+  // An old link to "practice more" opens today's session.
+  await page.goto('/study?mode=practice')
+  const bar = page.locator('footer').getByRole('button')
+  for (let i = 0; i < 3; i++) {
+    await expect(page.locator('[data-task]')).toHaveAttribute('data-task', 'say')
+    await bar.filter({ hasText: /^Show the Khmer/ }).click()
+    await bar.filter({ hasText: /^Got it/ }).click()
   }
-  await expect(showLine).toBeVisible()
-  await page.route('**/content/audio/**', (r) => r.abort()) // nothing moves on by itself from here
-  await showLine.click()
-  await expect(page.getByText(mine.r, { exact: true })).toBeVisible()
-
-  await page.getByRole('button', { name: 'More actions' }).click()
-  await page.getByRole('link', { name: /Open in Phrases/ }).click()
-  await expect(page).toHaveURL(new RegExp(`/phrases/${turn.id}$`))
-  await expect(page.getByRole('button', { name: 'End session' })).toBeHidden() // the study screen is really gone
-  await page.goBack()
-  await expect(bar.getByRole('button', { name: /^Go on/ })).toBeVisible()
-  await expect(page.getByRole('main').getByText(mine.r, { exact: true })).toBeVisible()
-  // A screen reader hears where he is, not how the conversation starts.
-  await expect(page.getByRole('main').getByRole('heading', { level: 1 })).toHaveText(/^Your line\./)
+  await expect(page.getByRole('heading', { name: 'Session complete' })).toBeVisible()
+  await expect(page.getByText(/^3 phrases reviewed · /)).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Practice/ })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Done', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'All done for today' })).toBeVisible()
+  // What he did isn't lost: it's in the number in Stats.
+  await page.getByRole('link', { name: 'Stats', exact: true }).click()
+  await expect(page.getByText('36 situations answered')).toBeVisible()
 })
 
-test('Settings: practice cards a day, and 0 turns them off', async ({ page, context }) => {
-  const scene: Note = firstWith('scene')
-  await signUp(page)
-  await context.request.post(`${ORIGIN}/api/sync`, {
-    data: { since: 0, events: learned(practicePrereqs(scene, 'scene', noteById)), settings: { value: { ...DEFAULT_SETTINGS, minutesPerDay: 0, newPerDay: 0 }, updatedAt: Date.now() } },
-    headers: { Origin: ORIGIN },
-  })
-  await page.reload()
+test('a scene, a turn or a resting answer he hid can be shown again; otherwise the phrase’s page doesn’t speak of it', async ({ page, context }) => {
+  const left = gone(1)
+  await context.route('**/content/deck.json', (r) => r.fulfill({ json: left.deck }))
+  await learner(page, context, left.cards.flatMap((id) => learned([id])))
+  const again = page.getByRole('button', { name: 'Show it again' })
+  for (const [note, kind, row] of [[left.scene, 'scene', 'In a situation'], [left.turn, 'turn', 'Your turn in it'], [left.resting, 'reply', 'Answering it']] as const) {
+    await page.goto(`/phrases/${note.id}`)
+    const title = page.getByRole('main').getByText(row, { exact: true })
+    await expect(page.getByRole('heading', { name: 'Your progress' })).toBeVisible()
+    await expect(title, `${kind}, not hidden`).toHaveCount(0)
+    await expect(again).toHaveCount(0)
+    const hide: StudyEvent = { id: randomUUID(), cardId: `${note.id}:${kind}`, kind: 'suspend', at: Date.now(), deviceId: 'e2e-other' }
+    await context.request.post(`${ORIGIN}/api/sync`, { data: { since: 0, events: [hide] }, headers: { Origin: ORIGIN } })
+    await page.reload()
+    await expect(title, `${kind}, hidden`).toBeVisible()
+    await again.click()
+    await expect(title).toHaveCount(0)
+    await expect(again).toHaveCount(0)
+  }
+})
+
+test('Settings: questions to answer a day, and 0 turns them off', async ({ page, context }) => {
+  await learner(page, context, learned(practicePrereqs(reply, 'reply', noteById)))
   await expect.poll(() => todayPractice(page)).toBe(1)
   await page.getByRole('link', { name: 'Settings', exact: true }).click()
-  const stepper = page.getByRole('group', { name: 'New real-life situations a day' })
+  const stepper = page.getByRole('group', { name: 'New questions to answer a day, at most' })
   await expect(stepper.locator('output')).toHaveText('5')
   for (let i = 0; i < 5; i++) await stepper.getByRole('button').first().click()
   await expect(stepper.locator('output')).toHaveText('0')

@@ -2,7 +2,7 @@
 // rarely say "suo-sdei" to a friend; they ask if you've eaten, or where you're going. Say English's
 // (en- ids) are what a guest or a friend would say to him. A deck has only its own.
 import type { Settings } from '@shared/api'
-import { cardId, type CardKind, type Deck, type Note } from '@shared/content'
+import { cardId, isDaily, PRACTICE_KINDS, type CardKind, type Deck, type Note } from '@shared/content'
 import { dayNumber, dayStart, nextDayStart } from './day'
 import type { CardState } from './scheduler'
 
@@ -28,7 +28,7 @@ export const OPENERS: [id: string, from: number, to: number][] = [
 /** When nothing he has met fits the hour. */
 const ANYTIME = ['how-are-you', 'whatcha-doing', 'en-how-are-you', 'en-hows-it-going']
 
-const CARD_KINDS: readonly CardKind[] = ['listen', 'say', 'reply', 'scene', 'turn']
+const CARD_KINDS: readonly CardKind[] = ['listen', 'say', ...PRACTICE_KINDS]
 
 /**
  * The opener for now, or null when no phrase fits: a plain hello. It shows a phrase together with
@@ -47,7 +47,7 @@ export function openerFor(deck: Deck, states: Map<string, CardState>, settings: 
     cardsOf(id, ['listen', 'say']).some((s) => !s.suspended && (s.introducedAt !== null ? s.introducedAt < today : s.skipped && before))
   const studiedToday = (id: string) =>
     waiting.has(id) ||
-    cardsOf(id, CARD_KINDS).some((s) => (!s.suspended && s.due !== null && s.due < tomorrow) || (s.lastReview !== null && s.lastReview >= today))
+    cardsOf(id, CARD_KINDS.filter((k) => isDaily(notes.get(id), k))).some((s) => (!s.suspended && s.due !== null && s.due < tomorrow) || (s.lastReview !== null && s.lastReview >= today))
   const usable = (id: string) => notes.has(id) && met(id) && !studiedToday(id)
   const h = new Date(now).getHours()
   const fits = OPENERS.filter(([, from, to]) => (h >= from && h < to) || h + 24 < to).map(([id]) => id).filter(usable)

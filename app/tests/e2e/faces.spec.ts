@@ -2,9 +2,9 @@ import { randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import type { BrowserContext, Page } from '@playwright/test'
 import { DEFAULT_SETTINGS, type Rating, type StudyEvent } from '../../src/shared/api'
-import { isDialogue, practicePrereqs, type Deck, type Note } from '../../src/shared/content'
+import { isDialogue, type Deck, type Note } from '../../src/shared/content'
 import { SAY_TODAY, SAY_TODAY_TOPICS } from '../../src/web/components/study/sayToday'
-import { deck, deckEn, expect, noteById, ORIGIN, serverEvents, SHOW, signUp, test } from './helpers'
+import { deck, deckEn, expect, noteById, ORIGIN, serverEvents, SHOW, signUp, start, test } from './helpers'
 
 // The cards themselves: what helps when a phrase keeps slipping, when a sound won't load, and
 // what the end of a session shows.
@@ -19,8 +19,6 @@ const review = (cardId: string, daysAgo: number, rating: Rating = 3): StudyEvent
 const known = (cardId: string) => [review(cardId, 30), review(cardId, 29.9), review(cardId, 27)]
 /** Missed three times lately, and due today. */
 const tricky = (cardId: string) => [review(cardId, 30), review(cardId, 29.9), review(cardId, 20, 1), review(cardId, 15, 1), review(cardId, 10, 1)]
-/** Learned a few days ago, on three days (practice waits for that), and not due: enough for its practice card. */
-const settled = (cardId: string) => [review(cardId, 5), review(cardId, 4.99), review(cardId, 4), review(cardId, 3)]
 
 /** A learner with this history, no new phrases, at the first card. */
 async function studyWith(page: Page, context: BrowserContext, events: StudyEvent[], practicePerDay = 0) {
@@ -115,11 +113,10 @@ test('your turn on a small phone: no sound shows their line, and his turn stays 
   const turn = deck.notes
     .filter((n) => n.practice?.turn !== undefined && !n.lines![0].you)
     .sort((a, b) => b.lines!.length - a.lines!.length)[0]
-  if (!isDialogue(turn)) throw new Error('turn card on a non-dialogue')
-  // The only practice card there is, so it's the one that comes.
-  await withNotes(context, (n) => (n.id === turn.id ? n : { ...n, practice: undefined }))
+  if (!isDialogue(turn)) throw new Error('a part without a conversation')
+  await start(page)
   await context.route('**/content/audio/**', (r) => r.abort())
-  await studyWith(page, context, practicePrereqs(turn, 'turn', noteById).flatMap(settled), 5)
+  await page.goto(`/play/part/${turn.id}`)
   const main = page.getByRole('main')
   await expect(page.locator('[data-task]').getByText('Your turn', { exact: true })).toBeVisible()
 
@@ -146,13 +143,13 @@ test('your turn on a small phone: no sound shows their line, and his turn stays 
     await expect(main.getByText('You take turns.', { exact: false })).toHaveCount(0) // folded away by the first tap
     await button(page, 'Go on').click()
   }
-  await expect(main.getByRole('list', { name: 'Transcript' })).toBeVisible()
+  await expect(page.getByRole('list', { name: 'Transcript' })).toBeVisible()
 })
 
 test('the end: what he missed once more, and one phrase to say to someone, on one phone screen', async ({ page, context }) => {
   await page.setViewportSize(PHONE)
   const picks = SAY_TODAY.slice(0, 5)
-  // The fullest it gets: three long phrases missed, and both offers under Done.
+  // The fullest it gets: three long phrases missed, and more to learn under Done.
   const long = ['karaoke-next-door', 'prefer-kampot', 'bus-to-pp-time']
   // Known since a while, answered this week: not due today.
   const fresh = picks.flatMap((id) => [...known(`${id}:say`), review(`${id}:say`, 1.5)])
@@ -177,7 +174,7 @@ test('the end: what he missed once more, and one phrase to say to someone, on on
   }
 
   await expect(button(page, 'Learn \\d+ more')).toBeInViewport({ ratio: 1 })
-  await expect(button(page, 'Practice \\d+ more situations')).toBeInViewport({ ratio: 1 })
+  await expect(button(page, 'Practice \\d+ more')).toHaveCount(0)
   // Two missed phrases on a phone this short, all three where there is room.
   const missed = page.getByRole('region', { name: 'Missed today' }).getByRole('button')
   await expect(missed).toHaveCount(2)

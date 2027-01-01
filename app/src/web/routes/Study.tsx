@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Navigate, useNavigate, useSearchParams } from 'react-router'
 import { Undo2 } from 'lucide-react'
-import { DEFAULT_SETTINGS } from '@shared/api'
 import { courseOf, cueFor, isDialogue, isPracticeKind, noteAudio, parseCardId, type CardKind, type CardRef, type Note } from '@shared/content'
 import { Button, Spinner } from '../components/ui/Button'
 import { WordSheet } from '../components/word/WordSheet'
@@ -11,8 +10,7 @@ import { Unsaved } from '../components/trust/Unsaved'
 import { DialogueFront } from '../components/Dialogue'
 import { CardBack, ListenFront, SayFront, TrickyChip } from '../components/study/CardFaces'
 import { CardCue } from '../components/study/CardCue'
-import { FirstTime, ReplyFront, replyVoice, SceneFront } from '../components/study/PracticeFaces'
-import { TurnFront, type FrontAction } from '../components/study/TurnFront'
+import { FirstTime, ReplyFront, replyVoice } from '../components/study/PracticeFaces'
 import { useSettled } from '../components/ui/ActionBar'
 import { isKeyboardControl, isTyping } from '../components/ui/keys'
 import { IconButton } from '../components/ui/IconButton'
@@ -35,21 +33,20 @@ import { activityOf, practiceMs } from '../lib/day'
 import { buildQueue, dayStart, tomorrowsQueue, type StudyMode } from '../lib/scheduler'
 import { useSettings } from '../lib/settings'
 import { useStore } from '../lib/store'
-import { checkWaiting, keepTurn, markHinted, openSession, revealCard } from '../lib/studySession'
+import { checkWaiting, markHinted, openSession, revealCard } from '../lib/studySession'
 import { useT } from '../lib/i18n'
 import { phrasesIn, workDone, workLeft } from '../lib/work'
 
-/** Today's cards, extra new ones on top, or extra practice cards. (The scheduler's listen/say-only modes have no UI.) */
-type SessionMode = Extract<StudyMode, 'normal' | 'extra' | 'practice'>
-const parseMode = (m: string | null): SessionMode => (m === 'extra' ? 'extra' : m === 'practice' ? 'practice' : 'normal')
+/** Today's cards, or extra new ones on top. (The scheduler's listen/say-only modes have no UI.) An old link to "practice more" opens today's. */
+type SessionMode = Extract<StudyMode, 'normal' | 'extra'>
+const parseMode = (m: string | null): SessionMode => (m === 'extra' ? 'extra' : 'normal')
 
 /** The flag and ⋯ sheets are about the card they were opened for. */
 type OpenSheet = { kind: 'word'; km: string } | { kind: 'flag' | 'more'; card: CardRef } | null
 
 /**
  * What a card's front plays by itself (and on r / s): a listen card its clip (a dialogue every
- * line), a reply card what they say to him. Nothing on a say or scene front (it would give the
- * answer away); a your-turn card plays itself.
+ * line), a reply card what they say to him. Nothing on a say front: it would give the answer away.
  */
 function playFront(note: Note, kind: CardKind, reps: number, slow = false) {
   if (kind === 'listen') {
@@ -105,33 +102,21 @@ function StudyScreen() {
   /** The first line of the question. A first look asks nothing: who says a phrase stands with the rest about it, only a conversation's line sets the scene. */
   const cue = useMemo(() => (card && kind && deck && !look ? cueFor(card.note, kind, (id) => getNote(deck, id)) : null), [card, kind, deck, look])
   const exit = useCallback(() => navigate('/'), [navigate])
-  /** From the end screen: another batch, of new phrases or of practice cards. */
-  const start = (next: 'extra' | 'practice') => (mode === next ? openSession(mode, { fresh: true }) : setParams({ mode: next }))
+  /** From the end screen: another batch of new phrases. */
+  const learnMore = () => (mode === 'extra' ? openSession(mode, { fresh: true }) : setParams({ mode: 'extra' }))
   const closeSheet = useCallback(() => setSheet(null), [])
-  /**
-   * A card with steps (your turn) drives the big button itself until it's done. Keyed by when the
-   * card was shown: its own effects run before this component's, so resetting this on a new card
-   * would wipe what the card just set.
-   */
-  const [stepAction, setStepAction] = useState<{ at: number; action: FrontAction | null } | null>(null)
   /** Closed after the first look, before the question, it comes up as a first look once more. */
   const again = useMemo(() => !!card?.look && lookedBefore(card.note.id), [card])
   const lookTask = look && (again ? 'lookAgain' : 'look')
-  const task = lookTask ? lookTask : card && kind ? taskOf(card.note, kind, session?.turn) : null
+  const task = lookTask ? lookTask : card && kind ? taskOf(card.note, kind) : null
   const cards = useT('cards')
-  const action = look ? { label: t.firstLook.next, run: s.goOn } : card && stepAction?.at === card.shownAt ? stepAction.action : null
-  const onAction = useCallback(
-    (a: FrontAction | null) => {
-      if (card) setStepAction({ at: card.shownAt, action: a })
-    },
-    [card],
-  )
+  /** A first look asks nothing: the big button goes on. */
+  const action = look ? { label: t.firstLook.next, run: s.goOn } : null
 
   // A new card (or back on it): a listen or reply card speaks for itself, a first look too. A
   // conversation still going from the last card stops.
-  // (A your-turn card starts its own conversation, which replaces any other; its effect runs first.)
   useEffect(() => {
-    if (card?.state.card.kind !== 'turn') stopSequence()
+    stopSequence()
     if (!card || !settings.autoplay) return
     if (card.look) playBack(card.note, card.state.card.kind)
     else if (!revealed) playFront(card.note, card.state.card.kind, card.state.reps)
@@ -153,14 +138,14 @@ function StudyScreen() {
     if (!card || back) return
     revealCard()
     const k = card.state.card.kind
-    // A conversation already playing carries on, now with its transcript; a your-turn card has just played.
-    if (settings.autoplay && k !== 'turn' && !(isDialogue(card.note) && dialoguePlaying(card.note))) playBack(card.note, k)
+    // A conversation already playing carries on, now with its transcript.
+    if (settings.autoplay && !(isDialogue(card.note) && dialoguePlaying(card.note))) playBack(card.note, k)
   }, [card, back, settings.autoplay])
 
-  /** The big button and Space before the answer: the card's next step, or the answer. */
+  /** The big button and Space before the answer: on from a first look, or the answer. */
   const primary = useCallback(() => (action ? action.run() : reveal()), [action, reveal])
 
-  /** r / s: the voice for what's on screen. Never on a say or scene front, which would give the answer away. */
+  /** r / s: the voice for what's on screen. Never on a say front, which would give the answer away. */
   const play = useCallback(
     (slow: boolean) => {
       if (!card) return
@@ -200,15 +185,10 @@ function StudyScreen() {
     const next = tomorrowsQueue(d.deck, d.log.events, d.settings, now)
     const tomorrow = workLeft(next.queue.cards, next.states)
     // Reviews left over from a catch-up day: nothing on top of those.
-    if (buildQueue(d.deck, d.states, d.log.events, d.settings, now).catchUp?.all) return { tomorrow, extraNew: 0, extraPractice: 0 }
+    if (buildQueue(d.deck, d.states, d.log.events, d.settings, now).catchUp?.all) return { tomorrow, extraNew: 0 }
     return {
       tomorrow,
       extraNew: buildQueue(d.deck, d.states, d.log.events, d.settings, now, 'extra', { sessionStart: now }).counts.new,
-      // Off in Settings (0 a day) means no "practice more" offers either.
-      extraPractice:
-        (d.settings.practicePerDay ?? DEFAULT_SETTINGS.practicePerDay ?? 0) > 0
-          ? buildQueue(d.deck, d.states, d.log.events, d.settings, now, 'practice', { sessionStart: now }).counts.practice
-          : 0,
     }
   }, [s.data, card])
 
@@ -250,20 +230,16 @@ function StudyScreen() {
             waiting={phrasesIn(session.waiting.map(parseCardId))}
             onCheckNow={checkWaiting}
             onDone={exit}
-            onKeepGoing={() => start('extra')}
+            onKeepGoing={learnMore}
             extraNew={forecast.extraNew}
-            extraPractice={forecast.extraPractice}
-            onPractice={() => start('practice')}
           />
         ) : (
           <AllDone
             mode={mode}
             forecast={forecast.tomorrow}
-            extraNew={mode === 'practice' ? 0 : forecast.extraNew}
-            onExtra={() => start('extra')}
+            extraNew={forecast.extraNew}
+            onExtra={learnMore}
             onDone={exit}
-            extraPractice={forecast.extraPractice}
-            onPractice={() => start('practice')}
           />
         )}
       </div>
@@ -291,18 +267,16 @@ function StudyScreen() {
 
       <Unsaved className="mx-auto mb-1 mt-5 w-[calc(100%-24px)] max-w-xl shrink-0" />
 
-      {/* Tap anywhere shows the answer; not on a your-turn card, where a stray tap would skip a turn. */}
-      <main ref={main} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain" onClick={card && settled && !back && kind !== 'turn' ? reveal : undefined}>
+      {/* Tap anywhere shows the answer. */}
+      <main ref={main} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain" onClick={card && settled && !back ? reveal : undefined}>
         {card ? (
           <div key={card.shownAt} className="relative mx-auto flex min-h-full max-w-xl flex-col items-center px-5 pb-8 pt-6 tiny:pt-4">
             <SideHeading key={back ? 'back' : 'front'}>
-              {back ? <SaidBack note={card.note} kind={kind!} look={lookTask} /> : <SaidFront note={card.note} kind={kind!} step={session?.turn} />}
+              {back ? <SaidBack note={card.note} kind={kind!} look={lookTask} /> : <SaidFront note={card.note} kind={kind!} />}
             </SideHeading>
             {kind && !isPracticeKind(kind) && !back && <TrickyChip state={card.state} />}
-            {/* A your-turn card has its own (it folds away once he starts). */}
-            {kind && isPracticeKind(kind) && kind !== 'turn' && !back && <FirstTime kind={kind} className="mb-2" />}
-            {/* A conversation grows from the top; everything else stands in the middle. */}
-            <div className={back ? 'w-full' : `flex w-full flex-1 flex-col items-center pt-2 animate-fade ${kind === 'turn' ? '' : 'justify-center pb-4'}`}>
+            {kind === 'reply' && !back && <FirstTime kind="reply" className="mb-2" />}
+            <div className={back ? 'w-full' : 'flex w-full flex-1 flex-col items-center justify-center pb-4 pt-2 animate-fade'}>
               {/* The cue is the first line of the question, right above the prompt (decisions/0010). */}
               {/* On an answer card it belongs to their bubble (ReplyFront). A listen card has it under the answer (NoteBack, DialogueBack). */}
               {cue && (back ? kind === 'say' || kind === 'reply' : kind !== 'reply') && <CardCue cue={cue} compact={back} left={back && kind === 'reply'} className={!back ? 'mb-6 tiny:mb-4 low:mb-2' : kind === 'reply' ? 'mb-2 low:hidden' : 'mb-4 low:mb-2'} />}
@@ -315,18 +289,6 @@ function StudyScreen() {
                   )
                 ) : kind === 'reply' ? (
                   <ReplyFront note={card.note} line={cue?.line} reps={card.state.reps} onHint={markHinted} />
-                ) : kind === 'scene' ? (
-                  <SceneFront note={card.note} onHint={markHinted} />
-                ) : kind === 'turn' && isDialogue(card.note) ? (
-                  <TurnFront
-                    note={card.note}
-                    autoplay={settings.autoplay}
-                    from={session.turn}
-                    onStep={keepTurn}
-                    onAction={onAction}
-                    onHint={markHinted}
-                    onDone={reveal}
-                  />
                 ) : (
                   <SayFront note={card.note} state={card.state} />
                 )

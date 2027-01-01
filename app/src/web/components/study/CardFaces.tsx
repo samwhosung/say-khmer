@@ -14,7 +14,7 @@ import { PlayButton, SlowButton } from '../ui/PlayButton'
 import { FrontButton } from './FrontButton'
 import { Hint } from './Hint'
 import { AlsoRight } from './OtherWays'
-import { ReplyBack, SceneBack } from './PracticeFaces'
+import { ReplyBack } from './PracticeFaces'
 import { SoundTrouble } from './SoundTrouble'
 
 const useTricky = (state: CardState | undefined) => {
@@ -102,8 +102,6 @@ export function CardBack({ note, kind, look, state, showKhmer, onWord }: { note:
         <DialogueBack note={note} showKhmer={showKhmer} onWord={onWord} className="w-full" />
       ) : kind === 'reply' ? (
         <ReplyBack note={note} showKhmer={showKhmer} onWord={onWord} />
-      ) : kind === 'scene' ? (
-        <SceneBack note={note} buildStrong={buildStrong} showKhmer={showKhmer} onWord={onWord} />
       ) : (
         <NoteBack
           note={note}

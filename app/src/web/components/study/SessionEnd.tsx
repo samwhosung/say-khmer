@@ -65,8 +65,6 @@ export function SessionSummary({
   onDone,
   onKeepGoing,
   extraNew = 0,
-  extraPractice = 0,
-  onPractice,
 }: {
   /** Of the whole day. */
   work: Work
@@ -82,9 +80,6 @@ export function SessionSummary({
   onKeepGoing: () => void
   /** How many new cards a "learn more" session would bring (0 = none left). */
   extraNew?: number
-  /** How many practice cards a "practice more" session would bring (0 = none ready). */
-  extraPractice?: number
-  onPractice?: () => void
 }) {
   const t = useT('study').end
   const c = useT('common')
@@ -120,18 +115,11 @@ export function SessionSummary({
               </Button>
             </p>
           ) : (
-            <>
-              {extraPractice > 0 && onPractice && (
-                <Button variant="secondary" block {...tap(onPractice)}>
-                  {t.practiceMore(extraPractice)}
-                </Button>
-              )}
-              {extraNew > 0 && (
-                <Button variant="ghost" block {...tap(onKeepGoing)}>
-                  {t.learnMore(extraNew)}
-                </Button>
-              )}
-            </>
+            extraNew > 0 && (
+              <Button variant="ghost" block {...tap(onKeepGoing)}>
+                {t.learnMore(extraNew)}
+              </Button>
+            )
           )}
         </>
       }
@@ -151,19 +139,14 @@ export function AllDone({
   extraNew,
   onExtra,
   onDone,
-  extraPractice = 0,
-  onPractice,
 }: {
-  mode: 'normal' | 'extra' | 'practice'
+  mode: 'normal' | 'extra'
   /** What's in tomorrow's session. */
   forecast: Work
   /** How many new cards an extra session would bring (0 = deck exhausted). */
   extraNew: number
   onExtra: () => void
   onDone: () => void
-  /** How many practice cards a "practice more" session would bring (0 = none ready). */
-  extraPractice?: number
-  onPractice?: () => void
 }) {
   const t = useT('study')
   const tomorrow = useWorkWords(forecast, 'left').map((w) => w.words)
@@ -171,18 +154,11 @@ export function AllDone({
   return (
     <EndLayout
       actions={
-        extraNew > 0 || (extraPractice > 0 && onPractice) ? (
+        extraNew > 0 ? (
           <>
-            {extraNew > 0 && (
-              <Button size="lg" block {...tap(onExtra)}>
-                {t.end.learnMore(extraNew)}
-              </Button>
-            )}
-            {extraPractice > 0 && onPractice && (
-              <Button size="lg" variant={extraNew > 0 ? 'secondary' : 'primary'} block {...tap(onPractice)}>
-                {t.end.practiceMore(extraPractice)}
-              </Button>
-            )}
+            <Button size="lg" block {...tap(onExtra)}>
+              {t.end.learnMore(extraNew)}
+            </Button>
             <Button variant="ghost" block {...tap(onDone)}>
               {t.backToToday}
             </Button>

@@ -4,7 +4,6 @@
 import { num } from '../num'
 
 const phrases = (n: number) => `${num(n)} ${n === 1 ? 'phrase' : 'phrases'}`
-const situations = (n: number) => `${n} ${n === 1 ? 'situation' : 'situations'}`
 const newPhrases = (n: number) => `${n} new ${n === 1 ? 'phrase' : 'phrases'}`
 
 const en = {
@@ -12,18 +11,14 @@ const en = {
   aboutMinutes: (n: number) => `About ${n} ${n === 1 ? 'minute' : 'minutes'}`,
   /** The same with a session open: "About 3 minutes left". */
   minutesLeft: (n: number) => `About ${n} ${n === 1 ? 'minute' : 'minutes'} left`,
-  /** "3 new phrases · 4 to say for the first time · 11 to review". `first`: nothing before it has said "phrases". */
+  /** "3 new phrases · 24 to review" (components/WorkLine). `first`: nothing before it has said "phrases". */
   left: {
     new: newPhrases,
-    say: (n: number, first: boolean) => `${first ? phrases(n) : n} to say for the first time`,
     review: (n: number, first: boolean) => `${first ? phrases(n) : n} to review`,
-    practice: (n: number) => `${situations(n)} to practice`,
   },
   done: {
     new: newPhrases,
-    say: (n: number, first: boolean) => `${first ? phrases(n) : n} said for the first time`,
     review: (n: number, first: boolean) => `${first ? phrases(n) : n} reviewed`,
-    practice: (n: number) => `${situations(n)} practiced`,
   },
   /** On Today, when at most three answers are left. */
   almost: 'Almost done',
@@ -56,15 +51,11 @@ const km: typeof en = {
   // Khmer has no tense here: what's promised and what's done read the same.
   left: {
     new: (n) => `${n} ឃ្លាថ្មី`,
-    say: (n) => `និយាយលើកដំបូង ${n} ឃ្លា`,
     review: (n) => `រំលឹក ${n} ឃ្លា`,
-    practice: (n) => `ហាត់ឆ្លើយ ${n} ស្ថានការណ៍`,
   },
   done: {
     new: (n) => `${n} ឃ្លាថ្មី`,
-    say: (n) => `និយាយលើកដំបូង ${n} ឃ្លា`,
     review: (n) => `រំលឹក ${n} ឃ្លា`,
-    practice: (n) => `ហាត់ឆ្លើយ ${n} ស្ថានការណ៍`,
   },
   almost: 'ជិតចប់ហើយ',
   onceMore: (n) => `ថ្ងៃនេះនៅសល់ ${n} ឃ្លាទៀតត្រូវរំលឹក។`,

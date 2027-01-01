@@ -1,4 +1,4 @@
-// Practice cards (decisions/0009): reply, scene and your-turn cards on existing notes.
+// Practice cards (decisions/0009) on existing notes: the one kind daily study asks is the answer card. What left it: daily.test.ts.
 import { describe, expect, it } from 'vitest'
 import { DEFAULT_SETTINGS, type Rating, type Settings, type StudyEvent } from '@shared/api'
 import { cardId, deckCards, parseCardId, practicePrereqs, type Deck, type Note } from '@shared/content'
@@ -10,12 +10,11 @@ import {
   buildQueue,
   computeStates,
   computeStats,
-  MAX_NEW_TURNS,
   tomorrowsQueue,
   type CardState,
   type StudyMode,
 } from '@web/lib/scheduler'
-import { pickPractice, turnIsDue, type PracticeCandidate, type PracticePlan } from '@web/lib/practice'
+import { answerOf, pickPractice, type PracticeCandidate, type PracticePlan } from '@web/lib/practice'
 import { otherAnswers, otherWays } from '@web/components/study/OtherWays'
 import { deck as base, dialogue } from './fixtures/deck'
 
@@ -40,17 +39,19 @@ const graduate = (id: string, t: number) => [review(id, t), review(id, t + 10 * 
 const turnDialogue = (id: string, pos: number): Note => ({ ...dialogue, id, pos, practice: { turn: pos + 0.3 } })
 
 /**
- * The fixture deck with practice cards: massage-good (L) has a reply card whose reply is the
- * phrase so-comfy; want-water and softer have scene cards; three dialogues have turn cards.
+ * The fixture deck with practice cards: massage-good (L) has a reply card whose reply is the phrase so-comfy; hello,
+ * want-water and softer have one with an answer that is no phrase of its own; three dialogues have turn cards, which never come.
  */
+const reply = (r: string) => ({ km: r, r, en: r, audio: 'r.mp3' })
 const deck: Deck = {
   ...base,
   themes: [...base.themes, { id: 'talk', label: 'Conversations', emoji: '💬' }],
   notes: [
     ...base.notes.map((n): Note => {
       if (n.id === 'massage-good') return { ...n, reply: { ...n.reply!, noteId: 'so-comfy', audioSlow: 'r-slow.mp3' }, practice: { reply: 5.6 } }
-      if (n.id === 'want-water') return { ...n, scene: 'The noodle lady brings your bowl. You’re thirsty.', practice: { scene: 7.7 } }
-      if (n.id === 'softer') return { ...n, scene: 'She is pressing so hard it hurts.', also: ['so-comfy'], practice: { scene: 8.7 } }
+      if (n.id === 'hello') return { ...n, reply: reply('knyom sok sabay'), practice: { reply: 3.6 } }
+      if (n.id === 'want-water') return { ...n, scene: 'The noodle lady brings your bowl. You’re thirsty.', reply: reply('mien tuk'), practice: { reply: 7.7, scene: 7.8 } }
+      if (n.id === 'softer') return { ...n, reply: reply('baat, tov haey'), practice: { reply: 8.7 } }
       return n
     }),
     turnDialogue('dlg-a', 10),
@@ -70,6 +71,8 @@ const practiceIn = (cards: CardState[]) => cards.filter((c) => ['reply', 'scene'
 
 /** Everything a practice card here builds on, learned on day 1 (introduced then; last answered on day 3). */
 const learnedDay1 = [
+  ...graduate('hello:listen', at(1, 8, 58)),
+  ...graduate('hello:say', at(1, 8, 59)),
   ...graduate('massage-good:listen', at(1, 9)),
   ...graduate('so-comfy:listen', at(1, 9, 1)),
   ...graduate('so-comfy:say', at(1, 9, 2)),
@@ -84,8 +87,8 @@ const learnedDay1 = [
 describe('practice cards in the deck', () => {
   it('come from note.practice with their exported order; listen and say are unchanged', () => {
     const cards = deckCards(deck)
-    expect(cards.filter((c) => c.kind === 'reply').map((c) => [c.id, c.order])).toEqual([['massage-good:reply', 5.6]])
-    expect(cards.filter((c) => c.kind === 'scene').map((c) => c.id)).toEqual(['want-water:scene', 'softer:scene'])
+    expect(cards.filter((c) => c.kind === 'reply').map((c) => [c.id, c.order])).toEqual([['hello:reply', 3.6], ['massage-good:reply', 5.6], ['want-water:reply', 7.7], ['softer:reply', 8.7]])
+    expect(cards.filter((c) => c.kind === 'scene').map((c) => c.id)).toEqual(['want-water:scene'])
     expect(cards.filter((c) => c.kind === 'turn').map((c) => c.id)).toEqual(['dlg-a:turn', 'dlg-b:turn', 'dlg-c:turn'])
     expect(deckCards(base).length).toBe(cards.filter((c) => c.kind === 'listen' || c.kind === 'say').length - 3)
   })
@@ -105,7 +108,7 @@ describe('practice queue', () => {
     expect(practiceIn(run(firstTwo, at(2, 9)).queue.cards)).toEqual([])
     expect(practiceIn(run(firstTwo, at(3, 9)).queue.cards)).toEqual([])
     const day4 = run(learnedDay1, at(4, 9))
-    expect(practiceIn(day4.queue.cards)).toEqual(expect.arrayContaining(['massage-good:reply', 'want-water:scene']))
+    expect(practiceIn(day4.queue.cards)).toEqual(expect.arrayContaining(['massage-good:reply', 'want-water:reply']))
   })
 
   it('has its own daily limit, separate from new phrases', () => {
@@ -121,31 +124,26 @@ describe('practice queue', () => {
 
   it('brings none of a topic he didn’t pick, not even for a phrase he knows, unless he lined it up', () => {
     const topical: Deck = { ...deck, notes: deck.notes.map((n) => (['softer', 'massage-good', 'dlg-a'].includes(n.id) ? { ...n, topic: 'massage' } : n)) }
-    const fresh = (topics?: string[], events = learnedDay1, mode: StudyMode = 'normal') => practiceIn(run(events, at(9, 9), settings({ practicePerDay: 10, topics }), mode, topical).queue.cards)
+    const fresh = (topics?: string[], events = learnedDay1) => practiceIn(run(events, at(9, 9), settings({ practicePerDay: 10, topics }), 'normal', topical).queue.cards)
     const isMassage = (id: string) => /^(softer|massage-good|dlg-a):/.test(id)
-    for (const mode of ['normal', 'practice'] as const) {
-      expect(fresh(['school'], learnedDay1, mode).filter(isMassage)).toEqual([])
-      expect(fresh(['school'], learnedDay1, mode)).toContain('want-water:scene')
-      expect(fresh([], learnedDay1, mode).filter(isMassage)).toEqual([])
-      expect(fresh(['massage'], learnedDay1, mode).filter(isMassage).length).toBeGreaterThan(0)
-      // Never asked: as it always was.
-      expect(fresh(undefined, learnedDay1, mode).filter(isMassage).length).toBeGreaterThan(0)
-    }
-    const lined: StudyEvent = { ...review('softer:scene', at(8, 9)), kind: 'prioritize', rating: undefined }
-    expect(fresh([], [...learnedDay1, lined])).toContain('softer:scene')
+    expect(fresh(['school']).filter(isMassage)).toEqual([])
+    expect(fresh(['school'])).toContain('want-water:reply')
+    expect(fresh([]).filter(isMassage)).toEqual([])
+    expect(fresh(['massage']).filter(isMassage).length).toBeGreaterThan(0)
+    // Never asked: as it always was.
+    expect(fresh(undefined).filter(isMassage).length).toBeGreaterThan(0)
+    const lined: StudyEvent = { ...review('softer:reply', at(8, 9)), kind: 'prioritize', rating: undefined }
+    expect(fresh([], [...learnedDay1, lined])).toContain('softer:reply')
     // One he has already started keeps coming back.
-    const started = [...learnedDay1, review('softer:scene', at(5, 9))]
+    const started = [...learnedDay1, review('softer:reply', at(5, 9))]
     const none = settings({ topics: [] })
-    const due = new Date(run(started, at(20, 9), none, 'normal', topical).states.get('softer:scene')!.due!).getDate()
-    expect(practiceIn(run(started, at(due, 12), none, 'normal', topical).queue.cards)).toContain('softer:scene')
+    const due = new Date(run(started, at(20, 9), none, 'normal', topical).states.get('softer:reply')!.due!).getDate()
+    expect(practiceIn(run(started, at(due, 12), none, 'normal', topical).queue.cards)).toContain('softer:reply')
   })
 
-  it('is off at 0, absent from extra mode, and a batch in practice mode', () => {
+  it('is off at 0 and absent from extra mode', () => {
     expect(run(learnedDay1, at(9, 9), settings({ practicePerDay: 0 })).queue.counts.practice).toBe(0)
     expect(run(learnedDay1, at(9, 9), settings(), 'extra').queue.counts.practice).toBe(0)
-    const practice = run(learnedDay1, at(9, 9), settings({ practicePerDay: 0 }), 'practice')
-    expect(practice.queue.counts.practice).toBeGreaterThan(0)
-    expect(practice.queue.cards.every((c) => ['reply', 'scene', 'turn'].includes(c.card.kind))).toBe(true)
   })
 
   it('never introduces one on a day its note or its reply’s phrase is studied', () => {
@@ -161,16 +159,16 @@ describe('practice queue', () => {
     const leveled = { ...deck, levels: [{ level: 1, pos: 9 }] }
     const s = settings({ levels: { km: 1 } })
     const day = (d: number) => review('thanks-much:listen', at(d, 9))
-    const count = (events: StudyEvent[], mode: StudyMode = 'normal') => run(events, at(9, 10), s, mode, leveled).queue.counts.practice
+    const count = (events: StudyEvent[]) => run(events, at(9, 10), s, 'normal', leveled).queue.counts.practice
     expect(count([])).toBe(0)
     expect(count([day(5), day(7), day(9)])).toBe(0) // today is only the third
-    expect(count([day(5), day(7), day(9)], 'practice')).toBe(0)
     expect(count([day(5), day(7), day(8)])).toBeGreaterThan(0)
   })
 
   it('waits while a prerequisite is relearning a lapse', () => {
-    const events = [...learnedDay1, review('want-water:say', at(6, 9), 1)]
-    expect(practiceIn(run(events, at(7, 9)).queue.cards)).not.toContain('want-water:scene')
+    const events = [...learnedDay1, review('want-water:listen', at(6, 9), 1)]
+    expect(practiceIn(run(learnedDay1, at(7, 9)).queue.cards)).toContain('want-water:reply')
+    expect(practiceIn(run(events, at(7, 9)).queue.cards)).not.toContain('want-water:reply')
   })
 
   it('lets a phrase he knew all along rest until it has come back itself, unless he lines its card up', () => {
@@ -182,62 +180,56 @@ describe('practice queue', () => {
     ]
     const all = settings({ practicePerDay: 10 })
     const on = (day: number, events = knew) => practiceIn(run(events, at(day, 9), all).queue.cards)
-    expect(on(6)).toContain('softer:scene')
-    expect(on(6)).not.toContain('want-water:scene')
-    const lined: StudyEvent = { ...review('want-water:scene', at(5, 9)), kind: 'prioritize', rating: undefined }
-    expect(on(6, [...knew, lined])).toContain('want-water:scene')
-    const back = new Date(run(knew, at(6, 9), all).states.get('want-water:say')!.due!).getDate()
+    expect(on(6)).toContain('softer:reply')
+    expect(on(6)).not.toContain('want-water:reply')
+    const lined: StudyEvent = { ...review('want-water:reply', at(5, 9)), kind: 'prioritize', rating: undefined }
+    expect(on(6, [...knew, lined])).toContain('want-water:reply')
+    const back = new Date(run(knew, at(6, 9), all).states.get('want-water:listen')!.due!).getDate()
     expect(back).toBeGreaterThanOrEqual(8)
     const asked = [...knew, review('want-water:listen', at(back, 9)), review('want-water:say', at(back, 9, 5))]
-    expect(on(back + 1, asked)).toContain('want-water:scene')
+    expect(on(back + 1, asked)).toContain('want-water:reply')
     // Hidden, it never comes back itself: what builds on it doesn't wait for that.
     const hide = (cardId: string): StudyEvent => ({ ...review(cardId, at(3, 9)), kind: 'suspend', rating: undefined })
-    expect(on(6, [...knew, hide('want-water:listen'), hide('want-water:say')])).toContain('want-water:scene')
-  })
-
-  it(`brings at most ${MAX_NEW_TURNS} new your-turn dialogues a day`, () => {
-    const { queue } = run(learnedDay1, at(9, 9), settings({ practicePerDay: 10 }))
-    expect(practiceIn(queue.cards).filter((id) => id.endsWith(':turn'))).toHaveLength(MAX_NEW_TURNS)
+    expect(on(6, [...knew, hide('want-water:listen'), hide('want-water:say')])).toContain('want-water:reply')
   })
 
   it('has no same-day steps: Got it = in two days, Not yet = tomorrow, never again today', () => {
-    const good = run([...learnedDay1, review('want-water:scene', at(9, 9))], at(9, 9, 30))
-    const g = good.states.get('want-water:scene')!
+    const good = run([...learnedDay1, review('want-water:reply', at(9, 9))], at(9, 9, 30))
+    const g = good.states.get('want-water:reply')!
     expect(g.phase).toBe('review')
     expect(g.due! - at(9, 9)).toBeGreaterThanOrEqual(2 * 86_400_000 - 60 * MIN)
-    const bad = run([...learnedDay1, review('want-water:scene', at(9, 9), 1)], at(9, 9, 30))
-    expect(bad.states.get('want-water:scene')!.due! - at(9, 9)).toBeGreaterThanOrEqual(86_400_000 - 60 * MIN)
-    expect(practiceIn(bad.queue.cards)).not.toContain('want-water:scene')
+    const bad = run([...learnedDay1, review('want-water:reply', at(9, 9), 1)], at(9, 9, 30))
+    expect(bad.states.get('want-water:reply')!.due! - at(9, 9)).toBeGreaterThanOrEqual(86_400_000 - 60 * MIN)
+    expect(practiceIn(bad.queue.cards)).not.toContain('want-water:reply')
   })
 
   it('never puts two practice cards that share an answer on one day, before or after answering one', () => {
-    // so-comfy (the reply's phrase) gets a scene card of its own.
-    const linked: Deck = { ...deck, notes: deck.notes.map((n) => (n.id === 'so-comfy' ? { ...n, scene: 'It feels great.', practice: { scene: 3.7 } } : n)) }
+    // so-comfy, the phrase massage-good is answered with, has an answer card of its own.
+    const linked: Deck = { ...deck, notes: deck.notes.map((n) => (n.id === 'so-comfy' ? { ...n, reply: reply('tae!'), practice: { reply: 3.7 } } : n)) }
     const s = settings({ practicePerDay: 10 })
-    const reply = [...learnedDay1, review('massage-good:reply', at(4, 9))]
-    const due = run(reply, at(20, 9), s, 'normal', linked).states.get('massage-good:reply')!.due!
+    const events = [...learnedDay1, review('massage-good:reply', at(4, 9))]
+    const due = run(events, at(20, 9), s, 'normal', linked).states.get('massage-good:reply')!.due!
     const day = new Date(due).getDate()
-    const before = practiceIn(run(reply, at(day, 9), s, 'normal', linked).queue.cards)
+    const before = practiceIn(run(events, at(day, 9), s, 'normal', linked).queue.cards)
     expect(before).toContain('massage-good:reply')
-    expect(before).not.toContain('so-comfy:scene')
-    const after = practiceIn(run([...reply, review('massage-good:reply', at(day, 9, 5))], at(day, 9, 10), s, 'normal', linked).queue.cards)
-    expect(after).not.toContain('so-comfy:scene')
-    // Two due practice cards of one note: one of them a day.
-    const both: Deck = { ...deck, notes: deck.notes.map((n) => (n.id === 'massage-good' ? { ...n, dir: 'LS', sayAudio: 'm.mp3', scene: 'x', practice: { reply: 5.6, scene: 7.9 } } : n)) }
-    const ev = [...learnedDay1, ...graduate('massage-good:say', at(1, 9, 9)), review('massage-good:reply', at(4, 9)), review('massage-good:scene', at(4, 9, 1))]
-    const d2 = run(ev, at(20, 9), s, 'normal', both).states
-    const sameDay = new Date(Math.max(d2.get('massage-good:reply')!.due!, d2.get('massage-good:scene')!.due!)).getDate()
-    const q = practiceIn(run(ev, at(sameDay, 12), s, 'normal', both).queue.cards).filter((id) => id.startsWith('massage-good:'))
+    expect(before).not.toContain('so-comfy:reply')
+    const after = practiceIn(run([...events, review('massage-good:reply', at(day, 9, 5))], at(day, 9, 10), s, 'normal', linked).queue.cards)
+    expect(after).not.toContain('so-comfy:reply')
+    // Both begun and both due: one of them a day.
+    const both = [...learnedDay1, review('massage-good:reply', at(4, 9)), review('so-comfy:reply', at(5, 9))]
+    const states = run(both, at(20, 9), s, 'normal', linked).states
+    const sameDay = new Date(Math.max(states.get('massage-good:reply')!.due!, states.get('so-comfy:reply')!.due!)).getDate()
+    const q = practiceIn(run(both, at(sameDay, 12), s, 'normal', linked).queue.cards).filter((id) => /^(massage-good|so-comfy):/.test(id))
     expect(q).toHaveLength(1)
   })
 
   it('holds a due practice review back while a sibling is studied that day', () => {
-    const events = [...learnedDay1, review('want-water:scene', at(5, 9))]
-    const due = run(events, at(20, 9)).states.get('want-water:scene')!.due!
+    const events = [...learnedDay1, review('want-water:reply', at(5, 9))]
+    const due = run(events, at(20, 9)).states.get('want-water:reply')!.due!
     const day = new Date(due).getDate()
-    expect(practiceIn(run(events, at(day, 12)).queue.cards)).toContain('want-water:scene')
+    expect(practiceIn(run(events, at(day, 12)).queue.cards)).toContain('want-water:reply')
     const sibling = [...events, review('want-water:say', at(day, 11))]
-    expect(practiceIn(run(sibling, at(day, 12)).queue.cards)).not.toContain('want-water:scene')
+    expect(practiceIn(run(sibling, at(day, 12)).queue.cards)).not.toContain('want-water:reply')
   })
 })
 
@@ -245,20 +237,19 @@ describe('which practice cards come today', () => {
   const states = run([], at(5, 9)).states
   /** A ready card at `order`, sharing its answer with nothing else. */
   const ready = (id: string, order: number, patch: Partial<PracticeCandidate> = {}): PracticeCandidate => {
-    const kind = patch.state?.card.kind ?? 'scene'
     return {
-      state: { ...states.get('want-water:scene')!, card: { id: `${id}:${kind}`, noteId: id, kind, order } },
+      state: { ...states.get('want-water:reply')!, card: { id: `${id}:reply`, noteId: id, kind: 'reply', order } },
       theme: id,
       hard: false,
       easy: false,
       notes: [id],
+      answer: id,
+      opens: id,
       ...patch,
-      ...(patch.state && { state: { ...patch.state, card: { ...patch.state.card, id: `${id}:${kind}`, noteId: id, order } } }),
     }
   }
-  const turn = (id: string, order: number) => ready(id, order, { theme: 'talk', state: states.get('dlg-a:turn')! })
   const pick = (cards: PracticeCandidate[], plan: Partial<PracticePlan> = {}) =>
-    pickPractice(cards, { limit: 5, turnsLeft: 2, turnDue: false, themes: new Map(), touched: new Set(), start: 0, ...plan }).map((s) => s.card.noteId)
+    pickPractice(cards, { limit: 5, themes: new Map(), touched: new Set(), start: 0, before: [], today: [], ...plan }).map((s) => s.card.noteId)
 
   it('puts phrases he finds hard first, then deck order, then the ones he has long known', () => {
     const cards = [ready('hello', 1, { easy: true }), ready('a', 2), ready('b', 3), ready('hard', 90, { hard: true }), ready('c', 4)]
@@ -277,27 +268,64 @@ describe('which practice cards come today', () => {
     expect(pick(cards, { start: 782, limit: 4 })).toEqual(['n779', 'n790', 'n740', 'n200'])
   })
 
-  it('makes about one in seven a conversation: two or three of the first twenty', () => {
-    const cards = [ready('a', 1), ready('hard', 2, { hard: true }), turn('d1', 50), turn('d2', 60)]
-    expect(pick(cards, { turnDue: true })).toEqual(['d1', 'hard', 'a', 'd2'])
-    // Not due: only to fill a day that would come up short.
-    expect(pick(cards, { limit: 2 })).toEqual(['hard', 'a'])
-    let turns = 0
-    for (let started = 0; started < 20; started += 5) if (turnIsDue(started, turns)) turns++
-    expect(turns).toBe(3)
+  it('brings the hand-picked ones first, among those he finds as hard', () => {
+    const cards = [ready('a', 1), ready('third', 2, { best: 3 }), ready('known', 3, { easy: true, best: 1 }), ready('second', 80, { best: 2 }), ready('hard', 90, { hard: true })]
+    expect(pick(cards)).toEqual(['hard', 'second', 'third', 'a', 'known'])
+  })
+
+  const sure = { answer: 'oksure', opens: 'ok' }
+  const other = (n: number) => ({ answer: `other${n}`, opens: `other${n}` })
+  const others = (n: number) => Array.from({ length: n }, (_, i) => other(i))
+  /** One he lined up himself. */
+  const linedUp = (id: string, order: number, answer: typeof sure) => {
+    const c = ready(id, order, answer)
+    return { ...c, state: { ...c.state, prioritized: true, prioritizedAt: at(4, 9) } }
+  }
+
+  it('the same answer doesn’t come back among the next ten new cards; the place goes to the next one, or stays empty', () => {
+    const cards = [ready('a', 1, sure), ready('b', 2)]
+    expect(pick(cards, { before: [sure, ...others(9)] })).toEqual(['b'])
+    expect(pick(cards, { before: [sure, ...others(10)] })).toEqual(['a', 'b'])
+    expect(pick([ready('a', 1, sure)], { before: [sure] })).toEqual([])
+    // Nor twice on one day, whichever phrase it's from.
+    expect(pick([ready('a', 1, sure), ready('b', 2, sure)])).toEqual(['a'])
+    expect(pick(cards, { today: [sure] })).toEqual(['b'])
+    // Today's are on top of the ten: he can't answer his way to it in an afternoon.
+    expect(pick(cards, { before: [sure, ...others(9)], today: [other(20), other(21)] })).toEqual(['b'])
+  })
+
+  it('no two of a day begin alike, two days in a row may', () => {
+    const [go, later] = [{ answer: 'suregoahead', opens: 'sure' }, { answer: 'surelater', opens: 'sure' }]
+    expect(pick([ready('a', 1, go), ready('b', 2, later), ready('c', 3)])).toEqual(['a', 'c'])
+    expect(pick([ready('b', 2, later)], { today: [go] })).toEqual([])
+    expect(pick([ready('b', 2, later)], { before: [go] })).toEqual(['b'])
+  })
+
+  it('what he lined up comes, whatever it’s answered with', () => {
+    expect(pick([linedUp('mine', 9, sure), ready('a', 1, sure), ready('b', 2)], { before: [sure], today: [sure] })).toEqual(['mine', 'b'])
+  })
+
+  it('an answer is its letters, and its beginning goes up to the first pause', () => {
+    const of = (r: string) => answerOf({ reply: { km: '', r, en: '' } } as Note)
+    expect(of('OK, sure!')).toEqual({ answer: 'oksure', opens: 'ok' })
+    expect(of('Ok sure').answer).toBe('oksure')
+    expect(of('Sure. Go ahead')).toEqual({ answer: 'suregoahead', opens: 'sure' })
+    expect(of("I'm fine, thanks").opens).toBe('imfine')
+    expect(of('knyom m’dong tiet').answer).toBe(of("Knyom m'dong tiet.").answer)
+    expect(answerOf(undefined)).toEqual({ answer: '', opens: '' })
   })
 
   it('hard means missed lately (not on its first day), easy means known well for a month', () => {
-    // want-water:say missed on day 1 only; softer:say missed on day 5 and right again since.
+    // want-water missed on day 1 only; softer missed on day 5 and right again since.
     const events = [
       ...learnedDay1,
-      review('want-water:say', at(1, 9, 4), 1),
-      review('softer:say', at(5, 9), 1),
-      review('softer:say', at(5, 9, 10)),
-      review('softer:say', at(7, 9)),
+      review('want-water:listen', at(1, 9, 4), 1),
+      review('softer:listen', at(5, 9), 1),
+      review('softer:listen', at(5, 9, 10)),
+      review('softer:listen', at(7, 9)),
     ]
     const practice = practiceIn(run(events, at(9, 9), settings({ practicePerDay: 2, newPerDay: 0 })).queue.cards)
-    expect(practice).toEqual(['dlg-a:turn', 'softer:scene']) // want-water comes earlier in the deck
+    expect(practice).toEqual(['softer:reply', 'hello:reply']) // the others come earlier in the deck
   })
 
   it('stays the same set all day, whatever he answers first', () => {
@@ -318,7 +346,7 @@ describe('practice cards and the rest of the app', () => {
     const days = [2, 3, 4].map((d) => review('thanks-much:listen', at(d, 9)))
     const { queue, states } = run(days, at(5, 9), s, 'normal', leveled)
     // Nothing learned before the cutoff, but massage-good, so-comfy, want-water and softer sit before the cutoff.
-    expect(practiceIn(queue.cards)).toEqual(expect.arrayContaining(['massage-good:reply', 'want-water:scene']))
+    expect(practiceIn(queue.cards)).toEqual(expect.arrayContaining(['massage-good:reply', 'want-water:reply']))
     expect(states.get('massage-good:reply')!.skipped).toBe(false)
     // Answering one doesn't bring the skipped note's phrase cards back.
     const after = run([...days, review('massage-good:reply', at(5, 9))], at(5, 10), s, 'normal', leveled)
@@ -328,7 +356,7 @@ describe('practice cards and the rest of the app', () => {
 
   it('stay out of new phrases, the phrases started and the forecast', () => {
     const s = settings({ practicePerDay: 5 })
-    const events = [...learnedDay1, review('want-water:scene', at(9, 9))]
+    const events = [...learnedDay1, review('want-water:reply', at(9, 9))]
     const { states } = run(events, at(9, 10), s)
     const stats = computeStats(deck, states, { events: [...events].sort(compareEvents), unsynced: new Set<string>(), version: 1, loaded: true }, s, at(9, 10))
     expect(stats.situations).toBe(1)

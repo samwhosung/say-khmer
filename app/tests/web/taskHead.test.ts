@@ -9,7 +9,7 @@ const note = (lines?: unknown[]) => ({ id: 'n', dir: 'LS', lines }) as unknown a
 
 describe('taskOf', () => {
   it('a phrase asks by its kind, a conversation what is going on', () => {
-    for (const kind of ['listen', 'say', 'reply', 'scene'] as const) expect(taskOf(note(), kind)).toBe(kind)
+    for (const kind of ['listen', 'say', 'reply'] as const) expect(taskOf(note(), kind)).toBe(kind)
     expect(taskOf(note([line(false)]), 'listen')).toBe('talk')
   })
 
@@ -32,9 +32,9 @@ describe('taskOf', () => {
 
   it('no two kinds read alike, in both languages', () => {
     for (const { tasks } of [cards.en, cards.km]) {
-      const heads = [tasks.listen, tasks.talk, tasks.say, tasks.reply, tasks.scene, tasks.theirTurn, tasks.turnEnd, tasks.turn, tasks.turnSay].map((t) => `${t.verb} ${t.line}`)
+      const heads = [tasks.listen, tasks.talk, tasks.say, tasks.reply, tasks.theirTurn, tasks.turnEnd, tasks.turn, tasks.turnSay].map((t) => `${t.verb} ${t.line}`)
       expect(new Set(heads).size).toBe(heads.length)
-      expect(new Set([tasks.listen, tasks.say, tasks.reply, tasks.scene, tasks.turn].map((t) => t.verb)).size).toBe(5)
+      expect(new Set([tasks.listen, tasks.say, tasks.reply, tasks.turn].map((t) => t.verb)).size).toBe(4)
     }
   })
 })

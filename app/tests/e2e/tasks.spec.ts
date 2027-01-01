@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import type { Page } from '@playwright/test'
 import { DEFAULT_SETTINGS, type StudyEvent } from '../../src/shared/api'
-import { isDialogue, practicePrereqs, type Note, type PracticeKind } from '../../src/shared/content'
+import { isDaily, isDialogue, practicePrereqs, type Note } from '../../src/shared/content'
 import cards from '../../src/web/lib/i18n/cards'
 import study from '../../src/web/lib/i18n/study'
 import { deck, deckEn, expect, gotIt, ORIGIN, seedAnswers, start, storedEvents, studyCounts, test } from './helpers'
@@ -25,19 +25,17 @@ for (const [course, d] of [['km', deck], ['en', deckEn]] as const)
       return n
     }
     const wanted = [
-      { task: 'turn', kind: 'turn', note: one((n) => isDialogue(n) && n.practice?.turn !== undefined && !n.lines[0].you) },
       { task: 'talk', kind: 'listen', note: one((n) => isDialogue(n)) },
-      { task: 'reply', kind: 'reply', note: one((n) => n.practice?.reply !== undefined) },
-      { task: 'scene', kind: 'scene', note: one((n) => n.practice?.scene !== undefined) },
+      { task: 'reply', kind: 'reply', note: one((n) => isDaily(n, 'reply') && n.practice?.reply !== undefined) },
       { task: 'listen', kind: 'listen', note: one((n) => n.dir.includes('L') && !n.lines) },
       { task: 'say', kind: 'say', note: one((n) => n.dir.includes('S') && !n.lines) },
     ] as const
 
-    // Seen twice, a while ago: all of them due today, and nothing new. What a practice card builds on isn't due: it would hold it back.
+    // Seen twice, a while ago: all of them due today, and nothing new. What an answer card builds on isn't due: it would hold it back.
     const seen = (cardId: string, days: number[]): StudyEvent[] => days.map((x) => ({ id: randomUUID(), cardId, kind: 'review', rating: 3, at: Date.now() - x * DAY, deviceId: 'seed' }))
     const events = wanted.flatMap(({ kind, note }) => [
       ...seen(`${note.id}:${kind}`, [20, 18]),
-      ...(['reply', 'scene', 'turn'].includes(kind) ? practicePrereqs(note, kind as PracticeKind, find).flatMap((id) => seen(id, [40, 39, 20, 1])) : []),
+      ...(kind === 'reply' ? practicePrereqs(note, kind, find).flatMap((id) => seen(id, [40, 39, 20, 1])) : []),
     ])
     await page.route('**/__seed', (r) => r.fulfill({ contentType: 'text/html', body: '<title>seed</title>' }))
     await page.goto(`${ORIGINS[course]}/__seed`)
@@ -68,41 +66,21 @@ for (const [course, d] of [['km', deck], ['en', deckEn]] as const)
     const left = new Set<string>(wanted.map((w) => w.task))
     for (let i = 0; i < 25 && left.size; i++) {
       await expect(bar.first()).toBeVisible()
-      let task = (await head.getAttribute('data-task')) as keyof typeof t.tasks
+      const task = (await head.getAttribute('data-task')) as keyof typeof t.show
       const hears = page.getByRole('main').getByRole('heading', { level: 1 })
-      if (task === 'theirTurn') {
-        // They open the conversation: only to hear. Then it's his turn, and the head says so.
-        await expect(head).toHaveAttribute('data-tone', 'theirs')
-        await expect(hears).toContainText(t.tasks.theirTurn.line)
-        await bar.filter({ hasText: s.dialogue.start }).click()
-        await page.waitForTimeout(900) // the guard that keeps a late tap from cutting them off
-        const skip = bar.filter({ hasText: s.dialogue.skip })
-        if (await skip.isVisible()) await skip.click()
-        await expect(head).toHaveAttribute('data-task', /^turn(Say)?$/)
-      }
-      // His own words, or exactly these.
-      const asks = (await head.getAttribute('data-task')) as typeof task
-      if (asks === 'turnSay' || asks === 'turn') task = 'turn'
-      const { verb, line, back } = t.tasks[asks]
+      const { verb, line, back } = t.tasks[task]
       await expect(head.getByText(verb, { exact: true })).toBeVisible()
       await expect(head.getByText(line, { exact: true })).toBeVisible()
-      await expect(head).toHaveAttribute('data-tone', { listen: 'theirs', talk: 'theirs', say: 'given', reply: 'own', scene: 'own', turn: 'own' }[task as string]!)
-      if (task !== 'turn') {
-        await expect(hears).toBeFocused()
-        await expect(hears).toHaveText(new RegExp(`^${(task === 'say' ? back : verb).replace(/[?.]/g, '\\$&')}`))
-        await expect(bar).toContainText(t.show[task as keyof typeof t.show])
-      } else await expect(page.getByRole('status').filter({ hasText: verb })).toHaveCount(1)
-      // One sentence the first time a practice kind comes up, not to translate it.
-      if (task === 'reply' || task === 'scene') await expect(page.getByText(t.first[task], { exact: true })).toHaveCount(left.has(task) ? 1 : 0)
+      await expect(head).toHaveAttribute('data-tone', { listen: 'theirs', talk: 'theirs', say: 'given', reply: 'own' }[task as string]!)
+      await expect(hears).toBeFocused()
+      await expect(hears).toHaveText(new RegExp(`^${(task === 'say' ? back : verb).replace(/[?.]/g, '\\$&')}`))
+      await expect(bar).toContainText(t.show[task])
+      // One sentence the first time an answer card comes up, not to translate it.
+      if (task === 'reply') await expect(page.getByText(t.first[task], { exact: true })).toHaveCount(left.has(task) ? 1 : 0)
       // His place in the talk, still empty.
       if (task === 'reply') await expect(page.getByRole('main').getByText(s.dialogue.you, { exact: true })).toBeVisible()
       left.delete(task)
-      if (task === 'turn')
-        for (let k = 0; k < 30 && (await bar.count()) < 2; k++) {
-          await bar.first().click({ timeout: 2000 }).catch(() => undefined) // through the rest of the conversation
-          await page.waitForTimeout(900)
-        }
-      else await page.keyboard.press('Space')
+      await page.keyboard.press('Space')
       await expect(bar).toHaveCount(2)
       // The answer side keeps the question. What "Got it" means where many answers are right is said to a screen reader too.
       await expect(head.getByText(back, { exact: true })).toBeVisible()

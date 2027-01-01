@@ -1,5 +1,6 @@
 import type { Settings } from '@shared/api'
-import type { CardKind } from '@shared/content'
+import { isDaily, type CardKind } from '@shared/content'
+import { getNote, useDeck } from '../../lib/content'
 import type { Knowledge } from '../../lib/knowledge'
 import { isKnownWell, isTricky, type CardState } from '../../lib/scheduler'
 import { useSettings } from '../../lib/settings'
@@ -44,6 +45,7 @@ function describe(s: CardState, settings: Settings, now: number, t: Strings<'phr
 export function NoteProgress({ status, talk, onLearnNext, onShowAgain }: { talk?: boolean; status: Partial<Record<CardKind, CardState>>; onLearnNext?: () => void; onShowAgain?: () => void }) {
   const t = useT('phrases').progress
   const [settings] = useSettings()
+  const { deck } = useDeck()
   const now = Date.now()
   // One at a time: a phrase brought back before his first answer offers "Learn it next" in the same place, and the
   // second tap of a double tap mustn't press that too.
@@ -52,13 +54,14 @@ export function NoteProgress({ status, talk, onLearnNext, onShowAgain }: { talk?
   const { listen, say } = status
   // Hidden before his first answer: the saying side stays away with it (scheduler, waitingForListen).
   const hidden = say?.phase === 'new' && listen?.phase === 'new' && listen.suspended
+  // What daily study doesn't ask any more would say "Next review: now" for ever. Hidden, it has a row: that's what "Show again" is for.
   const rows = [
     { emoji: '🎧', title: t.understanding, state: listen },
     { emoji: '🗣️', title: t.saying, state: hidden ? { ...say, suspended: true } : say },
     { emoji: '💬', title: t.replying, state: status.reply },
     { emoji: '🎬', title: t.inScene, state: status.scene },
     { emoji: '🎙️', title: t.yourTurn, state: status.turn },
-  ].filter((r): r is typeof r & { state: CardState } => !!r.state)
+  ].filter((r): r is typeof r & { state: CardState } => !!r.state && (r.state.suspended || isDaily(deck ? getNote(deck, r.state.card.noteId) : undefined, r.state.card.kind)))
   if (rows.length === 0) return null
 
   return (

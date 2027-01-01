@@ -8,7 +8,7 @@ import type { QueueCounts, TodaySummary } from '../../lib/scheduler'
 import { useSettings } from '../../lib/settings'
 import { useStore } from '../../lib/store'
 import { studySession } from '../../lib/studySession'
-import { total, type Work } from '../../lib/work'
+import { total } from '../../lib/work'
 import { SessionBar } from '../study/StudyTopBar'
 import { useTapGuard } from '../ui/ActionBar'
 import { Button } from '../ui/Button'
@@ -38,9 +38,9 @@ function DoAll({ summary, label, className }: { summary: TodaySummary; label?: s
   )
 }
 
-const DOTS: Record<keyof Work, string> = { new: 'bg-easy', say: 'bg-hard', review: 'bg-good', practice: 'bg-accent' }
+const DOTS = { new: 'bg-easy', review: 'bg-good' }
 
-/** "3 new phrases · 4 to say for the first time · 11 to review": the end of the session says the same, done. */
+/** "3 new phrases · 24 to review": the end of the session says the same, done. */
 function Contents({ summary }: { summary: TodaySummary }) {
   const t = useT('today').start
   return (

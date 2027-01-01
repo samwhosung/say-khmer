@@ -9,7 +9,8 @@ import { useT } from '../../lib/i18n'
 import type { Strings } from '../../lib/i18n'
 import type { TurnStep } from '../../lib/studySession'
 
-export type Task = keyof Strings<'cards'>['tasks']
+/** `scene` is gone from daily study; only its words are still there (i18n/cards.ts). */
+export type Task = Exclude<keyof Strings<'cards'>['tasks'], 'scene'>
 export type Tone = 'theirs' | 'given' | 'own'
 
 const TONE: Record<Task, Tone> = {
@@ -17,7 +18,6 @@ const TONE: Record<Task, Tone> = {
   talk: 'theirs',
   say: 'given',
   reply: 'own',
-  scene: 'own',
   theirTurn: 'theirs',
   turnEnd: 'theirs',
   turn: 'own',
@@ -30,7 +30,8 @@ const TONE: Record<Task, Tone> = {
 /** What a card asks. In a conversation with a part for him it follows `step`: they talk, his turn, his line, how they end it. */
 export function taskOf(note: Note, kind: CardKind, step?: TurnStep | null): Task {
   if (kind === 'listen') return isDialogue(note) ? 'talk' : 'listen'
-  if (kind !== 'turn' || !isDialogue(note)) return kind
+  if (kind === 'say') return 'say'
+  if (kind !== 'turn' || !isDialogue(note)) return 'reply'
   if (step?.mode === 'done') return 'turn'
   if (step?.mode === 'model') return 'turnShown'
   const rest = note.lines.slice(step?.at ?? 0)
@@ -83,17 +84,6 @@ const SIGN: Record<Task, () => ReactNode> = {
       </g>
       <g transform="translate(17 15) scale(.7)">
         <Yours />
-      </g>
-    </>
-  ),
-  /** His, with nothing said yet. */
-  scene: () => (
-    <>
-      <Yours />
-      <g fill="var(--kd-field)">
-        <circle cx="17" cy="24" r="3.2" />
-        <circle cx="28" cy="24" r="3.2" />
-        <circle cx="39" cy="24" r="3.2" />
       </g>
     </>
   ),

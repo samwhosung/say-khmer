@@ -14,6 +14,7 @@ import {
   cardId,
   courseOf,
   deckCards,
+  isDaily,
   isPracticeKind,
   levelSkips,
   levelStart,
@@ -32,7 +33,7 @@ import { metOn } from './firstLooks'
 import { liftedDay } from './lift'
 import { fullDayGoal, mostNew, newToday, roomFor } from './minutes'
 import { answersLeft, estimateMinutes } from './pace'
-import { pickPractice, turnIsDue, type PracticeCandidate } from './practice'
+import { answerOf, pickPractice, SAME_ANSWER_DAYS, type PracticeCandidate } from './practice'
 import { useSettings } from './settings'
 import { useStore } from './store'
 import { isForHim } from './topics'
@@ -90,7 +91,7 @@ export interface QueueCounts {
   new: number
   learning: number
   review: number
-  /** New practice cards (reply, scene, turn: decisions/0009), on their own daily limit. */
+  /** New practice cards (reply: decisions/0009), on their own daily limit. */
   practice: number
 }
 
@@ -112,8 +113,8 @@ export interface CatchUp {
   all: number
 }
 
-/** 'extra' = more new phrases beyond today's; 'practice' = more practice cards beyond today's. */
-export type StudyMode = 'normal' | 'listen' | 'say' | 'extra' | 'practice'
+/** 'extra' = more new phrases beyond today's. */
+export type StudyMode = 'normal' | 'listen' | 'say' | 'extra'
 
 /** Learning cards due this soon count as due, so the session doesn't end in an idle wait. */
 const LEARN_AHEAD_MS = 20 * 60_000
@@ -130,10 +131,6 @@ const MATURE_DAYS = 21
  * a second cue helps once a phrase is learned and gets in the way before (decisions/0009).
  */
 export const PRACTICE_SETTLE_DAYS = 3
-/** A your-turn dialogue takes a minute or two: at most this many new ones a day. */
-export const MAX_NEW_TURNS = 2
-/** "Practise more" on the done screens: this many practice cards on top of today's. */
-export const EXTRA_PRACTICE_BATCH = 5
 /** No new practice cards until he has studied on this many days: a newcomer meets phrases first. */
 const PRACTICE_AFTER_DAYS = 3
 /** "I know this one" on a new phrase takes no place of the day's new ones, up to this many a day: each still comes back in a week or two. */
@@ -179,8 +176,8 @@ const schedulers = new Map<string, FSRS>()
 
 /**
  * Phrase cards learn in steps (1 and 10 minutes, then days). Practice cards have no same-day
- * steps: a second try minutes later would be an echo, not a retrieval from the situation, and
- * a dialogue takes a minute to play. Got it on a new one = 2 days, Not yet = tomorrow.
+ * steps: a second try minutes later would be an echo, not a retrieval from the situation.
+ * Got it on a new one = 2 days, Not yet = tomorrow.
  */
 function scheduler(retention: number, practice = false): FSRS {
   const key = `${retention}|${practice}`
@@ -431,7 +428,7 @@ function noteOf(deck: Deck, id: string): Note | undefined {
 function practiceReady(deck: Deck, s: CardState, states: Map<string, CardState>, settledBefore: number, topics: Settings['topics']): boolean {
   const note = noteOf(deck, s.card.noteId)
   if (!note || !isPracticeKind(s.card.kind)) return false
-  // A topic he didn't pick: its phrases can still come (or came before he picked), its scenes don't, unless he lined one up.
+  // A topic he didn't pick: its phrases can still come (or came before he picked), its answer cards don't, unless he lined one up.
   if (!s.prioritized && !isForHim(note.topic, topics)) return false
   return practicePrereqs(note, s.card.kind, (id) => noteOf(deck, id)).every((id) => {
     const p = builtOn(id, states)
@@ -473,6 +470,8 @@ function practiceCandidate(deck: Deck, state: CardState, states: Map<string, Car
     }),
     easy: learned.length > 0 && learned.length === sources.length && learned.every((p) => p.introducedAt! < longAgo && isKnownWell(p, settings)),
     notes: practiceNotes(deck, state),
+    best: note.reply?.rank,
+    ...answerOf(note),
   }
 }
 
@@ -658,7 +657,7 @@ function pickNew(news: CardState[], states: Map<string, CardState>, o: NewToday)
   return [...picked]
 }
 
-/** Today's queue. 'extra' = more new phrases beyond today's limit; 'practice' = more practice cards. */
+/** Today's queue. 'extra' = more new phrases beyond today's limit. */
 export function buildQueue(
   deck: Deck,
   states: Map<string, CardState>,
@@ -670,7 +669,7 @@ export function buildQueue(
 ): Queue {
   const today = dayStart(now, settings)
   const tomorrow = nextDayStart(now, settings)
-  const kindOk = (c: CardRef) => (mode === 'listen' ? c.kind === 'listen' : mode === 'say' ? c.kind === 'say' : mode === 'practice' ? !isPhraseCard(c) : true)
+  const kindOk = (c: CardRef) => (mode === 'listen' ? c.kind === 'listen' : mode === 'say' ? c.kind === 'say' : true)
 
   const learningNow: CardState[] = []
   const learningSoon: CardState[] = []
@@ -684,20 +683,23 @@ export function buildQueue(
   let introducedToday = 0
   /** Of those, the ones he knew at first sight. */
   let knewToday = 0
-  let practiceToday = 0
-  let turnsToday = 0
-  let practiceBefore = 0
-  let turnsBefore = 0
   /** Reviews that were due when the day began, not counting the ones already answered. */
   let stillDue = 0
-  /** New practice cards started today (in practice mode: this session), by theme. */
-  const practiceThemes = new Map<string, number>()
+  /** The practice cards he has started, before today and today. */
+  const practiceBefore: CardState[] = []
+  const practiceToday: CardState[] = []
   let introducedThisSession = 0
-  let practiceThisSession = 0
   for (const card of cardsOf(deck)) {
     const s = states.get(card.id)
     if (!s) continue
     const phrase = isPhraseCard(card)
+    const answeredToday = s.history.length > 0 && s.history[s.history.length - 1].at >= today
+    // Nothing that isn't asked (any more) is ever waiting: counted anywhere below, it would be due for ever. Answered today, on a
+    // phone that still has an older version, it keeps the cards that share its answer away like any other.
+    if (!isDaily(noteOf(deck, card.noteId), card.kind)) {
+      if (answeredToday) for (const n of practiceNotes(deck, s)) touched.add(n)
+      continue
+    }
     // From after today: the phone's clock was ahead for a while. They don't use up today's new ones.
     const ahead = s.introducedAt !== null && s.introducedAt >= tomorrow
     if (s.introducedAt !== null && s.introducedAt >= today && !ahead) {
@@ -705,23 +707,12 @@ export function buildQueue(
         introducedToday++
         if (s.history.find((h) => h.at === s.introducedAt)?.rating === 4) knewToday++
       }
-      else practiceToday++
-      if (card.kind === 'turn') turnsToday++
-    } else if (s.introducedAt !== null && !phrase) {
-      practiceBefore++
-      if (card.kind === 'turn') turnsBefore++
-    }
-    if (!phrase && s.introducedAt !== null && s.introducedAt >= (mode === 'practice' ? (opts.sessionStart ?? today) : today)) {
-      const theme = noteOf(deck, card.noteId)?.theme ?? ''
-      practiceThemes.set(theme, (practiceThemes.get(theme) ?? 0) + 1)
-    }
-    if (s.introducedAt !== null && !ahead && opts.sessionStart !== undefined && s.introducedAt >= opts.sessionStart) {
-      if (phrase) introducedThisSession++
-      else practiceThisSession++
-    }
+      else practiceToday.push(s)
+    } else if (s.introducedAt !== null && !phrase && !ahead) practiceBefore.push(s)
+    if (phrase && s.introducedAt !== null && !ahead && opts.sessionStart !== undefined && s.introducedAt >= opts.sessionStart) introducedThisSession++
     for (let i = s.history.length - 1; i >= 0 && s.history[i].at >= today; i--) answersToday.push(s.history[i])
     // A practice card answered today also marks the phrases it shares its answer with.
-    if (s.history.length && s.history[s.history.length - 1].at >= today)
+    if (answeredToday)
       for (const n of phrase ? [card.noteId] : practiceNotes(deck, s)) touched.add(n)
 
     // Ones he buried or suspended today count: putting a card away doesn't end a catch-up day.
@@ -739,7 +730,6 @@ export function buildQueue(
   introducedToday -= Math.min(knewToday, KNEW_MOST)
 
   const byDue = (a: CardState, b: CardState) => a.due! - b.due! || a.card.order - b.card.order
-  const practiceMode = mode === 'practice'
 
   // Back after some days off, a pile of reviews is waiting: a goal for today, and nothing new on top. With
   // minutes, a day that asks for far more than fits.
@@ -748,15 +738,13 @@ export function buildQueue(
   // The same all day: an answer moves a card from one to the other.
   const due = stillDue + reviewsDoneToday
   const room = roomFor(settings, activity, today)
-  const wanted = practiceMode ? null : room === null ? catchUpGoal(due, usualDay(activity, today)) : fullDayGoal(due, roomFor(settings, activity, today, true)!)
+  const wanted = room === null ? catchUpGoal(due, usualDay(activity, today)) : fullDayGoal(due, roomFor(settings, activity, today, true)!)
   const catchingUp = wanted !== null
   const goal = catchingUp ? Math.min(wanted, settings.maxReviewsPerDay) : null
   const doAll = catchingUp && (opts.doAll ?? liftedDay.get() === today)
 
-  // Phrase cards. Practice mode is only practice cards: today's phrases are done or waiting.
-  const newLimit = practiceMode
-    ? 0
-    : mode === 'extra'
+  const newLimit =
+    mode === 'extra'
       ? Math.max(0, EXTRA_NEW_BATCH - introducedThisSession)
       : Math.max(0, (catchingUp ? (room === null ? 0 : 1) : newToday(settings, due, room)) - introducedToday)
   // Saying a phrase comes after about a day's worth of new cards for someone with minutes: 15 phrases (sayDelay) are a
@@ -766,7 +754,6 @@ export function buildQueue(
   const looks = metOn(now, settings)
   const looked = new Set(news.filter((s) => looks.has(s.card.noteId) && (s.card.kind === 'listen' || !states.get(cardId(s.card.noteId, 'listen'))?.history.length)))
   const newCards = pickNew(news, states, { limit: newLimit, introducedToday, today, looked, gap, says: mode === 'extra' ? 0 : SAY_PLACES })
-  if (practiceMode) learningNow.length = learningSoon.length = reviews.length = practiceReviews.length = 0
   for (const c of [...learningNow, ...learningSoon, ...reviews, ...newCards]) touched.add(c.card.noteId)
 
   // A practice review waits while a sibling is studied today (one would give the other away),
@@ -786,27 +773,29 @@ export function buildQueue(
   const reviewsToday = doAll ? Infinity : Math.min(settings.maxReviewsPerDay, goal ?? Infinity)
   const dueReviews = (catchingUp ? byWorthSaving(waiting, settings, today) : waiting.sort(byDue)).slice(0, Math.max(0, reviewsToday - reviewsDoneToday))
 
-  // New practice cards: their own daily limit (none in extra mode or on a catch-up day; a batch in
-  // practice mode), only once what they build on has settled, never on a day their siblings are
-  // studied, and at most MAX_NEW_TURNS dialogues a day. Which ones: practice.ts.
-  const practiceLimit = practiceMode
-    ? Math.max(0, EXTRA_PRACTICE_BATCH - practiceThisSession)
-    : mode === 'extra' || catchingUp
-      ? 0
-      : Math.max(0, (settings.practicePerDay ?? 0) - practiceToday)
+  // New practice cards: their own daily limit (none in extra mode or on a catch-up day), only once what they
+  // build on has settled, and never on a day their siblings are studied. Which ones: practice.ts.
+  const practiceLimit = mode === 'extra' || catchingUp ? 0 : Math.max(0, (settings.practicePerDay ?? 0) - practiceToday.length)
   const daysStudied = [...activity.keys()].filter((d) => d < today).length
   let practice: CardState[] = []
   if (practiceLimit > 0 && practiceNews.length && daysStudied >= PRACTICE_AFTER_DAYS) {
     const settledBefore = daysBefore(today, PRACTICE_SETTLE_DAYS - 1, settings)
+    const since = daysBefore(today, SAME_ANSWER_DAYS, settings)
+    const answers = (cards: CardState[]) => cards.map((s) => answerOf(noteOf(deck, s.card.noteId)))
+    const themes = new Map<string, number>()
+    for (const s of practiceToday) {
+      const theme = noteOf(deck, s.card.noteId)?.theme ?? ''
+      themes.set(theme, (themes.get(theme) ?? 0) + 1)
+    }
     practice = pickPractice(
       practiceNews.filter((s) => practiceReady(deck, s, states, settledBefore, settings.topics)).map((s) => practiceCandidate(deck, s, states, settings, today)),
       {
         limit: practiceLimit,
-        turnsLeft: MAX_NEW_TURNS - turnsToday,
-        turnDue: turnsToday === 0 && turnIsDue(practiceBefore, turnsBefore),
-        themes: practiceThemes,
+        themes,
         touched,
         start: levelStart(deck, settings.levels?.[deckCourse(deck)] ?? 0),
+        before: answers(practiceBefore.filter((s) => s.introducedAt! >= since).sort((a, b) => a.introducedAt! - b.introducedAt!)),
+        today: answers(practiceToday),
       },
     )
   }

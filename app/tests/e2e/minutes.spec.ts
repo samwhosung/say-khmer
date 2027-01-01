@@ -134,7 +134,7 @@ test('someone from before who never set anything keeps 15 and 5', async ({ page 
   await toSettings(page)
   await expect(choice(page, 'Off')).toBeChecked()
   await expect(perDay(page).getByRole('status')).toHaveText('15')
-  await expect(page.getByRole('group', { name: 'New real-life situations a day' }).getByRole('status')).toHaveText('5')
+  await expect(page.getByRole('group', { name: 'New questions to answer a day, at most' }).getByRole('status')).toHaveText('5')
 })
 
 /** 80 phrases learned three weeks ago over ten days, eight a day. */
@@ -158,7 +158,7 @@ test('a full day: as much as fits, one new card, and nothing more while reviews 
     pile(Date.now()),
   )
   await page.reload()
-  await expect(today(page)).toContainText(/^Today’s sessionAbout \d+ minutes1 phrase to say for the first time35 to review/)
+  await expect(today(page)).toContainText(/^Today’s sessionAbout \d+ minutes36 phrases to review/)
   await expect(today(page)).toContainText(t.fullDay(10))
   await expect(page.getByRole('link', { name: /^Learn \d+ more/ })).toHaveCount(0)
 
@@ -166,14 +166,14 @@ test('a full day: as much as fits, one new card, and nothing more while reviews 
   await toSettings(page)
   await choice(page, '5').tap()
   await toToday(page)
-  await expect(today(page)).toContainText(/^Today’s sessionAbout \d+ minutes1 phrase to say for the first time16 to review/)
+  await expect(today(page)).toContainText(/^Today’s sessionAbout \d+ minutes17 phrases to review/)
   await page.getByRole('button', { name: 'Start' }).tap()
   await expect.poll(() => studyCounts(page)).toEqual({ new: 1, learning: 0, due: 16 })
   const complete = page.getByRole('heading', { name: 'Session complete' })
   const button = page.getByRole('button', { name: /^(Next|Show (?:the meaning|the Khmer|one answer)|Got it|Check it now|Check them now)/ })
   for (let i = 0; i < 80 && !((await complete.isVisible()) && !(await button.isVisible())); i++) await button.first().click({ timeout: 3000 }).catch(() => {})
   await expect(complete).toBeVisible()
-  await expect(page.getByText(/^1 phrase said for the first time · 16 reviewed · /)).toBeVisible()
+  await expect(page.getByText(/^17 phrases reviewed · /)).toBeVisible()
   await expect(page.getByRole('button', { name: /^Learn \d+ more/ })).toHaveCount(0)
   await page.getByRole('button', { name: 'Done', exact: true }).tap()
   await expect(page.getByRole('heading', { name: 'All done for today' })).toBeVisible()
