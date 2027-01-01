@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { DEFAULT_SETTINGS, type Rating, type Settings, type StudyEvent } from '@shared/api'
 import type { Deck, Note } from '@shared/content'
 import { compareEvents } from '@web/lib/events'
-import { comesBack, missedLast, REST_DAYS, WAIT_MOST_DAYS } from '@web/lib/rest'
+import { comesBack, comingDays, missedLast, REST_DAYS, WAIT_MOST_DAYS } from '@web/lib/rest'
 import { buildQueue, computeStates, type StudyMode } from '@web/lib/scheduler'
 import { deck as fixture } from './fixtures/deck'
 
@@ -175,6 +175,39 @@ it('a phrase somebody lines up comes that day, although another card had it as i
   expect(look(today, at(20), s).ids).not.toContain('p1:listen')
 })
 
+describe('the days a phrase’s page names', () => {
+  const both = [...learn('p0:listen', 1), ...learn('p0:say', 1, 3)]
+  /** What the page says on a day, and the days on which each card then first comes if all goes right. */
+  const compare = (events: StudyEvent[], day: number) => {
+    const { states } = look(events, at(day, 22))
+    const cards = (['listen', 'say', 'reply'] as const).map((k) => states.get(`p0:${k}`)!).filter((c) => c.phase === 'review')
+    const had = cards.flatMap((c) => c.history.map((h) => h.at))
+    const says = new Map([...comingDays(cards, had, settings(), at(day, 22))].map(([c, t]) => [c.card.id, new Date(t).getDate()]))
+    const comes = new Map<string, number>()
+    let all = events
+    for (let d = day; d <= 28; d++)
+      for (const id of look(all, at(d, 23)).ids) {
+        if (!comes.has(id)) comes.set(id, d)
+        all = [...all, review(id, at(d, 23))]
+      }
+    return { says, comes }
+  }
+
+  it('are never the same for two of its cards, and the cards come on them', () => {
+    const { says, comes } = compare(both, 1)
+    expect([...says.values()].sort()).toEqual([4, 7])
+    expect(says).toEqual(comes)
+  })
+
+  it('also hold when both are long due, after a miss, and with an answer card', () => {
+    for (const [events, day] of [[both, 20], [[...both, review('p0:say', at(4), 1), review('p0:say', at(4, 9, 10))], 4], [[...both, ...learn('p0:reply', 4)], 4]] as const) {
+      const { says, comes } = compare([...events], day)
+      for (const [id, d] of says) if (d <= 28) expect(comes.get(id), id).toBe(d)
+      expect(new Set(says.values()).size).toBe(says.size)
+    }
+  })
+})
+
 it('an answer that belongs to many phrases still comes up itself', () => {
   const same: Deck = { ...deck, notes: deck.notes.map((x, i) => (i && i < 30 ? { ...x, reply: reply(0, 'p0') } : x)) }
   const events = [...learn('p0:say', 1), ...Array.from({ length: 20 }, (_, i) => review(`p${i + 1}:reply`, at(i + 2)))].sort(compareEvents)
@@ -236,4 +269,32 @@ it('a phrase it isn’t time to say yet doesn’t hold up one that only rests', 
   const near: Deck = { ...deck, sayDelay: 9, notes: deck.notes.map((x) => ({ ...x, practice: undefined })) }
   const cards = buildQueue(near, computeStates(near, events, s, at(11)), events, s, at(11)).cards
   expect(cards.map((c) => c.card.id).sort()).toEqual(['p0:say', 'p10:listen'])
+})
+
+it('which phrases are new and which are said for the first time stays as the day began, whatever comes first, at three and five a day', () => {
+  let n = 11
+  const random = () => (n = (n * 48271) % 2147483647) / 2147483647
+  const near: Deck = { ...deck, sayDelay: 15, notes: Array.from({ length: 200 }, (_, i) => ({ ...deck.notes[0], id: `q${i}`, pos: i, reply: undefined, practice: undefined })) }
+  for (const newPerDay of [3, 5]) {
+    const s = settings({ newPerDay })
+    let events: StudyEvent[] = []
+    const fresh = (now: number) => {
+      const states = computeStates(near, events, s, now)
+      const { cards } = buildQueue(near, states, events, s, now)
+      return { cards, fresh: cards.flatMap((c) => (c.phase === 'new' ? c.card.id : [])).sort() }
+    }
+    let says = 0
+    for (let d = 1; d <= 30; d++) {
+      const { cards, fresh: morning } = fresh(at(d))
+      let left = morning
+      const order = cards.map((c) => c.card.id).sort(() => random() - 0.5)
+      order.forEach((id, i) => {
+        events = [...events, ...learn(id, d, 0).map((e, k) => ({ ...e, at: at(d, 10, 2 * i + k), ...(k === 0 && random() < 0.15 && { rating: 1 as const }) }))]
+        left = left.filter((x) => x !== id)
+        expect(fresh(at(d, 10, 2 * i + 1)).fresh, `${newPerDay} a day, day ${d}, after ${i + 1}`).toEqual(left)
+      })
+      says += morning.filter((id) => id.endsWith(':say')).length
+    }
+    expect(says).toBeGreaterThan(20)
+  }
 })

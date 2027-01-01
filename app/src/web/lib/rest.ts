@@ -2,7 +2,7 @@
 // had rests for two whole days in every form (hearing, saying, answering with it), a card they missed comes on its own day, and no
 // card is kept waiting by its phrase longer than a week. All of it is worked out from the answers, so every device agrees, and no due date changes.
 import type { Settings } from '@shared/api'
-import { dayStart } from './day'
+import { dayStart, nextDayStart } from './day'
 import type { CardState, ReviewEntry } from './scheduler'
 
 /** Whole days without a phrase after a day with it: had on Monday, back on Thursday at the earliest. */
@@ -38,6 +38,26 @@ export function comesBack(s: CardState, had: readonly number[], settings: DayHou
   const rested = new Date(dayStart(Math.max(...had), settings))
   rested.setDate(rested.getDate() + REST_DAYS + 1)
   return Math.max(s.due!, Math.min(rested.getTime(), waitsUntil(s, had, settings)))
+}
+
+/**
+ * The day on which each of a phrase's cards comes next if all goes right, for its page: one card of it a day, and after that one the
+ * others rest again. `cards`: its cards in review. `had`: when any card of it was answered.
+ */
+export function comingDays(cards: readonly CardState[], had: readonly number[], settings: DayHour, now: number): Map<CardState, number> {
+  const days = new Map<CardState, number>()
+  const answered = [...had]
+  // Nothing more of it comes on a day with an answer to it.
+  let from = had.some((at) => at >= dayStart(now, settings)) ? nextDayStart(now, settings) : dayStart(now, settings)
+  for (let left = [...cards]; left.length; ) {
+    const day = Math.max(from, Math.min(...left.map((s) => dayStart(comesBack(s, answered, settings), settings))))
+    const [{ state }] = oneOfEach(left.flatMap((s) => readyBy(nextDayStart(day, settings), s, [s.card.noteId], answered, settings) ?? []), new Set())
+    days.set(state, day)
+    answered.push(day)
+    left = left.filter((s) => s !== state)
+    from = nextDayStart(day, settings)
+  }
+  return days
 }
 
 export interface Due {

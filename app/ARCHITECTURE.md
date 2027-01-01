@@ -429,7 +429,8 @@ interface StudyEvent {           // src/shared/api.ts
   oldest first (`pickNew`), and until then it waits, whatever its place. So a new deck order, or topics picked later,
   never puts off saying what he can already hear. Never on the day he first heard it: it would be an echo, and
   the day would grow while he works. `pickNew` looks ahead over the whole day, so how many are new and how
-  many are said for the first time is known in the morning.
+  many are said for the first time is known in the morning, and an answer never changes which ones. One that would
+  become ripe only after all the day's places are taken is passed over for the next.
 - **One way of counting: phrases** (`lib/work.ts`). `workLeft(queue)` is what Today promises ("3 new phrases · 17 to
   review"), `workDone(states, since)` what the end of
   the session reports, from the whole study day's answers, in the same words (`i18n/counts.ts`). A phrase counts
@@ -462,7 +463,7 @@ interface StudyEvent {           // src/shared/api.ts
   longest. What rests isn't in `due`, so it makes no catch-up day. New answer cards rest as well. A first Say doesn't (a new person
   says their first phrases the next day), but phrases that aren't resting go first, and none comes beside another card of its
   phrase, unless it was lined up or has just had its first look. Due dates don't change: the log replays as before, and an older
-  version goes on with its own queue. An answer dated after today (a clock that was ahead) doesn't count as today's.
+  version goes on with its own queue. A phrase's page names the days with the same rules, as if all goes right (`comingDays`). An answer dated after today (a clock that was ahead) doesn't count as today's.
 - **Order of the session:** steps of today, then ten cards of the phrases had longest ago (`OPENING`), then what was missed the
   last time and steps left over from an earlier day, then the other reviews, longest ago first. New cards are mixed in.
 - **Streak** (`day.ts` `streakOf`, for Today and Stats): one missed day in any

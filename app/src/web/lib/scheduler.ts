@@ -607,9 +607,8 @@ function pickNew(news: CardState[], states: Map<string, CardState>, o: NewToday)
   heard.sort((a, b) => b - a)
   /** Whether it's time to say it once this many more (or these) were heard today, on top of `heard`. */
   const ripeAfter = (s: CardState, more: number) => more > o.gap || heardAt(s) <= (heard[o.gap - more] ?? -1)
-  const ripe = (s: CardState, today: Iterable<CardState>) => ripeAfter(s, [...today].filter((x) => x.card.kind === 'listen').length)
-  /** What can't have its turn today stands last, or it would hold up the ones that can. */
-  const turn = (s: CardState) => (!ripeAfter(s, o.limit) ? 2 : o.resting(s) ? 1 : 0)
+  const hears = (today: Iterable<CardState>) => [...today].filter((x) => x.card.kind === 'listen').length
+  const ripe = (s: CardState, today: Iterable<CardState>) => ripeAfter(s, hears(today))
 
   const looked = news.filter((s) => o.looked.has(s)).sort(byWish).slice(0, o.limit)
   const linedUp = news.filter((s) => s.prioritized && !looked.includes(s)).sort(byWish)
@@ -621,7 +620,7 @@ function pickNew(news: CardState[], states: Map<string, CardState>, o: NewToday)
   const knownToday = [...states.values()].filter((s) => s.introducedAt !== null && s.introducedAt >= o.today && saidAt(s) < s.introducedAt).length
   const share = Math.max(0, Math.floor((o.introducedToday + o.limit) / 3) - knownToday)
   const basics = [...known.slice(0, share), ...others.filter((s) => heardAt(s) === Infinity && saidAt(s) === Infinity), ...known.slice(share)]
-  const says = others.filter((s) => heardAt(s) < Infinity).sort((a, b) => turn(a) - turn(b) || heardAt(a) - heardAt(b) || byOrder(a, b))
+  const says = others.filter((s) => heardAt(s) < Infinity).sort((a, b) => Number(o.resting(a)) - Number(o.resting(b)) || heardAt(a) - heardAt(b) || byOrder(a, b))
 
   // The phrases he has begun: how many lined-up ones in a row when today began, and how many of each today.
   const all = [...states.values()].filter((s) => s.introducedAt !== null && isPhraseCard(s.card))
@@ -657,11 +656,14 @@ function pickNew(news: CardState[], states: Map<string, CardState>, o: NewToday)
   }
 
   // Begun but not ripe yet waits for the rest, whatever its place: places move overnight with what he has met (lib/plan.ts).
+  // One that would take all the places left to become ripe can't be said today: the next one gets its turn. What was answered
+  // counts on both sides of that, so the same ones are left out all day.
   const rest = [...basics, ...says]
-  let y = 0
+  /** Said today before the phrases were heard that made it ripe in the plan: those still come first, or another one to say would take their place. */
+  const saidFirst = all.filter((s) => s.introducedAt! >= o.today && !s.introducedLinedUp && heardAt(s) < Infinity)
   for (let r = 0; picked.size < o.limit && r < rest.length; ) {
-    while (y < says.length && picked.has(says[y])) y++
-    picked.add(y < says.length && ripe(says[y], picked) ? says[y] : rest[r++])
+    const next = saidFirst.every((s) => ripe(s, picked)) && says.find((s) => !picked.has(s) && ripeAfter(s, hears(picked) + o.limit - picked.size - 1))
+    picked.add(next && ripe(next, picked) ? next : rest[r++])
   }
   return [...picked]
 }
