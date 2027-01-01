@@ -29,6 +29,7 @@
       km: ដាក់ ប្រេង ទេ?
       en: Do you want oil?
       gloss: {ដាក់: put on, ទេ: "?"}
+  gist: An hour was five dollars for feet and eight for body, you took the body massage, and then they asked if you want oil.
 
 - id: dlg-massage-tight
   title: Tight shoulders
@@ -61,6 +62,7 @@
       km: ចឹង ហើយ! ក តឹង ណាស់
       en: That's why! Your neck is so stiff.
       gloss: {ចឹង: that's why, ហើយ: "(that's it)", តឹង: tight, ណាស់: so}
+  gist: You asked for a harder massage, and your muscles and neck are so stiff because you're on your phone a lot.
 
 - id: dlg-massage-after
   title: Did you enjoy the massage?
@@ -96,6 +98,7 @@
       en: Thank you! Come again, OK?
       gloss: {បង: you, ទៀត: again, ណា: "OK?"}
   note: "{ទឹកតែ} (tea water) is also the word for a tip."
+  gist: You were almost asleep after the massage, the masseuse offered you some tea, and you gave her a tip.
 
 - id: dlg-massage-snoring
   title: Caught snoring
@@ -127,3 +130,4 @@
       km: បង កុហក!
       en: You liar!
       gloss: {បង: you, កុហក: liar}
+  gist: You said you weren't asleep during the massage, but the masseuse heard you snore and called you a liar.

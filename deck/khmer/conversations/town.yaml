@@ -25,6 +25,7 @@
       en: Here! But you haven't paid yet!
       gloss: {នេះ: here (it is), តែ: but, បង: you, អត់: "not", ទាន់: yet, គិត: settle, លុយ: the money, ទេ: "(not)"}
   note: Sellers often keep what people leave behind. It's worth going back to ask.
+  gist: You lost your wallet and the noodle seller had it, but you hadn't paid for your food yet.
   find: "lost wallet, purse, found, left behind, forgot to pay"
 
 - id: dlg-guard-moto-in-the-shade
@@ -55,6 +56,7 @@
       gloss: {ហ្នឹង: that, ក្តៅ: hot}
       cue: Yours is still out in the sun, and you've just touched the seat. Point at it.
   note: Guards move motos around all day to make room. If yours is gone, ask before you panic.
+  gist: The guard moved a moto into the shade for you, but it wasn't yours, and yours was so hot.
   find: "parking, sun, motorbike, scooter, attendant"
 
 - id: dlg-repair-call-me-first
@@ -84,6 +86,7 @@
       en: Call you where? Your phone's right here!
       gloss: {តេ: call, ទៅ: to, ណា: where, បង: your, នៅ: at, នេះ: here}
   note: Before you leave your phone anywhere, write down a friend's number for the shop.
+  gist: You asked the repairer to call you if it's expensive, but your phone will be at the shop, so there's no way to call you.
   find: "broken screen, repair, fix, mobile"
 
 - id: dlg-optician-big-letters
@@ -117,6 +120,7 @@
       km: អូ! អត់ មែន មក ពី ភ្នែក ទេ! អាន លេខ វិញ!
       en: Oh! It's not your eyes! Read the numbers instead!
       gloss: {អត់: "not", មែន: "(really)", មក: "(coming)", ពី: because of, ភ្នែក: your eyes, ទេ: "(not)", លេខ: the numbers, វិញ: instead}
+  gist: The optician thought you couldn't see the letters, but you just can't read Khmer, so you can read the numbers instead.
   find: "glasses, eye doctor, eye exam, vision, spectacles"
 
 - id: dlg-parcel-pajamas
@@ -152,6 +156,7 @@
       en: I see you! The ones with the cats on them, right?
       gloss: {ឃើញ: see (you), ហើយ: "(now)", ខោ: the pants, អាវ: the shirt, មាន: with, រូប: pictures (of), ឆ្មា: cats, ហ្អេ: "right?"}
   note: "Pajamas are normal outdoors: people wear them to the market, on the moto and at the coffee cart."
+  gist: Everybody there was wearing pajamas, but the rider found you because yours have cats on them.
   find: "package, delivery, cant find the house, pyjamas"
 
 - id: dlg-neighbor-what-guard-said
@@ -186,6 +191,7 @@
       en: Have some rice porridge! I've already made a big pot!
       gloss: {ញ៉ាំ: eat, ទៅ: "(go ahead)", "[មីង|ពូ]": "[I (auntie)|I (uncle)]", ធ្វើ: made, មួយ: a, ឆ្នាំង: pot, ហើយ: already}
   note: Neighbors who ask about everything also notice when you're sick.
+  gist: You only had a cold, but your neighbor heard that you were really sick and had already made a big pot of rice porridge.
   find: "gossip, nosy, sick, cold, kindness, clinic"
 
 - id: dlg-rain-borrowed-umbrella
@@ -219,4 +225,5 @@
       km: អត់ ស្គាល់ ទេ! ឃើញ អ្នក ណា ទទឹក, ឲ្យ គេ ទៅ!
       en: I don't know them! When you see somebody getting wet, give it to them!
       gloss: {អត់: "not", ស្គាល់: know (them), ទេ: "(not)", ឃើញ: (when you) see, អ្នក: person, ណា: any, ឲ្យ: give (it to), គេ: them, ទៅ: "(go ahead)"}
+  gist: You wanted to bring the umbrella back, but the old [woman|man] got it from a stranger too and told you to pass it on.
   find: "storm, shelter, downpour, stranger, kindness"

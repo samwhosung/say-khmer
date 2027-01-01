@@ -34,6 +34,7 @@
       en: Yes! I'm so hungry!
       gloss: {ញ៉ាំ: "(yes, let's) eat", ខ្ញុំ: I, ណាស់: so, ហើយ: "(by now)"}
   note: Letting a guest eat first is good manners. Inviting them all to join you is too.
+  gist: Your host [mother|father] wanted you to eat first, but you said to eat together, and the little [girl|boy] was already so hungry.
   find: "first evening, host family dinner, eating alone"
 
 - id: dlg-village-shower
@@ -71,6 +72,7 @@
       en: Then be quick, and come and eat!
       gloss: {ចឹង: then, ឆាប់ៗ: be quick, ទៅ: go on, ហើយ: and, មក: come, បាយ: "(a meal)"}
   note: Two showers a day is normal here, and older people say that a cold one after dark makes you sick. She's looking after you.
+  gist: You had already taken a shower in the morning, but the grandmother sent you to take another one, and the water was so cold.
   find: "bath, bathing, cold water, host family"
 
 - id: dlg-village-kitchen
@@ -107,6 +109,7 @@
       en: You only just started! Tomorrow you can fry eggs!
       gloss: {ទើបតែ: only just, ចាប់ផ្តើម: started, ចៀន: fry, ទៅ: go on}
   note: "{គ្រឿង} is lemongrass, galangal, turmeric and garlic. It's done when it's a smooth paste, not when you are."
+  gist: You can only fry eggs, so you had to pound curry paste, and you were tired when you had only just started.
   find: "helping in the kitchen, cooking with the host family, mortar"
 
 - id: dlg-village-neighbors
@@ -142,6 +145,7 @@
       en: Oh! You understand? Come eat with us!
       gloss: {អូយ: oh, ស្តាប់: listen, បាន: can (understand), ហ្អេ: "(really?)", មក: come, ញ៉ាំ: eat, គ្នា: "(us)"}
   note: "Khmer often leaves out he, she and you, so \"Can [he|she] eat Khmer food?\" and \"Can you?\" sound the same. {គាត់} tells you they mean somebody else."
+  gist: The old [woman|man] next door asked your host [father|mother] about you, but you understood and answered yourself, and [she|he] invited you to eat.
   find: "the neighbors, meeting the village, new in the village"
 
 - id: dlg-village-field
@@ -179,6 +183,7 @@
       en: That's OK, my rooster will wake you up!
       gloss: {អត់: not, អី: anything (wrong), ទេ: "(not)", មាន់: rooster, ពូ: my (uncle's), ដាស់: wake up, ឲ្យ: "(for you)"}
   note: Field work starts at first light, before the heat. The rooster starts even earlier.
+  gist: You're going to the rice field at five in the morning, and your host father said his rooster will wake you up.
   find: "going to the rice field, farm, getting up early"
 
 - id: dlg-village-whose-rooster
@@ -213,6 +218,7 @@
       km: យើង ញ៉ាំ អស់ តាំងពី យប់ មិញ ហើយ!
       en: We already finished it off last night!
       gloss: {យើង: we, ញ៉ាំ: eat, អស់: all of it, តាំងពី: "(since)", យប់: night, មិញ: last, ហើយ: already}
+  gist: A rooster has been crowing since three, but it's the neighbors', because your host family ate theirs last night.
   find: "waking up early, noise, chicken dinner"
 
 - id: dlg-village-fish-in-the-jar
@@ -244,6 +250,7 @@
       en: The big one! The fish doesn't need soap!
       gloss: {ពាង: jar, អត់: not, ទេ: "(not)"}
   note: Every jar has its job. Ask which one is for drinking before you put anything in.
+  gist: You found a fish in the water jar, but it's for dinner tonight, so you have to wash with the big jar.
   find: "taking a shower, bathing, bathroom, water jar"
 
 - id: dlg-village-crooked-row
@@ -278,6 +285,7 @@
       km: ពេល ក្មួយ ទៅ វិញ, [មីង|ពូ] ឃើញ ជួរ នេះ, នឹក ក្មួយ!
       en: When you've gone home, I'll see this row and miss you!
       gloss: {ពេល: when, ក្មួយ: "you ([nephew|niece])", វិញ: back, "[មីង|ពូ]": "I ([auntie|uncle])", ជួរ: row, នេះ: this, នឹក: miss}
+  gist: You wanted to plant your crooked row again, but your host [mother|father] wants to look at it and miss you when you've gone home.
   find: "planting rice, transplanting, helping in the field, farm"
 
 - id: dlg-village-just-swimming
@@ -313,6 +321,7 @@
       km: ហែល ទឹក ពាក់ ស្បែកជើង ហ្អេ?
       en: Swimming with your shoes on?
       gloss: {ពាក់: wear, ហ្អេ: "(really?)"}
+  gist: The whole village heard that you fell in the water, and you said you were swimming, but you had your shoes on.
   find: "gossip, rumors, pond, curious neighbors"
 
 - id: dlg-village-no-sweeping
@@ -349,6 +358,7 @@
       en: That's right! So wash the dishes instead!
       gloss: {ត្រូវ: right, ហើយ: "(yes)", ចឹង: so, ចាន: dishes, វិញ: instead, ទៅ: "(go on)"}
   note: Grandma's rules are on your side, as long as there are no dishes.
+  gist: You said you can't sweep at night because Grandma told you so, and Grandma agreed and told you to wash the dishes.
   find: "superstition, grandmother's sayings, chores, luck"
 
 - id: dlg-village-ghost-story
@@ -385,6 +395,7 @@
       en: Turn off the light! And then what, Grandma?
       gloss: {បិទ: turn off, ភ្លើង: light, ហើយ: and, ម៉េច: how, ទៀត: "(next)"}
       cue: Not now! Get rid of the light, and get Grandma to go on.
+  gist: The power was out and Grandma was telling a ghost story, and when the power came back, you wanted the light off again.
   find: "power cut, blackout, telling stories, no electricity"
 
 - id: dlg-village-only-porridge
@@ -420,6 +431,7 @@
       km: ធូរ លឿន ម្ល៉េះ!
       en: You got better so fast!
       gloss: {ធូរ: better, ម្ល៉េះ: so}
+  gist: You said you could only eat rice porridge, but when someone else was going to get the grilled chicken, you were better right away.
   find: "being sick, ill, looked after, get well"
 
 - id: dlg-village-smoke-in-my-eyes
@@ -451,4 +463,5 @@
       km: ផ្សែង អី? អត់ ទាន់ បង្កាត់ ភ្លើង ផង!
       en: What smoke? We haven't even lit the fire yet!
       gloss: {អី: what, អត់: not, ទាន់: yet, បង្កាត់: light, ភ្លើង: fire, ផង: "(even)"}
+  gist: You and your host mother both said the smoke got in your eyes, but nobody had lit the fire yet.
   find: "saying goodbye, leaving the host family, going home, tears"

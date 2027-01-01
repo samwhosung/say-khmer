@@ -31,6 +31,7 @@
       en: Go ahead. Come back quickly, OK?
       gloss: {ទៅ: [go, go on], ឆាប់: quickly, ណា: "OK?"}
   note: "In {ទៅ ទៅ} the first one is \"go\", the second \"go on\"."
+  gist: You asked who knew the answer, but the student who was calling you only wanted to go to the bathroom.
 
 - id: dlg-school-homework
   title: Where's your homework?
@@ -61,6 +62,7 @@
       en: Sorry... I haven't done it yet.
       gloss: {សុំ: ask for, ទាន់: yet, ធ្វើ: do, ទេ: "(not)"}
   note: "{ធ្វើ ហើយ} is \"already done\", {អត់ ទាន់ ធ្វើ ទេ} is \"not done yet\"."
+  gist: A student said the homework was at home, but when you said to go get it, the student admitted it wasn't done yet.
 
 - id: dlg-school-pen
   title: Whose pen is it?
@@ -96,6 +98,7 @@
       gloss: {សុំ: ask for, ទោស: pardon, គេ: "[him|her]", ទៅ: "(go on)"}
       cue: Somebody else got hit. That's where the apology belongs.
   note: "In class you're {គ្រូ}, so {ប៊ិច គ្រូ} is \"my pen\" when you say it."
+  gist: Two kids were fighting over a pen that was really yours, and you told the one who hit the other to say sorry.
 
 - id: dlg-school-parent
   title: How's my child doing?
@@ -131,6 +134,7 @@
       en: He's just like me!
       gloss: {ដូច: like, ខ្ញុំ: me, តែម្តង: exactly}
   note: "Parents can call their own child {វា}. From a teacher, {គាត់} is kinder."
+  gist: You told a [mom|dad] that the child is doing very well but talks so much, and the [mom|dad] is the same.
 
 - id: dlg-school-day-off
   title: Where is everybody?
@@ -165,6 +169,7 @@
       en: Tomorrow's off too! Go back to bed!
       gloss: {ក៏: also, ឈប់: "off (stop)", ដែរ: too, ទៅ: [go, go on], គេង: sleep, វិញ: back}
   note: Everybody thinks somebody else told the foreigner. Before a holiday, ask.
+  gist: You came to school, but there's no class today or tomorrow because of a holiday, and nobody had told you.
   find: "no school, public holiday"
 
 - id: dlg-school-same-chair
@@ -200,6 +205,7 @@
       en: Then I'm taking this chair!
       gloss: {ចឹង: then, យក: take, ហើយ: (now)}
   note: "A child who wants to be picked calls {ខ្ញុំ! ខ្ញុំ!}: \"me! me!\""
+  gist: Two kids were fighting over a seat, but then they both wanted to help you, and your assistant took the chair.
 
 - id: dlg-school-finished-already
   title: The first one to finish
@@ -234,6 +240,7 @@
       km: អូយ! នៅ ប៉ុន្មាន នាទី ទៀត?
       en: Oh no! How many minutes are left?
       gloss: {អូយ: oh no, នៅ: left, ទៀត: more}
+  gist: A student said the exam was easy and already done, but had forgotten the back of the page.
 
 - id: dlg-school-who-is-at-the-gate
   title: Somebody at the gate
@@ -269,6 +276,7 @@
       en: I know her shoes! That's my mom!
       gloss: {ខ្ញុំ: [I, my], គាត់: her, ហ្នឹង: that, ហើយ: (it is)}
   note: Many people ride with a mask, a hat and long sleeves against the sun and dust, so asking the child is a good start. If you're still not sure, call the parents before the child leaves.
+  gist: A woman in a mask came to pick up Dara, and you didn't know her, but Dara knew the shoes and said it was Mom.
 
 - id: dlg-school-scared-of-mistakes
   title: Something wrong every day
@@ -303,6 +311,7 @@
       en: Clap for [her|him]!
       gloss: {ទះ: clap, ឲ្យ: for, គាត់: "[her|him]"}
       cue: "[She|He] stands up in front of everybody. That alone deserves some noise from the class."
+  gist: A student was scared of saying it wrong, but you get things wrong in Khmer and you're not scared, so [she|he] decided to try.
 
 - id: dlg-school-quiet-first
   title: How to get a quiet class
@@ -333,6 +342,7 @@
       en: Sure! Sit with your arms folded first, teacher!
       gloss: {បាន: sure, ឱប: fold, ដៃ: arms, សិន: first}
   note: "Schoolchildren here know {អង្គុយ ឱប ដៃ} well: it's how a class sits when it's time to be quiet."
+  gist: The first kid to be quiet could go out and play, so you were quiet and asked to go too, but first you have to sit with your arms folded.
 
 - id: dlg-school-staff-mangoes
   title: Where are these mangoes from?
@@ -368,6 +378,7 @@
       en: Now I do! Where's the chili salt?
       gloss: {ដឹង: know, ហើយ: already, នៅ: at, ណា: where}
   note: Mango is eaten with {អំបិល ម្ទេស}, salt pounded with chili, above all when it's still green and sour.
+  gist: You ate mangoes that your colleagues had picked from the principal's tree, and then the principal came in and wanted some chili salt.
 
 - id: dlg-school-last-day
   title: The last day of school
@@ -402,6 +413,7 @@
       km: ស្អែក មក បាន ទេ?
       en: Can I come tomorrow?
       gloss: {បាន: can, ទេ: "?"}
+  gist: Your student is moving up a grade and won't have you next year, so you said to come visit, and the student wants to come tomorrow.
 
 - id: dlg-school-latecomer-sings
   title: The rule for latecomers
@@ -435,3 +447,4 @@
       en: Sit down! Open your books!
       gloss: {ទៅ: (go on)}
       cue: Now they all want to hear you. Quick, get back to the lesson. Chairs, books.
+  gist: You told a late student to sing, but you were late yesterday too, so the class wanted you to sing, and you told them to open their books.

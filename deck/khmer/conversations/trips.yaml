@@ -33,6 +33,7 @@
       en: He said that at seven o'clock, too!
       gloss: {ម៉ោង: o'clock, គាត់: he, ក៏: also, ថា: said, ចឹង: that, ដែរ: too}
   note: Some shared vans wait until they're full, others leave right on time. Be there at the time on your ticket, and bring a snack.
+  gist: The driver said you were about to leave, but a woman in the back told you he said that at seven o'clock, too.
   find: "minibus, minivan, shared taxi, departure"
 
 - id: dlg-trip-waterfall
@@ -71,6 +72,7 @@
       gloss: {នៅ: at, នេះ: here, បាន: can, ទេ: "?"}
       cue: All right, three kilometers it is. Ask about a spot for your bike.
   note: "{នៅ ជិត} is measured by people who walk it every day."
+  gist: A moto can't get through to the waterfall, so you want to park yours and walk three kilometers.
   find: "hike, trail, directions"
 
 - id: dlg-trip-upstairs
@@ -101,6 +103,7 @@
       en: It's just a tokay gecko! It stays every night and never pays.
       gloss: {ទេ: [just, "(not)"], ស្នាក់នៅ: stays, អត់: not, ដែល: ever, បង់: pay, លុយ: money}
   note: "The big gecko calls its own name in the dark: {តុកកែ}! It eats the bugs, so nobody throws it out."
+  gist: You thought there was a person or a ghost in the empty room above you, but it was just a tokay gecko.
   find: "hotel, lizard, haunted, scary noise"
 
 - id: dlg-trip-no-boat
@@ -137,6 +140,7 @@
       gloss: {ខ្ញុំ: I, នៅ: stay, ទៀត: more}
       cue: There are worse places to be stuck. Say how much longer you'll be here.
   note: In the rainy season the sea can close for a day or two. Don't plan the island for the night before your flight.
+  gist: The boat didn't go out because of the big waves, so you're staying one more night.
   find: "ferry, speedboat, island, rough sea, koh rong"
 
 - id: dlg-trip-roadside
@@ -166,6 +170,7 @@
       en: Then I'll have one more.
       gloss: {ចឹង: then, យក: take, ទៀត: more}
   note: "{អ្នក បើក ឡាន} is the driver, the person who drives. Better asleep in a hammock than at the wheel."
+  gist: You thought the bus was about to leave, but the driver was asleep, so you had another coconut.
   find: "bus stop, break, rest stop"
 
 - id: dlg-trip-one-more-in-the-van
@@ -197,6 +202,7 @@
       en: But he's the driver!
       gloss: {តែ: but, គាត់: he, ជា: is, អ្នក: person (who), បើក: drives, ឡាន: the van}
   note: "Need more space? Many people simply pay for two seats."
+  gist: You said there was no more room for the last person, but he was the driver.
   find: "minibus, minivan, shared taxi, squeeze in, full"
 
 - id: dlg-trip-same-guard-twice
@@ -227,6 +233,7 @@
       km: បង ទៀត ហើយ! មក, ខ្ញុំ នាំ បង ទៅ!
       en: You again! Come on, I'll take you there!
       gloss: {បង: you, ទៀត: again, មក: come, នាំ: take, ទៅ: there}
+  gist: You asked the guard for the way out, and then you asked the same guard again, so the guard is taking you there.
   find: "exit, lost, angkor, ruins"
 
 - id: dlg-trip-last-boat-back
@@ -258,6 +265,7 @@
       en: I didn't make it either, and I've been here for ten years now!
       gloss: {ខ្ញុំ: I, ទៅ: got there, ទាន់: in time, ដែរ: either, នៅ: "(live) at", នេះ: here, ហើយ: "(now)"}
   note: Ask about the last boat as soon as you arrive. The time can change with the weather.
+  gist: You asked what happens if you miss the four o'clock boat, and the drink seller missed it too and has been there for ten years.
   find: "ferry, day trip, koh rong, miss the boat, too late"
 
 - id: dlg-trip-one-room-left
@@ -289,6 +297,7 @@
       en: You sleep in my kid's room, he likes sleeping in the hammock!
       gloss: {បង: you, ដេក: [sleep (in), sleeping (in)], កូន: child, ខ្ញុំ: my, ទៅ: "(go ahead)", វា: he, ចូលចិត្ត: likes}
   note: "{វា} is it, but parents also say it for their own kids."
+  gist: You wanted to give the last room to an old woman and sleep in the hammock, but the owner gave you the kid's room.
   find: "hotel, fully booked, last room"
 
 - id: dlg-trip-road-in-the-phone
@@ -320,6 +329,7 @@
       en: Yes, turn left when you get to the pagoda. Don't ask your phone anymore!
       gloss: {មាន: there is, បង: "(to you)", ដល់: when you get to, ទៀត: anymore}
   note: In the countryside, ask again at every corner. People know which roads are still there.
+  gist: Your phone showed a road, but it's a rice field now, so the farmer told you to turn left at the pagoda.
   find: "map, google maps, gps, directions, lost"
 
 - id: dlg-trip-flat-tire-lunch
@@ -357,6 +367,7 @@
       en: We won't take any money! Have another plate of rice!
       gloss: {យក: take, ទេ: "(not)", ញ៉ាំ: eat, ទៀត: more, ទៅ: "(go ahead)"}
   note: If they won't take money, bring some fruit or a box of cookies next time you pass.
+  gist: A [woman's|man's] kid patched your flat tire, and [she|he] didn't want any money and told you to have more rice.
   find: "puncture, breakdown, repair, kindness, tyre"
 
 - id: dlg-trip-night-bus-nap
@@ -392,4 +403,5 @@
       en: Siem Reap! Siem Reap! We're one person short!
       gloss: {ខ្វះ: missing, មនុស្ស: person, ទៀត: more}
   note: Buses to different towns often stand side by side. Say the name of your town at the door before you take your shoes off.
+  gist: You wanted to sleep until Siem Reap, but your bus is going to Battambang, and the right one still has room for one person.
   find: "sleeper bus, overnight bus, wrong bus, hotel bus"

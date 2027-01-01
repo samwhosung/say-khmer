@@ -30,6 +30,7 @@
       en: I'm fine, but the eggs are all broken!
       gloss: {អី: anything (wrong), ទេ: "(not)", តែ: but, បែក: broken, អស់: all, ហើយ: "(now)"}
   note: "{អត់ អី ទេ} is both the question and the answer: are you OK, I'm OK."
+  gist: You got a little scrape and didn't want any money, and the [auntie|uncle] is fine too, but the eggs are all broken.
   find: "accident, collision, hit, bump"
 
 - id: dlg-pharmacy-for-a-friend
@@ -62,6 +63,7 @@
       en: Can I use the bathroom?
       gloss: {សុំ: may I, ចូល: go in}
       cue: You can't wait any longer. Ask for the one thing you need right now.
+  gist: You asked for medicine for a friend with diarrhea, but then you needed the bathroom yourself.
   find: "at the pharmacy, upset stomach"
 
 - id: dlg-phone-someone-answers
@@ -95,6 +97,7 @@
       en: No need, I'm in front of your house!
       gloss: {អត់: "not", ទេ: "(not)", ខ្ញុំ: I, នៅ: at, មុខ: in front of, ផ្ទះ: house, បង: your}
   note: "Say thank you with a little money: {នេះ, យក ទៅ ទិញ កាហ្វេ ញ៉ាំ}, here, buy yourself a coffee."
+  gist: You left your phone in a tuk-tuk, and when you called it, the driver was already in front of your house with it.
   find: "lost phone, find my phone, left it behind"
 
 - id: dlg-hospital-at-night
@@ -129,6 +132,7 @@
       en: Then you stay with her tonight, OK?
       gloss: {ចឹង: then, នេះ: this, បង: you, គាត់: her, ណា: "OK?"}
   note: Somebody usually sleeps beside the patient to bring food and help with washing, and tonight that can be you.
+  gist: You brought in your neighbor because she fell and couldn't get up, and the nurse asked you to stay with her tonight.
   find: "emergency room, caregiver, clinic"
 
 - id: dlg-said-no
@@ -163,4 +167,5 @@
       en: You want a number? Take grandma's number!
       gloss: {បាន: get, ហ្អេ: "huh?", យក: take, យាយ: "grandma's (my)", ទៅ: go on}
   note: Say it louder the second time. People turn around, and the older women at the stall are usually on your side.
+  gist: A stranger wanted your number, you said no twice, and then the old noodle seller told him to take grandma's number.
   find: "phone number, refuse, leave me alone, harassment"

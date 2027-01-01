@@ -34,6 +34,7 @@
       en: Mom, the soup's too salty. What do I do?
       gloss: {សម្ល: soup, ធ្វើ: do, ម៉េច: what (how)}
   note: "{ប៉ុណ្ណឹង បាន ហើយ នៅ} works for anything somebody is watching you pour, cut or carry."
+  gist: Your friend's mom called while you were pouring in the fish sauce, so you used it all, and now the soup is too salty.
   find: "cooking together, fish sauce, too salty, how much"
 
 - id: dlg-free-run-with-you
@@ -64,6 +65,7 @@
       en: I'm not even running yet! I'm just walking!
       gloss: {អត់: not, ទាន់: yet, ផង: even, "[យាយ|តា]": "I ([Grandma|Grandpa])", ដើរ: walk, ទេ: "(that's all)"}
   note: At half past five the riverside belongs to people over sixty. Most of them are faster than they look.
+  gist: You went running with an old [lady|man] and couldn't keep up, but [she|he] was only walking.
   find: "running, jogging, morning exercise, walking, out of breath"
 
 - id: dlg-free-wait-for-the-fruit
@@ -99,6 +101,7 @@
       en: There's one orange left. Do you want it?
       gloss: {នៅ: still, សល់: left, យក: take (it), ទេ: "?", បង: you}
   note: Fruit is the last thing on the table at a wedding. After that everybody goes home, fast.
+  gist: Your friend wanted to stay for the fruit, but while you were dancing, it came and everyone went home, and only one orange was left.
   find: "wedding party, going home, leaving early, fruit, dancing"
 
 - id: dlg-free-new-year-car
@@ -134,6 +137,7 @@
       en: It's not full yet! Grandma, move over a bit, OK?
       gloss: {អត់: not, ទាន់: yet, ពេញ: full, ទេ: "(not)", ទៅ: "(that way)", បន្តិច: a bit, ណា: "OK?"}
   note: At New Year the towns empty out and everybody goes to their {ស្រុក}, the place their family is from. Nobody likes to leave someone behind.
+  gist: You were going to stay home alone for New Year, but your neighbor invited you along and asked Grandma to move over in the car.
   find: "khmer new year, hometown, holiday, invited along, full car"
 
 - id: dlg-free-what-she-always-asked
@@ -169,6 +173,7 @@
       en: Have you eaten yet, dear? Come and have some rice porridge first.
       gloss: {ក្មួយ: dear (niece or nephew), បាយ: rice (a meal), នៅ: "yet?", មក: come, សិន: first}
   note: Guests at a funeral are given food, often rice porridge. Sitting down and eating with the family is a kindness, and nobody expects many words.
+  gist: You told your neighbor's [daughter|son] that [her|his] mom was a very good person, and then an old [uncle|aunt] asked if you had eaten, just like she used to.
   find: "funeral, condolences, someone died, neighbor, rice porridge"
 
 - id: dlg-free-bring-what
@@ -204,6 +209,7 @@
       en: You don't have to bring anything! Just bring yourself!
       gloss: {អត់: not, បាច់: need to, យក: bring, អី: anything, ទេ: "(not)", មក: come, តែ: only, ខ្លួន: yourself, បាន: is enough, ហើយ: "(that's all)"}
   note: Everybody here sends voice messages, all day long. You can play one as often as you like.
+  gist: Your friend invited you to eat on Saturday, but you couldn't hear what to bring, and it turned out you don't have to bring anything.
   find: "bad connection, phone call, voice message, invitation, what to bring"
 
 - id: dlg-free-soccer-at-six
@@ -239,4 +245,5 @@
       en: The rain's stopped! Everyone's here already. Where are you?
       gloss: {រាំង: stopped, ហើយ: ["(now)", already], គេ: they, មក: "(have) come", អស់: all, បង: you, នៅ: at, ណា: where}
   note: Plans here follow the sky. Keep your shoes by the door.
+  gist: Your team moved soccer to six, and then to tomorrow because of the rain, but the rain stopped and now everyone's there except you.
   find: "soccer, football, changing plans, rain, meeting time"

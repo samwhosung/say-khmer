@@ -19,6 +19,7 @@
       km: ញ៉ាំ ហើយ
       en: I've already eaten.
   note: Nobody is inviting you to breakfast. That was a hello.
+  gist: You said hello to the guard, the guard asked if you had eaten, and you said yes.
   find: "greeting, saying hello, good morning"
 
 - id: dlg-neighbor-ladder
@@ -42,6 +43,7 @@
       en: Just wandering around!
       gloss: {លេង: for fun}
   note: "{ដើរ លេង} works for everybody, even with a ladder. Nobody will ask again."
+  gist: You and your neighbor asked each other where you were going, and you were both just wandering around.
   find: "greeting, where are you off to"
 
 - id: dlg-small-banana
@@ -64,6 +66,7 @@
       km: អរគុណ!
       en: Thank you!
   note: A taste is often free. It sells a lot of bananas.
+  gist: You asked how much the banana was, but the fruit seller gave it to you for free.
   find: "a gift, free, at the market"
 
 - id: dlg-old-man-question
@@ -88,6 +91,7 @@
       en: That's OK! Have you eaten yet?
       gloss: {អី: anything, ទេ: "(not)", បាយ: a meal, នៅ: "yet?"}
   note: "{ហូប} and {ញ៉ាំ} both mean eat. Say so when you don't follow, and people find an easier word."
+  gist: You didn't understand [the old woman|the old man] at first, so [she|he] asked you again if you had eaten.
   find: "i dont understand"
 
 - id: dlg-laundry-ten-years
@@ -120,6 +124,7 @@
       km: មួយ ខែ ចេះ ខ្មែរ? ខ្ញុំ រៀន អង់គ្លេស ដប់ ឆ្នាំ ហើយ!
       en: One month and you speak Khmer? I've been learning English for ten years!
       gloss: {ចេះ: know, ខ្មែរ: Khmer, ខ្ញុំ: I, ហើយ: now}
+  gist: A customer who has been learning English for ten years was surprised that you speak Khmer after only one month.
   find: "small talk, how long have you been here"
 
 - id: dlg-coffee-no-sugar
@@ -154,6 +159,7 @@
       en: Then just a little milk.
       gloss: {ចឹង: then, ដាក់: put in, តិច: a little}
   note: Milk for coffee usually means thick, sweet condensed milk from a can.
+  gist: You ordered iced coffee without sugar, but the milk is very sweet, so you asked for just a little of it.
   find: "ordering coffee, unsweetened, condensed milk"
 
 - id: dlg-other-left
@@ -188,6 +194,7 @@
       en: Yes, stop here.
       gloss: {នៅ: at, នេះ: here}
   note: The driver heard you the first time. It was your hand that said right.
+  gist: The driver asked if you meant left or right, you said left again, and then you got to the place where you wanted to stop.
   find: "directions, tuk-tuk, taking a ride"
 
 - id: dlg-neighbor-three-questions
@@ -221,4 +228,5 @@
       en: Too expensive! Tomorrow you're coming with me!
       gloss: {ថ្លៃ: expensive, ជាមួយ: with, មីង: me (auntie)}
   note: Asking what you paid is friendly here, and often the start of a better price.
+  gist: You paid thirty thousand a kilo for fish, and your neighbor said that's too expensive and wants to take you along tomorrow.
   find: "small talk with the neighbor, nosy neighbor"

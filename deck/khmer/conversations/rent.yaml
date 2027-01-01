@@ -31,6 +31,7 @@
       en: A hundred and twenty, then!
       gloss: {ចឹង: in that case, ទៅ: go on}
   note: "{រួម ទាំង ទឹក} means the water bill. The flood is extra."
+  gist: The [landlady|landlord] said the room has never flooded, but it did last year, so the rent went down to a hundred and twenty.
   find: "apartment, room for rent, flooding"
 
 - id: dlg-rent-move-the-bed
@@ -65,6 +66,7 @@
       en: Then I'll bring you a bucket.
       gloss: {ចឹង: in that case, ចាំ: "(let me)", ខ្ញុំ: I, យក: take, ធុង: bucket, ទៅ: "(over)", ឲ្យ: for (you)}
   note: "In the rainy season every {ជាង} in town is busy on somebody else's roof. Until he comes, there's the bucket."
+  gist: The roof was leaking, the repairman isn't coming until tomorrow, and the [landlady|landlord] offered to bring you a bucket.
   find: "leaky roof, dripping, my landlord, plumber"
 
 - id: dlg-rent-first-day
@@ -101,6 +103,7 @@
       en: Twice a week would be better!
       gloss: {អាទិត្យ: week, ល្អ: good, ជាង: more}
   note: "[She|He] has seen the kitchen. Trust [her|him]."
+  gist: The cleaner almost threw away your food, and you wanted [her|him] to come once a week, but [she|he] said twice would be better.
   find: "housekeeper, maid, cleaning"
 
 - id: dlg-rent-eighty-dollars
@@ -137,6 +140,7 @@
       en: Oh, I got it mixed up! Your room is only twelve dollars.
       gloss: {ហើយ: "(already)", បង: your, តែ: only, ទេ: "(no more)"}
   note: Many buildings have a meter for each room, read by hand. Take a photo of yours every month.
+  gist: The [landlady|landlord] wanted eighty dollars for electricity, but that was for room eight, and yours is only twelve.
   find: "electric bill, power bill, my landlord"
 
 - id: dlg-rent-does-it-catch-rats
@@ -173,6 +177,7 @@
       en: Just like me! OK, come live here!
       gloss: {ដូច: like, ខ្ញុំ: me, ចឹង: "(that way)", បាន: OK, មក: [come, "(come on)"], នៅ: live (here)}
   note: Bringing a pet? Ask before you pay the deposit.
+  gist: You said you have a cat that sleeps all day and can't catch rats, and the [landlady|landlord] said you can move in.
   find: "pets, apartment, roommate"
 
 - id: dlg-rent-friends-tonight
@@ -204,6 +209,7 @@
       en: And if it's fun, call me too, OK?
       gloss: {ហើយ: and, ហៅ: call, ខ្ញុំ: me, ផង: too, ណា: "OK?"}
   note: Telling the neighbors beforehand is good manners. Inviting them is better.
+  gist: You asked your neighbor to tell you if it gets too noisy tonight, and your neighbor wants you to call if it's fun, too.
   find: "party, noise, housewarming"
 
 - id: dlg-rent-turn-off-the-water
@@ -235,6 +241,7 @@
       en: Who turned off the water? I'm taking a shower!
       gloss: {អ្នក: "(person)", ណា: which, បិទ: turned off, ខ្ញុំ: I}
   note: Ask where your water shuts off on the day you move in, and which one is the neighbor's.
+  gist: You were trying to stop a leak, but you turned off the water of a neighbor who was taking a shower.
   find: "burst pipe, flood, plumber, emergency, shut off valve"
 
 - id: dlg-rent-electrician-almost-there
@@ -266,6 +273,7 @@
       en: Then please open the gate! I'm in front of your house!
       gloss: {ចឹង: then, របង: gate, ឲ្យ: for (me), ផង: please, ខ្ញុំ: I, នៅ: at, មុខ: front, ហើយ: "(already)"}
   note: "{ជិត ដល់ ហើយ} is what everyone says on the phone, however far away they are."
+  gist: You didn't believe the electrician when he said he was almost there, but he was already in front of your house.
   find: "late, repair, technician, no power"
 
 - id: dlg-rent-guard-waits-up
@@ -297,6 +305,7 @@
       en: I know! But I can't sleep until you're home.
       gloss: {ដឹង: "(I) know", តែ: but, ក្មួយ: "you ([nephew|niece])", អត់: [not, "can't"], ទាន់: yet, មក: come (home), ពូ: I (uncle), លក់: "(fall) asleep"}
   note: "{ដេក អត់ លក់} is lying down but not falling asleep."
+  gist: The guard was still awake because he can't sleep until you're home, even though he knows you have a key.
   find: "security guard, coming home late"
 
 - id: dlg-rent-the-broken-door
@@ -333,4 +342,5 @@
       en: Oh, that's true! Then take your whole deposit back!
       gloss: {មែន: "true", ហើយ: "(yes)", ចឹង: then, កក់: deposit, ទាំងអស់: all of it, ទៅ: go on}
   note: On the day you move in, take pictures of everything that's broken, together with the owner.
+  gist: The [landlady|landlord] wanted fifty dollars for a broken door, but it was like that from the start, and your photo got you the whole deposit back.
   find: "deposit, damage, moving out, security deposit"

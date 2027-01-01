@@ -27,6 +27,7 @@
       km: លេប មួយ ថ្ងៃ បី ដង, ក្រោយ ញ៉ាំ បាយ
       en: Take it three times a day, after meals.
       gloss: {មួយ: a (one), ក្រោយ: after, បាយ: a meal}
+  gist: Your head hurt and you had a bit of a fever for two days, and now you have to take medicine three times a day, after meals.
   find: "at the pharmacy"
 
 - id: dlg-sick-no-ice
@@ -60,6 +61,7 @@
       en: You're sick, no iced drinks!
       gloss: {ឈឺ: sick}
   note: Many people here avoid ice when they're sick. Saying so is how a friend looks after you.
+  gist: You were sick, and your friend told you to eat and then take your medicine, and wouldn't let you have an iced coffee.
 
 - id: dlg-pharmacy-scrape
   title: Fell off the moto
@@ -91,4 +93,5 @@
       km: លាង ឲ្យ ស្អាត សិន, ចាំ ដាក់ ថ្នាំ
       en: Clean it well first, then put the medicine on.
       gloss: {ឲ្យ: so it's, ស្អាត: clean, ចាំ: then, ថ្នាំ: medicine}
+  gist: You weren't drunk, you fell because the road is bad, and the pharmacist told you to clean it well before putting medicine on.
   find: "at the pharmacy"

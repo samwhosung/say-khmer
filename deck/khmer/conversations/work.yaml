@@ -32,6 +32,7 @@
       en: My mom! She packed some for you too!
       gloss: {ខ្ញុំ: my, គាត់: she, ខ្ចប់: packed, ឲ្យ: for, បង: you, ដែរ: too}
   note: "“Busy” rarely gets you out of lunch. {ញ៉ាំ ហើយ}, “I've already eaten”, sometimes does."
+  gist: You said you were busy, but then you went to eat, and the food was from your colleague's mom, who had packed some for you too.
   find: "eat together, lunch break"
 
 - id: dlg-work-almost-finished
@@ -68,6 +69,7 @@
       en: You haven't started yet, have you? Come on, let's do it together!
       gloss: {អត់: not, ទាន់: yet, ហ្អេ: "right?", ធ្វើ: do, គ្នា: each other}
   note: "A “small problem” comes in every size. When someone tells you {មាន បញ្ហា បន្តិច}, smile and ask to see it."
+  gist: You told the boss it was nearly done, but the boss saw that you hadn't started, so now you're going to do it together.
   find: "deadline, report"
 
 - id: dlg-work-day-off
@@ -104,6 +106,7 @@
       en: I've invited everybody! You come too, OK?
       gloss: {ខ្ញុំ: I, ហៅ: invite, គេ: people, អស់: all, បង: you, ដែរ: too, ណា: "OK?"}
   note: The invitation is real. Close early and go, even for an hour, with a little money in an envelope.
+  gist: Someone on your staff wanted tomorrow off for a ceremony at home, but everybody is invited, and so are you.
   find: "time off, leave, cover a shift"
 
 - id: dlg-work-like-this
@@ -141,6 +144,7 @@
       gloss: {ស្អាត: pretty, ខ្ញុំ: I, ធ្វើ: make, ទៅ: "(even)", ទៀត: more}
       cue: This heart beats yours. Admit it.
   note: Praise counts double when the others can hear it. Talk about real mistakes in private.
+  gist: You showed the new barista how to make a heart in the coffee, and then the barista's was even prettier than yours.
   find: "training, teach, show how"
 
 - id: dlg-work-payday
@@ -177,6 +181,7 @@
       en: Thanks! I'll pay you back on payday!
       gloss: {ចាំ: wait till, បើក: get paid, ខែ: monthly}
   note: Most of a salary has a place to go before it arrives, often to the parents in the village.
+  gist: Your colleague got paid but sent it all to Mom, so you're paying today and getting it back on payday.
   find: "salary, wages, lunch"
 
 - id: dlg-work-unhappy-customer
@@ -212,6 +217,7 @@
       en: It's free? Then I'll eat it!
       gloss: {អត់: not, គិត: charge, ហ្អេ: "huh?", ចឹង: then, ខ្ញុំ: I}
   note: A quiet apology and something free will settle most complaints. Raising your voice only makes it worse.
+  gist: A customer waited half an hour and got the wrong dish, but when you said it was free, the customer wanted to eat it.
   find: "complaint, angry customer, wrong order"
 
 - id: dlg-work-first-foreign-customer
@@ -247,6 +253,7 @@
       en: Oh! You speak Khmer!
       gloss: {ចេះ: can, ដែរ: too}
   note: Many people learn their first English at work. A calm first customer helps more than a lesson.
+  gist: The new waiter can't speak English, so you said to just speak Khmer, and the foreign customer ordered in Khmer.
   find: "new staff, first day, waiter, foreigner, regular customer"
 
 - id: dlg-work-count-your-pay
@@ -278,6 +285,7 @@
       en: Thank you! Count wrong again next month, OK?
       gloss: {បង: "(to you)", ក្រោយ: next, ខុស: wrong, ទៀត: again, ណា: "OK?"}
   note: "{ថែម} is adding something extra: money, rice, ice."
+  gist: The housekeeper found twenty dollars too much, you said it was extra on purpose, and now you're supposed to count wrong again next month.
   find: "salary, bonus, wages, payday, extra money"
 
 - id: dlg-work-first-one-here
@@ -314,6 +322,7 @@
       gloss: {ទៅ: go, ញ៉ាំ: drink}
       cue: This will take a while, and the stall across the street is open. Invite the driver.
   note: "{ជិត ដល់ ហើយ}, “almost there”, can mean around the corner or still in the shower."
+  gist: You said sorry for being late, but you were the first one there, so you wanted to get coffee with the driver.
   find: "field trip, leaving early, waiting for people, late, car"
 
 - id: dlg-work-too-angry
@@ -345,6 +354,7 @@
       en: See? You were angry because you were hungry! Let's go eat!
       gloss: {ទេ: "?", មក: "(comes)", ពី: from, ទៅ: go, បាយ: a meal}
   note: "{ខឹង} is angry, {ឃ្លាន} is hungry. Some days the second explains the first."
+  gist: You said sorry for getting too angry, and your colleague said you were just hungry and is taking you to eat.
   find: "apologize, sorry, shouted, angry at work, lunch together"
 
 - id: dlg-work-three-days-off
@@ -381,6 +391,7 @@
       en: Yes, I'm the groom!
       gloss: {ខ្ញុំ: I, ហ្នឹង: "(the one)", ហើយ: "(exactly)"}
   note: "{ប្អូន} alone can be a sister or a brother. {ប្អូន ស្រី} makes it a sister."
+  gist: Two people on your team want three days off for the same wedding, and one of them is the groom.
   find: "day off, leave, wedding, time off, ceremony"
 
 - id: dlg-work-too-salty
@@ -411,6 +422,7 @@
       en: OK! Save this one for me, I like salty food!
       gloss: {បាន: "OK", ទុក: save, អា: (this) one, នេះ: this, ឲ្យ: for, ខ្ញុំ: [me, I], ញ៉ាំ: eat}
   note: Taste first, then decide. A new plate costs less than an argument.
+  gist: The cook said the food wasn't too salty, but you tasted it and it was, so the customer gets a new plate and the cook keeps the old one.
   find: "complaint, food sent back, unhappy customer, cook"
 
 - id: dlg-work-drawer-short
@@ -447,6 +459,7 @@
       en: That's OK, I'm not accusing anyone either!
       gloss: {អត់: not, អី: anything, ទេ: "(not)", ខ្ញុំ: I, ក៏: also, អ្នក: person, ណា: any, ដែរ: either}
   note: "Now it's your turn: {សុំ ទោស, ខ្ញុំ ខុស}, “Sorry, my mistake.”"
+  gist: Twenty dollars was missing from the drawer, and it turned out you had taken it to the market this morning.
   find: "missing money, cash register, mistake, blame"
 
 - id: dlg-work-what-we-decided
@@ -477,4 +490,5 @@
       en: We decided to go eat first!
       gloss: {ថា: "(that)", ទៅ: go, បាយ: (a meal), សិន: first}
   note: "{សម្រេច ថា} is \"decided that\". What comes after it is the decision."
+  gist: The next meeting is on Thursday, and your colleague said that all you decided today was to go eat first.
   find: "meeting, next meeting, lunch, office"

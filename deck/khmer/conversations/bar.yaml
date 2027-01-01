@@ -28,6 +28,7 @@
       en: You two-timer!
       gloss: {បង: you, ចិត្ត: heart, ហើយ: "(now)"}
   note: "{ចិត្ត ពីរ} (two hearts) = a two-timer."
+  gist: You said you speak a tiny bit of Khmer, wouldn't say if you have a Khmer [girlfriend|boyfriend], and got called a two-timer.
   find: "bar, at the bar"
 
 - id: dlg-bar-dice
@@ -63,6 +64,7 @@
       km: បង ចាញ់ ហើយ, ផឹក!
       en: You lose! Drink!
       gloss: {បង: you}
+  gist: You bought the waitress a drink and played dice with her, and you lost, so you had to drink.
   find: "bar, at the bar, a drinking game"
 
 - id: dlg-bar-leaving
@@ -97,4 +99,5 @@
       km: មាត់ ផ្អែម! ស្អែក មក ទៀត ណា
       en: Smooth talker! Come back tomorrow, OK?
       gloss: {ទៀត: again, ណា: "OK?"}
+  gist: You said your girlfriend was waiting at home and that she and the waitress are equally pretty, and the waitress asked you to come back tomorrow.
   find: "bar, at the bar"

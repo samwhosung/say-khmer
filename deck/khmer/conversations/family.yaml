@@ -30,6 +30,7 @@
       en: Why did you buy this? It's a waste of money!
       gloss: {មក: "(bring here)", ធ្វើ: "(for)", អី: what, ខាត: waste}
   note: She's pleased. The scolding is how she says thank you.
+  gist: Your friend's mom asked you to sit down and eat, and called the fruit you brought a waste of money.
   find: "visiting the family, visiting parents"
 
 - id: dlg-family-rice-wine
@@ -62,6 +63,7 @@
       km: មួយ កែវ ទៀត ក្មួយ!
       en: One more glass!
       gloss: {ទៀត: more, ក្មួយ: "you ([nephew|niece])"}
+  gist: You had a drink with your landlord, and when the landlady told him not to make you drink too much, he wanted you to have one more glass.
 
 - id: dlg-family-eat-more
   title: You eat so little!
@@ -93,6 +95,7 @@
       km: ម៉ាក់ ចង់ ឲ្យ បង ធាត់!
       en: Mom wants to fatten you up!
       gloss: {ឲ្យ: make, បង: you}
+  gist: You were full, but your neighbor kept telling you to eat, and her daughter said her mom wants to fatten you up.
 
 - id: dlg-family-wedding-q
   title: So when's the wedding?
@@ -126,6 +129,7 @@
       en: "[Her|His] mom wants grandkids already, you know."
       gloss: {វា: "[her|his]", បាន: have, ណា: you know}
   note: Older relatives call [her|him] {វា} (it). From them it's family-casual, from you it would be rude.
+  gist: "[Her|His] aunt asked when you two are getting married, you said you'll see, and your [girlfriend's|boyfriend's] mom already wants grandkids."
 
 - id: dlg-family-stay-over
   title: Sleep here tonight
@@ -159,3 +163,4 @@
       en: Then ride slowly, OK?
       gloss: {ចឹង: then, ណា: "OK?"}
   note: Good hosts always say it's too early to go. Thank them, and go anyway.
+  gist: Your colleague's parents said it was late and asked you to stay the night, but you live close, so they let you go.

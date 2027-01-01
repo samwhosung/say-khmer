@@ -28,6 +28,7 @@
       en: I'd be losing money! Make it seven.
       gloss: {ដើម: capital, បង: you, ទៅ: go on}
   note: "{ខាត ដើម} (I'd lose money) is part of the dance, not a real no."
+  gist: The vendor wanted eight thousand for a kilo of mangoes, you offered six, and the vendor said seven.
   find: "how to haggle, how to bargain"
 
 - id: dlg-half-kilo
@@ -60,6 +61,7 @@
       en: That's five thousand five hundred.
       gloss: {អស់: comes to, ប្រាំ: [five, five (hundred)]}
   note: "{ប្រាំ ពាន់ ប្រាំ} is 5,500 riel: vendors drop the word for hundred."
+  gist: You got a little more than you asked for, that was fine with you, and it cost five thousand five hundred.
 
 - id: dlg-shirt-haggle
   title: The Khmer price
@@ -91,6 +93,7 @@
       en: Oh, you speak Khmer! Take it for three.
       gloss: {និយាយ: speak, ខ្មែរ: Khmer, ដែរ: "too!", ទៅ: go on}
   note: Speaking Khmer is the best discount there is.
+  gist: The T-shirt was five dollars, but you speak Khmer, so you could have it for three.
   find: "to buy clothes, to go shopping"
 
 - id: dlg-first-sale
@@ -122,6 +125,7 @@
       en: Thank you! Come again, OK?
       gloss: {បង: you, ទៀត: again, ណា: "OK?"}
   note: Vendors believe the first sale sets the day's luck, so don't haggle hard.
+  gist: A vendor called you over before anyone else had bought anything, and you took one pineapple.
 
 - id: dlg-dress-for-her
   title: "[A dress|A shirt] for your [girlfriend|boyfriend]"
@@ -152,3 +156,4 @@
       km: សង្សារ បង សំណាង ណាស់
       en: Your [girlfriend|boyfriend] is so lucky.
       gloss: {សង្សារ: "[girlfriend|boyfriend]", បង: your, ណាស់: so}
+  gist: You bought a small red [dress|shirt], and the vendor said your [girlfriend|boyfriend] is so lucky.

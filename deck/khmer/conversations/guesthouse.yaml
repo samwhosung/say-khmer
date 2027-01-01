@@ -28,6 +28,7 @@
       spk: m
       km: អូខេ, យក
       en: OK, I'll take it.
+  gist: You took a room with AC for three nights, for ten dollars a night.
   find: "hotel check in"
 
 - id: dlg-gh-aircon
@@ -62,6 +63,7 @@
       km: ចុះ យប់ នេះ? ក្តៅ ណាស់!
       en: And tonight? It's so hot!
       gloss: {ចុះ: what about, នេះ: this, ណាស់: so}
+  gist: The AC was on but not cold, and the landlord is getting someone to fix it tomorrow, but it's so hot tonight.
   find: "my landlord"
 
 - id: dlg-gh-rent
@@ -96,4 +98,5 @@
       km: បង បើក ម៉ាស៊ីន ត្រជាក់ ពេញ មួយ យប់!
       en: You run the AC all night!
       gloss: {បង: you, បើក: turn on, ពេញ: whole}
+  gist: The landlady came for the rent, and you have to pay fifty dollars for electricity because you run the AC all night.
   find: "my landlord"

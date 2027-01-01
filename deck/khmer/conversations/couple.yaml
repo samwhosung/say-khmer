@@ -33,6 +33,7 @@
       en: "[Auntie|Uncle] again! Have you eaten yet, dear?"
       gloss: {ទៀត: again, ហើយ: "(now)", បាយ: "(a meal)", នៅ: "yet?", កូន: dear (child)}
   note: "Wrong word, but you've passed: {កូន} (child) is what parents call their own."
+  gist: You met your [girlfriend's mom|boyfriend's dad], who wants you to say [Mom|Dad], but you said [auntie|uncle] again.
   find: "meeting the parents, in-laws, mother-in-law, father-in-law"
 
 - id: dlg-couple-dinner
@@ -67,6 +68,7 @@
       km: អត់ អី ទេ, តោះ ទៅ ញ៉ាំ គុយទាវ
       en: That's OK, let's go have noodle soup.
       gloss: {អត់: not, អី: anything (wrong), ទេ: "(not)", តោះ: let's}
+  gist: You were cooking for [her|him], but the food burned, so [she|he] wants to go have noodle soup with you.
   find: "cooking dinner, who cooks tonight, burnt food"
 
 - id: dlg-couple-brother
@@ -101,6 +103,7 @@
       en: I know! I told him he can only have one hundred.
       gloss: {ដឹង: know, ហើយ: already, "[អូន|បង]": I, វា: him, ថា: that, បាន: can have, តែ: only}
   note: Whoever earns helps the family, and that's a matter of pride. Many couples agree on an amount before the phone rings.
+  gist: Your [girlfriend's|boyfriend's] little brother wanted three hundred dollars to fix his moto, but he can only have one hundred.
   find: "lending money to family, supporting the family, sending money"
 
 - id: dlg-couple-table
@@ -136,6 +139,7 @@
       en: Then slowly, OK? Eat… some… more!
       gloss: {ចឹង: then, ណា: "OK?", ទៀត: more, ទៅ: go on}
   note: You don't have to keep up with ten people talking at once. Sitting there, eating and laughing along counts as joining in.
+  gist: You said you were fine and just listening, but that [her aunt|his uncle] talks too fast, so [she|he] told you slowly to eat some more.
   find: "the only foreigner, family dinner, in-laws, left out"
 
 - id: dlg-couple-suitcase
@@ -173,4 +177,5 @@
       gloss: {"[អូន|បង]": you, ហើយ: already}
       cue: You haven't even left yet, and it's starting.
   note: "Family gifts travel both ways: come back with a little something for [her|his] mom."
+  gist: Your bag was heavy from the prahok [her|his] mom sent for your mom, but it can't go on the plane, so you're supposed to take pepper.
   find: "going home for a visit, flying home, packing, suitcase, souvenirs"

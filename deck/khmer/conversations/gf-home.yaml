@@ -27,6 +27,7 @@
       km: ចឹង បង ទៅ ទិញ ត្រី ទៅ
       en: Then you go buy the fish.
       gloss: {ចឹង: then, បង: you}
+  gist: You said anything was fine for dinner, then you picked grilled fish, so now you have to go buy it.
 
 - id: dlg-gf-long-day
   title: "[Her|Your] long day"
@@ -56,6 +57,7 @@
       km: បង ល្អ ណាស់… ចង់ បាន អី?
       en: You're so good to me… What do you want?
       gloss: {បង: you, ល្អ: good (to me), ណាស់: so, បាន: "(to get)", អី: what}
+  gist: "[She was|You were] tired from all the customers, [you offered her|he offered you] a massage, and [she asked what you want|you asked what he wants]."
   woman:  # the same lines, and she is the one who's asked
     lines:
       - who: him
@@ -113,6 +115,7 @@
       en: One more episode, then bed!
       gloss: {ទៀត: more, ចាំ: then}
       cue: Three hours later your friend is yawning, and you have to know what happens next.
+  gist: Your friend was crying because someone in the show died, and you wanted to watch one more episode before bed.
 
 - id: dlg-gf-laundry-rain
   title: Rain on the laundry
@@ -140,6 +143,7 @@
       en: Too late, it's all soaked.
       gloss: {យឺត: late, អស់: all}
       cue: The rain beat you to it. Break the news.
+  gist: Your host sister asked you to bring the clothes in from the rain, but you were too late, and they were all soaked.
   find: "bring the washing in"
 
 - id: dlg-gf-how-much
@@ -172,6 +176,7 @@
       en: Smooth talker! Go to sleep.
       gloss: {ដេក: sleep, ទៅ: go on}
   note: "{មាត់ ផ្អែម} (sweet mouth) = smooth talker."
+  gist: "[You said you love her more than life, and she called you a smooth talker and told you|He said he loves you more than life, and you called him a smooth talker and told him] to go to sleep."
 
 - id: dlg-gf-who-likes
   title: Who's that girl?
@@ -204,6 +209,7 @@
       km: អូ… គាត់ ឡាយ រូប អូន ដែរ!
       en: Oh… she likes my photos too!
       gloss: {គាត់: she, រូប: photo, អូន: my, ដែរ: too}
+  gist: "[She asked why a girl likes your photos every day, and then she saw that the girl likes hers too.|You asked why a girl likes his photos every day, and then you saw that she likes yours too.]"
 
 - id: dlg-gf-sulking
   title: "[She's|You're] not mad. [She says|So you say]."
@@ -265,4 +271,5 @@
         en: I'm sorry, babe, OK?
         gloss: {បង: I, សុំ: ask for, ណា: "OK?", អូន: you (babe)}
   note: The silence was the real answer. An apology is a good place to start.
+  gist: "[She wouldn't talk and told you that you know why, so you said you were sorry.|You wouldn't talk and told him he knows why, so he said he was sorry.]"
   find: "the silent treatment, [she wont talk to me|sulking]"

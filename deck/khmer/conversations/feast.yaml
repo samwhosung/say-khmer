@@ -32,6 +32,7 @@
       en: Either side is fine! There are ten of us now, let's eat!
       gloss: {ណា: whichever, ក៏: "(also)", បាន: OK, គ្រប់: "(the full)", ហើយ: "(now)", ញ៉ាំ: eat}
   note: At a wedding the food usually comes when all ten chairs are taken. The welcome was real, and so was the hunger.
+  gist: You found a seat at a table with nine other people, you said you're the bride's friend, and then it was time to eat.
   find: "wedding party, wedding guest, finding a seat"
 
 - id: dlg-feast-phone-dry
@@ -65,6 +66,7 @@
       en: You don't have a phone anymore! Now I can splash you!
       gloss: {អត់: not, ហើយ: ["(anymore)", "(now)"], បាន: can}
   note: Water and baby powder are how New Year is played, though Phnom Penh and some other places have banned them in recent years. Not everybody asks first, and a plastic bag is safer than a helpful kid.
+  gist: You didn't want to get wet with your phone on you, so the kid next door took it for you, and now you can get splashed.
   find: "khmer new year, water fight, baby powder, songkran"
 
 - id: dlg-feast-almost-over
@@ -100,6 +102,7 @@
       en: Yes! My knees hurt too. Let's go!
       gloss: {មាន: there is, ខ្ញុំ: "I (my)", ក៏: also, ឈឺ: hurt, ដែរ: too, តោះ: let's go}
   note: A chair is fine if your knees hurt. Put it at the back, behind the people on the mat.
+  gist: You asked for a chair during the ceremony, and your neighbor's knees hurt too, so you both went to get one.
   find: "sitting on the floor, monks chanting, blessing, sore knees"
 
 - id: dlg-feast-one-player-short
@@ -135,6 +138,7 @@
       en: Five to twenty! I'll have a coconut, thank you!
       gloss: {ខ្ញុំ: I, យក: "(will) take", ទឹក: water, ដូង: coconut}
   note: The team that's one person short is rarely the one that's winning.
+  gist: You played volleyball without knowing how, your team is losing five to twenty, and your neighbor already wants a coconut from you.
   find: "playing volleyball, sports, a game with the neighbors, losing"
 
 - id: dlg-feast-hard-word
@@ -170,4 +174,5 @@
       en: That's my name!
       gloss: {ហ្នឹង: that, ជា: is, ខ្ញុំ: my}
   note: Names are often the hardest words of all. Everybody is happy when you keep trying theirs.
+  gist: You kept trying to say a word that's really hard for you, and it turned out to be your friend's name.
   find: "learning khmer, pronunciation, practicing, saying a name"

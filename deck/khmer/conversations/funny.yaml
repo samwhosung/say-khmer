@@ -28,6 +28,7 @@
       km: ចឹង ចេះ តែ ពាក្យ ផ្អែម ហ្អេ?
       en: So you only know the sweet talk, right?
       gloss: {ចឹង: so, ចេះ: know, តែ: only, ពាក្យ: words, ហ្អេ: "right?"}
+  gist: A guy asked who taught you Khmer, and when you said your [girlfriend|boyfriend], he said you must only know the sweet talk.
 
 - id: dlg-strong-scared
   title: Strong, not scared
@@ -57,6 +58,7 @@
       en: No, strong! Strong!
       gloss: {អត់: "no", ទេ: "(not)", ខ្លាំង: strong}
   note: "{ខ្លាំង} (strong) and {ខ្លាច} (scared) sound almost the same."
+  gist: You wanted a strong massage, but by mistake you said you were scared, and the masseuse told you she doesn't bite.
 
 - id: dlg-guess-my-age
   title: Guess how old
@@ -89,6 +91,7 @@
       en: Sorry! Then I'm the big brother!
       gloss: {សុំ: ask for, ចឹង: then, ខ្ញុំ: I, ជា: am, បង: big brother}
   note: "People ask your age early so they know what to call you: {បង} is for whoever is older."
+  gist: You're forty, but the new guy thought you were fifty, and it turned out he's older than you.
 
 - id: dlg-am-i-fat
   title: The trap question
@@ -117,6 +120,7 @@
       en: I was too busy looking at you!
       gloss: {តែ: "(just)", មើល: look at, អូន: you}
   note: The right answer only counts if it's instant.
+  gist: "[She|You] asked if [she|you] looked pretty in the dress, and [you|he] said yes, but took too long because [you were|he was] busy looking at [her|you]."
 
 - id: dlg-not-uncle
   title: Call me bong
@@ -144,6 +148,7 @@
       en: OK, bong!
       gloss: {បង: "[big brother|big sister]"}
   note: "Young people call older [men {ពូ} (uncle)|women {មីង} (auntie)]; {បង} is younger and friendlier."
+  gist: You didn't want your friend's little cousin to call you [uncle|auntie], and your friend said you're scared of getting old.
 
 - id: dlg-bread-lady
   title: You've gotten fat!
@@ -176,3 +181,4 @@
       en: Two, same as always?
       gloss: {ដដែល: same as always, ហ្អេ: "right?"}
   note: "{ធាត់ ហើយ} is small talk here, not an insult. Still, it's safer to hear than to say."
+  gist: You were back home for a month, and the bread lady said you've put on weight and asked if you want two, same as always.

@@ -28,6 +28,7 @@
       en: Ten, OK? Here's the money.
       gloss: {គ្រាប់: pieces, ណា: "OK?", នេះ: here}
   note: "{គ្រាប់} counts small round things: eggs, chilies, pills."
+  gist: You were going to the market, and your neighbor gave you money to bring back ten eggs.
 
 - id: dlg-kids-candy
   title: The kids want candy
@@ -60,6 +61,7 @@
       en: "[Uncle|Auntie], can I have some candy?"
       gloss: {សុំ: can I have}
   note: "{បារាំង} means French, but kids shout it at any foreigner who looks Western."
+  gist: A kid was surprised that you speak Khmer, and then asked you for some candy.
   find: "asking for sweets"
 
 - id: dlg-neighbor-soup
@@ -87,6 +89,7 @@
       km: អត់ អី ទេ, ខ្ញុំ ញ៉ាំ ហឹរ បាន
       en: That's fine, I can eat spicy food.
       gloss: {អី: anything (wrong), ទេ: "(not)", ខ្ញុំ: I, បាន: can}
+  gist: Your neighbor made too much sour soup and gave you some, and you said it's fine that it's a bit spicy.
 
 - id: dlg-neighbor-new-moto
   title: How much did you pay?
@@ -118,3 +121,4 @@
       en: Oh no! You got ripped off!
       gloss: {អូយ: oh no, ត្រូវ: got, គេ: "(by) someone", បោក: cheated}
   note: Asking what you paid is normal small talk here, not rude.
+  gist: You just bought a moto for five thousand dollars, and your neighbor said you got ripped off.

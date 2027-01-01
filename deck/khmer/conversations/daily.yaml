@@ -32,6 +32,7 @@
       en: Then walk slowly, OK?
       gloss: {ចឹង: then, ណា: "OK?"}
   note: "{ជិះ យឺតៗ ណា} (ride slowly) is what people say to anyone who's leaving. Walkers get their own version."
+  gist: A neighbor wanted to give you a ride home because it was so hot, but you said you like walking.
   find: "going for a walk, a ride home"
 
 - id: dlg-daily-no-scan
@@ -67,6 +68,7 @@
       en: That's OK, pay me tomorrow! I know where you live!
       gloss: {អី: anything (wrong), ទេ: "(not)", ចាំ: then, ឲ្យ: give (it), ផ្ទះ: house, បង: your}
   note: It's meant kindly. At the market everybody knows where the foreigner lives.
+  gist: You couldn't pay with your phone and didn't have enough money on you, so the vendor let you pay tomorrow.
   find: "not enough cash, pay later"
 
 - id: dlg-daily-haircut
@@ -102,6 +104,7 @@
       en: That's OK! You look younger than before!
       gloss: {អី: anything (wrong), ទេ: "(not)", បង: you, មើល: look, ទៅ: "(seems)", មុន: before}
   note: Show how much with your fingers too, before the scissors come out.
+  gist: You asked for a trim, but the hairdresser cut your hair too short and then said you look younger.
   find: "haircut, hair salon, barber, trim"
 
 - id: dlg-daily-delivery
@@ -135,6 +138,7 @@
       en: Oh! I've come to the wrong house!
       gloss: {ផ្ទះ: house, ហើយ: "(now)"}
   note: Few people go by house numbers. Send your location, or name something the rider can see.
+  gist: The rider said your package was out in front of your place, but it was the wrong house.
   find: "package, parcel, courier, grab"
 
 - id: dlg-daily-power-cut
@@ -168,4 +172,5 @@
       en: The power's back! But the ice cream's all gone!
       gloss: {ភ្លើង: electricity, ហើយ: "(now)", តែ: but, អស់: all gone}
   note: In the hot season the power can go out for an hour or two. Keep your phone charged.
+  gist: The power went out, so you and your roommate ate all the ice cream before it melted, and then the power came back.
   find: "power cut, blackout, electricity"

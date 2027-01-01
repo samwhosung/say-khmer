@@ -31,6 +31,7 @@
       km: សុខា ដែល លួច ស្វាយ អ៊ំ! មុខ ដូច ម៉ាក់ បេះបិទ!
       en: The Sokha who stole my mangoes! You look just like your mom!
       gloss: {ដែល: who, លួច: steal, អ៊ំ: "my (elder uncle)", មុខ: face, ដូច: like, ម៉ាក់: your mom}
+  gist: An old neighbor didn't know which Sokha your mom is, until he remembered the Sokha who stole his mangoes.
   find: "relatives, home village, meeting the family"
 
 - id: dlg-roots-call-her-bong
@@ -67,6 +68,7 @@
       en: "Little [brother|sister]! Buy me an ice cream!"
       gloss: {ប្អូន: "you (little [brother|sister])", ឲ្យ: for, បង: "me (bong)", ផង: please}
   note: What counts is whose parent is older, not how old you are.
+  gist: Your cousin is only nine, but you have to call her bong because her dad is your mom's older brother, and she wants an ice cream from you.
   find: "cousins, family words"
 
 - id: dlg-roots-two-am-call
@@ -102,6 +104,7 @@
       km: ចឹង ម៉េច ក៏ អត់ ទាន់ គេង?
       en: Then how come you're not asleep yet?
       gloss: {ចឹង: then, ម៉េច: how come, ក៏: "(then)", គេង: sleep}
+  gist: Grandma called you at two in the morning to ask if you had eaten, and then she asked why you weren't asleep.
   find: "calling family, video call"
 
 - id: dlg-roots-only-moms-words
@@ -137,6 +140,7 @@
       km: គ្រប់ ហើយ! ផ្ទះ នេះ ក៏ និយាយ តែ ប៉ុណ្ណឹង ដែរ!
       en: That's all you need! That's all we say in this house, too!
       gloss: {គ្រប់: enough, ហើយ: already, ផ្ទះ: house, នេះ: this, ក៏: "(also)", និយាយ: say, តែ: only, ដែរ: too}
+  gist: You only know how to say eat, take a shower, and go to bed, and your uncle said that's all they say in his house, too.
   find: "heritage speaker, didnt learn khmer"
 
 - id: dlg-roots-guess-which-is-mom
@@ -171,6 +175,7 @@
       km: មក ពី អ៊ំ ពាក់ អាវ ថ្មី គាត់!
       en: Because I was wearing her new blouse!
       gloss: {មក: "(comes)", ពី: "because (from)", អ៊ំ: "I (elder aunt)", អាវ: blouse, គាត់: her}
+  gist: You thought your aunt was your mom in an old photo, but your mom was the one crying, because your aunt was wearing her new blouse.
   find: "family album, old pictures"
 
 - id: dlg-roots-seven-names
@@ -206,6 +211,7 @@
       km: បង ប្រុស ច្បង ឈ្មោះ ដារ៉ា. គាត់ ច្រៀង ពីរោះ ណាស់
       en: My oldest brother was named Dara. He sang so beautifully.
       gloss: {បង: older sibling, ប្រុស: "(male)", ច្បង: oldest, គាត់: he, ពីរោះ: beautifully, ណាស់: so}
+  gist: Grandma is the last one left of her brothers and sisters, and she started telling you their names so you can write them down.
   find: "family history, the past, siblings"
 
 - id: dlg-roots-your-turn-grandma
@@ -242,6 +248,7 @@
       km: បាន! រក តា សង្ហា ម្នាក់ ឲ្យ យាយ ផង!
       en: OK! Find me a handsome old man!
       gloss: {បាន: OK, រក: find, តា: old man (grandpa), ម្នាក់: one, ឲ្យ: for, យាយ: me (Grandma), ផង: please}
+  gist: Grandma wants you to get married soon, you told her to get married first, and she asked you to find her a handsome old man.
   find: "when are you getting married, matchmaking"
 
 - id: dlg-roots-bag-is-full
@@ -276,4 +283,5 @@
       km: ទុក នៅ នេះ. ឆ្នាំ ក្រោយ មក យក វិញ
       en: Leave them here. Come back and get them next year.
       gloss: {ទុក: leave, នៅ: "(at)", នេះ: here, ក្រោយ: next, មក: come, យក: get, វិញ: back}
+  gist: Grandma wants you to take bananas and mangoes instead of your clothes, and to come back and get the clothes next year.
   find: "packing, leaving, saying goodbye, suitcase"

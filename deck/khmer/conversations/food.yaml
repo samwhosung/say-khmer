@@ -29,6 +29,7 @@
       en: With soup or dry?
       gloss: {ទឹក: soup}
   note: "{គោក} (dry) means the broth comes on the side."
+  gist: You asked for beef and no MSG, and the vendor still wanted to know if you want it with soup or dry.
 
 - id: dlg-iced-coffee
   title: Iced coffee, less sugar
@@ -59,6 +60,7 @@
       km: ញ៉ាំ នៅ នេះ ឬ ខ្ចប់?
       en: For here or to go?
       gloss: {ញ៉ាំ: drink, នៅ: at, នេះ: here, ខ្ចប់: to go}
+  gist: You ordered a coffee with milk that's not too sweet, and the vendor asked if it was for here or to go.
   find: "ordering coffee"
 
 - id: dlg-papaya-salad
@@ -91,6 +93,7 @@
       km: ហឹរ ទេ បង? មុខ ក្រហម ហើយ!
       en: Is it spicy? Your face is all red!
       gloss: {ទេ: "?", បង: you, មុខ: face}
+  gist: You asked for just one chili, but then your face was all red, and the vendor asked if it was spicy.
 
 - id: dlg-wrong-dish
   title: Not my order
@@ -123,6 +126,7 @@
       km: ចាស, ចាំ បន្តិច ណា បង
       en: OK, just a minute.
       gloss: {ចាំ: wait, ណា: "OK?", បង: you}
+  gist: You got chicken fried rice, but you had ordered lok lak a long time ago, so now you have to wait a little more.
 
 - id: dlg-the-bill
   title: Paying the check
@@ -152,3 +156,4 @@
       en: Sure, scan here.
       gloss: {ត្រង់: right at, នេះ: here, បង: you}
   note: "{ប្អូន} is for someone younger than you. If the server looks older, call {បង}."
+  gist: Your meal was twenty-three thousand, and you could pay with your phone.

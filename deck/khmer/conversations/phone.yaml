@@ -28,6 +28,7 @@
       km: បាន, ខ្ញុំ ជិត ដល់ ហើយ
       en: OK, I'm almost there.
       gloss: {បាន: OK, ខ្ញុំ: I, ជិត: almost, ហើយ: "(now)"}
+  gist: You said you were in front of the café, but there are so many of them, so you're sending the driver your location.
   find: "my passapp, grab"
 
 - id: dlg-phone-come-drink
@@ -61,6 +62,7 @@
       km: តែ មួយ កំប៉ុង ទេ! មក ឥឡូវ ហ្នឹង!
       en: Just one can! Come right now!
       gloss: {តែ: only, ទេ: "(no more)", ហ្នឹង: right now}
+  gist: Your friends wanted you to come drink by the river, you said you have to work tomorrow, and your friend said just one can.
 
 - id: dlg-phone-missed-calls
   title: Why didn't you pick up?
@@ -93,4 +95,5 @@
       km: មក ផ្ទះ ឆាប់ៗ ណា!
       en: Come home soon, OK?
       gloss: {ឆាប់ៗ: soon, ណា: "OK?"}
+  gist: You didn't answer because you were on the moto, now you're with your buddies, and [she|he] wants you to come home soon.
   find: "missed calls"

@@ -34,6 +34,7 @@
       gloss: {បង: you (older), បាន: can, ហើយ: "(now)"}
       cue: She's had a long day, and you're back. Send her off with a kind word.
   note: "She just says {កូន} (child), as you do. Nannies, teachers and nurses all talk about your child that way."
+  gist: Your child ate two bowls of rice porridge but wouldn't sleep, and now the nanny is sleepy, so you let her go home.
   find: "babysitter, nap"
 
 - id: dlg-kids-hold-baby
@@ -69,6 +70,7 @@
       en: In the kitchen! Everyone wants to hold him!
       gloss: {នៅ: in, បី: hold (a child)}
   note: It's meant with love, and you get to eat with both hands. Keep him in sight, or smile and say {ខ្មាស គេ} (he's shy).
+  gist: The waiter and the cook wanted to hold your baby so you could eat, and then he was in the kitchen, where everyone wants to hold him.
   find: "carry the baby, restaurant with a baby"
 
 - id: dlg-kids-playground
@@ -106,6 +108,7 @@
       en: What about me?
       gloss: {ចុះ: what about, ខ្ញុំ: me, វិញ: "(then)"}
   note: "To say yes, people often just repeat the verb: {ញ៉ាំ}!"
+  gist: Your daughter wanted to stay another hour, but she agreed to go when you offered her ice cream, and a dad on the bench wanted some too.
   find: "leaving the playground, time to go home"
 
 - id: dlg-kids-medicine
@@ -142,6 +145,7 @@
       en: Not coffee! This small spoon!
       gloss: {អត់: not, មែន: really, ទេ: "(not)", ហ្នឹង: this}
   note: "A teaspoon is a \"coffee spoon\", {ស្លាបព្រា កាហ្វេ}. A tablespoon, three times as much, is a \"rice spoon\": {ស្លាបព្រា បាយ}. Spoons at home vary in size, so ask the pharmacist for a measuring cup or syringe."
+  gist: You thought your son was supposed to have coffee, but the pharmacist meant a small spoon of medicine, twice a day.
   find: "sick child, fever, dose, clinic"
 
 - id: dlg-kids-no-baby-today
@@ -179,6 +183,7 @@
       en: You didn't bring the baby, so no discount!
       gloss: {អត់: not, កូន: the child, មក: here, ចុះ: lower, ថ្លៃ: the price, ទេ: "(not)"}
   note: "{បី} is only for carrying a child in your arms. A bag you {កាន់}."
+  gist: Your baby was asleep, so you went to buy vegetables without him, and the seller didn't give you a discount.
   find: "everyone wants to hold the baby, market, discount"
 
 - id: dlg-kids-cake-isnt-candy
@@ -216,6 +221,7 @@
       en: It's cake, not candy!
       gloss: {នំ: cake, តើ: "(you see!)", អត់: not, មែន: really, ទេ: "(not)"}
   note: "{នំ} is any cake, cookie or snack, so there's always something left to give."
+  gist: You asked the grandmother next door not to give your son any more candy, so she gave him cake.
   find: "sweets, sugar, neighbor feeding my child, spoiling"
 
 - id: dlg-kids-nanny-calls
@@ -253,6 +259,7 @@
       en: He didn't cry! I'm the only one who cried!
       gloss: {កូន: he (the child), អត់: not, ទេ: ["(not)", "(only)"], មាន: there is, តែ: only, ខ្ញុំ: me}
   note: "{អត់ អី ទេ} is \"it's nothing\", \"no problem\" and, after a fall, \"he's OK\"."
+  gist: Your child fell and was bleeding a little, but he didn't cry, only the nanny did.
   find: "he fell, scraped knee, blood, hurt, accident, phone"
 
 - id: dlg-kids-first-steps
@@ -290,6 +297,7 @@
       en: She's coming for the phone, not for [Daddy|Mommy]!
       gloss: {មក: come, រក: "to (look for)", អត់: not, ទេ: "(not)"}
   note: "With small children everybody says {ប៉ា} and {ម៉ាក់} for the parents, the nanny too."
+  gist: Your daughter can walk now, but she wouldn't come to you until she saw your phone.
   find: "first steps, learning to walk, baby walking"
 
 - id: dlg-kids-red-car
@@ -327,6 +335,7 @@
       en: A red car? Oh no! That's my kid!
       gloss: {ហ្អេ: "?", យី: oh no, កូន: child, ខ្ញុំ: my, ហ្នឹង: that, ហើយ: "(exactly)"}
   note: "{គេ} is \"someone\" or \"they\": handy when you'd rather not point at anybody."
+  gist: You told the [mom|dad] on the bench that somebody took your son's car, and it was [her|his] kid.
   find: "playground, toy, sharing, other parents, fight"
 
 - id: dlg-kids-little-interpreter
@@ -363,6 +372,7 @@
       en: Don't tell! [Dad|Mom] doesn't understand!
       gloss: {អត់: not, ទេ: "(not)"}
   note: Many children here learn Khmer faster than their parents. You heard it all, though.
+  gist: You asked your daughter what the noodle seller said, and she told you to buy her ice cream, but the seller never said that.
   find: "translate, translator, bilingual, mixed family, wrong translation"
 
 - id: dlg-kids-party-pickup
@@ -400,6 +410,7 @@
       en: Just one more song, please!
       gloss: {សុំ: please let me, ទៀត: more}
   note: "At a child's birthday party the grown-ups often stay, eat and sing. Children beg the same way: {សុំ បន្តិច ទៀត}, \"just a bit more\"."
+  gist: A mom came to pick up her son, and he had his shoes on, but his dad was singing and wanted to do one more song.
   find: "birthday, party, karaoke, pick up, parents"
 
 - id: dlg-kids-red-string
@@ -438,4 +449,5 @@
       gloss: {ចង: tie, ពីរ: two, ផង: please}
       cue: You're so tired that one won't be enough. Thank her and ask for double.
   note: "A string tied on the wrist with a good wish is an old blessing. You wear it until it falls off."
+  gist: The grandmother next door tied a string on your baby so he won't wake up at night, and you asked for two for yourself.
   find: "blessing, wrist, red thread, baby wakes up at night, tired parents"

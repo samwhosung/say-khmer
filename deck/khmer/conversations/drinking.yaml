@@ -30,6 +30,7 @@
       en: No way! What kind of man only drinks fifty?
       gloss: {បាន: OK, ប្រុស: man, អី: what kind, តែ: only}
   note: "{មួយ រយ ភាគរយ} means empty the glass; {ហាសិប} is half."
+  gist: Your friend wanted you to empty your glass, you asked to drink only half, and your friend said no way.
 
 - id: dlg-drink-one-more
   title: One more, then home
@@ -63,6 +64,7 @@
       km: និយាយ ចឹង រាល់ ដង!
       en: You say that every time!
       gloss: {និយាយ: say, ចឹង: that, ដង: time}
+  gist: You said you were drunk, but you agreed to have another one before going home, and your friend said you say that every time.
 
 - id: dlg-drink-scared-gf
   title: Scared of the girlfriend
@@ -96,6 +98,7 @@
       km: ទៅ ចុះ, ស្អែក មក ទៀត ណា
       en: Go on, then. Come back tomorrow, OK?
       gloss: {ចុះ: "(go ahead)", ទៀត: again, ណា: "OK?"}
+  gist: Your girlfriend told you to come home, so your friend let you go and asked you to come back tomorrow.
 
 - id: dlg-drink-karaoke
   title: Your turn to sing
@@ -127,6 +130,7 @@
       km: អត់ ទេ! តោះ ញ៉ាំ វិញ!
       en: No! Let's eat instead!
       gloss: {អត់: "no", ទេ: "(not)", វិញ: instead}
+  gist: You said you can't sing, but you sang a Khmer song, and when they wanted another one, you said no.
 
 - id: dlg-drink-morning-after
   title: The morning after
@@ -159,4 +163,5 @@
       km: យប់ នេះ ផឹក ទៀត អត់?
       en: Do you want to drink again tonight?
       gloss: {នេះ: this, ទៀត: again, អត់: "?"}
+  gist: Your head hurt and you couldn't remember singing for three hours, and your friend asked if you want to drink again tonight.
   find: "im hungover, hangover"

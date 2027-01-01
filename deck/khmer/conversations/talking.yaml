@@ -28,6 +28,7 @@
       en: I do want to come! But will your dog be home?
       gloss: {ទៅ: "go (come)", ដែរ: "(I do)", តែ: but, បង: your, នៅ: at, ផ្ទះ: home, ទេ: "(yes or no?)"}
   note: "{ចាំ មើល សិន} is often a polite no. Not this time."
+  gist: You thought your colleague didn't want to come on Sunday, but your colleague does, and only asked if your dog will be home.
   find: "invite, invitation, come over, polite no, scared of dogs"
 
 - id: dlg-talk-said-yes-to-uncle
@@ -62,6 +63,7 @@
       km: ស្អែក ម៉ោង បួន ព្រឹក, បង ជូន គាត់ ទៅ ផ្សារ!
       en: At four tomorrow morning, you're taking him to the market!
       gloss: {ម៉ោង: o'clock, ព្រឹក: in the morning, បង: you, គាត់: him, ទៅ: to}
+  gist: You said yes to your neighbor without understanding him, so now you're taking him to the market at four in the morning.
   find: "misunderstanding, didnt understand, said yes by mistake"
 
 - id: dlg-talk-noise-last-night
@@ -96,6 +98,7 @@
       km: ឆ្មា ធាត់ ហ្អេ? ចឹង ឆ្មា ខ្ញុំ ហើយ!
       en: The cat was fat, right? Then it's my cat!
       gloss: {ធាត់: fat, ហ្អេ: "right?", ចឹង: then, ខ្ញុំ: my, ហើយ: "(for sure)"}
+  gist: You yelled last night because you thought a cat was a thief, and it might be your neighbor's cat.
   find: "noise at night, burglar, telling a story"
 
 - id: dlg-talk-big-news
@@ -128,6 +131,7 @@
       km: បាន បី ម៉ោង ហើយ!
       en: It's been three hours!
       gloss: {បាន: "(it's) been", ម៉ោង: hours, ហើយ: already}
+  gist: Your friend told you about quitting smoking, but that was only three hours ago.
   find: "stop smoking, cigarettes, congratulations"
 
 - id: dlg-talk-news-from-home
@@ -163,6 +167,7 @@
       km: ចឹង មក អង្គុយ ចាំ ជាមួយ ខ្ញុំ មក
       en: Then come sit and wait with me.
       gloss: {ចឹង: then, មក: [come, "(come on)"], ចាំ: wait, ខ្ញុំ: me}
+  gist: Your mom is in the hospital and it's night in your country, so your neighbor asked you to come sit and wait with her.
   find: "bad news, sick parent, worried, comfort, kindness, time difference"
 
 - id: dlg-talk-kids-these-days
@@ -198,6 +203,7 @@
       km: ហ្នឹង សម្រាប់ មើល ប្រដាល់ ទេ! មក មើល ជាមួយ គ្នា!
       en: That's just for watching boxing! Come watch with me!
       gloss: {ហ្នឹង: that, មើល: watch, ទេ: "(just)", ជាមួយ: with, គ្នា: "(together)"}
+  gist: Your old neighbor said kids only play on their phones, but she has one too, and she watches boxing on it.
   find: "phone addiction, screen time, opinions, disagree"
 
 - id: dlg-talk-quit-or-stay
@@ -234,6 +240,7 @@
       en: My boss is my mom!
       gloss: {ថៅកែ: boss, ហ្នឹង: that, ខ្ញុំ: my}
   note: "{គាត់} means both he and she, so the advice gave nothing away."
+  gist: Your friend wants to quit because of the boss, you said to go talk to him first, and it turned out the boss is your friend's mom.
   find: "advice, quitting a job, family business"
 
 - id: dlg-talk-earthquake-tomorrow
@@ -269,4 +276,5 @@
       en: Uh-oh, this is bad! I already told my boss I'm not going in tomorrow!
       gloss: {ហើយ: ["(now)", already], ថៅកែ: boss, ទៅ: go (in), ទេ: "(not)"}
   note: "Nobody can say what day an earthquake will come."
+  gist: You told your friend that the news about an earthquake is fake, but your friend had already told the boss about not coming in tomorrow.
   find: "fake news, rumor, disaster, day off work"
